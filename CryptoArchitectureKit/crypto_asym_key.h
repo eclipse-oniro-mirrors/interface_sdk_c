@@ -16,13 +16,13 @@
 /**
  * @addtogroup CryptoAsymKeyApi
  * @{
- * @brief Describes the asymmetric key interfaces provided by OpenHarmony for applications.
+ * @brief Describes the APIs provided by OpenHarmony for managing asymmetric keys.
  * @since 12
  */
 
 /**
  * @file crypto_asym_key.h
- * @brief Defines the asymmetric key interfaces.
+ * @brief Defines APIs for asymmetric key operations.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_asym_key.h>
  * @library libohcrypto.so
@@ -40,30 +40,30 @@ extern "C" {
 #endif
 
 /**
- * @brief Key pair structure, representing a key pair.
+ * @brief Defines a struct for an asymmetric key pair.
  * @since 12
  */
 typedef struct OH_CryptoKeyPair OH_CryptoKeyPair;
 
 /**
- * @brief Public key structure, representing a public key.
+ * @brief Defines a struct for a public key.
  * @since 12
  */
 typedef struct OH_CryptoPubKey OH_CryptoPubKey;
 
 /**
- * @brief Private key structure, representing a private key.
+ * @brief Defines a struct for a private key.
  * @since 20
  */
 typedef struct OH_CryptoPrivKey OH_CryptoPrivKey;
 
 /**
- * @brief Defines asymmetric key parameter types.
+ * @brief Enumerates the types of the asymmetric key parameters.
  * @since 12
  */
 typedef enum {
     /**
-     * @brief Prime p of the DSA algorithm.
+     * @brief Prime modulus **p** in the DSA algorithm.
      * @since 12
      */
     CRYPTO_DSA_P_DATABLOB = 101,
@@ -89,7 +89,7 @@ typedef enum {
     CRYPTO_DSA_PK_DATABLOB = 105,
 
     /**
-     * @brief Prime p of the elliptic curve (EC) prime field.
+     * @brief Prime modulus **p** in the prime field of an elliptic curve (EC).
      * @since 12
      */
     CRYPTO_ECC_FP_P_DATABLOB = 201,
@@ -124,7 +124,7 @@ typedef enum {
      */
     CRYPTO_ECC_H_INT = 207,
     /**
-     * @brief Private key value of the ECC private key.
+     * @brief Private key value in ECC.
      * @since 12
      */
     CRYPTO_ECC_SK_DATABLOB = 208,
@@ -149,23 +149,23 @@ typedef enum {
      */
     CRYPTO_ECC_FIELD_SIZE_INT = 212,
     /**
-     * @brief Curve name of the SECG standard.
+     * @brief SECG curve name.
      * @since 12
      */
     CRYPTO_ECC_CURVE_NAME_STR = 213,
 
     /**
-     * @brief Modulus n of the RSA algorithm.
+     * @brief Modulus **n** in the RSA algorithm.
      * @since 12
      */
     CRYPTO_RSA_N_DATABLOB = 301,
     /**
-     * @brief Private key exponent d of the RSA algorithm.
+     * @brief Private key exponent **d** in the RSA algorithm.
      * @since 12
      */
     CRYPTO_RSA_D_DATABLOB = 302,
     /**
-     * @brief Public key exponent e of the RSA algorithm.
+     * @brief Public key exponent **e** in the RSA algorithm.
      * @since 12
      */
     CRYPTO_RSA_E_DATABLOB = 303,
@@ -186,57 +186,57 @@ typedef enum {
      */
     CRYPTO_DH_L_INT = 403,
     /**
-     * @brief Private key value of the DH private key.
+     * @brief Private key value in DH.
      * @since 12
      */
     CRYPTO_DH_SK_DATABLOB = 404,
     /**
-     * @brief Public key value of the DH public key.
+     * @brief Public key value in DH.
      * @since 12
      */
     CRYPTO_DH_PK_DATABLOB = 405,
 
     /**
-     * @brief Private key value of the ED25519 private key.
+     * @brief Private key value in ED25519.
      * @since 12
      */
     CRYPTO_ED25519_SK_DATABLOB = 501,
     /**
-     * @brief Public key value of the ED25519 public key.
+     * @brief Public key value in ED25519.
      * @since 12
      */
     CRYPTO_ED25519_PK_DATABLOB = 502,
     /**
-     * @brief Private key value of the X25519 private key.
+     * @brief Private key value in X25519.
      * @since 12
      */
     CRYPTO_X25519_SK_DATABLOB = 601,
     /**
-     * @brief Public key value of the X25519 public key.
+     * @brief Public key value in X25519.
      * @since 12
      */
     CRYPTO_X25519_PK_DATABLOB = 602,
 } CryptoAsymKey_ParamType;
 
 /**
- * @brief Defines the encoding type.
+ * @brief Defines the encoding types.
  * @since 12
  */
 typedef enum {
     /**
-     * @brief PEM format.
+     * @brief PEM.
      * @since 12
      */
     CRYPTO_PEM = 0,
     /**
-     * @brief DER format.
+     * @brief DER.
      * @since 12
      */
     CRYPTO_DER = 1,
 } Crypto_EncodingType;
 
 /**
- * @brief Asymmetric key generator structure, representing an asymmetric key generator.
+ * @brief Defines a struct for an asymmetric key generator.
  * @since 12
  */
 typedef struct OH_CryptoAsymKeyGenerator OH_CryptoAsymKeyGenerator;
@@ -269,8 +269,8 @@ typedef struct OH_CryptoAsymKeyGenerator OH_CryptoAsymKeyGenerator;
  *         </ul>
  * @release crypto_asym_key/OH_CryptoAsymKeyGenerator_Destroy {ctx}
  * @since 12
- * @see {@link OH_CryptoAsymKeyGenerator_Generate} Generates an asymmetric key pair.
- * @see {@link OH_CryptoAsymKeyGenerator_Convert} Converts asymmetric key data to a key pair.
+ * @see {@link OH_CryptoAsymKeyGenerator_Generate} for generating an asymmetric key pair.
+ * @see {@link OH_CryptoAsymKeyGenerator_Convert} for converting asymmetric key data into a key pair.
  */
 OH_Crypto_ErrCode OH_CryptoAsymKeyGenerator_Create(const char *algoName, OH_CryptoAsymKeyGenerator **ctx);
 
@@ -326,7 +326,7 @@ OH_Crypto_ErrCode OH_CryptoAsymKeyGenerator_Convert(OH_CryptoAsymKeyGenerator *c
 const char *OH_CryptoAsymKeyGenerator_GetAlgoName(OH_CryptoAsymKeyGenerator *ctx);
 
 /**
- * @brief Destroys the asymmetric key generator.
+ * @brief Destroys the asymmetric key generator instance.
  * @param ctx [in] Asymmetric key generator.
  * @since 12
  */
@@ -405,11 +405,12 @@ OH_Crypto_ErrCode OH_CryptoPubKey_GetParam(OH_CryptoPubKey *key, CryptoAsymKey_P
     Crypto_DataBlob *value);
 
 /**
- * @brief Sets the password for the asymmetric key generator. Call this method to set the password if you need to use
- * {@link OH_CryptoAsymKeyGenerator_Convert} to convert encrypted private key data to a key pair.
+ * @brief Sets the password of the asymmetric key generator. If you need to use
+ * {@link OH_CryptoAsymKeyGenerator_Convert} to convert the encrypted private key data into a key pair,
+ * call this method to set the password.
  * @param ctx [in] Asymmetric key generator. Cannot be NULL.
- * @param password [in] Password. This function performs a deep copy of the data in password. The
- *     caller can release password immediately after the function returns. Cannot be NULL.
+ * @param password [in] Password. This API performs deep copy of the data in **password**. The caller
+ *     can immediately release **password** after the API returns a result.
  * @param passwordLen [in] Byte length of the password. Must be greater than 0.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
@@ -425,13 +426,13 @@ OH_Crypto_ErrCode OH_CryptoAsymKeyGenerator_SetPassword(OH_CryptoAsymKeyGenerato
     uint32_t passwordLen);
 
 /**
- * @brief Private key encoding parameters structure, representing private key encoding parameters.
+ * @brief Defines a struct for private key encoding parameters.
  * @since 20
  */
 typedef struct OH_CryptoPrivKeyEncodingParams OH_CryptoPrivKeyEncodingParams;
 
 /**
- * @brief Defines private key encoding parameter types.
+ * @brief Defines the parameter type for private key encoding.
  * @since 20
  */
 typedef enum {
@@ -442,9 +443,9 @@ typedef enum {
     CRYPTO_PRIVATE_KEY_ENCODING_PASSWORD_STR = 0,
 
     /**
-     * @brief Symmetric cipher algorithm name, set via
-     * {@link OH_CryptoPrivKeyEncodingParams_SetParam}.
-     * Values: "DES-EDE3-CBC", "AES-128-CBC", "AES-192-CBC", "AES-256-CBC".
+     * @brief Name of the symmetric encryption algorithm, which is set using
+     * {@link OH_CryptoPrivKeyEncodingParams_SetParam}. The options include **DES-EDE3-CBC**,
+     * **AES-128-CBC**, **AES-192-CBC**, or **AES-256-CBC**.
      * @since 20
      */
     CRYPTO_PRIVATE_KEY_ENCODING_SYMMETRIC_CIPHER_STR = 1,
@@ -538,41 +539,41 @@ OH_Crypto_ErrCode OH_CryptoPrivKey_GetParam(OH_CryptoPrivKey *key, CryptoAsymKey
     Crypto_DataBlob *value);
 
 /**
- * @brief Asymmetric key specification structure, representing an asymmetric key specification.
+ * @brief Defines a struct for asymmetric key specifications.
  * @since 20
  */
 typedef struct OH_CryptoAsymKeySpec OH_CryptoAsymKeySpec;
 
 /**
- * @brief Defines asymmetric key specification types.
+ * @brief Defines the specification type of an asymmetric key.
  * @since 20
  */
 typedef enum {
     /**
-     * @brief Common parameter specification.
+     * @brief Common parameter specifications.
      * @since 20
      */
     CRYPTO_ASYM_KEY_COMMON_PARAMS_SPEC = 0,
     /**
-     * @brief Private key specification.
+     * @brief Private key specifications.
      * @since 20
      */
     CRYPTO_ASYM_KEY_PRIVATE_KEY_SPEC = 1,
     /**
-     * @brief Public key specification.
+     * @brief Public key specifications.
      * @since 20
      */
     CRYPTO_ASYM_KEY_PUBLIC_KEY_SPEC = 2,
     /**
-     * @brief Key pair specification.
+     * @brief Key pair specifications.
      * @since 20
      */
     CRYPTO_ASYM_KEY_KEY_PAIR_SPEC = 3,
 } CryptoAsymKeySpec_Type;
 
 /**
- * @brief Generates EC common parameter specification.
- * @param curveName [in] NID (Name Identifier) string of the ECC curve. Cannot be NULL.
+ * @brief Generates EC common parameter specifications.
+ * @param curveName [in] NID of the ECC curve. Cannot be NULL.
  *     e.g. "NID_X9_62_prime256v1", "NID_secp384r1", "NID_secp521r1", "NID_sm2".
  * @param spec [out] Pointer to the asymmetric key specification pointer. spec cannot be NULL, *spec must be NULL.
  * @return <ul>
@@ -589,7 +590,7 @@ typedef enum {
 OH_Crypto_ErrCode OH_CryptoAsymKeySpec_GenEcCommonParamsSpec(const char *curveName, OH_CryptoAsymKeySpec **spec);
 
 /**
- * @brief Generates DH common parameter specification.
+ * @brief Generates DH common parameter specifications.
  * @param pLen [in] Bit length of prime p.
  * @param skLen [in] Bit length of the private key.
  * @param spec [out] Pointer to the asymmetric key specification pointer. spec cannot be NULL, *spec must be NULL.
@@ -647,7 +648,7 @@ OH_Crypto_ErrCode OH_CryptoAsymKeySpec_SetParam(OH_CryptoAsymKeySpec *spec, Cryp
     Crypto_DataBlob *value);
 
 /**
- * @brief Sets the common parameter specification into the asymmetric key specification.
+ * @brief Sets the common parameter specifications into the asymmetric key specifications.
  * @param spec [in] Asymmetric key specification. Cannot be NULL.
  * @param commonParamsSpec [in] Common parameter specification. This function performs a deep copy of the data in
  *     commonParamsSpec. The caller can release commonParamsSpec immediately after the function returns. Cannot be NULL.
@@ -691,8 +692,7 @@ OH_Crypto_ErrCode OH_CryptoAsymKeySpec_GetParam(OH_CryptoAsymKeySpec *spec, Cryp
 void OH_CryptoAsymKeySpec_Destroy(OH_CryptoAsymKeySpec *spec);
 
 /**
- * @brief Specification-based asymmetric key generator structure, representing a specification-based asymmetric key
- * generator.
+ * @brief Defines a struct for an asymmetric key generator with specifications.
  * @since 20
  */
 typedef struct OH_CryptoAsymKeyGeneratorWithSpec OH_CryptoAsymKeyGeneratorWithSpec;
@@ -744,7 +744,7 @@ OH_Crypto_ErrCode OH_CryptoAsymKeyGeneratorWithSpec_GenKeyPair(OH_CryptoAsymKeyG
 void OH_CryptoAsymKeyGeneratorWithSpec_Destroy(OH_CryptoAsymKeyGeneratorWithSpec *generator);
 
 /**
- * @brief Elliptic curve point structure, representing a point on the elliptic curve.
+ * @brief Defines a struct for an EC point.
  * @since 20
  */
 typedef struct OH_CryptoEcPoint OH_CryptoEcPoint;
@@ -774,7 +774,7 @@ OH_Crypto_ErrCode OH_CryptoEcPoint_Create(const char *curveName, Crypto_DataBlob
     OH_CryptoEcPoint **point);
 
 /**
- * @brief Obtains the x and y coordinates of the elliptic curve point.
+ * @brief Obtains the X and Y coordinates of an elliptic curve point.
  * @param point [in] Elliptic curve point. Cannot be NULL.
  * @param x [out] Pointer to the Crypto_DataBlob structure for storing the x-coordinate. Cannot be NULL.
  *     Initialize x to {0} before calling. Do not pre-allocate x->data.
@@ -814,7 +814,8 @@ OH_Crypto_ErrCode OH_CryptoEcPoint_SetCoordinate(OH_CryptoEcPoint *point, Crypto
 /**
  * @brief Encodes the elliptic curve point to the specified format.
  * @param point [in] Elliptic curve point. Cannot be NULL.
- * @param format [in] Encoding format. Cannot be NULL. Supports "UNCOMPRESSED" and "COMPRESSED".
+ * @param format [in] Encoding format. Cannot be NULL. This parameter can be set to **UNCOMPRESSED** or
+ *     **COMPRESSED**.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the encoded point data. Cannot be NULL.
  *     Initialize out to {0} before calling. Do not pre-allocate out->data.
  * @return <ul>

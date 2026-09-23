@@ -16,14 +16,13 @@
 /**
  * @addtogroup CryptoMacApi
  * @{
- * @brief Describes the message authentication code (MAC) interfaces provided by OpenHarmony
- *     for applications.
+ * @brief Describes the message authentication code (MAC) APIs provided by OpenHarmony.
  * @since 20
  */
 
 /**
  * @file crypto_mac.h
- * @brief Defines the message authentication code interfaces.
+ * @brief Defines the message authentication code (MAC) APIs.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_mac.h>
  * @library libohcrypto.so
@@ -42,13 +41,13 @@ extern "C" {
 #endif
 
 /**
- * @brief MAC structure, representing a MAC context.
+ * @brief Defines a struct for a MAC, which indicates the MAC context.
  * @since 20
  */
 typedef struct OH_CryptoMac OH_CryptoMac;
 
 /**
- * @brief Defines MAC algorithm parameter types.
+ * @brief Defines the parameter type for the MAC algorithm.
  * @since 20
  */
 typedef enum {
@@ -83,12 +82,12 @@ typedef enum {
  *         </ul>
  * @release crypto_mac/OH_CryptoMac_Destroy {ctx}
  * @since 20
- * @see {@link OH_CryptoMac_SetParam} Sets the specified parameter of the MAC context.
+ * @see {@link OH_CryptoMac_SetParam} for setting parameters of a MAC context.
  */
 OH_Crypto_ErrCode OH_CryptoMac_Create(const char *algoName, OH_CryptoMac **ctx);
 
 /**
- * @brief Sets the specified parameter of the MAC context.
+ * @brief Sets parameters of a MAC context.
  * @param ctx [in] MAC context. Cannot be NULL.
  * @param type [in] MAC parameter type.
  * @param value [in] Parameter value. This function performs a deep copy of the data in value. The
@@ -103,12 +102,12 @@ OH_Crypto_ErrCode OH_CryptoMac_Create(const char *algoName, OH_CryptoMac **ctx);
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
  *         </ul>
  * @since 20
- * @see {@link OH_CryptoMac_Init} Initializes the MAC context with a symmetric key.
+ * @see {@link OH_CryptoMac_Init} for initializing the MAC context using a symmetric key.
  */
 OH_Crypto_ErrCode OH_CryptoMac_SetParam(OH_CryptoMac *ctx, CryptoMac_ParamType type, const Crypto_DataBlob *value);
 
 /**
- * @brief Initializes the MAC context with a symmetric key.
+ * @brief Initializes the MAC context using a symmetric key.
  * @param ctx [in] MAC context. Cannot be NULL.
  * @param key [in] Symmetric key. Cannot be NULL.
  * @return <ul>
@@ -116,16 +115,17 @@ OH_Crypto_ErrCode OH_CryptoMac_SetParam(OH_CryptoMac *ctx, CryptoMac_ParamType t
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx or key is NULL.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if MAC init fails. Possible causes:
- *            the key length does not match the algorithm (e.g. CMAC with AES-128 requires a 16-byte key).</li>
+ *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if MAC initialization fails.
+ *            Possible causes: The key length does not meet the algorithm requirement. For example,
+ *            AES-128 used by CMAC requires a 16-byte key.</li>
  *         </ul>
  * @since 20
- * @see {@link OH_CryptoMac_Update} Updates MAC data.
+ * @see {@link OH_CryptoMac_Update} for updating the MAC data.
  */
 OH_Crypto_ErrCode OH_CryptoMac_Init(OH_CryptoMac *ctx, const OH_CryptoSymKey *key);
 
 /**
- * @brief Updates MAC data.
+ * @brief Updates the MAC data.
  * @param ctx [in] MAC context. Cannot be NULL.
  * @param in [in] Data to update. Cannot be NULL.
  * @return <ul>
@@ -136,12 +136,12 @@ OH_Crypto_ErrCode OH_CryptoMac_Init(OH_CryptoMac *ctx, const OH_CryptoSymKey *ke
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if MAC update fails.</li>
  *         </ul>
  * @since 20
- * @see {@link OH_CryptoMac_Final} Finishes the MAC operation.
+ * @see {@link OH_CryptoMac_Final} for finalizing the MAC operation.
  */
 OH_Crypto_ErrCode OH_CryptoMac_Update(OH_CryptoMac *ctx, const Crypto_DataBlob *in);
 
 /**
- * @brief Finishes the MAC operation.
+ * @brief Finalizes the MAC operation.
  * @param ctx [in] MAC context. Cannot be NULL.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the MAC result. Cannot be NULL.
  *     Initialize out to {0} before calling. Do not pre-allocate out->data.
@@ -158,9 +158,10 @@ OH_Crypto_ErrCode OH_CryptoMac_Update(OH_CryptoMac *ctx, const Crypto_DataBlob *
 OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac *ctx, Crypto_DataBlob *out);
 
 /**
- * @brief Obtains the MAC result length.
+ * @brief Obtains the length of the MAC result.
  * @param ctx [in] MAC context. Cannot be NULL.
- * @param length [out] MAC length in bytes. Cannot be NULL. Memory allocated by the caller.
+ * @param length [out] the length of the MAC result, in bytes. The value cannot be null. The caller
+ *     allocates the memory.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx or length is NULL.</li>

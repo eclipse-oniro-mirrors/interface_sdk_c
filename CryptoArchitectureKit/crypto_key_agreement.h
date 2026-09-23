@@ -16,13 +16,13 @@
 /**
  * @addtogroup CryptoKeyAgreementApi
  * @{
- * @brief Describes the key agreement interfaces provided by OpenHarmony for applications.
+ * @brief Describes the APIs provided by OpenHarmony for key agreement.
  * @since 20
  */
 
 /**
  * @file crypto_key_agreement.h
- * @brief Defines the key agreement interfaces.
+ * @brief Defines key agreement APIs.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_key_agreement.h>
  * @library libohcrypto.so
@@ -41,7 +41,7 @@ extern "C" {
 #endif
 
 /**
- * @brief Key agreement structure, representing a key agreement context.
+ * @brief Defines a struct for key agreement, which indicates the key agreement context.
  * @since 20
  */
 typedef struct OH_CryptoKeyAgreement OH_CryptoKeyAgreement;
@@ -60,8 +60,7 @@ typedef struct OH_CryptoKeyAgreement OH_CryptoKeyAgreement;
  *     "DH_modp4096", "DH_modp6144", "DH_modp8192", "DH_ffdhe2048", "DH_ffdhe3072",
  *     "DH_ffdhe4096", "DH_ffdhe6144", "DH_ffdhe8192".
  *     - "ECC192" supported since API version 26.0.0.
- * @param ctx [out] Pointer to the key agreement context pointer. ctx cannot be NULL,
- *     *ctx must be NULL.
+ * @param ctx [out] Pointer to the key agreement context pointer. ctx cannot be NULL, *ctx must be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if algoName or ctx is NULL.</li>
@@ -71,17 +70,18 @@ typedef struct OH_CryptoKeyAgreement OH_CryptoKeyAgreement;
  *         </ul>
  * @release crypto_key_agreement/OH_CryptoKeyAgreement_Destroy {ctx}
  * @since 20
- * @see {@link OH_CryptoKeyAgreement_GenerateSecret} Generates a shared secret.
+ * @see {@link OH_CryptoKeyAgreement_GenerateSecret} for generating a shared secret value.
  */
 OH_Crypto_ErrCode OH_CryptoKeyAgreement_Create(const char *algoName, OH_CryptoKeyAgreement **ctx);
 
 /**
- * @brief Generates a shared secret.
- * @param ctx [in] Key agreement context. Cannot be NULL.
- * @param privkey [in] Private key. Cannot be NULL.
- * @param pubkey [in] Public key. Cannot be NULL.
- * @param secret [out] Pointer to the Crypto_DataBlob structure for storing the shared secret. Cannot be NULL.
- *     Initialize secret to {0} before calling. Do not pre-allocate secret->data.
+ * @brief Generates a shared secret value.
+ * @param ctx [in] a pointer to the key agreement context. The value cannot be null.
+ * @param privkey [in] a private key. The value cannot be null.
+ * @param pubkey [in] a public key. The value cannot be null.
+ * @param secret [out] a pointer to the **Crypto_DataBlob** struct used to store the shared secret value. The value
+ *     cannot be null. Before calling this method, initialize **secret** to 0. Do not set the **data** field
+ *     of **secret**.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx, privkey, pubkey, or secret is NULL.</li>

@@ -16,13 +16,13 @@
 /**
  * @addtogroup CryptoAsymCipherApi
  * @{
- * @brief Describes the asymmetric cipher interfaces provided by OpenHarmony for applications.
+ * @brief Describes the APIs provided by OpenHarmony for asymmetric encryption and decryption.
  * @since 20
  */
 
 /**
  * @file crypto_asym_cipher.h
- * @brief Defines the asymmetric cipher interfaces.
+ * @brief Defines APIs for asymmetric encryption and decryption.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_asym_cipher.h>
  * @library libohcrypto.so
@@ -41,7 +41,7 @@ extern "C" {
 #endif
 
 /**
- * @brief Asymmetric cipher structure, representing an asymmetric cipher context.
+ * @brief Defines an asymmetric cipher struct, indicating the asymmetric cipher context.
  * @since 20
  */
 typedef struct OH_CryptoAsymCipher OH_CryptoAsymCipher;
@@ -67,12 +67,12 @@ typedef struct OH_CryptoAsymCipher OH_CryptoAsymCipher;
  *         </ul>
  * @release crypto_asym_cipher/OH_CryptoAsymCipher_Destroy {ctx}
  * @since 20
- * @see {@link OH_CryptoAsymCipher_Init} Initializes the asymmetric cipher context.
+ * @see {@link OH_CryptoAsymCipher_Init} for initializing the asymmetric cipher context.
  */
 OH_Crypto_ErrCode OH_CryptoAsymCipher_Create(const char *algoName, OH_CryptoAsymCipher **ctx);
 
 /**
- * @brief Initializes the asymmetric cipher context with the given cipher mode and key.
+ * @brief Initializes the asymmetric cipher context using the given cipher mode and key.
  * @param ctx [in] Asymmetric cipher context. Cannot be NULL.
  * @param mode [in] Cipher mode, encryption or decryption.
  * @param key [in] Asymmetric key. Cannot be NULL.
@@ -84,13 +84,13 @@ OH_Crypto_ErrCode OH_CryptoAsymCipher_Create(const char *algoName, OH_CryptoAsym
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if cipher init fails.</li>
  *         </ul>
  * @since 20
- * @see {@link OH_CryptoAsymCipher_Final} Finishes the cipher operation.
+ * @see {@link OH_CryptoAsymCipher_Final} for finalizing the cipher operation.
  */
 OH_Crypto_ErrCode OH_CryptoAsymCipher_Init(OH_CryptoAsymCipher *ctx, Crypto_CipherMode mode,
     OH_CryptoKeyPair *key);
 
 /**
- * @brief Finishes the cipher operation.
+ * @brief Finalizes the cipher operation.
  * @param ctx [in] Asymmetric cipher context. Cannot be NULL.
  * @param in [in] Data to be encrypted or decrypted. Cannot be NULL.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the encrypted or decrypted result. Cannot be
@@ -100,10 +100,11 @@ OH_Crypto_ErrCode OH_CryptoAsymCipher_Init(OH_CryptoAsymCipher *ctx, Crypto_Ciph
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx, in, or out is NULL.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if cipher final fails. Possible causes:
- *            RSA encryption where plaintext exceeds the maximum length allowed by the key size and
- *            padding mode; RSA decryption with incorrect key or corrupted ciphertext; SM2 decryption
- *            with incorrect key or corrupted ciphertext; SM2 ciphertext with invalid ASN.1 structure.</li>
+ *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if the cipher operation fails. The possible
+ *            causes are as follows: During encryption using RSA, the length of the plaintext exceeds the
+ *            maximum length allowed by the key length and padding mode. During decryption using RSA, the
+ *            key is incorrect or the ciphertext is damaged. During decryption using SM2, the key is
+ *            incorrect or the ciphertext is damaged. The ASN.1 structure of the SM2 ciphertext is invalid.</li>
  *         </ul>
  * @release crypto_common/OH_Crypto_FreeDataBlob {out}
  * @since 20
@@ -118,18 +119,18 @@ OH_Crypto_ErrCode OH_CryptoAsymCipher_Final(OH_CryptoAsymCipher *ctx, const Cryp
 void OH_CryptoAsymCipher_Destroy(OH_CryptoAsymCipher *ctx);
 
 /**
- * @brief SM2 ciphertext specification structure, representing an SM2 ciphertext specification.
+ * @brief Defines a struct for SM2 ciphertext specifications.
  * @since 20
  */
 typedef struct OH_CryptoSm2CiphertextSpec OH_CryptoSm2CiphertextSpec;
 
 /**
- * @brief Defines SM2 ciphertext specification item types.
+ * @brief Defines the type of SM2 ciphertext specification items.
  * @since 20
  */
 typedef enum {
     /**
-     * @brief Public key x, also known as C1x.
+     * @brief Public key x, also called C1x.
      * @since 20
      */
     CRYPTO_SM2_CIPHERTEXT_C1_X = 0,
@@ -151,7 +152,7 @@ typedef enum {
 } CryptoSm2CiphertextSpec_item;
 
 /**
- * @brief Creates an SM2 ciphertext specification.
+ * @brief Creates SM2 ciphertext specifications.
  * @param sm2Ciphertext [in] SM2 ciphertext in DER format. If NULL, an empty SM2 ciphertext specification is created.
  * @param spec [out] Pointer to the SM2 ciphertext specification pointer. spec cannot be NULL, *spec must be NULL.
  * @return <ul>
@@ -164,14 +165,14 @@ typedef enum {
  *         </ul>
  * @release crypto_asym_cipher/OH_CryptoSm2CiphertextSpec_Destroy {spec}
  * @since 20
- * @see {@link OH_CryptoSm2CiphertextSpec_GetItem} Obtains the specified item of the SM2 ciphertext.
- * @see {@link OH_CryptoSm2CiphertextSpec_SetItem} Sets the specified item of the SM2 ciphertext.
+ * @see {@link OH_CryptoSm2CiphertextSpec_GetItem} for obtaining a specified item in SM2 ciphertext specifications.
+ * @see {@link OH_CryptoSm2CiphertextSpec_SetItem} for setting a specified item in SM2 ciphertext specifications.
  */
 OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_Create(Crypto_DataBlob *sm2Ciphertext,
     OH_CryptoSm2CiphertextSpec **spec);
 
 /**
- * @brief Obtains the specified item of the SM2 ciphertext.
+ * @brief Obtains a specified item in SM2 ciphertext specifications.
  * @param spec [in] SM2 ciphertext specification. Cannot be NULL.
  * @param item [in] SM2 ciphertext specification item.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the output data. Cannot be NULL. Initialize out
@@ -190,11 +191,11 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_GetItem(OH_CryptoSm2CiphertextSpec 
     CryptoSm2CiphertextSpec_item item, Crypto_DataBlob *out);
 
 /**
- * @brief Sets the specified item of the SM2 ciphertext specification.
+ * @brief Sets a specified item in the SM2 ciphertext specifications.
  * @param spec [in] SM2 ciphertext specification. Cannot be NULL.
  * @param item [in] SM2 ciphertext specification item.
- * @param in [in] Input data. Cannot be NULL. This function performs a deep copy of the input data.
- *     The caller can release in immediately after the function returns.
+ * @param in [in] Input data. Cannot be NULL. This API performs deep copy of the input data. The
+ *     caller can immediately release the input data after the API returns a result.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if spec or in is NULL,
@@ -204,13 +205,13 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_GetItem(OH_CryptoSm2CiphertextSpec 
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
  *         </ul>
  * @since 20
- * @see {@link OH_CryptoSm2CiphertextSpec_Encode} Encodes the SM2 ciphertext specification to DER format.
+ * @see {@link OH_CryptoSm2CiphertextSpec_Encode} for encoding SM2 ciphertext specifications into DER ciphertext.
  */
 OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_SetItem(OH_CryptoSm2CiphertextSpec *spec,
     CryptoSm2CiphertextSpec_item item, Crypto_DataBlob *in);
 
 /**
- * @brief Encodes the SM2 ciphertext specification to DER format ciphertext.
+ * @brief Encodes the SM2 ciphertext specifications into DER-format ciphertext.
  * @param spec [in] SM2 ciphertext specification. Cannot be NULL.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the encoded data. Cannot be NULL. Initialize
  *     out to {0} before calling. Do not pre-allocate out->data.
@@ -229,7 +230,7 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_SetItem(OH_CryptoSm2CiphertextSpec 
 OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_Encode(OH_CryptoSm2CiphertextSpec *spec, Crypto_DataBlob *out);
 
 /**
- * @brief Destroys the SM2 ciphertext specification.
+ * @brief Destroys SM2 ciphertext specifications.
  * @param spec [in] SM2 ciphertext specification.
  * @since 20
  */

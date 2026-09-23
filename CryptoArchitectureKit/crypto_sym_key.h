@@ -16,13 +16,13 @@
 /**
  * @addtogroup CryptoSymKeyApi
  * @{
- * @brief Describes the symmetric key interfaces provided by OpenHarmony for applications.
+ * @brief Describes the APIs provided by OpenHarmony for managing symmetric keys.
  * @since 12
  */
 
 /**
  * @file crypto_sym_key.h
- * @brief Defines the symmetric key interfaces.
+ * @brief Provides APIs for symmetric keys.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_sym_key.h>
  * @library libohcrypto.so
@@ -40,19 +40,19 @@ extern "C" {
 #endif
 
 /**
- * @brief Symmetric key structure, representing a symmetric key.
+ * @brief Defines a symmetric key struct.
  * @since 12
  */
 typedef struct OH_CryptoSymKey OH_CryptoSymKey;
 
 /**
- * @brief Symmetric key generator structure, representing a symmetric key generator.
+ * @brief Defines a struct for a symmetric key generator.
  * @since 12
  */
 typedef struct OH_CryptoSymKeyGenerator OH_CryptoSymKeyGenerator;
 
 /**
- * @brief Creates a symmetric key generator based on the given algorithm name, e.g. AES256.
+ * @brief Creates a symmetric key generator instance based on the given algorithm name. For example, **AES256**.
  * @param algoName [in] Symmetric key algorithm name. Cannot be NULL. Values:
  *     - "AES128", "AES192", "AES256", "3DES192", "HMAC|SHA1", "HMAC|SHA224",
  *     "HMAC|SHA256", "HMAC|SHA384", "HMAC|SHA512", "HMAC|SM3", "HMAC|MD5" supported since API version 12.
@@ -72,8 +72,8 @@ typedef struct OH_CryptoSymKeyGenerator OH_CryptoSymKeyGenerator;
  *         </ul>
  * @release crypto_sym_key/OH_CryptoSymKeyGenerator_Destroy {ctx}
  * @since 12
- * @see {@link OH_CryptoSymKeyGenerator_Generate} Generates a symmetric key randomly.
- * @see {@link OH_CryptoSymKeyGenerator_Convert} Converts symmetric key data to a symmetric key.
+ * @see {@link OH_CryptoSymKeyGenerator_Generate} for randomly generating a symmetric key.
+ * @see {@link OH_CryptoSymKeyGenerator_Convert} for converting binary data into a symmetric key.
  */
 OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Create(const char *algoName, OH_CryptoSymKeyGenerator **ctx);
 
@@ -97,7 +97,7 @@ OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Create(const char *algoName, OH_Crypt
 OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Generate(OH_CryptoSymKeyGenerator *ctx, OH_CryptoSymKey **keyCtx);
 
 /**
- * @brief Converts symmetric key data to a symmetric key.
+ * @brief Converts binary data into a symmetric key.
  * @param ctx [in] Symmetric key generator. Cannot be NULL.
  * @param keyData [in] Data used to generate the symmetric key. Cannot be NULL.
  * @param keyCtx [out] Pointer to the symmetric key pointer. keyCtx cannot be NULL, *keyCtx must be NULL.
@@ -115,10 +115,10 @@ OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Convert(OH_CryptoSymKeyGenerator *ctx
     const Crypto_DataBlob *keyData, OH_CryptoSymKey **keyCtx);
 
 /**
- * @brief Obtains the algorithm name of the symmetric key generator.
+ * @brief Obtains the algorithm name of the symmetric key generator instance.
  * @param ctx [in] Symmetric key generator. Cannot be NULL.
- * @return Returns the symmetric key algorithm name. No need to free by the caller. Invalid after
- *     the generator is destroyed.
+ * @return Name of the symmetric key algorithm, which does not need to be released by the caller.
+ *     This value cannot be used after the generator instance is destroyed.
  * @since 12
  */
 const char *OH_CryptoSymKeyGenerator_GetAlgoName(OH_CryptoSymKeyGenerator *ctx);
@@ -131,15 +131,16 @@ const char *OH_CryptoSymKeyGenerator_GetAlgoName(OH_CryptoSymKeyGenerator *ctx);
 void OH_CryptoSymKeyGenerator_Destroy(OH_CryptoSymKeyGenerator *ctx);
 
 /**
- * @brief Obtains the symmetric key algorithm name from the symmetric key.
+ * @brief Obtains the algorithm name of a symmetric key.
  * @param keyCtx [in] Symmetric key. Cannot be NULL.
- * @return Returns the algorithm name. No need to free by the caller. Invalid after the key is destroyed.
+ * @return Algorithm name, which does not need to be released by the caller and cannot be used after
+ *     the key is destroyed.
  * @since 12
  */
 const char *OH_CryptoSymKey_GetAlgoName(OH_CryptoSymKey *keyCtx);
 
 /**
- * @brief Obtains the symmetric key data from the symmetric key.
+ * @brief Obtains the data of a symmetric key.
  * @param keyCtx [in] Symmetric key. Cannot be NULL.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the key data. Cannot be NULL.
  *     Initialize out to {0} before calling. Do not pre-allocate out->data.
@@ -156,7 +157,7 @@ const char *OH_CryptoSymKey_GetAlgoName(OH_CryptoSymKey *keyCtx);
 OH_Crypto_ErrCode OH_CryptoSymKey_GetKeyData(OH_CryptoSymKey *keyCtx, Crypto_DataBlob *out);
 
 /**
- * @brief Destroys the symmetric key.
+ * @brief Destroys a symmetric key instance.
  * @param keyCtx [in] Symmetric key.
  * @since 12
  */

@@ -16,13 +16,13 @@
 /**
  * @addtogroup CryptoRandApi
  * @{
- * @brief Describes the random number generation interfaces provided by OpenHarmony for applications.
+ * @brief Describes the APIs provided by OpenHarmony for random number generation.
  * @since 20
  */
 
 /**
  * @file crypto_rand.h
- * @brief Defines the random number generator interfaces.
+ * @brief Defines APIs for a random number generator.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_rand.h>
  * @library libohcrypto.so
@@ -40,14 +40,14 @@ extern "C" {
 #endif
 
 /**
- * @brief Random number generator structure, representing a random number generator context.
+ * @brief Defines a struct for a random number generator, which indicates the context of the random number generator.
  * @since 20
  */
 typedef struct OH_CryptoRand OH_CryptoRand;
 
 /**
  * @brief Creates a random number generator context.
- * @param ctx [out] Pointer to the random number generator context pointer. ctx cannot be NULL, *ctx must be NULL.
+ * @param ctx [out] a pointer to the random number generator context. ctx cannot be NULL, *ctx must be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx is NULL.</li>
@@ -64,8 +64,9 @@ OH_Crypto_ErrCode OH_CryptoRand_Create(OH_CryptoRand **ctx);
  * @brief Generates random numbers.
  * @param ctx [in] Random number generator context. Cannot be NULL.
  * @param len [in] Byte length of the random number.
- * @param out [out] Pointer to the Crypto_DataBlob structure for storing the random number. Cannot be NULL. Initialize
- *     out to {0} before calling. Do not pre-allocate out->data.
+ * @param out [out] a pointer to the **Crypto_DataBlob** struct used to store the random number. The value
+ *     cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field
+ *     of **out**.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx or out is NULL, or len is less than
@@ -82,17 +83,17 @@ OH_Crypto_ErrCode OH_CryptoRand_GenerateRandom(OH_CryptoRand *ctx, int len, Cryp
 /**
  * @brief Obtains the algorithm name of the random number generator.
  * @param ctx [in] Random number generator context. Cannot be NULL.
- * @return Returns the random number generator algorithm name. No need to free by the caller. Invalid after the context
- *     is destroyed.
+ * @return Name of the random number generator algorithm, which does not need to be released by the caller.
+ *     This value cannot be used after the context is destroyed.
  * @since 20
  */
 const char *OH_CryptoRand_GetAlgoName(OH_CryptoRand *ctx);
 
 /**
- * @brief Sets the seed for the random number generator.
+ * @brief Sets the seed of a random number generator.
  * @param ctx [in] Random number generator context. Cannot be NULL.
- * @param seed [in] Seed data. This function performs a deep copy of the data in seed. The caller can
- *     release seed immediately after the function returns. Cannot be NULL.
+ * @param seed [in] the seed data. This API performs deep copy of the data in **seed**. The caller can
+ *     immediately release **seed** after the API returns a result. The value cannot be null.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx is NULL, or seed is invalid

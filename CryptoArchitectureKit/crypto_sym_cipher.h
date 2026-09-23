@@ -16,13 +16,13 @@
 /**
  * @addtogroup CryptoSymCipherApi
  * @{
- * @brief Describes the symmetric key cipher interfaces provided by OpenHarmony for applications.
+ * @brief Describes the APIs provided by OpenHarmony for symmetric encryption and decryption.
  * @since 12
  */
 
 /**
  * @file crypto_sym_cipher.h
- * @brief Defines the symmetric key cipher interfaces.
+ * @brief Defines APIs for symmetric encryption and decryption.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_sym_cipher.h>
  * @library libohcrypto.so
@@ -41,7 +41,7 @@ extern "C" {
 #endif
 
 /**
- * @brief Defines the cipher parameter types.
+ * @brief Enumerates the types of cipher parameters.
  * @since 12
  */
 typedef enum {
@@ -51,25 +51,25 @@ typedef enum {
      */
     CRYPTO_IV_DATABLOB = 100,
     /**
-     * @brief Additional authenticated data (AAD) for AEAD modes (e.g. GCM, CCM).
+     * @brief Additional authentication data (AAD) in AEAD mode, such as GCM and CCM.
      * @since 12
      */
     CRYPTO_AAD_DATABLOB = 101,
     /**
-     * @brief Authentication tag for AEAD modes (e.g. GCM, CCM), used for data integrity verification.
+     * @brief Authentication tag in AEAD mode, such as GCM and CCM, used for data integrity check.
      * @since 12
      */
     CRYPTO_TAG_DATABLOB = 102,
 } CryptoSymCipher_ParamsType;
 
 /**
- * @brief Symmetric cipher structure, representing a symmetric cipher context.
+ * @brief Defines a symmetric cipher struct, indicating the symmetric cipher context.
  * @since 12
  */
 typedef struct OH_CryptoSymCipher OH_CryptoSymCipher;
 
 /**
- * @brief Symmetric cipher parameters structure, representing symmetric cipher parameters.
+ * @brief Defines a symmetric cipher parameter struct, indicating the symmetric cipher parameters.
  * @since 12
  */
 typedef struct OH_CryptoSymCipherParams OH_CryptoSymCipherParams;
@@ -86,7 +86,7 @@ typedef struct OH_CryptoSymCipherParams OH_CryptoSymCipherParams;
  *         </ul>
  * @release crypto_sym_cipher/OH_CryptoSymCipherParams_Destroy {params}
  * @since 12
- * @see {@link OH_CryptoSymCipherParams_SetParam} Sets cipher parameters.
+ * @see {@link OH_CryptoSymCipherParams_SetParam} for setting cipher parameters.
  */
 OH_Crypto_ErrCode OH_CryptoSymCipherParams_Create(OH_CryptoSymCipherParams **params);
 
@@ -94,9 +94,9 @@ OH_Crypto_ErrCode OH_CryptoSymCipherParams_Create(OH_CryptoSymCipherParams **par
  * @brief Sets cipher parameters.
  * @param params [in] Cipher parameters. Cannot be NULL.
  * @param paramsType [in] Cipher parameter type to set.
- * @param value [in] Parameter value. This function performs a shallow copy and does not copy the
- *     data in value. The caller must ensure that the memory pointed to by value remains valid until
- *     {@link OH_CryptoSymCipher_Init} completes. Cannot be NULL.
+ * @param value [in] Parameter value. This API performs shallow copy and does not copy the data in
+ *     **value**. The caller must ensure that the memory to which **value** points remains valid
+ *     before the {@link OH_CryptoSymCipher_Init} call is complete. Cannot be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if params or value is NULL, or
@@ -118,7 +118,7 @@ OH_Crypto_ErrCode OH_CryptoSymCipherParams_SetParam(OH_CryptoSymCipherParams *pa
 void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
 
 /**
- * @brief Creates a symmetric cipher context based on the given algorithm name.
+ * @brief Creates a symmetric key cipher context based on the given algorithm name.
  * @param algoName [in] Symmetric cipher algorithm name. Cannot be NULL. Format: "Algorithm|Mode|Padding",
  *     separated by "|". Algorithms: AES128, AES192, AES256, SM4_128, 3DES192, DES64, ChaCha20, RC2,
  *     Blowfish, CAST. Modes: ECB, CBC, CTR, OFB, CFB, CFB1, CFB8, CFB64, CFB128, GCM, CCM, XTS,
@@ -167,7 +167,7 @@ void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
 OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCipher **ctx);
 
 /**
- * @brief Initializes the cipher operation with the given mode, key, and parameters.
+ * @brief Initializes the encryption or decryption operation using the given cipher mode, key, and parameters.
  * @param ctx [in] Symmetric cipher context. Cannot be NULL.
  * @param mod [in] Cipher mode, encryption or decryption.
  * @param key [in] Symmetric key. Cannot be NULL.
@@ -184,13 +184,13 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCi
  *         </ul>
  * @since 12
  * @see {@link OH_CryptoSymCipher_Update} Updates cipher data, outputting encrypted or decrypted data.
- * @see {@link OH_CryptoSymCipher_Final} Finishes the cipher operation, outputting the final result.
+ * @see {@link OH_CryptoSymCipher_Final} finalizing the cipher operation and outputting the final result.
  */
 OH_Crypto_ErrCode OH_CryptoSymCipher_Init(OH_CryptoSymCipher *ctx, Crypto_CipherMode mod,
     OH_CryptoSymKey *key, OH_CryptoSymCipherParams *params);
 
 /**
- * @brief Updates cipher data, outputting encrypted or decrypted data.
+ * @brief Updates the encryption or decryption data and outputs the encrypted or decrypted data.
  * @param ctx [in] Symmetric cipher context. Cannot be NULL.
  * @param in [in] Data to be encrypted or decrypted. Cannot be NULL.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the updated data. Cannot be NULL. Initialize
@@ -205,12 +205,12 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Init(OH_CryptoSymCipher *ctx, Crypto_Cipher
  *         </ul>
  * @release crypto_common/OH_Crypto_FreeDataBlob {out}
  * @since 12
- * @see {@link OH_CryptoSymCipher_Final} Finishes the cipher operation, outputting the final result.
+ * @see {@link OH_CryptoSymCipher_Final} finalizing the cipher operation and outputting the final result.
  */
 OH_Crypto_ErrCode OH_CryptoSymCipher_Update(OH_CryptoSymCipher *ctx, Crypto_DataBlob *in, Crypto_DataBlob *out);
 
 /**
- * @brief Finishes the cipher operation, outputting the final result.
+ * @brief Finalizes the cipher operation and output the final result.
  * @param ctx [in] Symmetric cipher context. Cannot be NULL.
  * @param in [in] Data to be encrypted or decrypted. Can be NULL if all data has been updated via
  *     {@link OH_CryptoSymCipher_Update}.

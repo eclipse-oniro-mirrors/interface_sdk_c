@@ -16,13 +16,13 @@
 /**
  * @addtogroup CryptoSignatureApi
  * @{
- * @brief Describes the signing and verification interfaces provided by OpenHarmony for applications.
+ * @brief Describes the APIs provided by OpenHarmony for signing and signature verification.
  * @since 12
  */
 
 /**
  * @file crypto_signature.h
- * @brief Defines the signing and verification interfaces.
+ * @brief Defines APIs for signing and signature verification.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_signature.h>
  * @library libohcrypto.so
@@ -42,12 +42,12 @@ extern "C" {
 #endif
 
 /**
- * @brief Defines signature parameter types.
+ * @brief Enumerates the types of signing parameters.
  * @since 12
  */
 typedef enum {
     /**
-     * @brief Algorithm name of the message digest function.
+     * @brief Name of the algorithm used by the message digest function.
      * @since 12
      */
     CRYPTO_PSS_MD_NAME_STR = 100,
@@ -62,7 +62,7 @@ typedef enum {
      */
     CRYPTO_PSS_MGF1_NAME_STR = 102,
     /**
-     * @brief Byte length of the salt value.
+     * @brief Salt length, in bytes.
      * @since 12
      */
     CRYPTO_PSS_SALT_LEN_INT = 103,
@@ -72,26 +72,26 @@ typedef enum {
      */
     CRYPTO_PSS_TRAILER_FIELD_INT = 104,
     /**
-     * @brief User ID value for the SM2 algorithm.
+     * @brief User ID of the SM2 algorithm.
      * @since 12
      */
     CRYPTO_SM2_USER_ID_DATABLOB = 105,
 } CryptoSignature_ParamType;
 
 /**
- * @brief Verification structure, representing a verification context.
+ * @brief Defines a struct for signature verification, which indicates the signature verification context.
  * @since 12
  */
 typedef struct OH_CryptoVerify OH_CryptoVerify;
 
 /**
- * @brief Signing structure, representing a signing context.
+ * @brief Defines a struct for signing, which indicates the signing context.
  * @since 20
  */
 typedef struct OH_CryptoSign OH_CryptoSign;
 
 /**
- * @brief Creates a verification context based on the given algorithm name.
+ * @brief Creates a signature verification context based on the given algorithm name.
  * @param algoName [in] Verification algorithm name. Cannot be NULL. Values:
  *     - RSA PKCS1 mode: Format "RSA|PKCS1|Digest", e.g. "RSA|PKCS1|SHA256", "RSA|PKCS1|SHA512".
  *     Digest supports "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
@@ -118,12 +118,12 @@ typedef struct OH_CryptoSign OH_CryptoSign;
  *         </ul>
  * @release crypto_signature/OH_CryptoVerify_Destroy {verify}
  * @since 12
- * @see {@link OH_CryptoVerify_Init} Initializes the verification context with the given public key.
+ * @see {@link OH_CryptoVerify_Init} for initializing the signature verification context using the given public key.
  */
 OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify **verify);
 
 /**
- * @brief Initializes the verification context with the given public key.
+ * @brief Initializes the signature verification context using the given public key.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param pubKey [in] Public key. Cannot be NULL.
  * @return <ul>
@@ -135,14 +135,14 @@ OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify *
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if verify init fails.</li>
  *         </ul>
  * @since 12
- * @see {@link OH_CryptoVerify_Update} Appends message data to be verified.
- * @see {@link OH_CryptoVerify_Final} Verifies message data.
- * @see {@link OH_CryptoVerify_Recover} Recovers signature data.
+ * @see {@link OH_CryptoVerify_Update} for updating the message data to be verified.
+ * @see {@link OH_CryptoVerify_Final} for verifying message data.
+ * @see {@link OH_CryptoVerify_Recover} for restoring the signing data.
  */
 OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx, OH_CryptoPubKey *pubKey);
 
 /**
- * @brief Appends message data to be verified.
+ * @brief Updates the message data to be verified.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param in [in] Data to be verified. Cannot be NULL.
  * @return <ul>
@@ -171,7 +171,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify *ctx, Crypto_DataBlob *
 bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_DataBlob *signData);
 
 /**
- * @brief Recovers signature data. Only RSA algorithm is supported.
+ * @brief Recovers the message data from the signature. Only the RSA algorithm is supported.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param signData [in] Signature data. Cannot be NULL.
  * @param rawSignData [out] Pointer to the Crypto_DataBlob structure for storing the raw signature data. Cannot be NULL.
@@ -192,7 +192,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx, Crypto_DataBlob 
     Crypto_DataBlob *rawSignData);
 
 /**
- * @brief Obtains the algorithm name of the verification context.
+ * @brief Obtains the name of the algorithm used for generating the signature verification context.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @return Returns the verification algorithm name. No need to free by the caller. Invalid after the context is
  *     destroyed.
@@ -201,7 +201,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx, Crypto_DataBlob 
 const char *OH_CryptoVerify_GetAlgoName(OH_CryptoVerify *ctx);
 
 /**
- * @brief Sets the specified parameter of the verification context.
+ * @brief Sets parameters of a signature verification context.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param type [in] Signature parameter type.
  * @param value [in] Input data. This function performs a deep copy of the data in value. The caller can release value
@@ -221,7 +221,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature
     Crypto_DataBlob *value);
 
 /**
- * @brief Obtains the specified parameter of the verification context.
+ * @brief Obtains parameters of a signature verification context.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param type [in] Signature parameter type.
  * @param value [out] Pointer to the Crypto_DataBlob structure for storing the output data. Cannot be NULL.
@@ -313,7 +313,7 @@ OH_Crypto_ErrCode OH_CryptoSign_Init(OH_CryptoSign *ctx, OH_CryptoPrivKey *privK
 OH_Crypto_ErrCode OH_CryptoSign_Update(OH_CryptoSign *ctx, const Crypto_DataBlob *in);
 
 /**
- * @brief Finishes the signing operation.
+ * @brief Finalizes the signing operation.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @param in [in] Data to be signed. Can be NULL if all data has been updated via {@link OH_CryptoSign_Update}.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the signature result. Cannot be NULL.
@@ -331,7 +331,7 @@ OH_Crypto_ErrCode OH_CryptoSign_Update(OH_CryptoSign *ctx, const Crypto_DataBlob
 OH_Crypto_ErrCode OH_CryptoSign_Final(OH_CryptoSign *ctx, const Crypto_DataBlob *in, Crypto_DataBlob *out);
 
 /**
- * @brief Obtains the algorithm name of the signing context.
+ * @brief Obtains the name of the algorithm used for generating the signing context.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @return Returns the signing algorithm name. No need to free by the caller. Invalid after the context is destroyed.
  * @since 20
@@ -339,7 +339,7 @@ OH_Crypto_ErrCode OH_CryptoSign_Final(OH_CryptoSign *ctx, const Crypto_DataBlob 
 const char *OH_CryptoSign_GetAlgoName(OH_CryptoSign *ctx);
 
 /**
- * @brief Sets the specified parameter for the signing context.
+ * @brief Sets parameters of a signing context.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @param type [in] Signing parameter type.
  * @param value [in] Input data. This function performs a deep copy of the data in value. The caller
@@ -357,7 +357,7 @@ OH_Crypto_ErrCode OH_CryptoSign_SetParam(OH_CryptoSign *ctx, CryptoSignature_Par
     const Crypto_DataBlob *value);
 
 /**
- * @brief Obtains the specified parameter from the signing context.
+ * @brief Obtains parameters of a signing context.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @param type [in] Signing parameter type.
  * @param value [out] Pointer to the Crypto_DataBlob structure for storing the output data. Cannot be NULL. Initialize
@@ -382,13 +382,13 @@ OH_Crypto_ErrCode OH_CryptoSign_GetParam(OH_CryptoSign *ctx, CryptoSignature_Par
 void OH_CryptoSign_Destroy(OH_CryptoSign *ctx);
 
 /**
- * @brief ECC signature specification structure, representing an ECC signature specification.
+ * @brief Defines a struct for ECC signing specifications.
  * @since 20
  */
 typedef struct OH_CryptoEccSignatureSpec OH_CryptoEccSignatureSpec;
 
 /**
- * @brief Creates an ECC signature specification. Also supports SM2 signatures.
+ * @brief Creates ECC signing specifications. The specifications also support SM2 signing.
  * @param eccSignature [in] ECC signature data in DER format. If NULL, an empty signature specification is created.
  * @param spec [out] Pointer to the ECC signature specification pointer. spec cannot be NULL, *spec must be NULL.
  * @return <ul>
@@ -408,7 +408,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Create(Crypto_DataBlob *eccSignature
     OH_CryptoEccSignatureSpec **spec);
 
 /**
- * @brief Gets the r and s values from the ECC signature specification.
+ * @brief Obtains the **r** and **s** values in ECC signing specifications.
  * @param spec [in] ECC signature specification. Cannot be NULL.
  * @param r [out] Pointer to the Crypto_DataBlob structure for storing the r value. Cannot be NULL.
  *     Initialize r to {0} before calling. Do not pre-allocate r->data.
@@ -429,7 +429,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_GetRAndS(OH_CryptoEccSignatureSpec *
     Crypto_DataBlob *s);
 
 /**
- * @brief Sets the r and s values for the ECC signature specification.
+ * @brief Sets the **r** and **s** values in ECC signing specifications.
  * @param spec [in] ECC signature specification. Cannot be NULL.
  * @param r [in] r value. This function performs a deep copy of the data in r and s. The caller can
  *     release r and s immediately after the function returns. Cannot be NULL.
@@ -448,7 +448,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_SetRAndS(OH_CryptoEccSignatureSpec *
     Crypto_DataBlob *s);
 
 /**
- * @brief Encodes the ECC signature specification into DER format signature data.
+ * @brief Encodes ECC signing specifications into signing data in DER format.
  * @param spec [in] ECC signature specification. Cannot be NULL.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the encoded signature. Cannot
  *     be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data.
@@ -466,7 +466,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_SetRAndS(OH_CryptoEccSignatureSpec *
 OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Encode(OH_CryptoEccSignatureSpec *spec, Crypto_DataBlob *out);
 
 /**
- * @brief Destroys the ECC signature specification.
+ * @brief Destroys ECC signing specifications.
  * @param spec [in] ECC signature specification.
  * @since 20
  */
