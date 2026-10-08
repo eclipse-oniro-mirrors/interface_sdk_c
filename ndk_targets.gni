@@ -302,8 +302,11 @@ _ndk_library_targets = [
   "//interface/sdk_c/BasicServicesKit:libohusb_manager_ndk",
 ]
 
-_ndk_lite_library_targets =
-    [ "//interface/sdk_c/third_party/musl/ndk_script/adapter:libc_ndk_lite" ]
+_ndk_lite_library_targets = [
+  "//interface/sdk_c/third_party/musl/ndk_script/adapter:libc_ndk_lite",
+  "//interface/sdk_c/BasicServicesKit:device_meta_lite_header",
+  "//interface/sdk_c/BasicServicesKit:libdevice_meta_ndk_lite",
+]
 
 _ndk_base_libs = [
   "//interface/sdk_c/third_party/musl/ndk_script/adapter:libc_ndk",
