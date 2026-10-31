@@ -105,7 +105,8 @@ typedef enum {
 /**
  * @brief Obtains the current battery capacity in percent.
  *
- * @return A number in the range from 0 to 100.
+ * @return Indicates the current battery level as a percentage. The valid value range is an integer
+ * between 0 and 100 (inclusive). return value of -1 indicates that obtaining the battery level percentage has failed.
  * @since 13
  */
 int32_t OH_BatteryInfo_GetCapacity();
