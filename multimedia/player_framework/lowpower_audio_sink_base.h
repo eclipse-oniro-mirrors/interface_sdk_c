@@ -44,14 +44,14 @@ extern "C" {
 #endif
 
 /**
- * @brief The struct describes the declaration for the LowPowerAudioSink.
+ * @brief The struct describes the declaration for the OH_LowPowerAudioSink.
  * 
  * @since 20
  */
 typedef struct OH_LowPowerAudioSink OH_LowPowerAudioSink;
 
 /**
- * @brief The struct contains a set of callback function pointers for the LowPowerAudioSink.
+ * @brief The struct contains a set of callback function pointers for the OH_LowPowerAudioSink.
  * 
  * @since 20
  */

@@ -45,14 +45,14 @@ extern "C" {
 #endif
 
 /**
- * @brief The struct describes the declaration for the LowPowerVideoSink.
+ * @brief The struct describes the declaration for the OH_LowPowerVideoSink.
  * 
  * @since 20
  */
 typedef struct OH_LowPowerVideoSink OH_LowPowerVideoSink;
 
 /**
- * @brief The struct contains a set of callback function pointers for the LowPowerVideoSink.
+ * @brief The struct contains a set of callback function pointers for the OH_LowPowerVideoSink.
  * 
  * @since 20
  */
