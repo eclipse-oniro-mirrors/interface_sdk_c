@@ -27,6 +27,7 @@ ohos_ndk_headers("camera_ndk_header") {
     "./photo_native.h",
     "./photo_output.h",
     "./preview_output.h",
+    "./scene_detection.h",
     "./video_output.h",
   ]
 }
@@ -45,6 +46,7 @@ ohos_ndk_library("libohcamera") {
     "ohcamera/metadata_output.h",
     "ohcamera/photo_output.h",
     "ohcamera/preview_output.h",
+    "ohcamera/scene_detection.h",
     "ohcamera/video_output.h",
     "ohcamera/photo_native.h",
     "ohcamera/metadata_object_ext.h",

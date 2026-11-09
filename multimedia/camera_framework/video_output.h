@@ -13,24 +13,23 @@
  * limitations under the License.
  */
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief Provide the definition of the C interface for the camera module.
  *
  * @since 11
- * @version 1.0
  */
 /**
  * @file video_output.h
  *
  * @brief The file declares the video output concepts.
  * 
+ * @syscap SystemCapability.Multimedia.Camera.Core
+ * @include <ohcamera/video_output.h>
  * @library libohcamera.so
  * @kit CameraKit
- * @syscap SystemCapability.Multimedia.Camera.Core
  * @since 11
- * @version 1.0
  */
 
 #ifndef NATIVE_INCLUDE_CAMERA_VIDEOOUTPUT_H
@@ -288,6 +287,32 @@ Camera_ErrorCode OH_VideoOutput_SetFrameRate(Camera_VideoOutput* videoOutput,
  */
 Camera_ErrorCode OH_VideoOutput_GetActiveFrameRate(Camera_VideoOutput* videoOutput,
     Camera_FrameRateRange* frameRateRange);
+
+/**
+ * @brief Queries whether the VO supports the dynamic frame rate.
+ *
+ * @param videoOutput [in] Point to the instance of the video output {@link Camera_VideoOutput}.
+ * @return The value true indicates that the dynamic frame rate is supported, and the value false indicates that the
+ *     dynamic frame rate is not supported.
+ * @since 26.1.0
+ */
+bool OH_Camera_VideoOutput_IsAutoVideoFrameRateSupported(const Camera_VideoOutput *videoOutput);
+
+/**
+ * @brief Enables or disables the dynamic frame rate of the video output.
+ *
+ * @param videoOutput [in] Point to the instance of the video output {@link Camera_VideoOutput}.
+ * @param enable [in] true indicates that the dynamic video frame rate is enabled. false indicates that the dynamic
+ *     video frame rate is disabled.
+ * @return <ul>
+ *     <li>{@link CAMERA_OK}: Operation succeeded. </li>
+ *     <li>{@link CAMERA_INVALID_ARGUMENT}: The parameter is missing or the parameter type is incorrect. </li>
+ *     <li>{@link CAMERA_ERROR_CAPABILITY_NOT_SUPPORTED}: The feature is not supported. </li>
+ *     <li>{@link CAMERA_SERVICE_FATAL_ERROR}: The camera service is abnormal. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Camera_ErrorCode OH_Camera_VideoOutput_SetAutoVideoFrameRateEnabled(Camera_VideoOutput *videoOutput, bool enable);
 
 #ifdef __cplusplus
 }
