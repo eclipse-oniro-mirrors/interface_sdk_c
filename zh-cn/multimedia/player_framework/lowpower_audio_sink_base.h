@@ -44,14 +44,14 @@ extern "C" {
 #endif
 
 /**
- * @brief LowPowerAudioSink的声明。
+ * @brief OH_LowPowerAudioSink的声明。
  * 
  * @since 20
  */
 typedef struct OH_LowPowerAudioSink OH_LowPowerAudioSink;
 
 /**
- * @brief 包含了LowPowerAudioSink回调函数指针的集合。<br> 应用需注册此实例结构体到{@link OH_LowPowerAudioSink}实例中，并对回调上报的信息进行处理，
+ * @brief 包含了OH_LowPowerAudioSink回调函数指针的集合。<br> 应用需注册此实例结构体到{@link OH_LowPowerAudioSink}实例中，并对回调上报的信息进行处理，
  * 保证LowPowerAudioSink的正常运行。
  * 
  * @since 20
