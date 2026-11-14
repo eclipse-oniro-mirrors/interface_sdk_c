@@ -24,7 +24,6 @@
  * applications.
  *
  * @since 8
- * @version 1.0
  */
 
 /**
@@ -42,14 +41,15 @@
  *     OH_HiAppEvent_DestroyParamList(list);
  * </pre>
  *
- * @kit PerformanceAnalysisKit
- * @library libhiappevent_ndk.z.so
  * @syscap SystemCapability.HiviewDFX.HiAppEvent
+ * @include <hiappevent/hiappevent_event.h>
+ * @library libhiappevent_ndk.z.so
+ * @kit PerformanceAnalysisKit
  * @since 8
- * @version 1.0
  */
 #ifndef HIVIEWDFX_HIAPPEVENT_EVENT_H
 #define HIVIEWDFX_HIAPPEVENT_EVENT_H
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -57,84 +57,72 @@ extern "C" {
  * @brief user login event.
  *
  * @since 8
- * @version 1.0
  */
 #define EVENT_USER_LOGIN "hiappevent.user_login"
 /**
  * @brief user logout event.
  *
  * @since 8
- * @version 1.0
  */
 #define EVENT_USER_LOGOUT "hiappevent.user_logout"
 /**
  * @brief distributed service event.
  *
  * @since 8
- * @version 1.0
  */
 #define EVENT_DISTRIBUTED_SERVICE_START "hiappevent.distributed_service_start"
 /**
  * @brief app crash event.
  *
  * @since 12
- * @version 1.0
  */
 #define EVENT_APP_CRASH "APP_CRASH"
 /**
  * @brief app freeze event.
  *
  * @since 12
- * @version 1.0
  */
 #define EVENT_APP_FREEZE "APP_FREEZE"
 /**
  * @brief app launch event.
  *
  * @since 12
- * @version 1.0
  */
 #define EVENT_APP_LAUNCH "APP_LAUNCH"
 /**
  * @brief app scroll jank event.
  *
  * @since 12
- * @version 1.0
  */
 #define EVENT_SCROLL_JANK "SCROLL_JANK"
 /**
  * @brief app cpu usage high event.
  *
  * @since 12
- * @version 1.0
  */
 #define EVENT_CPU_USAGE_HIGH "CPU_USAGE_HIGH"
 /**
  * @brief app battery usage event.
  *
  * @since 12
- * @version 1.0
  */
 #define EVENT_BATTERY_USAGE "BATTERY_USAGE"
 /**
  * @brief app resource overlimit event.
  *
  * @since 12
- * @version 1.0
  */
 #define EVENT_RESOURCE_OVERLIMIT "RESOURCE_OVERLIMIT"
 /**
  * @brief app address sanitizer event.
  *
  * @since 12
- * @version 1.0
  */
 #define EVENT_ADDRESS_SANITIZER "ADDRESS_SANITIZER"
 /**
  * @brief app main thread jank event.
  *
  * @since 12
- * @version 1.0
  */
 #define EVENT_MAIN_THREAD_JANK "MAIN_THREAD_JANK"
 
@@ -148,28 +136,24 @@ extern "C" {
  * @brief app hicollie event.
  *
  * @since 18
- * @version 1.0
  */
 #define EVENT_APP_HICOLLIE "APP_HICOLLIE"
 /**
  * @brief OS domain.
  *
  * @since 12
- * @version 1.0
  */
 #define DOMAIN_OS "OS"
 /**
  * @brief app killed event.
  *
  * @since 20
- * @version 1.0
  */
 #define EVENT_APP_KILLED "APP_KILLED"
 /**
  * @brief audio jank frame event.
  *
  * @since 21
- * @version 1.0
  */
 #define EVENT_AUDIO_JANK_FRAME "AUDIO_JANK_FRAME"
 
