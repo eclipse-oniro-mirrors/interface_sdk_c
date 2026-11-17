@@ -278,31 +278,44 @@ typedef enum {
 } ArkUI_ScrollSource;
 
 /**
- * @brief 枚举滚动到指定索引的快速滚动模式。
+ * @brief 枚举滚动到指定索引时每次调用可选的优化模式。
+ *
+ * 该模式仅在带动画的滚动中生效。省略该模式时使用OH_ARKUI_FAST_SCROLL_MODE_NONE，保持组件原有行为。
+ * 通过{@link NODE_LIST_SCROLL_TO_INDEX}、{@link NODE_GRID_SCROLL_TO_INDEX}或{@link NODE_WATER_FLOW_SCROLL_TO_INDEX}的.value[4].i32设置所需模式。
+ * 仅当.value[1].i32为1时生效。WaterFlow还需使用{@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW}布局模式。
+ * List、Grid以及采用滑动窗口布局模式的WaterFlow支持此优化。
+ * 保留的子项包括动画开始和结束时视口内的子组件、确定目标实际布局所需的子组件，以及与目标视口相交的跨行跨列项。
+ *
+ * 对于Grid，目标项和中间项的跨行、跨列信息在滚动开始时可能尚未确定。OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE可按需创建中间GridItem以获取这些信息；OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE需通过{@link ArkUI_GridLayoutOptions}提前提供完整、准确的跨度信息，详见下文。该要求不适用于OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE和OH_ARKUI_FAST_SCROLL_MODE_NONE。
+ *
+ * 使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE时，如果存在尚未创建且跨度未知的子项，需在请求滚动前通过{@link ArkUI_GridLayoutOptions}配置完整的行列跨度，确保相应子项创建前可获取这些信息。通过{@link OH_ArkUI_GridLayoutOptions_SetIrregularIndexes}配置不规则子项索引，通过{@link OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback}提供其跨度，并遵循这些接口的要求；自定义定位需遵循{@link OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback}的位置和跨度要求。先通过{@link NODE_GRID_LAYOUT_OPTIONS}应用配置，再设置{@link NODE_GRID_SCROLL_TO_INDEX}。跨度信息需覆盖所有占用行列会影响目标位置的跨行跨列项，包括目标视口外的中间项；不能只提供目标项的跨度，且每个跨度需与实际内容一致。该要求针对占用的行列，不要求预先知道测量后的像素尺寸。
+ *
+ * 此模式仅支持满足上述跨度前提的输入。跨度缺失或与实际内容不一致时，不保证滚动结果，且不会自动降级为其他模式。滚动请求不会同步返回到达结果或跨度缺失错误。OH_ARKUI_FAST_SCROLL_MODE_NONE和OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE不增加上述跨度要求。
  *
  * @since 26.1.0
  */
 typedef enum {
     /**
-     * 不启用快速滚动优化。在动画开始前创建并测量所有中间子组件。
+     * 本次调用不启用快速滚动优化，使用组件原有的滚动行为。
      *
      * @since 26.1.0
      */
     OH_ARKUI_FAST_SCROLL_MODE_NONE = 0,
 
     /**
-     * 快速滚动优化，跳过中间子组件的测量。中间子组件会被创建但不会被测量。
-     * 该模式适用于List多列且ListItem和ListItemGroup同时存在的场景。
-     * 此时ListItem只占一行中的一列，但ListItemGroup会占满一整行，因此List需要创建所有中间子组件来获取这些子组件类型从而计算出目标索引的行位置。
+     * 跳过实际显示及确定目标实际布局不需要的中间子组件的测量。组件可创建中间子组件以确认其占用的行列。
+     * 适用于多列List中同时存在ListItem和ListItemGroup的场景：ListItem占一行中的一列，ListItemGroup占满一整行，需要根据子组件类型确定目标索引所在行。
+     * 对于Grid，可按需创建中间GridItem以确认其跨行或跨列信息。
      *
      * @since 26.1.0
      */
     OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE = 1,
 
     /**
-     * 快速滚动优化，跳过中间子组件的创建和测量。中间子组件既不会被创建，也不会被测量。
-     * 该模式提供最大限度的优化性能。但该模式不适用于List多列且ListItem和ListItemGroup同时存在的场景。
-     * 在此场景下，请使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE。
+     * 跳过实际显示及确定目标实际布局不需要的中间子组件的创建和测量。
+     * 不适用于多列List中同时存在ListItem和ListItemGroup的场景，该场景请使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE。
+     * 采用滑动窗口布局模式的WaterFlow建议使用此模式。
+     * 对于Grid，如果目标项或中间项的跨行、跨列信息尚未确定，需通过{@link ArkUI_GridLayoutOptions}提前提供完整、准确的跨度信息；否则不保证滚动到目标位置，且不会自动降级为其他模式。
      *
      * @since 26.1.0
      */
