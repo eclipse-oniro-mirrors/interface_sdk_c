@@ -864,7 +864,7 @@ int OH_HiAppEvent_SetEventConfig(const char *name, HiAppEvent_Config *config);
 /**
  * @brief 系统事件类型。
  *
- *建议根据不同的使用场景选择不同的系统事件类型。
+ * 建议根据不同的使用场景选择不同的系统事件类型。
  *
  * @since 26.0.1
  */
@@ -929,13 +929,13 @@ typedef struct OH_HiAppEvent_ExternalLog {
      *
      * @since 26.0.1
      */
-    long long generationTs;
+    int64_t generationTs;
     /**
      * @brief 文件大小（以KB为单位）。
      *
      * @since 26.0.1
      */
-    long fileSize;
+    int64_t fileSize;
     /**
      * @brief 系统事件类型。
      *

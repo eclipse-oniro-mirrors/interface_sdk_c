@@ -998,12 +998,12 @@ typedef struct OH_HiAppEvent_ExternalLog {
      * @brief Timestamp when a file is generated, in ms.
      * @since 26.0.1
      */
-    long long generationTs;
+    int64_t generationTs;
     /**
      * @brief File size in KB.
      * @since 26.0.1
      */
-    long fileSize;
+    int64_t fileSize;
     /**
      * @brief System event type.
      * @since 26.0.1
