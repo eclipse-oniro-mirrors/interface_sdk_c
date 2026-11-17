@@ -11969,7 +11969,7 @@ typedef enum {
      * <li>.value[0].i32 要滑动到的目标元素在当前容器中的索引值。有效范围为0到子组件数量减一。其他索引值不会触发索引滚动。</li>
      * <li>.value[1]?.i32 设置滑动到目标元素时是否有动效，1表示有动效，0表示没有动效。默认值：0。</li>
      * <li>.value[2]?.i32 指定滑动到的目标元素与当前容器的对齐方式，参数类型{@link ArkUI_ScrollAlignment}。默认值：ARKUI_SCROLL_ALIGNMENT_AUTO。</li>
-     * <li>.value[3]?.f32 滑动到目标元素后的额外偏移量，默认值：0。启用快速滚动模式时，按节点配置的长度单位换算，默认单位为vp，也可显式配置为px等单位；未开启动效或快速滚动模式为NONE时，按px处理，不进行单位换算。</li>
+     * <li>.value[3]?.f32 滑动到目标元素后的额外偏移量，默认值：0，单位：vp。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。</li>
      * <li>.value[4]?.i32 快速滚动模式，参数类型{@link OH_ArkUI_FastScrollMode}，从API版本26.1.0开始支持。默认值：OH_ARKUI_FAST_SCROLL_MODE_NONE。仅在.value[1]?.i32为1（开启动效）时生效；省略该参数、传入非法值或未开启动效时，保持原有滚动行为。该模式仅对本次调用生效。</li>
      * </ul>
      * 设置.value[4]时，需同时提供.value[0]到.value[4]，并将item.size设置为至少5。.value[1]到.value[3]的默认值分别为0、ARKUI_SCROLL_ALIGNMENT_AUTO和0。
