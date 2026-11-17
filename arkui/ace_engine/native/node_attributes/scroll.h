@@ -389,14 +389,20 @@ typedef enum {
  *
  * The mode takes effect only during animated scrolling. Omitting it uses
  * <b>OH_ARKUI_FAST_SCROLL_MODE_NONE</b> and the component's original behavior.
- * For <b>Grid</b>, set `.value[4].i32` of {@link NODE_GRID_SCROLL_TO_INDEX} to the required mode.
+ * Set `.value[4].i32` of {@link NODE_LIST_SCROLL_TO_INDEX}, {@link NODE_GRID_SCROLL_TO_INDEX}, or
+ * {@link NODE_WATER_FLOW_SCROLL_TO_INDEX} to the required mode.
+ * The setting is valid only when `.value[1].i32` is <b>1</b>. <b>WaterFlow</b> additionally requires
+ * the {@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW} layout mode.
+ * <b>List</b>, <b>Grid</b>, and <b>WaterFlow</b> in the sliding window layout mode support this optimization.
  * Retained items include those in the viewports at the start and end of the animation,
  * items needed to determine the target's actual layout, and spanning items that overlap the target viewport.
  *
- * For <b>Grid</b>, express special row or column placement through {@link ArkUI_GridLayoutOptions}.
- * <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE</b> does not discover explicit placement specified
- * only when creating a cold item. This does not change <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE</b>
- * or <b>OH_ARKUI_FAST_SCROLL_MODE_NONE</b>.
+ * For <b>Grid</b>, the row and column spans of the target item and intermediate items may be unknown when the
+ * scroll starts. <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE</b> may create intermediate GridItem components to
+ * obtain this information. <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE</b> requires complete and accurate
+ * span information to be provided in advance through {@link ArkUI_GridLayoutOptions}, as described below.
+ * The requirement does not apply to <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE</b> or
+ * <b>OH_ARKUI_FAST_SCROLL_MODE_NONE</b>.
  *
  * For <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE</b>, configure complete row and column spans
  * through {@link ArkUI_GridLayoutOptions} before requesting the scroll if any uncreated item's spans are unknown.
@@ -425,12 +431,22 @@ typedef enum {
     OH_ARKUI_FAST_SCROLL_MODE_NONE = 0,
     /**
      * Skips measuring intermediate items that displayed content and the target's actual layout do not require.
+     * The component may create intermediate items to determine which rows and columns they occupy.
+     * This mode applies to a multi-column <b>List</b> that contains both <b>ListItem</b> and <b>ListItemGroup</b>,
+     * where the item types determine the row position of the target index.
+     * For <b>Grid</b>, intermediate GridItem components may be created to determine their row and column spans.
      * @since 26.1.0
      */
     OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE = 1,
     /**
      * Skips creation and measurement of intermediate items not needed for displayed content
      * or the target's actual layout.
+     * Do not use this mode for a multi-column <b>List</b> that contains both <b>ListItem</b> and
+     * <b>ListItemGroup</b>; use <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE</b> instead.
+     * <b>WaterFlow</b> in the sliding window layout mode is recommended to use this mode.
+     * For <b>Grid</b>, if the row or column spans of the target item or intermediate items are unknown, provide
+     * complete and accurate spans through {@link ArkUI_GridLayoutOptions} in advance. Otherwise, the scroll
+     * result is not guaranteed and the mode does not automatically fall back to another mode.
      * @since 26.1.0
      */
     OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE = 2
