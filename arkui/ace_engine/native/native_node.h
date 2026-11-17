@@ -13772,9 +13772,11 @@ typedef enum {
     NODE_WATER_FLOW_FOOTER,
 
     /**
-     * @brief Scrolls to the item with the specified index. When **smooth** is set to **true**, all passed items are
-     * loaded and counted in layout calculation. This may result in performance issues if a large number of items are
-     * involved.
+     * @brief Scrolls to the item with the specified index. When <b>smooth</b> is <b>true</b> and fast scroll
+     * optimization is not enabled, all passed items are loaded and counted in layout calculation. This may result
+     * in performance issues if a large number of items are involved. Since API version 26.1.0, you can set the fast
+     * scroll mode through `.value[4]?.i32` to reduce the creation or measurement cost of intermediate child
+     * components.
      * <br>The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute is as follows.
      *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
@@ -13788,10 +13790,26 @@ typedef enum {
      * <li>.value[3].f32: Extra offset after scrolling to a specified index, in vp. This parameter is optional, the
      * default value is <b>0</b>. If value[3] is positive, it will offset further towards the bottom. If value[3] is
      * negative, it will offset further towards the top. This parameter is supported since API version 23.</li>
-     * <li>.value[4]?.i32: fast scroll mode for scrolling to a specified index. The parameter type is
-     * {@link OH_ArkUI_FastScrollMode}, and the default value is <b>OH_ARKUI_FAST_SCROLL_MODE_NONE</b>.
-     * This parameter is valid only when .value[1].i32 is set to 1, and is supported since API version 26.1.0.</li>
+     * <li>.value[4]?.i32: Fast scroll mode for scrolling to a specified index. The parameter type is
+     * {@link OH_ArkUI_FastScrollMode}. This parameter is valid only when `.value[1]?.i32` is <b>1</b> (animation
+     * enabled) and the layout mode is {@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW}.
+     * <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE</b> skips measuring intermediate child components.
+     * <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE</b> skips creating and measuring intermediate child
+     * components. Default value: <b>OH_ARKUI_FAST_SCROLL_MODE_NONE</b>, which is the same as not setting this
+     * parameter. Value range: <b>0</b>, <b>1</b>, and <b>2</b>; values outside this range are handled as
+     * <b>OH_ARKUI_FAST_SCROLL_MODE_NONE</b>, without fast scroll optimization, and the remaining scroll parameters
+     * still take effect according to the original rules. This parameter is supported since API version 26.1.0.</li>
      * </ul>
+     *
+     * > **NOTE**
+     * >
+     * > - The fast scroll mode takes effect only in the {@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW} layout
+     * >   mode. Other layout modes keep the original scrolling behavior.
+     * > - The fast scroll mode does not change the meaning of the target index or alignment. When animation is not
+     * >   enabled, the component still jumps in the original way.
+     * > - When the fast scroll mode takes effect, `.value[3]?.f32` is converted by the node's default length unit
+     * >   (vp by default). When it does not take effect, the value is handled in the same way as before API version
+     * >   26.1.0. The same value may produce different actual offsets in the two cases.
      *
      * @ingroup Scrollable Container Component
      */

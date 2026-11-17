@@ -11509,7 +11509,9 @@ typedef enum {
     NODE_WATER_FLOW_FOOTER,
 
     /**
-     * @brief 滑动到指定index。开启smooth动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题。
+     * @brief 滑动到指定index。开启平滑滚动动效且未启用快速滚动优化时，会对经过的所有item进行加载和布局计算。
+     * 当大量加载item时会导致性能问题。从API版本26.1.0开始，可通过.value[4]?.i32设置快速滚动模式，
+     * 减少中间子组件的创建或测量开销。
      * 作为属性设置方法参数{@link ArkUI_AttributeItem}格式如下。
      *
      * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
@@ -11519,7 +11521,20 @@ typedef enum {
      * <li>.value[2]?.i32 指定滑动到的元素与当前容器的对齐方式，参数类型{@link ArkUI_ScrollAlignment}。默认值为：{@link ARKUI_SCROLL_ALIGNMENT_START}
      * 。</li>
      * <li>.value[3]?.f32 滑动到目标元素后的额外偏移量，默认值：0，单位：vp。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。该参数从API version 23开始支持。</li>
+     * <li>.value[4]?.i32 快速滚动模式，参数类型为{@link OH_ArkUI_FastScrollMode}。
+     * 仅当.value[1]?.i32为1（开启动效）且布局模式为{@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW}时生效。
+     * 设置为{@link OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE}时，跳过中间子组件的测量；
+     * 设置为{@link OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE}时，跳过中间子组件的创建和测量。
+     * 默认值：{@link OH_ARKUI_FAST_SCROLL_MODE_NONE}，与不设置此参数时的行为相同。
+     * 取值范围：0、1、2。超出此范围时，按{@link OH_ARKUI_FAST_SCROLL_MODE_NONE}处理，
+     * 不启用快速滚动优化，其余滚动参数仍按原有规则生效。起始版本：26.1.0。</li>
      * </ul>
+     *
+     * > **说明：**
+     * >
+     * > - 快速滚动模式仅在{@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW}布局模式下生效，其他布局模式仍按原有方式滚动。
+     * > - 快速滚动模式不改变目标索引和对齐方式的含义；未开启动效时，仍按原有方式跳转。
+     * > - 快速滚动模式生效时，.value[3]?.f32按节点的默认长度单位（默认为vp）换算；未生效时，与API版本26.1.0之前的处理方式相同。同一取值在两种情况下的实际偏移量可能不同，切换快速滚动模式时需注意。
      *
      * @ingroup Scrollable Container Component[滚动容器类组件]
      */

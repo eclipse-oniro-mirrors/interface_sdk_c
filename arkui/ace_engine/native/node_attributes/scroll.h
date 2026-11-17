@@ -397,6 +397,23 @@ typedef enum {
  * Retained items include those in the viewports at the start and end of the animation,
  * items needed to determine the target's actual layout, and spanning items that overlap the target viewport.
  *
+ * > **NOTE**
+ * >
+ * > - When the scroll distance is large and a jump is triggered, the component usually scrolls
+ * >   continuously for about 2 screens from the start position, then jumps to a position about
+ * >   2 screens away from the final stop position and continues scrolling to the final position.
+ * >   One screen refers to the length of the visible area of the scrollable component in the
+ * >   scroll direction.
+ * > - Skipping creation or measurement applies only to the skipped scroll path. Child components
+ * >   required by the two continuous scrolling segments before and after the skip are still created
+ * >   and measured on demand. The actual range also depends on the alignment, extra offset, child
+ * >   component size, and other factors, and is not fixed at 4 screens.
+ * > - Fast scrolling does not guarantee that every child component along the scroll path is
+ * >   traversed and displayed.
+ * > - If an undefined value is passed to `.value[4].i32`, it is handled as
+ * >   <b>OH_ARKUI_FAST_SCROLL_MODE_NONE</b>, and fast scroll optimization is not enabled. The
+ * >   remaining scroll parameters still take effect according to the original rules.
+ *
  * For <b>Grid</b>, the row and column spans of the target item and intermediate items may be unknown when the
  * scroll starts. <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE</b> may create intermediate GridItem components to
  * obtain this information. <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE</b> requires complete and accurate
@@ -443,7 +460,10 @@ typedef enum {
      * or the target's actual layout.
      * Do not use this mode for a multi-column <b>List</b> that contains both <b>ListItem</b> and
      * <b>ListItemGroup</b>; use <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE</b> instead.
-     * <b>WaterFlow</b> in the sliding window layout mode is recommended to use this mode.
+     * <b>WaterFlow</b> in the sliding window layout mode is recommended to use this mode. In that layout mode,
+     * WaterFlow locates the target FlowItem without intermediate child components, while
+     * <b>OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE</b> still creates intermediate child components along the path,
+     * causing extra creation overhead.
      * For <b>Grid</b>, if the row or column spans of the target item or intermediate items are unknown, provide
      * complete and accurate spans through {@link ArkUI_GridLayoutOptions} in advance. Otherwise, the scroll
      * result is not guaranteed and the mode does not automatically fall back to another mode.

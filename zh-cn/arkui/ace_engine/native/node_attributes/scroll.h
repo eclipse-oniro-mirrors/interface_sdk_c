@@ -286,6 +286,13 @@ typedef enum {
  * List、Grid以及采用滑动窗口布局模式的WaterFlow支持此优化。
  * 保留的子项包括动画开始和结束时视口内的子组件、确定目标实际布局所需的子组件，以及与目标视口相交的跨行跨列项。
  *
+ * > **说明：**
+ * >
+ * > - 当滚动距离较大且触发跳跃时，通常先从起始位置连续滚动约2屏，再跳到距离最终停靠位置约2屏的位置，继续滚动至最终位置。一屏指滚动组件可视区域在滚动方向上的长度。
+ * > - 跳过创建或测量只针对上述被跳过的滚动路径；前后两段连续滚动中需要显示的子组件仍会按需创建和测量。实际创建和测量的范围还受对齐方式、额外偏移量和子组件大小等因素影响，并非固定为4屏。
+ * > - 快速滚动不保证遍历并显示滚动路径上的每一个子组件。
+ * > - 向.value[4].i32传入本枚举未定义的值时，按OH_ARKUI_FAST_SCROLL_MODE_NONE处理，不启用快速滚动优化，其余滚动参数仍按原有规则生效。
+ *
  * 对于Grid，目标项和中间项的跨行、跨列信息在滚动开始时可能尚未确定。OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE可按需创建中间GridItem以获取这些信息；OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE需通过{@link ArkUI_GridLayoutOptions}提前提供完整、准确的跨度信息，详见下文。该要求不适用于OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE和OH_ARKUI_FAST_SCROLL_MODE_NONE。
  *
  * 使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE时，如果存在尚未创建且跨度未知的子项，需在请求滚动前通过{@link ArkUI_GridLayoutOptions}配置完整的行列跨度，确保相应子项创建前可获取这些信息。通过{@link OH_ArkUI_GridLayoutOptions_SetIrregularIndexes}配置不规则子项索引，通过{@link OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback}提供其跨度，并遵循这些接口的要求；自定义定位需遵循{@link OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback}的位置和跨度要求。先通过{@link NODE_GRID_LAYOUT_OPTIONS}应用配置，再设置{@link NODE_GRID_SCROLL_TO_INDEX}。跨度信息需覆盖所有占用行列会影响目标位置的跨行跨列项，包括目标视口外的中间项；不能只提供目标项的跨度，且每个跨度需与实际内容一致。该要求针对占用的行列，不要求预先知道测量后的像素尺寸。
@@ -314,7 +321,8 @@ typedef enum {
     /**
      * 跳过实际显示及确定目标实际布局不需要的中间子组件的创建和测量。
      * 不适用于多列List中同时存在ListItem和ListItemGroup的场景，该场景请使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE。
-     * 采用滑动窗口布局模式的WaterFlow建议使用此模式。
+     * 采用滑动窗口布局模式的WaterFlow建议使用此模式。在该布局模式下，WaterFlow定位目标FlowItem不依赖中间子组件，
+     * 而OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE仍会创建沿途的中间子组件，带来多余的创建开销。
      * 对于Grid，如果目标项或中间项的跨行、跨列信息尚未确定，需通过{@link ArkUI_GridLayoutOptions}提前提供完整、准确的跨度信息；否则不保证滚动到目标位置，且不会自动降级为其他模式。
      *
      * @since 26.1.0
