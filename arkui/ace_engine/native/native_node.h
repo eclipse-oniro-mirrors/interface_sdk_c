@@ -14308,7 +14308,6 @@ typedef enum {
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
      * <li>`.value[0].i32`: index of the target item. Valid indexes are from <b>0</b> to the number of items minus one.
-     * The native special value <b>-1</b> selects the last item when an item exists.
      * Other indexes do not select an item for index scrolling.</li>
      * <li>`.value[1].i32`: whether to animate the scroll. <b>1</b> enables animation; <b>0</b> disables it.
      * This parameter is optional. Omitting it or passing another integer uses <b>0</b>.</li>
