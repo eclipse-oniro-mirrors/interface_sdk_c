@@ -25,11 +25,15 @@
 /**
  * @file styled_string.h
  *
- * @brief 在Native侧定义{@link ArkUI_NodeType}为ARKUI_NODE_TEXT的组件的文本样式和文本布局管理器。
+ * @brief 在Native侧定义{@link ArkUI_NodeType}为ARKUI_NODE_TEXT的组件的文本样式和文本布局管理器。提供丰富的文本样式设置能力，包括字
+ * 体样式（字体颜色、大小、粗细、风格）、文本装饰线、文本阴影、基线偏移、字符间距、行高、行间距等；支持图片、超链接、自定义绘制等特殊内
+ * 容嵌入；提供段落级别的布局管理，包括对齐方式、缩进、段落间距等；支持文本手势交互能力，如点击、长按、触摸事件。适用于需要丰富文本样式
+ * 展示、复杂文本布局、图文混排、文本交互等场景。
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
+ * @include <arkui/styled_string.h>
  * @since 12
  */
 
@@ -2603,7 +2607,63 @@ ArkUI_ErrorCode OH_ArkUI_BackgroundColorStyle_SetRadius(OH_ArkUI_BackgroundColor
  */
 ArkUI_ErrorCode OH_ArkUI_BackgroundColorStyle_GetRadius(const OH_ArkUI_BackgroundColorStyle* style, float* topLeft,
     float* topRight, float* bottomLeft, float* bottomRight);
- 
+
+/**
+ * @brief 设置背景颜色样式的边框宽度。
+ *
+ * @note 所有入参指针需由调用方分配、管理和释放。
+ * @param style [in] 指向{@link OH_ArkUI_BackgroundColorStyle}对象的指针。
+ * @param borderWidth [in] 文本背景的边框宽度，单位为vp。
+ * @return 返回结果码。\n
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。\n
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_BackgroundColorStyle_SetBorderWidth(
+    OH_ArkUI_BackgroundColorStyle* style, float borderWidth);
+
+/**
+ * @brief 获取背景颜色样式的边框宽度。
+ *
+ * @note 所有入参指针需由调用方分配、管理和释放。
+ * @param style [in] 指向{@link OH_ArkUI_BackgroundColorStyle}对象的指针。
+ * @param borderWidth [out] 指向文本背景的边框宽度的指针，单位为vp。
+ * @return 返回结果码。\n
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。\n
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_BackgroundColorStyle_GetBorderWidth(
+    const OH_ArkUI_BackgroundColorStyle* style, float* borderWidth);
+
+/**
+ * @brief 设置背景颜色样式的边框颜色。
+ *
+ * @note 所有入参指针需由调用方分配、管理和释放。
+ * @param style [in] 指向{@link OH_ArkUI_BackgroundColorStyle}对象的指针。
+ * @param borderColor [in] 文本背景的边框颜色，0xARGB格式。
+ * @return 返回结果码。\n
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。\n
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_BackgroundColorStyle_SetBorderColor(
+    OH_ArkUI_BackgroundColorStyle* style, uint32_t borderColor);
+
+/**
+ * @brief 获取背景颜色样式的边框颜色。
+ *
+ * @note 所有入参指针需由调用方分配、管理和释放。
+ * @param style [in] 指向{@link OH_ArkUI_BackgroundColorStyle}对象的指针。
+ * @param borderColor [out] 指向文本背景的边框颜色的指针，0xARGB格式。
+ * @return 返回结果码。\n
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。\n
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_BackgroundColorStyle_GetBorderColor(
+    const OH_ArkUI_BackgroundColorStyle* style, uint32_t* borderColor);
+
 /**
  * @brief 创建{@link OH_ArkUI_UrlStyle}对象。
  *

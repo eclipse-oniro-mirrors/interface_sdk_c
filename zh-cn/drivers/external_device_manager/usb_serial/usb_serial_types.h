@@ -1,6 +1,6 @@
 /*
- * Copyright (c) 2026 Huawei Device Co., Ltd.
- * Licensed under the Apache License, Version 2.0 (the "License"),
+ * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
@@ -17,8 +17,8 @@
  * @addtogroup USBSerialDDK
  * @{
  *
- * @brief 提供USB Serial DDK（USB串口驱动开发工具包）接口，包括枚举类型和USB Serial DDK API使用的数据结构。串口通信常见于工业用途及一些老旧设备，如：发卡机、身份证读卡器等。
- * 开发者通过使用USB Serial DDK，可以开发USB串口外设扩展驱动。
+ * @brief 提供USB Serial DDK（USB串口驱动开发工具包）接口，包括枚举类型和USB Serial DDK API使用的数据结构。串口通信常见于工业用途及一些老旧设备，如：发卡机、
+ * 身份证读卡器等。开发者通过使用USB Serial DDK，可以开发USB串口外设扩展驱动。
  *
  * @since 18
  */
@@ -93,12 +93,12 @@ typedef enum {
     /**
      * 未找到设备。请检查参数和设备连接状态。
      */
-    USB_SERIAL_DDK_DEVICE_NOT_FOUND = 31600006,
+    USB_SERIAL_DDK_DEVICE_NOT_FOUND = 31600006
 } UsbSerial_DdkRetCode;
 
 /**
- * @brief 定义USB Serial DDK使用的USB串口参数，用于USB转串口设备的通信参数配置，需与目标通信设备的配置保持一致，否则可能无法正常通信。常见于工业控制设备、调试工具、
- * 传感器数据采集等需要通过USB串口与设备通信的场景。
+ * @brief 定义USB Serial DDK使用的USB串口参数，用于USB转串口设备的通信参数配置，需与目标通信设备的配置保持一致，否则可能无法正常通信。常见于工业控制设备、调试工具、传
+ * 感器数据采集等需要通过USB串口与设备通信的场景。
  *
  * @since 18
  */
@@ -122,8 +122,8 @@ typedef struct UsbSerial_Params {
 } __attribute__((aligned(8))) UsbSerial_Params;
 
 /**
- * @brief 定义USB Serial DDK中的流量控制。在使用USB串口进行数据传输时，需要根据通信场景选择合适的流量控制方式。例如，在高速大数据量传输场景下，建议使用硬件流控以避免数据丢失；在低速或对实时性要求不高的场景下，
- * 可使用软件流控；在短距离、可靠的点对点通信场景下，可选择无流控。
+ * @brief 定义USB Serial DDK中的流量控制。在使用USB串口进行数据传输时，需要根据通信场景选择合适的流量控制方式。例如，在高速大数据量传输场景下，建议使用硬件流控以避免数据丢失；在低速或对实时性要求不高的场景
+ * 下，可使用软件流控；在短距离、可靠的点对点通信场景下，可选择无流控。
  *
  * @since 18
  */
@@ -139,7 +139,7 @@ typedef enum {
     /**
      * 硬件流控。使用RTS/CTS信号线，适用于高速数据传输，可靠性高。
      */
-    USB_SERIAL_HARDWARE_FLOW_CONTROL = 2,
+    USB_SERIAL_HARDWARE_FLOW_CONTROL = 2
 } UsbSerial_FlowControl;
 
 /**
@@ -160,12 +160,11 @@ typedef enum {
     /**
      * 偶校验。适用于对数据完整性要求较高的场景。
      */
-    USB_SERIAL_PARITY_EVEN = 2,
+    USB_SERIAL_PARITY_EVEN = 2
 } UsbSerial_Parity;
 
 #ifdef __cplusplus
 }
-#endif
+#endif /* __cplusplus */
 #endif // DDK_USB_SERIAL_TYPES_H
 /** @} */
-

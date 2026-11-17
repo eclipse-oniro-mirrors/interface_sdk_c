@@ -272,6 +272,10 @@
         "name": "OH_AudioDeviceDescriptor_GetDeviceType"
     },
     {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioDeviceDescriptor_GetUsbHeadsetType"
+    },
+    {
         "first_introduced": "12",
         "name": "OH_AudioDeviceDescriptor_GetDeviceId"
     },
@@ -810,5 +814,17 @@
     {
         "first_introduced": "26.0.0",
         "name": "OH_AudioAccessoryInputStreamManager_GetWritableSize"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioStreamManager_IsUltraFastPlaybackSupported"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioStreamManager_IsUltraFastRecordingSupported"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioRenderer_Standby"
     }
 ]

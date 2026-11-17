@@ -30,6 +30,7 @@
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @include <arkui/native_type.h>
  * @kit ArkUI
  * @since 12
  */
@@ -161,8 +162,9 @@ typedef struct ArkUI_ActiveChildrenInfo ArkUI_ActiveChildrenInfo;
 typedef struct ArkUI_CrossLanguageOption ArkUI_CrossLanguageOption;
 
 /**
- * @brief Defines the text drag preview style in the selected state. It is applicable to scenarios where the preview
- * effect in selected state needs to be displayed during text dragging, improving user interaction experience.
+ * @brief Defines a text drag preview style in selected state. It applies to scenarios where the selected-state preview
+ * effect needs to be displayed during text dragging, improving the user's drag interaction experience.
+ *
  * @since 23
  */
 typedef struct ArkUI_SelectedDragPreviewStyle ArkUI_SelectedDragPreviewStyle;
@@ -2595,6 +2597,58 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundRadius(OH_ArkUI_Te
     float* topLeft, float* topRight, float* bottomLeft, float* bottomRight);
 
 /**
+ * @brief Sets the text background border width of the text style.
+ *
+ * @param style [in] Pointer to the text style of the **TextEditor** component.
+ * @param borderWidth [in] Text background border width, in vp.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderWidth(
+    OH_ArkUI_TextEditorTextStyle* style, float borderWidth);
+
+/**
+ * @brief Obtains the text background border width of the text style.
+ *
+ * @param style [in] Pointer to the text style of the **TextEditor** component.
+ * @param borderWidth [out] Pointer to the text background border width, in vp.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderWidth(
+    OH_ArkUI_TextEditorTextStyle* style, float* borderWidth);
+
+/**
+ * @brief Sets the text background border color of the text style.
+ *
+ * @param style [in] Pointer to the text style of the **TextEditor** component.
+ * @param borderColor [in] Text background border color, in 0xARGB format.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderColor(
+    OH_ArkUI_TextEditorTextStyle* style, uint32_t borderColor);
+
+/**
+ * @brief Obtains the text background border color of the text style.
+ *
+ * @param style [in] Pointer to the text style of the **TextEditor** component.
+ * @param borderColor [out] Pointer to the text background border color, in 0xARGB format.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderColor(
+    OH_ArkUI_TextEditorTextStyle* style, uint32_t* borderColor);
+
+/**
  * @brief Sets the typing style using the styled string controller.
  *
  * @param controller Pointer to the {@link OH_ArkUI_TextEditorStyledStringController} object.
@@ -2985,18 +3039,18 @@ OH_ArkUI_CrossLanguageOperatingStatus OH_ArkUI_CrossLanguageOption_GetTreeOperat
     ArkUI_CrossLanguageOption* option);
 
 /**
- * @brief Defines linear gradient options, which are used to describe the linear color gradient configuration of UI
- * components. You can set the gradient direction, angle, and color to implement flexible linear gradient effects,
- * improving the visual presentation capability of the UI. This is applicable to scenarios where a linear gradient
- * style needs to be applied to components.
+ * @brief Defines the linear gradient effect options, which describe the linear color gradient configuration of a UI
+ * component. It supports setting the gradient direction, angle, and color, helping you implement flexible linear
+ * gradient effects and improve the visual presentation of the UI. It is applicable to scenarios where a linear gradient
+ * style needs to be applied to a component.
  *
  * @since 26.0.0
  */
 typedef struct OH_ArkUI_LinearGradientOptions OH_ArkUI_LinearGradientOptions;
 
 /**
- * @brief Defines radial gradient options, which are applicable to scenarios where a radial gradient effect needs to
- * be implemented in UI components. This helps you enrich the visual hierarchy of the UI.
+ * @brief Defines the radial gradient options for implementing radial gradient effects in UI components, helping you
+ * enrich the visual hierarchy of the UI.
  *
  * @since 26.0.0
  */

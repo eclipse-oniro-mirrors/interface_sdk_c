@@ -92,9 +92,15 @@ typedef struct OH_AVScreenCapture_ContentFilter OH_AVScreenCapture_ContentFilter
 typedef enum OH_CaptureMode {
     /* 录制主屏幕。适用于全屏录制场景。 */
     OH_CAPTURE_HOME_SCREEN = 0,
-    /* 录制指定屏幕。适用于多屏环境下选择特定屏幕的场景。使用此模式需在OH_AVScreenCaptureConfig中指定displayId。 */
+    /**
+     * 录制指定屏幕。适用于多屏环境下选择特定屏幕的场景。
+     * 使用此模式需在{@link OH_VideoCaptureInfo}中指定屏幕ID（displayId）。
+     */
     OH_CAPTURE_SPECIFIED_SCREEN = 1,
-    /* 录制指定窗口。适用于仅录制单个应用窗口的场景。使用此模式需在OH_AVScreenCaptureConfig中指定windowId。 */
+    /**
+     * 录制指定窗口。适用于仅录制单个应用窗口的场景。
+     * 使用此模式需在{@link OH_VideoCaptureInfo}中指定窗口ID（missionIDs）。
+     */
     OH_CAPTURE_SPECIFIED_WINDOW = 2,
     /**
      * @brief 录制虚拟扩展屏幕。创建一个虚拟扩展屏幕并对其内容进行录制。
@@ -965,6 +971,29 @@ typedef void (*OH_AVScreenCapture_OnPrivacyProtect)(OH_AVScreenCapture* capture,
 */
 extern const char *OH_SCREEN_CAPTURE_CONTENT_RECT;
 
+/**
+ * @brief 屏幕录制自动暂停场景枚举。
+ * @since 26.1.0
+ */
+typedef enum OH_AVScreenCapture_AutoPauseCaptureSceneEnum {
+    /**
+     * @brief 默认值，表示在任何场景下都不进行自动暂停。
+     * @since 26.1.0
+     */
+    OH_CAPTURE_AUTO_PAUSE_SCENE_NONE = 0,
+
+    /**
+     * @brief 屏幕折叠状态发生变化的场景。
+     * @since 26.1.0
+     */
+    OH_CAPTURE_AUTO_PAUSE_SCENE_SCREEN_FOLD_STATE_CHANGE = 1 << 0,
+};
+
+/**
+ * @brief 屏幕录制自动暂停场景条件集声明。
+ * @since 26.1.0
+ */
+typedef uint32_t OH_AVScreenCapture_AutoPauseSceneSet;
 #ifdef __cplusplus
 }
 #endif

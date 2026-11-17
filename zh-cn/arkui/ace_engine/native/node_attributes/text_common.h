@@ -30,6 +30,7 @@
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
+ * @include <arkui/text_common.h>
  * @since 12
  */
 
@@ -517,6 +518,12 @@ typedef enum {
      * @since 24
      */
     ARKUI_TEXT_MENU_ITEM_ID_PASSWORD_VAULT = 17,
+
+    /**
+     * 快捷翻译。
+     * @since 26.1.0
+     */
+    ARKUI_TEXT_MENU_ITEM_ID_TRANSLATE_INPUT = 18,
 
     /**
      * 应用自定义菜单项起始id，除了系统内置的菜单项id，应用还可以自定义菜单项id。

@@ -30,6 +30,7 @@
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @include <arkui/native_node.h>
  * @kit ArkUI
  * @since 12
  */
@@ -4519,7 +4520,7 @@ typedef enum {
      * @ingroup Text Display
      * @since 26.0.0
      */
- 	  NODE_TEXT_ORPHAN_CHAR_OPTIMIZATION = 1047,
+    NODE_TEXT_ORPHAN_CHAR_OPTIMIZATION = 1047,
 
     /**
      * @brief Whether to enable leading punctuation compression. This attribute can be set, reset, and obtained as
@@ -5628,7 +5629,8 @@ typedef enum {
      *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
-     * <li>.value[0].u32: foreground color, in 0xARGB format. For example, 0xFFFF0000 indicates red.</li>
+     * <li>.value[0].u32: foreground color, in 0xARGB format. For example, 0xFFFF0000 indicates red.Default value: The
+     * color follows the theme color.</li>
      * </ul>
      *
      * **Format of the return value {@link ArkUI_AttributeItem}:**
@@ -6547,7 +6549,7 @@ typedef enum {
      * @ingroup Text Input
      * @since 26.0.0
      */
- 	  NODE_TEXT_INPUT_ORPHAN_CHAR_OPTIMIZATION = 7043,
+    NODE_TEXT_INPUT_ORPHAN_CHAR_OPTIMIZATION = 7043,
 
     /**
      * @brief Whether to enable leading punctuation compression of a text line.
@@ -6988,16 +6990,21 @@ typedef enum {
      */
     NODE_TEXT_AREA_SELECTION_MENU_HIDDEN,
     /**
-     * @brief Sets whether the multi-line text box loses focus after the Enter key is pressed to submit information.
+     * @brief Sets whether the multi-line text box loses focus after the **Enter** key is pressed to submit information.
      * 
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
-     * <li>.value[0].i32: whether the text box loses focus.</li>
+     * <li>.value[0].i32: Whether the multi-line text box loses focus after the **Enter** key is pressed to submit 
+     * information. **0**: The multi-line text box does not lose focus. **1**: The multi-line text box loses focus.
+     * When {@link NODE_TEXT_AREA_ENTER_KEY_TYPE} is **ARKUI_ENTER_KEY_TYPE_NEW_LINE**, the default value is **0**;
+     * for other Enter key types, the default value is **1**.</li>
      * </ul>
      *
      * **Format of the return value {@link ArkUI_AttributeItem}:**
      * <ul>
-     * <li>.value[0].i32: whether the text box loses focus.</li>
+     * <li>.value[0].i32: Whether the multi-line text box loses focus after the **Enter** key is pressed to submit
+     * information. The value **0** indicates the multi-line text box does not lose focus, and **1** indicates
+     * the multi-line text box loses focus.</li>
      * </ul>
      *
      * @ingroup Text Input
@@ -7047,7 +7054,7 @@ typedef enum {
      *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
-     * <li>.value[0].i32: type of the Enter key{@link ArkUI_EnterKeyType}. The default value is <b>ARKUI_ENTER_KEY_TYPE_DONE</b>.</li>
+     * <li>.value[0].i32: type of the Enter key{@link ArkUI_EnterKeyType}. The default value is <b>ARKUI_ENTER_KEY_TYPE_NEW_LINE</b>.</li>
      * </ul>
      *
      * **Format of the return value {@link ArkUI_AttributeItem}:**
@@ -7420,7 +7427,7 @@ typedef enum {
      * @ingroup Text Input
      * @since 22
      */
-     NODE_TEXT_AREA_BAR_STATE = 8032,
+    NODE_TEXT_AREA_BAR_STATE = 8032,
 
     /**
      * @brief Whether to enable entity recognition for selected text, supporting the recognition of entity
@@ -7461,7 +7468,7 @@ typedef enum {
      * @ingroup Text Input
      * @since 22
      */
-     NODE_TEXT_AREA_SCROLL_BAR_COLOR = 8035,
+    NODE_TEXT_AREA_SCROLL_BAR_COLOR = 8035,
 
     /**
      * @brief Custom keyboard of the text box. This attribute can be set, reset, and obtained as required through
@@ -7933,12 +7940,14 @@ typedef enum {
      *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
-     * <li>.value[0].f32: current value of the progress indicator.</li>
+     * <li>.value[0].f32: current value of the progress indicator.The value range is [0, **total**]. The default value
+     * is **0**. If the value is out of range, it is automatically corrected to the boundary value in the valid range.
+     * </li>
      * </ul>
      *
      * **Format of the return value {@link ArkUI_AttributeItem}:**
      * <ul>
-     * <li>.value[0].f32: current value of the progress indicator.</li>
+     * <li>.value[0].f32: Current value of the progress indicator. The value range is [0, **total**].</li>
      * </ul>
      *
      * @ingroup Information Display
@@ -7950,12 +7959,12 @@ typedef enum {
      *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
-     * <li>.value[0].f32: total value of the progress indicator.</li>
+     * <li>.value[0].f32: Total value of the progress indicator. The value range is (0, +∞). The default value is **100**. The value must be greater than 0. The setting does not take effect if a value less than or equal to 0 is passed.</li>
      * </ul>
      *
      * **Format of the return value {@link ArkUI_AttributeItem}:**
      * <ul>
-     * <li>.value[0].f32: total value of the progress indicator.</li>
+     * <li>.value[0].f32: Total value of the progress indicator. The value range is (0, +∞).</li>
      * </ul>
      *
      * @ingroup Information Display
@@ -7983,13 +7992,13 @@ typedef enum {
      *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
-     * <li>.value[0].i32: type of the progress indicator {@link ArkUI_ProgressType}.
+     * <li>.value[0].i32:  Type of the progress indicator. The value is an enumerated value of {@link ArkUI_ProgressType}.
      * The default value is <b>ARKUI_PROGRESS_TYPE_LINEAR</b>.</li>
      * </ul>
      *
      * **Format of the return value {@link ArkUI_AttributeItem}:**
      * <ul>
-     * <li>.value[0].i32: type of the progress indicator {@link ArkUI_ProgressType}.</li>
+     * <li>.value[0].i32: Type of the progress indicator.</li>
      * </ul>
      *
      * @ingroup Information Display
@@ -9537,11 +9546,11 @@ typedef enum {
     /**
      * @brief Set the selection status of an option button. Attribute setting,
      * attribute resetting, and attribute obtaining are supported.
-     * **Attribute setting method {@Link ArkUI_AttributeItem} Parameter format:**\n
+     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
      * <ul>
      * <li>.value[0].i32: check status of an option button. The default value is false.</li>
      * </ul>
-     * **Attribute obtaining method return value {@Link ArkUI_AttributeItem} format:**\n
+     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
      * <ul>
      * <li>.value[0].i32: selection status of an option button.</li>
      * </ul>
@@ -10464,7 +10473,7 @@ typedef enum {
      * @ingroup Text Editor
      * @since 26.0.0
      */
-     NODE_TEXT_EDITOR_ORPHAN_CHAR_OPTIMIZATION,
+    NODE_TEXT_EDITOR_ORPHAN_CHAR_OPTIMIZATION,
 
     /**
      * @brief Whether to enable horizontal scrolling for the **TextEditor** component when the text width exceeds the
@@ -10540,23 +10549,6 @@ typedef enum {
      * @since 26.1.0
      */
     NODE_TEXT_EDITOR_SHOW_PASSWORD_ICON = 22032,
-
-    /**
-     * @brief Defines the password icon of the text editor.
-     * This attribute can be set and reset as required through APIs.
-     *
-     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:
-     * .value[0].string: show icon image source.
-     * .value[1].string: hide icon image source.
-     *
-     * Format of the return value {@link ArkUI_AttributeItem}:
-     * .value[0].string: show icon image source.
-     * .value[1].string: hide icon image source.
-     *
-     * @ingroup Text Editor
-     * @since 26.1.0
-     */
-    NODE_TEXT_EDITOR_PASSWORD_ICON = 22033,
 
     /**
      * @brief Whether to enable autofill. This attribute can be set, reset, and obtained as required through APIs.
@@ -14709,6 +14701,53 @@ typedef enum {
      * @since 23
      */
     NODE_PICKER_SELECTION_INDICATOR = 1018003,
+    /**
+     * @brief Number of displayed items in the <b>Picker</b> container. The semantics is the same as that of
+     * {@link displayedItemCount} in {@link UIPickerComponent} on the ArkTS side. If this attribute is not set,
+     * the value <b>7</b> is used. When <b>Picker</b> is in a three-dimensional wheel style, all items except the
+     * selected ones rotate at an angle, and the actual visible height is less than the item line height. To
+     * increase the number of visible lines or the line height, increase the container height accordingly. For
+     * details, see {@link UIPickerComponent}. This attribute can be set, reset, and obtained as required through
+     * APIs.
+     *
+     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * <ul>
+     * <li>.value[0].i32: number of displayed items. The value is an integer within the range of [2, 9]. If a
+     * number with a decimal is passed, it is rounded down. If an even number is passed, it is rounded up to the
+     * nearest odd number (for example, 2 becomes 3 and 8 becomes 9). If a number is not within the range, the
+     * default value <b>7</b> is used.</li>
+     * </ul>
+     *
+     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * <ul>
+     * <li>.value[0].i32: number of displayed items in the <b>Picker</b> container, which is an integer in the
+     * range [2, 9].</li>
+     * </ul>
+     *
+     * @since 26.0.0
+     */
+    NODE_PICKER_DISPLAYED_ITEM_COUNT = 1018004,
+
+    /**
+     * @brief Height of each item in the <b>Picker</b> container. The semantics is the same as that of
+     * {@link itemHeight} in {@link UIPickerComponent} on the ArkTS side. If this attribute is not set, the
+     * height of each item is 40 vp. C APIs pass the height value in vp. This attribute can be set, reset, and
+     * obtained as required through APIs.
+     *
+     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * <ul>
+     * <li>.value[0].f32: item height, in vp. The valid range is [40, 64]. If the value is less than 40 vp or
+     * greater than 64 vp, the default value <b>40</b> vp is used. The value cannot be in percentage.</li>
+     * </ul>
+     *
+     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * <ul>
+     * <li>.value[0].f32: item height, in vp.</li>
+     * </ul>
+     *
+     * @since 26.0.0
+     */
+    NODE_PICKER_ITEM_HEIGHT = 1018005,
 
     /**
      * @brief Crown sensitivity of the **ArcList** component, which can be set, reset, and obtained as required through
@@ -15095,52 +15134,32 @@ typedef enum {
     NODE_ARC_SCROLL_BAR_DISPLAY_MODE = 1021001,
 
     /**
-     * @brief Number of displayed items in the <b>Picker</b> container. The semantics is the same as that of
-     * {@link displayedItemCount} in {@link UIPickerComponent} on the ArkTS side. If this attribute is not set,
-     * the value <b>7</b> is used. When <b>Picker</b> is in a three-dimensional wheel style, all items except the
-     * selected ones rotate at an angle, and the actual visible height is less than the item line height. To
-     * increase the number of visible lines or the line height, increase the container height accordingly. For
-     * details, see {@link UIPickerComponent}. This attribute can be set, reset, and obtained as required through
-     * APIs.
+     * @brief Text style of the selected item of the <b>Picker</b> component. This property can be set, reset, and
+     * fetched on demand.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * ** Parameter format of {@link ArkUI_AttributeItem} when setting attributes: * *
      * <ul>
-     * <li>.value[0].i32: number of displayed items. The value is an integer within the range of [2, 9]. If a
-     * number with a decimal is passed, it is rounded down. If an even number is passed, it is rounded up to the
-     * nearest odd number (for example, 2 becomes 3 and 8 becomes 9). If a number is not within the range, the
-     * default value <b>7</b> is used.</li>
+     * <li>.object: text style of the selected item. The parameter type is {@link ArkUI_PickerComponentTextStyle}.
+     * Use {@link OH_ArkUI_PickerComponentTextStyle_Create} to create an instance. Use
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetColor},
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetFontSize}, {@link OH_ArkUI_PickerComponentTextStyle_SetFontWeight},
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetMinFontSize},
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize},
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetOverflow} After the attribute is set, pass the pointer to
+     * **.object**.
+     * After the setting is complete, call {@link OH_ArkUI_PickerComponentTextStyle_Dispose} to destroy the instance. If
+     * this parameter is not set, the default style is used. </li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * ** Format of the return value {@link ArkUI_AttributeItem}: * *
      * <ul>
-     * <li>.value[0].i32: number of displayed items in the <b>Picker</b> container, which is an integer in the
-     * range [2, 9].</li>
+     * <li>.object: text style of the selected item. The parameter type is {@link ArkUI_PickerComponentTextStyle}. </li>
      * </ul>
      *
-     * @since 26.0.0
+     * @ingroup Picker[Container Slide Selector]
+     * @since 26.1.0
      */
-    NODE_PICKER_DISPLAYED_ITEM_COUNT = 1018004,
-
-    /**
-     * @brief Height of each item in the <b>Picker</b> container. The semantics is the same as that of
-     * {@link itemHeight} in {@link UIPickerComponent} on the ArkTS side. If this attribute is not set, the
-     * height of each item is 40 vp. C APIs pass the height value in vp. This attribute can be set, reset, and
-     * obtained as required through APIs.
-     *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
-     * <ul>
-     * <li>.value[0].f32: item height, in vp. The valid range is [40, 64]. If the value is less than 40 vp or
-     * greater than 64 vp, the default value <b>40</b> vp is used. The value cannot be in percentage.</li>
-     * </ul>
-     *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
-     * <ul>
-     * <li>.value[0].f32: item height, in vp.</li>
-     * </ul>
-     *
-     * @since 26.0.0
-     */
-    NODE_PICKER_ITEM_HEIGHT = 1018005,
+    NODE_PICKER_SELECTED_TEXT_STYLE = 1018007,
 
     /**
      * @brief Defines the index of the child component currently displayed in the ArcSwiper.
@@ -15341,9 +15360,9 @@ typedef struct {
 } ArkUI_NodeComponentEvent;
 
 /**
- * @brief Defines the type of string parameters used in component callback events. This struct is used to pass string
- * data in the asynchronous event callback of a component. It is applicable to scenarios where the component callback
- * event needs to carry text information.
+ * @brief Defines the string type parameter used by the component callback event, which is used to pass string data in 
+ * the asynchronous event callback of a component. It applies to scenarios where a component callback event needs to 
+ * carry text information.
  *
  * @since 12
  */
@@ -15353,19 +15372,24 @@ typedef struct {
 } ArkUI_StringAsyncEvent;
 
 /**
- * @brief Defines a text change event, which is used to listen to and handle text change events in text input
- * scenarios. This struct contains the text content, extended information, and numeric parameters. It allows you to
- * obtain text change data in real time, making it suitable for scenarios such as listening to text box content,
- * real-time search, and word count.
+ * @brief Defines a text change event, which is used to listen for and handle text changes in text input scenarios. 
+ * This struct contains the text content, extended information, and numeric parameters, allowing you to obtain text 
+ * change data in real time. It applies to scenarios such as input box content monitoring, real-time search, and 
+ * character count.
  *
  * @since 15
  */
 typedef struct {
-    /** String data */
+    /** Pointer to the text content string in the text change event. */
     const char* pStr;
-    /** Extended string data */
+
+    /** Pointer to the extended string in the text change event, used to store additional text information. */
     const char* pExtendStr;
-    /** Numeric data */
+
+    /**
+     * Numeric parameter value of the event, used to record the numeric information in the text change event.
+     * The value range is [-2147483648, 2147483647].
+     */
     int32_t number;
 } ArkUI_TextChangeEvent;
 
@@ -17514,103 +17538,6 @@ typedef enum {
     NODE_LIST_ITEM_ON_SELECT = MAX_NODE_SCOPE_NUM * ARKUI_NODE_LIST_ITEM,
 
     /**
-     * @brief Defines the event triggered when a child component enters or leaves the ArcList display area.
-     *
-     * Conditions for triggering the event:\n
-     * This event is triggered once when the list is initialized and when the index value of the first or last child
-     * component in the ArcList display area changes.\n
-     * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.\n
-     * {@link ArkUI_NodeComponentEvent} contains 3 parameters:\n
-     * <b>ArkUI_NodeComponentEvent.data[0].i32</b>: index value of the first child component in the ArcList display
-     * area.\n
-     * <b>ArkUI_NodeComponentEvent.data[1].i32</b>: index value of the last child component in the ArcList display
-     * area.\n
-     * <b>ArkUI_NodeComponentEvent.data[2].i32</b>: index value of the child component in the middle position of the
-     * ArcList display area.\n
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_SCROLL_INDEX = MAX_NODE_SCOPE_NUM * ARKUI_NODE_ARC_LIST,
-
-    /**
-     * @brief Event triggered when the **ArcList** component reaches the start position.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_REACH_START = 1019001,
-
-    /**
-     * @brief Event triggered when the **ArcList** component reaches the end position.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_REACH_END = 1019002,
-
-    /**
-     * @brief Event triggered when the **ArcList** component starts scrolling.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_SCROLL_START = 1019003,
-
-    /**
-     * @brief Event triggered when the **ArcList** component stops scrolling.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_SCROLL_STOP = 1019004,
-
-    /**
-     * @brief Event triggered when the **ArcList** component is about to scroll. This event is triggered in the
-     * following scenarios:
-     * <br>1. The **ArcList** component is about to scroll.
-     * <br>2. Scrolling is initiated by calling the controller API.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} contains the following parameters:
-     * <br>**ArkUI_NodeComponentEvent.data[0].f32**: distance of this scrolling, in vp. A positive value indicates
-     * that the content scrolls upwards, and a negative value indicates that the content scrolls downwards.
-     * <br>**ArkUI_NodeComponentEvent.data[1].i32**: current scroll state. The data type is
-     * {@link ArkUI_ScrollState}.
-     * <br>**ArkUI_NodeComponentEvent.data[2].i32**: scroll source. The parameter type is
-     * {@link ArkUI_ScrollSource}.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_WILL_SCROLL = 1019005,
-
-    /**
-     * @brief Event triggered when the **ArcList** component scrolls. This event is triggered in the following
-     * scenarios:
-     * <br>1. The **ArcList** component scrolls.
-     * <br>2. Scrolling is initiated by calling the controller API.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} contains the following parameters:
-     * <br>**ArkUI_NodeComponentEvent.data[0].f32**: scrolling distance of this frame, in vp. A positive value
-     * indicates that the content scrolls upwards, and a negative value indicates that the content scrolls
-     * downwards.
-     * <br>**ArkUI_NodeComponentEvent.data[1].i32**: current scroll state. The data type is
-     * {@link ArkUI_ScrollState}.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_DID_SCROLL = 1019006,
-
-    /**
      * @brief Event triggered when the refresh state of the **ARKUI_NODE_REFRESH** object changes. When the event
      * callback occurs, the union type in the {@link ArkUI_NodeEvent} object is {@link ArkUI_NodeComponentEvent}.
      * <br>{@link ArkUI_NodeComponentEvent} contains the following parameter:
@@ -17926,6 +17853,103 @@ typedef enum {
      * @since 23
      */
     NODE_PICKER_EVENT_ON_SCROLL_STOP = 1018001,
+
+    /**
+     * @brief Defines the event triggered when a child component enters or leaves the ArcList display area.
+     *
+     * Conditions for triggering the event:\n
+     * This event is triggered once when the list is initialized and when the index value of the first or last child
+     * component in the ArcList display area changes.\n
+     * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.\n
+     * {@link ArkUI_NodeComponentEvent} contains 3 parameters:\n
+     * <b>ArkUI_NodeComponentEvent.data[0].i32</b>: index value of the first child component in the ArcList display
+     * area.\n
+     * <b>ArkUI_NodeComponentEvent.data[1].i32</b>: index value of the last child component in the ArcList display
+     * area.\n
+     * <b>ArkUI_NodeComponentEvent.data[2].i32</b>: index value of the child component in the middle position of the
+     * ArcList display area.\n
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_SCROLL_INDEX = MAX_NODE_SCOPE_NUM * ARKUI_NODE_ARC_LIST,
+
+    /**
+     * @brief Event triggered when the **ArcList** component reaches the start position.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_REACH_START = 1019001,
+
+    /**
+     * @brief Event triggered when the **ArcList** component reaches the end position.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_REACH_END = 1019002,
+
+    /**
+     * @brief Event triggered when the **ArcList** component starts scrolling.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_SCROLL_START = 1019003,
+
+    /**
+     * @brief Event triggered when the **ArcList** component stops scrolling.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_SCROLL_STOP = 1019004,
+
+    /**
+     * @brief Event triggered when the **ArcList** component is about to scroll. This event is triggered in the
+     * following scenarios:
+     * <br>1. The **ArcList** component is about to scroll.
+     * <br>2. Scrolling is initiated by calling the controller API.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} contains the following parameters:
+     * <br>**ArkUI_NodeComponentEvent.data[0].f32**: distance of this scrolling, in vp. A positive value indicates
+     * that the content scrolls upwards, and a negative value indicates that the content scrolls downwards.
+     * <br>**ArkUI_NodeComponentEvent.data[1].i32**: current scroll state. The data type is
+     * {@link ArkUI_ScrollState}.
+     * <br>**ArkUI_NodeComponentEvent.data[2].i32**: scroll source. The parameter type is
+     * {@link ArkUI_ScrollSource}.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_WILL_SCROLL = 1019005,
+
+    /**
+     * @brief Event triggered when the **ArcList** component scrolls. This event is triggered in the following
+     * scenarios:
+     * <br>1. The **ArcList** component scrolls.
+     * <br>2. Scrolling is initiated by calling the controller API.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} contains the following parameters:
+     * <br>**ArkUI_NodeComponentEvent.data[0].f32**: scrolling distance of this frame, in vp. A positive value
+     * indicates that the content scrolls upwards, and a negative value indicates that the content scrolls
+     * downwards.
+     * <br>**ArkUI_NodeComponentEvent.data[1].i32**: current scroll state. The data type is
+     * {@link ArkUI_ScrollState}.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_DID_SCROLL = 1019006,
 
     /**
      * @brief Defines the event triggered when the index of the currently displayed element of this
@@ -20315,6 +20339,71 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_GetChildMountPolicy(ArkUI_NodeHandle node,
  * @since 26.0.1
  */
 ArkUI_ErrorCode OH_ArkUI_NodeUtils_SetUiDvsyncSwitch(ArkUI_ContextHandle context, bool enable);
+
+/**
+ * @brief Registers an inspector tree getter callback on the specified node.
+ *
+ * This API allows third-party frameworks (such as Flutter, CMP, and ArkWeb) to report
+ * component tree information to the ArkUI inspector. When the inspector traverses the
+ * component tree and encounters a node with a registered callback, it invokes
+ * <b>getInspectorTree</b> to obtain the external component subtree and merges the result
+ * into the complete inspector tree output.
+ *
+ * one more inspector tree getter callback can be registered for the same node.
+ * @see {@link OH_ArkUI_NativeModule_UnregisterInspectorTreeGetter} for unregister inspector tree getter.
+ *
+ * @param node [in] Indicates the host node of the third-party framework.
+ *              Only <b>ARKUI_NODE_XCOMPONENT</b> and <b>ARKUI_NODE_CUSTOM</b>
+ *              and <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b> nodes are supported.
+ * @param userData [in] Indicates the custom data to be saved. This value is passed back
+ *                  as the <b>userData</b> parameter when the <b>getInspectorTree</b> 
+ *                  callback is invoked.
+ * @param getInspectorTree [in] Indicates the callback function invoked by the inspector
+ *                          to obtain the component subtree of the third-party framework.
+ *                          The <b>inspectorTree</b> output should be a JSON string
+ *                          in a format consistent with the ArkUI inspector output.
+ *                          The memory for the string is allocated by the callback
+ *                          implementation and should be freed by the caller using
+ *                          <b>free()</b>.
+ * @return Error code.
+ *         <ul><li>{@link ARKUI_ERROR_CODE_NO_ERROR} Success.
+ *         </li><li>{@link RKUI_ERROR_CODE_CAPI_INIT_ERROR} Failed to initialize the CAPI.
+ *         </li><li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception,
+ *         or the node type is not <b>ARKUI_NODE_XCOMPONENT</b> or <b>ARKUI_NODE_CUSTOM</b>
+ *         or <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b>
+ *         or getInspectorTree is null.</li></ul>
+ * @since 26.1.0
+ */
+int32_t OH_ArkUI_NativeModule_RegisterInspectorTreeGetter(ArkUI_NodeHandle node, void* userData,
+    void (*getInspectorTree)(void *userData, char** inspectorTree));
+
+/**
+ * @brief Unregister the inspector tree getter callback on the specified node.
+ *
+ * After unregistration, the inspector will no longer invoke the callback
+ * when traversing this node. The <b>userData</b> previously passed to
+ * {@link OH_ArkUI_NativeModule_RegisterInspectorTreeGetter} is not released
+ * by this function; the caller is responsible for freeing it.
+ *
+ * @param node [in] Indicates the target node. Only <b>ARKUI_NODE_XCOMPONENT</b> and
+ *              <b>ARKUI_NODE_CUSTOM</b> and <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b> nodes are supported.
+ * @param getInspectorTree [in] Indicates the callback function pointer to unregister. This must be
+ *                          the same function pointer that was passed to
+ *                          {@link OH_ArkUI_NativeModule_RegisterInspectorTreeGetter} during
+ *                          registration. If the pointer does not match any registered callback
+ *                          on the node, the operation has no effect. If the pointer is null, all callbck
+ *                          of the node will be unregistered.
+ * @return Error code.
+ *         <ul><li>{@link ARKUI_ERROR_CODE_NO_ERROR} Success.
+ *         </li><li>{@link RKUI_ERROR_CODE_CAPI_INIT_ERROR} Failed to initialize the CAPI.
+ *         </li><li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} Function parameter exception,
+ *         or the node type is not <b>ARKUI_NODE_XCOMPONENT</b> or <b>ARKUI_NODE_CUSTOM</b>
+ *         or <b>ARKUI_NODE_XCOMPONENT_TEXTURE</b>
+ *         or getInspectorTree is not registered.</li></ul>
+ * @since 26.1.0
+ */
+int32_t OH_ArkUI_NativeModule_UnregisterInspectorTreeGetter(ArkUI_NodeHandle node,
+    void (*getInspectorTree)(void *userData, char** inspectorTree));
 
 /**
  * @brief Enumerates the policy for adopting a child node.

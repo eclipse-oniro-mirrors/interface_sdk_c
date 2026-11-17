@@ -30,6 +30,7 @@
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
+ * @include <arkui/native_node.h>
  * @kit ArkUI
  * @since 12
  */
@@ -3946,6 +3947,10 @@ typedef enum {
      * <li>.value[2].f32：设置右上角圆角半径，单位为vp。取值范围：[0, +∞)。传入负数时参数不生效。</li>
      * <li>.value[3].f32：设置左下角圆角半径，单位为vp。取值范围：[0, +∞)。传入负数时参数不生效。</li>
      * <li>.value[4].f32：设置右下角圆角半径，单位为vp。取值范围：[0, +∞)。传入负数时参数不生效。</li>
+     * <li>.value[5]?.f32：文本背景的边框宽度，单位为vp。可选。默认值为<b>0</b>。
+     * 该参数从API version 26.1.0开始支持。</li>
+     * <li>.value[6]?.u32：文本背景的边框颜色，0xargb格式。可选。
+     * 默认值为<b>0x00000000</b>（透明）。该参数从API version 26.1.0开始支持。</li>
      * </ul>
      *
      * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
@@ -3955,6 +3960,10 @@ typedef enum {
      * <li>.value[2].f32：右上角圆角半径，单位为vp。</li>
      * <li>.value[3].f32：左下角圆角半径，单位为vp。</li>
      * <li>.value[4].f32：右下角圆角半径，单位为vp。</li>
+     * <li>.value[5].f32：文本背景的边框宽度，单位为vp。
+     * 该参数从API version 26.1.0开始支持。</li>
+     * <li>.value[6].u32：文本背景的边框颜色，0xargb格式。
+     * 该参数从API version 26.1.0开始支持。</li>
      * </ul>
      *
      * @ingroup Text Display[文本显示]
@@ -4614,50 +4623,48 @@ typedef enum {
      */
     NODE_IMAGE_ANTIALIASED = 4025,
     /**
-     * @brief Defines the color of the component when it is selected.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief 组件打开状态的背景颜色属性。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: background color, in 0xARGB format. For example, 0xFFFF0000 indicates red.</li> \n
+     * <li>.value[0].u32: 背景色数值，0xARGB格式，形如 0xFFFF0000 表示红色。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: background color, in 0xARGB format.</li> \n
+     * <li>.value[0].u32: 背景色数值，0xARGB格式。</li> \n
      * </ul>
      * 
      * @ingroup Toggle[切换按钮]
      */
     NODE_TOGGLE_SELECTED_COLOR = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TOGGLE,
     /**
-     * @brief Defines the color of the circular slider for the component of the switch type.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief Switch类型的圆形滑块颜色属性，支持属性设置，属性重置和属性获取接口。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the circular slider, in 0xARGB format. For example, 0xFFFF0000 indicates red.</li> \n
+     * <li>.value[0].u32: 圆形滑块颜色数值，0xARGB格式，形如 0xFFFF0000 表示红色。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the circular slider, in 0xARGB format.</li> \n
+     * <li>.value[0].u32: 圆形滑块颜色数值，0xARGB格式。</li> \n
      * </ul>
      * 
      * @ingroup Toggle[切换按钮]
      */
     NODE_TOGGLE_SWITCH_POINT_COLOR,
     /**
-     * @brief Defines the toggle switch value. This attribute can be set, reset, and obtained as required through APIs.
+     * @brief Switch类型的开关值，支持属性设置，属性重置和属性获取接口。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether to enable the toggle. The value <b>true</b> means to enable the toggle.</li> \n
+     * <li>.value[0].i32: 设置开关的值，true表示开启。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether to enable the toggle.</li> \n
+     * <li>.value[0].i32: 设置开关的值。</li> \n
      * </ul>
      * 
      * @ingroup Toggle[切换按钮]
@@ -4665,17 +4672,16 @@ typedef enum {
     NODE_TOGGLE_VALUE,
 
     /**
-     * @brief Defines the color of the component when it is deselected.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief 组件关闭状态的背景颜色属性，支持属性设置，属性重置和属性获取接口。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     *<li>.value[0].u32: background color, in 0xARGB format. For example, 0xFFFF0000 indicates red.</li> \n
+     *<li>.value[0].u32: 背景色数值，0xARGB格式，形如 0xFFFF0000 表示红色。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: background color, in 0xARGB format.</li> \n
+     * <li>.value[0].u32: 背景色数值，0xARGB格式。</li> \n
      * </ul>
      * 
      * @ingroup Toggle[切换按钮]
@@ -5855,13 +5861,13 @@ typedef enum {
      * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32：触发回车键后是否失焦。\n
-     * 0表示触发回车键后不失焦，1表示触发回车键后失焦。\n
-     * 默认值0。</li>
+     * 0表示不失焦，1表示失焦。\n
+     * 当{@link NODE_TEXT_AREA_ENTER_KEY_TYPE}为**ARKUI_ENTER_KEY_TYPE_NEW_LINE**时默认值0；其他回车键类型时默认值1。</li>
      * </ul>
      *
      * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
-     * <li>.value[0].i32：触发回车键后是否失焦。0表示触发回车键后不失焦，1表示触发回车键后失焦。</li>
+     * <li>.value[0].i32：触发回车键后是否失焦。0表示不失焦，1表示失焦。</li>
      * </ul>
      *
      * @ingroup Text Input[文本输入]
@@ -5905,7 +5911,7 @@ typedef enum {
      *
      * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
-     * <li>.value[0].i32：回车键类型枚举{@link ArkUI_EnterKeyType}，默认值为ARKUI_ENTER_KEY_TYPE_DONE。</li>
+     * <li>.value[0].i32：回车键类型枚举{@link ArkUI_EnterKeyType}，默认值ARKUI_ENTER_KEY_TYPE_NEW_LINE，显示为换行样式。</li>
      * </ul>
      *
      * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
@@ -6260,7 +6266,7 @@ typedef enum {
      * @ingroup Text Input[文本输入]
      * @since 22
      */
-     NODE_TEXT_AREA_BAR_STATE = 8032,
+    NODE_TEXT_AREA_BAR_STATE = 8032,
 
     /**
      * @brief 开启选中词文本识别。
@@ -6297,7 +6303,7 @@ typedef enum {
      * @since 22
      *
      */
-     NODE_TEXT_AREA_SCROLL_BAR_COLOR = 8035,
+    NODE_TEXT_AREA_SCROLL_BAR_COLOR = 8035,
 
     /**
      * @brief 设置文本输入框的自定义键盘。支持属性设置、属性重置和属性获取接口。
@@ -6595,16 +6601,16 @@ typedef enum {
     NODE_TEXT_AREA_RADIAL_GRADIENT = 8049,
 
     /**
-     * @brief Defines the button text content. This attribute can be set, reset, and obtained as required through APIs.
+     * @brief Button按钮的文本内容属性，支持属性设置，属性重置和属性获取接口。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: default text content.</li> \n
+     * <li>.string: 默认文本的内容。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: default text content.</li> \n
+     * <li>.string: 默认文本的内容。</li> \n
      * </ul>
      * 
      * @ingroup Button[按钮]
@@ -6612,18 +6618,18 @@ typedef enum {
     NODE_BUTTON_LABEL = MAX_NODE_SCOPE_NUM * ARKUI_NODE_BUTTON,
 
     /**
-     * @brief Sets the button type. This attribute can be set, reset, and obtained as required through APIs.
+     * @brief Button按钮的类型属性，支持属性设置，属性重置和属性获取接口。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: button type. The parameter type is {@link ArkUI_ButtonType}.
-     * The default value is <b>ARKUI_BUTTON_TYPE_CAPSULE</b>.</li> \n
+     * <li>.value[0].i32: 设置Button按钮的类型，参数类型[ArkUI_ButtonType](capi-button-h.md#arkui_buttontype)，默认值为ARKUI_BUTTON_TYPE_CAPSULE。
+     * </li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: button type. The parameter type is {@link ArkUI_ButtonType}.
-     * The default value is <b>ARKUI_BUTTON_TYPE_CAPSULE</b>.</li> \n
+     * <li>.value[0].i32: 获取Button按钮的类型，参数类型[ArkUI_ButtonType](capi-button-h.md#arkui_buttontype)，默认值为ARKUI_BUTTON_TYPE_CAPSULE。
+     * </li> \n
      * </ul>
      * 
      * @ingroup Button[按钮]
@@ -6631,16 +6637,16 @@ typedef enum {
     NODE_BUTTON_TYPE,
 
     /**
-    * @brief Defines the minimum font scale attribute, which can be set, reset, and obtained as required through APIs.
+    * @brief Button按钮的最小字体缩放倍数属性，支持属性设置，属性重置和属性获取。
     *
-    * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+    * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
     * <ul>
-    * <li>.value[0].f32: minimum font scale, in fp.</li>
+    * <li>.value[0].f32: 设置Button按钮的最小字体缩放倍数，默认单位fp。</li>
     * </ul>
     * \n
-    * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+    * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
     * <ul>
-    * <li>.value[0].f32: minimum font scale, in fp.</li>
+    * <li>.value[0].f32: 获取Button按钮的最小字体缩放倍数，默认单位fp。</li>
     * </ul>
     * 
     * @ingroup Button[按钮]
@@ -6649,16 +6655,16 @@ typedef enum {
     NODE_BUTTON_MIN_FONT_SCALE,
 
     /**
-    * @brief Defines the maximum font scale attribute, which can be set, reset, and obtained as required through APIs.
+    * @brief Button按钮的最大字体缩放倍数属性，支持属性设置，属性重置和属性获取。
     *
-    * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+    * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
     * <ul>
-    * <li>.value[0].f32: maximum font scale, in fp.</li>
+    * <li>.value[0].f32: 设置Button按钮的最大字体缩放倍数，默认单位fp。</li>
     * </ul>
     * \n
-    * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+    * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
     * <ul>
-    * <li>.value[0].f32: maximum font scale, in fp.</li>
+    * <li>.value[0].f32: 获取Button按钮的最大字体缩放倍数，默认单位fp。</li>
     * </ul>
     * 
     * @ingroup Button[按钮]
@@ -6676,7 +6682,7 @@ typedef enum {
      *
      * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
-     * <li>.value[0].f32：进度条当前值，取值范围为[0, total]，默认值为0。</li>
+     * <li>.value[0].f32：进度条当前值，取值范围为[0, total]。</li>
      * </ul>
      *
      * @ingroup Information Display[信息展示]
@@ -6692,7 +6698,7 @@ typedef enum {
      *
      * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
-     * <li>.value[0].f32：进度条总长，取值范围为(0, +∞)，默认值为100。</li>
+     * <li>.value[0].f32：进度条总长，取值范围为(0, +∞)。</li>
      * </ul>
      *
      * @ingroup Information Display[信息展示]
@@ -6749,18 +6755,16 @@ typedef enum {
     NODE_PROGRESS_LINEAR_STYLE,
 
     /**
-     * @brief Defines whether the check box is selected.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBox多选框是否选中，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether the check box is selected.
-     * The value <b>1</b> means that the check box is selected, and <b>0</b> means the opposite.</li> \n
+     * <li>.value[0].i32: 1表示选中，0表示不选中。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: The value <b>1</b> means that the check box is selected, and <b>0</b> means the opposite.</li> \n
+     * <li>.value[0].i32: 1表示选中，0表示不选中。</li> \n
      * </ul>
      * 
      * @ingroup Checkbox[复选框]
@@ -6768,17 +6772,16 @@ typedef enum {
     NODE_CHECKBOX_SELECT = MAX_NODE_SCOPE_NUM * ARKUI_NODE_CHECKBOX,
 
     /**
-     * @brief Defines the color of the check box when it is selected.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBox多选框选中状态颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the check box when it is selected, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li> \n
+     * <li>.value[0].u32: 多选框选中状态颜色，类型为0xARGB，如0xFF1122FF。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the check box when it is selected, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>
+     * <li>.value[0].u32: 多选框选中状态颜色，类型为0xARGB，如0xFF1122FF。</li>
      * </ul>
      * 
      * @ingroup Checkbox[复选框]
@@ -6786,17 +6789,16 @@ typedef enum {
     NODE_CHECKBOX_SELECT_COLOR,
 
     /**
-     * @brief Defines the border color of the check box when it is not selected.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBox多选框非选中状态边框颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: border color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li> \n
+     * <li>.value[0].u32: 边框颜色，类型为0xARGB，如0xFF1122FF。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: border color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>
+     * <li>.value[0].u32: 边框颜色，类型为0xARGB，如0xFF1122FF。</li>
      * </ul>
      * 
      * @ingroup Checkbox[复选框]
@@ -6804,21 +6806,20 @@ typedef enum {
     NODE_CHECKBOX_UNSELECT_COLOR,
 
     /**
-     * @brief Defines the internal icon style of the check box.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBox多选框内部图标样式，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: border color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>\n
-     * <li>.value[1]?.f32: size of the internal mark, in vp. Optional.</li>\n
-     * <li>.value[2]?.f32: stroke width of the internal mark, in vp. Optional. The default value is <b>2</b>.</li> \n
+     * <li>.value[0].u32: 边框颜色，类型为0xARGB，如0xFF1122FF。</li>\n
+     * <li>.value[1]?.f32: 可选，内部图标大小，单位vp。</li>\n
+     * <li>.value[2]?.f32: 可选，内部图标粗细，单位vp，默认值2。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: border color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>\n
-     * <li>.value[1].f32: size of the internal mark, in vp.</li> \n
-     * <li>.value[2].f32: stroke width of the internal mark, in vp. The default value is <b>2</b>.</li> \n
+     * <li>.value[0].u32: 边框颜色，类型为0xARGB，如0xFF1122FF。</li>\n
+     * <li>.value[1].f32: 内部图标大小，单位vp。</li> \n
+     * <li>.value[2].f32: 内部图标粗细，单位vp，默认值2。</li> \n
      * </ul>
      * 
      * @ingroup Checkbox[复选框]
@@ -6826,17 +6827,16 @@ typedef enum {
     NODE_CHECKBOX_MARK,
 
     /**
-     * @brief Defines the shape of the check box.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBox组件形状，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: component shape. The parameter type is {@link ArkUI_CheckboxShape}.</li> \n
+     * <li>.value[0].i32: 组件形状，参数类型[ArkUI_CheckboxShape](capi-checkbox-h.md#arkui_checkboxshape)。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: component shape. The parameter type is {@link ArkUI_CheckboxShape}.</li>
+     * <li>.value[0].i32: 组件形状，参数类型[ArkUI_CheckboxShape](capi-checkbox-h.md#arkui_checkboxshape)。</li>
      * </ul>
      * 
      * @ingroup Checkbox[复选框]
@@ -6844,17 +6844,16 @@ typedef enum {
     NODE_CHECKBOX_SHAPE,
 
     /**
-     * @brief Defines the name of the checkbox.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief 定义复选框的名称，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: component name.</li> \n
+     * <li>.string: 组件名称。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: component name.</li> \n
+     * <li>.string: 组件名称。</li> \n
      * </ul>
      * 
      * @ingroup Checkbox[复选框]
@@ -6863,17 +6862,16 @@ typedef enum {
     NODE_CHECKBOX_NAME,
 
     /**
-     * @brief Defines the name of the checkbox.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief 定义复选框的组的名称，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: component name.</li> \n
+     * <li>.string: 组名称。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: component name.</li> \n
+     * <li>.string: 组名称。</li> \n
      * </ul>
      *
      * @ingroup Checkbox[复选框]
@@ -7760,16 +7758,16 @@ typedef enum {
      */
     NODE_CALENDAR_PICKER_FIRST_DAY_OF_WEEK = 16008,
     /**
-     * @brief Defines the color of the slider. This attribute can be set, reset, and obtained as required through APIs.
+     * @brief Slider滑块的颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the slider, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>
+     * <li>.value[0].u32: 滑块的颜色，类型为0xARGB，如0xFF1122FF。</li>
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the slider, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>
+     * <li>.value[0].u32: 滑块的颜色，类型为0xARGB，如0xFF1122FF。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -7777,17 +7775,16 @@ typedef enum {
     NODE_SLIDER_BLOCK_COLOR = MAX_NODE_SCOPE_NUM * ARKUI_NODE_SLIDER,
 
     /**
-     * @brief Defines the background color of the slider. This attribute can be set, reset, and obtained as required
-     * through APIs.
+     * @brief Slider滑轨的背景颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: background color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li> \n
+     * <li>.value[0].u32: 背景颜色，类型为0xARGB，如0xFF1122FF。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: background color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>
+     * <li>.value[0].u32: 背景颜色，类型为0xARGB，如0xFF1122FF。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -7795,17 +7792,16 @@ typedef enum {
     NODE_SLIDER_TRACK_COLOR,
 
     /**
-     * @brief Defines the color of the selected part of the slider track. This attribute can be set, reset, and obtained
-     * as required through APIs.
+     * @brief Slider滑轨的已滑动部分颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the selected part of the slider track, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li> \n
+     * <li>.value[0].u32: 已滑动部分颜色，类型为0xARGB，如0xFF1122FF。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the selected part of the slider track, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>
+     * <li>.value[0].u32: 已滑动部分颜色，类型为0xARGB，如0xFF1122FF。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -7813,19 +7809,16 @@ typedef enum {
     NODE_SLIDER_SELECTED_COLOR,
 
     /**
-     * @brief Sets whether to display the stepping value. This attribute can be set, reset, and obtained as required
-     * through APIs.
+     * @brief 设置是否显示步长刻度值，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether to display the stepping value. The value <b>1</b> means to display the stepping value,
-     * and <b>0</b> (default value) means the opposite.</li> \n
+     * <li>.value[0].i32: 是否显示步长刻度值，1表示显示，0表示不显示，默认值为0。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether to display the stepping value. The value <b>1</b> means to display the stepping value,
-     * and <b>0</b> (default value) means the opposite.</li> \n
+     * <li>.value[0].i32: 是否显示步长刻度值，1表示显示，0表示不显示，默认值为0。</li> \n
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -7833,9 +7826,9 @@ typedef enum {
     NODE_SLIDER_SHOW_STEPS,
 
     /**
-     * @brief Defines the slider shape, which can be set, reset, and obtained as required through APIs.
+     * @brief Slider滑块形状参数，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
      * <li>.value[0].i32: shape. The parameter type is {@link ArkUI_SliderBlockStyle}.</li> \n
      * <li>.string?: depending on the shape. Optional.</li> \n
@@ -7867,7 +7860,7 @@ typedef enum {
      * .value[3].f32: height of the path.\n
      * .string: command for drawing the path.\n
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式:**\n
      * <ul>
      * <li>.value[0].i32: shape. The parameter type is {@link ArkUI_SliderBlockStyle}.</li> \n
      * <li>.string?: depending on the shape. Optional.</li> \n
@@ -7904,17 +7897,16 @@ typedef enum {
     NODE_SLIDER_BLOCK_STYLE,
 
     /**
-     * @brief Defines the current value of the slider. This attribute can be set, reset, and obtained as required
-     * through APIs.
+     * @brief Slider进度值，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: current value.</li> \n
+     * <li>.value[0].f32: 进度值。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: current value.</li>
+     * <li>.value[0].f32: 进度值。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -7922,17 +7914,16 @@ typedef enum {
     NODE_SLIDER_VALUE,
 
     /**
-     * @brief Defines the minimum value of the slider. This attribute can be set, reset, and obtained as required
-     * through APIs.
+     * @brief Slider最小值，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: minimum value.</li> \n
+     * <li>.value[0].f32: 进度值的最小值。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: minimum value.</li>
+     * <li>.value[0].f32: 进度值的最小值。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -7940,17 +7931,16 @@ typedef enum {
     NODE_SLIDER_MIN_VALUE,
 
     /**
-     * @brief Defines the maximum value of the slider. This attribute can be set, reset, and obtained as required
-     * through APIs.
+     * @brief Slider最大值，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: maximum value.</li> \n
+     * <li>.value[0].f32: 进度值的最大值。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: maximum value.</li>
+     * <li>.value[0].f32: 进度值的最大值。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -7958,16 +7948,16 @@ typedef enum {
     NODE_SLIDER_MAX_VALUE,
 
     /**
-     * @brief Defines the step of the slider. This attribute can be set, reset, and obtained as required through APIs.
+     * @brief Slider滑动步长，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: step. The value range is [0.01, 100].</li> \n
+     * <li>.value[0].f32: 滑动步长，取值范围：[0.01, 100]。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: step. The value range is [0.01, 100].</li>
+     * <li>.value[0].f32: 滑动步长，取值范围：[0.01, 100]。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -7975,18 +7965,16 @@ typedef enum {
     NODE_SLIDER_STEP,
 
     /**
-     * @brief Defines whether the slider moves horizontally or vertically. This attribute can be set, reset, and
-     * obtained as required through APIs.
+     * @brief Slider滑动条滑动方向，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether the slider moves horizontally or vertically.
-     * The parameter type is {@link ArkUI_SliderDirection}.</li> \n
+     * <li>.value[0].i32: 滑动方向，参数类型[ArkUI_SliderDirection](capi-slider-h.md#arkui_sliderdirection)。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether the slider moves horizontally or vertically.</li>
+     * <li>.value[0].i32: 滑动方向，参数类型[ArkUI_SliderDirection](capi-slider-h.md#arkui_sliderdirection)。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -7994,19 +7982,16 @@ typedef enum {
     NODE_SLIDER_DIRECTION,
 
     /**
-     * @brief Defines whether the slider values are reversed. This attribute can be set, reset, and obtained as required
-     * through APIs.
+     * @brief Slider滑动条取值范围是否反向，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether the slider values are reversed. The value <b>1</b> means that the slider values are
-     * reversed, and <b>0</b> means the opposite.</li> \n
+     * <li>.value[0].i32: 是否反向，1表示反向，0表示不反向。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether the slider values are reversed. The value <b>1</b> means that the slider values are
-     * reversed, and <b>0</b> means the opposite.</li>
+     * <li>.value[0].i32: 是否反向，1表示反向，0表示不反向。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -8014,17 +7999,16 @@ typedef enum {
     NODE_SLIDER_REVERSE,
 
     /**
-     * @brief Defines the style of the slider thumb and track. This attribute can be set, reset, and obtained
-     * as required through APIs.
+     * @brief Slider的滑块与滑轨显示样式，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: style of the slider thumb and track. The parameter type is {@link ArkUI_SliderStyle}.</li> \n
+     * <li>.value[0].i32: 显示样式，参数类型[ArkUI_SliderStyle](capi-slider-h.md#arkui_sliderstyle)。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: style of the slider thumb and track. The parameter type is {@link ArkUI_SliderStyle}.</li>
+     * <li>.value[0].i32: 显示样式，参数类型[ArkUI_SliderStyle](capi-slider-h.md#arkui_sliderstyle)。</li>
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -8032,19 +8016,16 @@ typedef enum {
     NODE_SLIDER_STYLE,
 
     /**
-     * @brief Sets the track thickness of the slider.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief Slider滑块的滑轨粗细属性，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: track thickness of the slider, in vp. The default value is 4.0 vp when <b>NODE_SLIDER_STYLE</b>
-     * is set to <b>ARKUI_SLIDER_STYLE_OUT_SET</b> and 20.0 vp when <b>NODE_SLIDER_STYLE</b> is set to
-     * <b>ARKUI_SLIDER_STYLE_IN_SET</b>.</li> \n
+     * <li>.value[0].f32: 滑轨的粗细，单位为vp；当参数NODE_SLIDER_STYLE的值设置为ARKUI_SLIDER_STYLE_OUT_SET时为4.0vp，设置为ARKUI_SLIDER_STYLE_IN_SET时为20.0vp。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].f32: track thickness of the slider, in vp.</li> \n
+     * <li>.value[0].f32: 滑轨的粗细，单位为vp。</li> \n
      * </ul>
      *
      * @ingroup Slider[滑动条]
@@ -8052,20 +8033,16 @@ typedef enum {
     NODE_SLIDER_TRACK_THICKNESS,
 
     /**
-     * @brief Defines whether haptic feedback.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief 设置是否开启触控反馈。支持属性设置，属性重置和属性获取接口。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether to feedback. The value <b>true</b> means to feedback, and
-     * <b>false</b> means the opposite.</li>\n
+     * <li>.value[0].i32: 是否开启触控反馈。默认值：true，true表示开启触控反馈，false则表示不开启触控反馈。</li>\n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>value[0].i32: whether to feedback.\n
-     * When enabling haptic feedback, you need to add "ohos.permission.VIBRATE" in the
-     * requestPermissions field of the module.json5 file to enable vibration permission.</li>\n
+     * <li>value[0].i32: 是否开启触控反馈。</li>\n
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -8074,11 +8051,11 @@ typedef enum {
     NODE_SLIDER_ENABLE_HAPTIC_FEEDBACK = 17013,
 
     /**
-     * @brief Sets a custom component on the leading side of the Slider component.
+     * @brief 在Slider组件的前端设置自定义组件。
      *
-     * **Attribute setting method {@link ArkUI_AttributeItem} parameter format:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.object: Parameter type {@link ArkUI_NodeHandle}.</li>
+     * <li>.object: 参数类型 [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)。前缀组件将放置在Slider组件的起始位置，通常在LTR布局的左侧。</li>
      * </ul>
      * The prefix component will be placed at the start position of the Slider，
      * typically on the left side in LTR layouts.
@@ -8089,11 +8066,11 @@ typedef enum {
     NODE_SLIDER_PREFIX,
 
     /**
-     * @brief Sets a custom component on the trailing side of the Slider component.
+     * @brief 在Slider组件的后端设置自定义组件。
      *
-     * **Attribute setting method {@link link ArkUI_AttributeItem} parameter format:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.object: Parameter type {@link ArkUI_NodeHandle}.</li>
+     * <li>.object: 参数类型 [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)。后缀组件将放置在Slider组件的尾侧位置，通常在LTR布局的右侧。</li>
      * </ul>
      * The suffix component will be placed at the end position of the Slider,
      * typically on the right side in LTR layouts.
@@ -8104,24 +8081,22 @@ typedef enum {
     NODE_SLIDER_SUFFIX,
 
     /**
-     * @brief Defines the color of the slider block. This attribute can be set, reset, and obtained as required through APIs.
+     * @brief Slider滑块的线性渐变颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.object: array of color stops, each of which consists of a color and its stop position.
-     * The parameter type is {@link ArkUI_ColorStop}. Invalid colors are automatically skipped.</li> \n \n
-     * <li>colors: colors of the color stops.</li> \n
-     * <li>stops: stop positions of the color stops.</li> \n
-     * <li>size: number of colors.</li> \n
+     * <li>.object: 参数类型为[ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md)。指定相对比例位置处的渐变色颜色，设置非法颜色直接跳过：<br>- colors：渐变色颜色。<br>- stops：渐变位置。<br>- size：颜色个数。</li> \n
+     * <li>colors: 渐变色颜色。</li> \n
+     * <li>stops: 渐变位置。</li> \n
+     * <li>size: 颜色个数。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.object: array of color stops, each of which consists of a color and its stop position.
-     * The parameter type is {@link ArkUI_ColorStop}. Invalid colors are automatically skipped.</li> \n \n
-     * <li>colors: colors of the color stops.</li> \n
-     * <li>stops: stop positions of the color stops.</li> \n
-     * <li>size: number of colors.</li> \n
+     * <li>.object: 参数类型为[ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md)。指定相对比例位置处的渐变色颜色：<br>- colors：渐变色颜色。<br>- stops：渐变位置。<br>- size：颜色个数。</li> \n
+     * <li>colors: 渐变色颜色。</li> \n
+     * <li>stops: 渐变位置。</li> \n
+     * <li>size: 颜色个数。</li> \n
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -8130,25 +8105,22 @@ typedef enum {
     NODE_SLIDER_BLOCK_LINEAR_GRADIENT_COLOR,
 
     /**
-     * @brief Defines the background color of the slider. This attribute can be set, reset, and obtained as required
-     * through APIs.
+     * @brief Slider滑轨的背景线性渐变颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.object: array of color stops, each of which consists of a color and its stop position.
-     * The parameter type is {@link ArkUI_ColorStop}. Invalid colors are automatically skipped.</li> \n \n
-     * <li>colors: colors of the color stops.</li> \n
-     * <li>stops: stop positions of the color stops.</li> \n
-     * <li>size: number of colors.</li> \n
+     * <li>.object: 参数类型为[ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md)。指定相对比例位置处的渐变色颜色，设置非法颜色直接跳过：<br>- colors：渐变色颜色。<br>- stops：渐变位置。<br>- size：颜色个数。</li> \n
+     * <li>colors: 渐变色颜色。</li> \n
+     * <li>stops: 渐变位置。</li> \n
+     * <li>size: 颜色个数。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.object: array of color stops, each of which consists of a color and its stop position.
-     * The parameter type is {@link ArkUI_ColorStop}. Invalid colors are automatically skipped.</li> \n \n
-     * <li>colors: colors of the color stops.</li> \n
-     * <li>stops: stop positions of the color stops.</li> \n
-     * <li>size: number of colors.</li> \n
+     * <li>.object: 参数类型为[ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md)。指定相对比例位置处的渐变色颜色：<br>- colors：渐变色颜色。<br>- stops：渐变位置。<br>- size：颜色个数。</li> \n
+     * <li>colors: 渐变色颜色。</li> \n
+     * <li>stops: 渐变位置。</li> \n
+     * <li>size: 颜色个数。</li> \n
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -8157,25 +8129,22 @@ typedef enum {
     NODE_SLIDER_TRACK_LINEAR_GRADIENT_COLOR,
 
     /**
-     * @brief Defines the color of the selected part of the slider track. This attribute can be set, reset, and obtained
-     * as required through APIs.
+     * @brief Slider滑轨的已滑动部分线性渐变颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.object: array of color stops, each of which consists of a color and its stop position.
-     * The parameter type is {@link ArkUI_ColorStop}. Invalid colors are automatically skipped.</li> \n \n
-     * <li>colors: colors of the color stops.</li> \n
-     * <li>stops: stop positions of the color stops.</li> \n
-     * <li>size: number of colors.</li> \n
+     * <li>.object: 参数类型为[ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md)。指定相对比例位置处的渐变色颜色，设置非法颜色直接跳过：<br>- colors：渐变色颜色。<br>- stops：渐变位置。<br>- size：颜色个数。</li> \n
+     * <li>colors: 渐变色颜色。</li> \n
+     * <li>stops: 渐变位置。</li> \n
+     * <li>size: 颜色个数。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.object: array of color stops, each of which consists of a color and its stop position.
-     * The parameter type is {@link ArkUI_ColorStop}. Invalid colors are automatically skipped.</li> \n \n
-     * <li>colors: colors of the color stops.</li> \n
-     * <li>stops: stop positions of the color stops.</li> \n
-     * <li>size: number of colors.</li> \n
+     * <li>.object: 参数类型为[ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md)。指定相对比例位置处的渐变色颜色：<br>- colors：渐变色颜色。<br>- stops：渐变位置。<br>- size：颜色个数。</li> \n
+     * <li>colors: 渐变色颜色。</li> \n
+     * <li>stops: 渐变位置。</li> \n
+     * <li>size: 颜色个数。</li> \n
      * </ul>
      * 
      * @ingroup Slider[滑动条]
@@ -8184,74 +8153,64 @@ typedef enum {
     NODE_SLIDER_SELECTED_LINEAR_GRADIENT_COLOR,
 
     /**
-     * @brief Set the selection status of an option button. Attribute setting,
-     * attribute resetting, and attribute obtaining are supported.
-     * **Attribute setting method {@Link ArkUI_AttributeItem} Parameter format:**\n
+     * @brief 设置单选框的选中状态，支持属性设置，属性重置和属性获取。
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: check status of an option button. The default value is false.</li>
+     * <li>.value[0].i32: 单选框的选中状态，默认值false。值为true时，单选框被选中。值为false时，单选框不被选中。</li>
      * </ul>
-     * **Attribute obtaining method return value {@Link ArkUI_AttributeItem} format:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: selection status of an option button.</li>
+     * <li>.value[0].i32: 单选框的选中状态。</li>
      * </ul>
      * 
      * @ingroup Radio[单选框]
      */
     NODE_RADIO_CHECKED = MAX_NODE_SCOPE_NUM * ARKUI_NODE_RADIO,
     /**
-     * @brief Set the styles of the selected and deselected states of the option button.
-     * The attribute setting, attribute resetting, and attribute obtaining are supported.
-     * **Attribute setting method {@Link ArkUI_AttributeItem} Parameter format:**\n
+     * @brief 设置单选框选中状态和非选中状态的样式，支持属性设置，属性重置和属性获取。
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0]?. u32: color of the mother board in enabled state. \n
-     * The type is 0xARGB, and the default value is 0xFF007DFF.</li> \n
-     * <li>.value[1]?. u32: stroke color in the close state. The type is 0xARGB, \n
-     * and the default value is 0xFF182431.</li> \n
-     * <li>.value[2]?. u32: color of the internal round pie in the enabled state. \n
-     * The type is 0xARGB, and the default value is 0xFFFFFFFF.</li> \n
+     * <li>.value[0]?. u32: 开启状态底板颜色，类型为0xARGB，默认值为0xFF007DFF。</li> \n
+     * <li>.value[1]?. u32: 关闭状态描边颜色，类型为0xARGB，默认值为0xFF182431。</li> \n
+     * <li>.value[2]?. u32: 开启状态内部圆饼颜色，类型为0xARGB，默认值为0xFFFFFFFF。</li> \n
      * </ul>
-     * **Attribute obtaining method return value {@Link ArkUI_AttributeItem} format:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0]. u32: color of the mother board in enabled state. \n
-     * The type is 0xARGB, and the default value is 0xFF007DFF.</li> \n
-     * <li>.value[1]. u32: stroke color in the close state. The type is 0xARGB, \n
-     * and the default value is 0xFF182431.</li> \n
-     * <li>.value[2]. u32: color of the internal round pie in the enabled state. \n
-     * The type is 0xARGB, and the default value is 0xFFFFFFF.</li> \n
+     * <li>.value[0]. u32: 开启状态底板颜色，类型为0xARGB，默认值为0xFF007DFF。</li> \n
+     * <li>.value[1]. u32: 关闭状态描边颜色，类型为0xARGB，默认值为0xFF182431。</li> \n
+     * <li>.value[2]. u32: 开启状态内部圆饼颜色，类型为0xARGB，默认值为0xFFFFFFFF。</li> \n
      * </ul>
      * 
      * @ingroup Radio[单选框]
      */
     NODE_RADIO_STYLE,
     /**
-     * @brief Sets the value of the current radio.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief 设置当前单选框的值，支持属性设置、重置和获取。
      *
-     * **Attribute setting method {@Link ArkUI_AttributeItem} Parameter format:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: radio value.</li>\n
+     * <li>.string: 单选框的值。</li>\n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: radio value.</li>\n
+     * <li>.string: 单选框的值。</li>\n
      * </ul>
      * 
      * @ingroup Radio[单选框]
      */
     NODE_RADIO_VALUE,
     /**
-     * @brief Set the group name of the current Radio group, only one radio of the same group can be selected.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief 设置当前单选框的所属群组名称，相同group的Radio只能有一个被选中，支持属性设置、重置和获取。
      *
-     * **Attribute setting method {@Link ArkUI_AttributeItem} Parameter format:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: name of the group to which the current option box belongs.</li>\n
+     * <li>.string: 当前单选框的所属群组名称。</li>\n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: name of the group to which the current option box belongs.</li>\n
+     * <li>.string: 当前单选框的所属群组名称。</li>\n
      * </ul>
      * 
      * @ingroup Radio[单选框]
@@ -8393,17 +8352,16 @@ typedef enum {
     NODE_IMAGE_ANIMATOR_ITERATION = 19006,
 
     /**
-     * @brief Defines the name of the checkboxgroup.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief 定义复选框组的名称，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: component name.</li> \n
+     * <li>.string: 组件名称。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.string: component name.</li> \n
+     * <li>.string: 组件名称。</li> \n
      * </ul>
      * 
      * @ingroup CheckboxGroup[复选框群组]
@@ -8412,18 +8370,16 @@ typedef enum {
     NODE_CHECKBOX_GROUP_NAME  = MAX_NODE_SCOPE_NUM * ARKUI_NODE_CHECKBOX_GROUP,
 
     /**
-     * @brief Defines whether the checkboxgroup is selected.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBoxGroup多选框组是否全选，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: whether the checkboxgroup is selected.
-     * The value <b>1</b> means that the checkboxgroup is selected, and <b>0</b> means the opposite.</li> \n
+     * <li>.value[0].i32: 是否设置全选1表示选中，0表示不选中。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: The value <b>1</b> means that the checkboxgroup is selected, and <b>0</b> means the opposite.</li> \n
+     * <li>.value[0].i32: 1表示选中，0表示不选中。</li> \n
      * </ul>
      * 
      * @ingroup CheckboxGroup[复选框群组]
@@ -8432,18 +8388,16 @@ typedef enum {
     NODE_CHECKBOX_GROUP_SELECT_ALL,
 
     /**
-     * @brief Defines the color of the checkboxgroup when it is selected.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBoxGroup多选框选中状态颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the checkboxgroup when it is selected, in 0xARGB format,
-     * for example, <b>0xFF1122FF</b>.</li> \n
+     * <li>.value[0].u32: CheckBoxGroup多选框选中状态颜色，0xARGB格式。例如0xFF1122FF。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: color of the checkboxgroup when it is selected, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>
+     * <li>.value[0].u32: [CheckBoxGroup](arkui-ts/ts-basic-components-checkboxgroup.md)多选框选中状态颜色，0xARGB格式。例如0xFF1122FF。</li>
      * </ul>
      * 
      * @ingroup CheckboxGroup[复选框群组]
@@ -8451,17 +8405,16 @@ typedef enum {
      */
     NODE_CHECKBOX_GROUP_SELECTED_COLOR,
     /**
-     * @brief Defines the border color of the checkboxgroup when it is not selected.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBoxGroup多选框未选中边框颜色，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: border color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li> \n
+     * <li>.value[0].u32: 边框颜色，类型为0xARGB，如0xFF1122FF。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: border color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>
+     * <li>.value[0].u32: 边框颜色，类型为0xARGB，如0xFF1122FF。</li>
      * </ul>
      * 
      * @ingroup CheckboxGroup[复选框群组]
@@ -8470,21 +8423,20 @@ typedef enum {
     NODE_CHECKBOX_GROUP_UNSELECTED_COLOR,
 
     /**
-     * @brief Defines the internal icon style of the checkboxgroup.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBoxGroup多选框内部图标样式，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: border color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>\n
-     * <li>.value[1]?.f32: size of the internal mark, in vp. Optional.</li>\n
-     * <li>.value[2]?.f32: stroke width of the internal mark, in vp. Optional. The default value is <b>2</b>.</li> \n
+     * <li>.value[0].u32: 边框颜色，类型为0xARGB，如0xFF1122FF。</li>\n
+     * <li>.value[1]?.f32: 可选，内部图标大小，单位vp。</li>\n
+     * <li>.value[2]?.f32: 可选，内部图标粗细，单位vp，默认值2。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].u32: border color, in 0xARGB format, for example, <b>0xFF1122FF</b>.</li>\n
-     * <li>.value[1].f32: size of the internal mark, in vp.</li> \n
-     * <li>.value[2].f32: stroke width of the internal mark, in vp. The default value is <b>2</b>.</li> \n
+     * <li>.value[0].u32: 边框颜色，类型为0xARGB，如0xFF1122FF。</li>\n
+     * <li>.value[1].f32: 可选，内部图标大小，单位vp。</li> \n
+     * <li>.value[2].f32: 可选，内部图标粗细，单位vp，默认值2。</li> \n
      * </ul>
      * 
      * @ingroup CheckboxGroup[复选框群组]
@@ -8493,17 +8445,16 @@ typedef enum {
     NODE_CHECKBOX_GROUP_MARK,
 
     /**
-     * @brief Defines the shape of the checkboxgroup.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * @brief CheckBoxGroup组件形状，支持属性设置，属性重置和属性获取。
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: component shape. The parameter type is {@link ArkUI_CheckboxShape}.</li> \n
+     * <li>.value[0].i32: 组件形状，参数类型[ArkUI_CheckboxShape](capi-checkbox-h.md#arkui_checkboxshape)。</li> \n
      * </ul>
      * \n
-     * **Format of the return value {@link ArkUI_AttributeItem}:**\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * <ul>
-     * <li>.value[0].i32: component shape. The parameter type is {@link ArkUI_CheckboxShape}.</li>
+     * <li>.value[0].i32: 组件形状，参数类型[ArkUI_CheckboxShape](capi-checkbox-h.md#arkui_checkboxshape)。</li>
      * </ul>
      * 
      * @ingroup CheckboxGroup[复选框群组]
@@ -9006,7 +8957,7 @@ typedef enum {
      * @ingroup Text Editor[富文本]
      * @since 26.0.0
      */
-     NODE_TEXT_EDITOR_ORPHAN_CHAR_OPTIMIZATION,
+    NODE_TEXT_EDITOR_ORPHAN_CHAR_OPTIMIZATION,
 
     /**
      * @brief 设置TextEditor组件在文本宽度超过内容区宽度时是否启用水平滚动，支持属性设置、属性重置和属性获取。
@@ -9080,26 +9031,6 @@ typedef enum {
      * @since 26.1.0
      */
     NODE_TEXT_EDITOR_SHOW_PASSWORD_ICON = 22032,
-
-    /**
-     * @brief 设置TextEditor组件的密码图标，支持属性设置和属性重置。
-     * 
-     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
-     * <ul>
-     * <li>.value[0].string：显示密码图标时的图片资源。</li>
-     * <li>.value[1].string：隐藏密码图标时的图片资源。</li>
-     * </ul>
-     * 
-     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
-     * <ul>
-     * <li>.value[0].string：显示密码图标时的图片资源。</li>
-     * <li>.value[1].string：隐藏密码图标时的图片资源。</li>
-     * </ul>
-     *
-     * @ingroup Text Editor[富文本]
-     * @since 26.1.0
-     */
-    NODE_TEXT_EDITOR_PASSWORD_ICON = 22033,
 
     /**
      * @brief 设置TextEditor组件是否启用自动填充，支持属性设置、属性重置和属性获取。
@@ -9197,18 +9128,18 @@ typedef enum {
      * 
      * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
-     * <li>.value[0].u32：typing下划线颜色，表示键入时的下划线颜色，0xARGB类型。</li>
-     * <li>.value[1].u32：normal下划线颜色，表示非特殊状态时下划线颜色，0xARGB类型。</li>
-     * <li>.value[2].u32：error下划线颜色，表示错误时下划线颜色，0xARGB类型。</li>
-     * <li>.value[3].u32：disable下划线颜色，表示禁用时下划线颜色，0xARGB类型。</li>
+     * <li>.value[0].u32：表示键入时的下划线颜色，0xARGB类型。</li>
+     * <li>.value[1].u32：表示非特殊状态时下划线颜色，0xARGB类型。</li>
+     * <li>.value[2].u32：表示错误时下划线颜色，0xARGB类型。</li>
+     * <li>.value[3].u32：表示禁用时下划线颜色，0xARGB类型。</li>
      * </ul>
      * 
      * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
-     * <li>.value[0].u32：typing下划线颜色，表示键入时的下划线颜色，0xARGB类型。</li>
-     * <li>.value[1].u32：normal下划线颜色，表示非特殊状态时下划线颜色，0xARGB类型。</li>
-     * <li>.value[2].u32：error下划线颜色，表示错误时下划线颜色，0xARGB类型。</li>
-     * <li>.value[3].u32：disable下划线颜色，表示禁用时下划线颜色，0xARGB类型。</li>
+     * <li>.value[0].u32：表示键入时的下划线颜色，0xARGB类型。</li>
+     * <li>.value[1].u32：表示非特殊状态时下划线颜色，0xARGB类型。</li>
+     * <li>.value[2].u32：表示错误时下划线颜色，0xARGB类型。</li>
+     * <li>.value[3].u32：表示禁用时下划线颜色，0xARGB类型。</li>
      * </ul>
      *
      * @ingroup Text Editor[富文本]
@@ -10785,7 +10716,7 @@ typedef enum {
     * <ul>
     * <li>.value[0].i32: number of cached items in the swiper adapter.</li>
     * <li>.value[1].i32: whether the cached items will be displayed. This parameter is supported from API version 19.
-    * </li>
+     * </li>
     * <li>.value[2].i32: whether the cachedCount is independent of group calculation.
     * This parameter is supported from API version 24.</li>
     * </ul>
@@ -12666,6 +12597,29 @@ typedef enum {
      * @since 26.0.0
      */
     NODE_PICKER_ITEM_HEIGHT = 1018005,
+
+    /**
+     * @brief <b>Picker</b>组件选中项的文本样式。此属性支持按需设置、重置和获取。
+     *
+     * **设置属性时的{@link ArkUI_AttributeItem}参数格式：**
+     * <ul>
+     * <li>.object：选中项的文本样式。参数类型为{@link ArkUI_PickerComponentTextStyle}。
+     * 使用{@link OH_ArkUI_PickerComponentTextStyle_Create}创建实例，通过{@link OH_ArkUI_PickerComponentTextStyle_SetColor}、
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetFontSize}、{@link OH_ArkUI_PickerComponentTextStyle_SetFontWeight}、
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetMinFontSize}、{@link OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize}、
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetOverflow}设置属性后，将指针传入**.object**。
+     * 设置完成后，调用{@link OH_ArkUI_PickerComponentTextStyle_Dispose}销毁实例。未设置时使用系统默认样式。</li>
+     * </ul>
+     *
+     * **返回值{@link ArkUI_AttributeItem}的格式：**
+     * <ul>
+     * <li>.object：选中项的文本样式。参数类型为{@link ArkUI_PickerComponentTextStyle}。</li>
+     * </ul>
+     *
+     * @ingroup Picker[容器滑动选择器]
+     * @since 26.1.0
+     */
+    NODE_PICKER_SELECTED_TEXT_STYLE = 1018007,
 } ArkUI_NodeAttributeType;
 
 /**
@@ -12685,12 +12639,12 @@ typedef struct {
 } ArkUI_NodeComponentEvent;
 
 /**
- * @brief Defines the string type parameter used by the component callback event.
+ * @brief 定义组件回调事件使用字符串参数的类型，用于在组件异步事件回调中传递字符串数据，适用于组件回调事件需要携带文本信息的场景。
  *
  * @since 12
  */
 typedef struct {
-    /** String. */
+    /** 组件回调事件中传递的字符串数据。 */
     const char* pStr;
 } ArkUI_StringAsyncEvent;
 
@@ -16604,42 +16558,20 @@ int32_t OH_ArkUI_UnregisterLayoutCallbackOnNodeHandle(ArkUI_NodeHandle node);
 int32_t OH_ArkUI_UnregisterDrawCallbackOnNodeHandle(ArkUI_NodeHandle node);
 
 /**
- * @brief Get the snapshot pixelmap for the given node synchronously, will get error if the node is not on the
- * tree or is not rendered yet.
- * Note: the pixelmap should be released through OH_PixelmapNative_Release when it's not used any more.
+ * @brief 同步获取给定节点的快照像素图。如果该节点不在树中或者尚未渲染，则会返回错误。
+ * 注意：当不再使用该像素图时，应通过 OH_PixelmapNative_Release 释放它。
  *
- * @param node Indicates the target node.
- * @param snapshotOptions the given configuration for taking snapshot, can be null for using default.
- * @param pixelmap Pixelmap pointer created by system, it's the out result.
- * @return Returns the result code.
- *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- *         Returns {@link ARKUI_ERROR_CODE_INTERNAL_ERROR} if the snapshot taking failed will null pixelmap returned.
- *         Returns {@link ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT} if the snapshot taking is timeout.
+ * @param node 待截图的目标节点
+ * @param snapshotOptions 用于截图的给定配置，可以为空以使用默认值。
+ * @param pixelmap 截图结果位图
+ * @return 返回结果码。
+ * 如果操作成功，返回 {@link ARKUI_ERROR_CODE_NO_ERROR}。
+ * 如果发生参数错误，返回 {@link ARKUI_ERROR_CODE_PARAM_INVALID}。
+ * 如果截图失败，返回空像素图，返回结果码为 {@link ARKUI_ERROR_CODE_INTERNAL_ERROR}。
+ * 如果截图超时，返回结果码为 {@link ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT}。
+ * 如果截图选项中的色彩空间或动态范围模式不被支持，返回结果码为 {@link ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_MODE_NOT_SUPPORTED}。
+ * 如果设置了 isAuto(true) 但不被支持，返回结果码为 {@link ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_AUTO_NOT_SUPPORTED}。
  * @since 15
- */
-/**
- * @brief Obtains a snapshot of a given component. If the node is not in the component tree or has not been rendered,
- * the snapshot operation will fail. When the <b>Pixelmap</b> object created is no longer in use, it should be released
- * by calling {@link OH_PixelmapNative_Release}.
- *
- * @param node Target node.
- * @param snapshotOptions Snapshot settings. If the value is null, the default settings are used.
- *         Snapshot settings include scaling, color space, and dynamic range configuration.
- *         Scaling: floating-point value greater than 0.
- *         Color space: <b>3</b> (DISPLAY_P3), <b>4</b> (SRGB), <b>27</b> (DISPLAY_BT2020_SRGB).
- *         Dynamic range: {@link ArkUI_DynamicRangeMode}.
- * @param pixelmap Pointer to the <b>Pixelmap</b> object created by the system.
- * @return Result code.
- *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- *         Returns {@link ARKUI_ERROR_CODE_INTERNAL_ERROR} if the snapshot fails, returning a null pointer.
- *         Returns {@link ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT} if the snapshot operation times out.
- *         Returns {@link ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_MODE_NOT_SUPPORTED} if the provided color space or
- *         dynamic range mode is not supported.
- *         Returns {@link ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_AUTO_NOT_SUPPORTED} if the isAuto parameter of the color
- *         space or dynamic range mode is set to true for offscreen node snapshot.
- * @since 23
  */
 int32_t OH_ArkUI_GetNodeSnapshot(ArkUI_NodeHandle node, ArkUI_SnapshotOptions* snapshotOptions,
     OH_PixelmapNative** pixelmap);
@@ -17072,6 +17004,39 @@ int32_t OH_ArkUI_Swiper_ShowPrevious(ArkUI_NodeHandle node);
  * @since 23
  */
 int32_t OH_ArkUI_Swiper_ShowNext(ArkUI_NodeHandle node);
+
+/**
+ * @brief 显示ArcSwiper节点的上一页。
+ *
+ * @param node ArkUI_NodeHandle指针。
+ * @return 错误码。
+ * {@link ARKUI_ERROR_CODE_NO_ERROR}成功。
+ * {@link ARKUI_ERROR_CODE_PARAM_INVALID}函数参数异常。
+ * @since 26.0.1
+ */
+int32_t OH_ArkUI_ArcSwiper_ShowPrevious(ArkUI_NodeHandle node);
+
+/**
+ * @brief 显示ArcSwiper节点的下一页。
+ *
+ * @param node ArkUI_NodeHandle指针。
+ * @return 错误码。
+ * {@link ARKUI_ERROR_CODE_NO_ERROR}成功。
+ * {@link ARKUI_ERROR_CODE_PARAM_INVALID}函数参数异常。
+ * @since 26.0.1
+ */
+int32_t OH_ArkUI_ArcSwiper_ShowNext(ArkUI_NodeHandle node);
+
+/**
+ * @brief 停止ArcSwiper节点执行的动画。
+ *
+ * @param node ArkUI_NodeHandle指针。
+ * @return 错误码。
+ * {@link ARKUI_ERROR_CODE_NO_ERROR}成功。
+ * {@link ARKUI_ERROR_CODE_PARAM_INVALID}函数参数异常。
+ * @since 26.0.1
+ */
+int32_t OH_ArkUI_ArcSwiper_FinishAnimation(ArkUI_NodeHandle node);
 
 /**
  * @brief 获取指定实例的页面的根节点。

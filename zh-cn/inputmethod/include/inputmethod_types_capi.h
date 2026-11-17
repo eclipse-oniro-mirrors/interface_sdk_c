@@ -421,7 +421,7 @@ typedef enum InputMethod_CommandValueType {
  * 理：IME_ERR_NULL_POINTER检查参数是否为NULL；IME_ERR_PARAMCHECK检查参数类型和范围；IME_ERR_IMCLIENT/IME_ERR_DETACHED检查输
  * 入框与输入法服务的连接状态；IME_ERR_IMENGINE检查输入法应用运行状态；IME_ERR_QUERY_FAILED检查查询条件和数据状态。
  *     <br>
- *     <br>枚举值间关系：枚举值分为三组：通用错误码（0, 1, 401）、框架服务错误码（12800001-12800009）、C API专用错误码
+ *     <br>枚举值间关系：枚举值分为三组：通用错误码（0, 1, 401）、框架服务错误码（12800001-12800016）、C API专用错误码
  * （12802000-12802001）。通用错误码适用于所有接口；
  * 框架服务错误码与系统服务状态相关；C API专用错误码针对C语言接口特有的空指针和查询失败场景。IME_ERR_OK（0）为成功标识，其余值为
  * 错误标识。
@@ -486,6 +486,20 @@ typedef enum InputMethod_ErrorCode {
      */
     IME_ERR_DETACHED = 12800009,
     /**
+     * @brief 当前输入法应用非系统预置的默认输入法。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010,
+    /**
+     * @brief 输入框处于非编辑态。输入框可能仍已绑定，不能将此错误等同于已解绑。
+     */
+    IME_ERR_EDITABLE = 12800016,
+    /**
+     * @brief 输入能力类型不支持。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED = 12800029,
+    /**
      * @brief 空指针异常。可能是传入的参数为空指针，请检查输入参数是否正确初始化。该错误码在C API接口收到NULL指针参数时返回，属于
      * C语言特有的参数错误类型。开发者应在调用接口前确保所有指针参数均为非NULL。
      */
@@ -538,6 +552,48 @@ typedef enum InputMethod_RequestKeyboardReason {
      */
     IME_REQUEST_REASON_OTHER = 20
 } InputMethod_RequestKeyboardReason;
+
+/**
+ * @brief 预上屏文本下划线样式枚举。
+ *
+ * @since 26.1.0
+ */
+typedef enum OH_InputMethod_UnderlineStyle {
+    /**
+     * @brief 无下划线。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_NONE = 0,
+    /**
+     * @brief 实线下划线。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_SOLID = 1,
+    /**
+     * @brief 波浪线下划线。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_WAVY = 2,
+    /**
+     * @brief 虚线下划线。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_DASHED = 3,
+} OH_InputMethod_UnderlineStyle;
+
+/**
+ * @brief 枚举输入能力类型。
+ *
+ * @since 26.1.0
+ */
+typedef enum OH_InputMethod_InputCapabilityType {
+    /**
+     * @brief 系统输入能力。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_SYSTEM = 0,
+} OH_InputMethod_InputCapabilityType;
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

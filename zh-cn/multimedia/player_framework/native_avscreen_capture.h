@@ -488,7 +488,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ResizeCanvas(struct OH_AVScreenCa
 
 /**
  * @brief 录屏时豁免隐私窗口，应在录屏启动之前被调用。<br>
- * 应用调用该方法可以豁免本应用隐私窗口，windowIDs为需要豁免的隐私窗口ID指针，windowCount为隐私窗口ID列表的长度，
+ * 应用调用该方法仅能豁免本应用隐私窗口，windowIDs为需要豁免的隐私窗口ID指针，windowCount为隐私窗口ID列表的长度，
  * 目前豁免需要传入所有隐私子窗口和主窗口ID。
  * 
  * @param capture 指向OH_AVScreenCapture实例的指针。
@@ -916,12 +916,46 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ResumeScreenCapture(struct OH_AVS
  * true表示开启麦克风回声消除功能，false表示关闭麦克风回声消除功能。<br>
  * 默认是false。
  * @return AV_SCREEN_CAPTURE_ERR_OK：执行成功。<br>
- * AV_SCREEN_CAPTURE_ERR_INVALID_VAL：输入参数strategy为空指针或输入value为无效值。
+ * AV_SCREEN_CAPTURE_ERR_INVALID_VAL：输入参数strategy为空指针或输入enable为无效值。
  * @since 26.1.0
  */
 OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StrategyForMicAEC(
     OH_AVScreenCapture_CaptureStrategy *strategy, bool enable);
 
+/**
+ * @brief 设置自动暂停屏幕内容采集的场景集合。<br>
+ * 当指定的场景发生时，系统将自动暂停屏幕内容采集。可调用{@link OH_AVScreenCapture_ResumeScreenCapture}接口恢复屏幕内容采集。
+ * 
+ * @param strategy 指向OH_AVScreenCapture_CaptureStrategy实例的指针。
+ * @param scenes 场景集合，使用{@link OH_AVScreenCapture_AutoPauseCaptureSceneEnum}中的枚举值按位或组合而成。<br>
+ * 若传入OH_CAPTURE_AUTO_PAUSE_SCENE_NONE，则系统不会自动暂停。
+ * @return AV_SCREEN_CAPTURE_ERR_OK：执行成功。<br>
+ * AV_SCREEN_CAPTURE_ERR_INVALID_VAL：输入参数strategy为空指针或参数scenes为无效值。
+ * @since 26.1.0
+ */
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StrategyForContentAutoPauseScenes(
+    OH_AVScreenCapture_CaptureStrategy *strategy, OH_AVScreenCapture_AutoPauseSceneSet scenes);
+
+/**
+ * @brief 录屏是否以HDR格式输出图像。<br>
+ * 此功能需要使用{@link OH_AVScreenCapture_SetCaptureStrategy}在录屏启动前完成配置。<br>
+ * 
+ * @note 该接口设置为true时：
+ *
+ * 若{@link OH_DataType}取值为OH_CAPTURE_FILE，需要设置{@link OH_VideoEncInfo}的videoCodec为H265编码格式，
+ * 否则会导致文件存储失败。<br>
+ * 
+ * 获取到的视频像素格式为RGBA1010102，需要使用{@link OH_AVCapability_GetVideoSupportedPixelFormats}
+ * 查看设备是否支持该格式的数据。
+ * 
+ * @param strategy 指向OH_AVScreenCapture_CaptureStrategy实例的指针。
+ * @param enable 录屏是否以HDR格式输出图像。<br> true表示图像为HDR格式，false表示图像为SDR格式。<br> 默认值为false。
+ * @return AV_SCREEN_CAPTURE_ERR_OK：执行成功。<br>
+ * AV_SCREEN_CAPTURE_ERR_INVALID_VAL：输入参数strategy为空指针或输入enable为无效值。
+ * @since 26.1.0
+ */
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StrategyForHDRCapture(
+    OH_AVScreenCapture_CaptureStrategy *strategy, bool enable);
 #ifdef __cplusplus
 }
 #endif

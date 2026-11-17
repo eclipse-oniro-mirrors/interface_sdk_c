@@ -80,6 +80,13 @@ typedef enum {
     AUDIOSTREAM_ERROR_UNSUPPORTED_FORMAT = 4,
 
     /**
+     * @brief 权限被拒绝。
+     *
+     * @since 26.1.0
+     */
+    AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED = 201,
+
+    /**
      * @error 不支持的音频流功能，包括功能和配置。
      *
      * @since 26.0.0
@@ -182,7 +189,7 @@ typedef enum {
  */
 typedef struct OH_AudioStreamInfo {
     /**
-     * @brief 音频流采样率，单位为Hz。
+     * @brief 音频流采样率。单位为赫兹（Hz）。
      *
      * @since 19
      */
@@ -194,7 +201,7 @@ typedef struct OH_AudioStreamInfo {
      */
     OH_AudioChannelLayout channelLayout;
     /**
-     * @brief 音频流编码格式。
+     * @brief 音频流编码类型。
      *
      * @since 19
      */
@@ -316,6 +323,29 @@ typedef enum {
      * @since 10
      */
     AUDIOSTREAM_LATENCY_MODE_FAST = 1,
+
+    /**
+     * @brief 超低时延音频流模式。
+     * <br>该模式每次回调数据长度为2.5ms，而低时延模式则为5ms。
+     * <br>该模式的性能要求和功耗影响明显高于低时延模式，从而可能带来音频卡顿风险和功耗的升高，所以
+     * 推荐只在对时延极度敏感且{@link AUDIOSTREAM_LATENCY_MODE_FAST}模式也无法满足时延要求的场景
+     * 下再使用该模式，比如K歌软耳返等场景。
+     * <br>该模式推荐在连续音频播放或录制场景使用，不建议使用在短音频的场景，否则可能会影响用户体验。
+     * <br>应用创建该模式的音频流前，必须具备`ohos.permission.USE_ULTRA_FAST_AUDIO_STREAM`权限。
+     * <br>该模式支持的{@link OH_AudioDevice_Type}比{@link AUDIOSTREAM_LATENCY_MODE_FAST}少，
+     * 所以设置该模式前，请使用{@link OH_AudioStreamManager_IsUltraFastPlaybackSupported}或
+     * {@link OH_AudioStreamManager_IsUltraFastRecordingSupported}查询当前设备是否支持。
+     * <br>未具备权限时，创建音频流返回{@link AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED}；当前硬件
+     * 不支持时，创建音频流返回{@link AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY}。
+     * <br>音频流成功启动后，可通过{@link OH_AudioRenderer_GetFastStatus}或
+     * {@link OH_AudioCapturer_GetFastStatus}查询是否实际运行在该模式。
+     * <br>如果希望可以及时获取到运行模式的变化，可通过{@link
+     * OH_AudioStreamBuilder_SetRendererFastStatusChangeCallback}或{@link
+     * OH_AudioStreamBuilder_SetCapturerFastStatusChangeCallback}注册回调。
+     *
+     * @since 26.1.0
+     */
+    AUDIOSTREAM_LATENCY_MODE_ULTRA_FAST = 2
 } OH_AudioStream_LatencyMode;
 
 /**
@@ -410,16 +440,17 @@ typedef enum {
 } OH_AudioStream_State;
 
 /**
- * @brief 定义音频打断是否由系统强制执行。
- * <br>当用户监听到音频打断时，将获取此信息。
- * <br>此类型表示音频打断提示{@link OH_AudioInterrupt_Hint}是否已由系统强制执行，具体操作信息（如音频暂停、停止等）可通过{@link OH_AudioInterrupt_Hint}获取。
- * <br>其中，AUDIOSTREAM_INTERRUPT_HINT_RESUME对应的forceType一定为AUDIOSTREAM_INTERRUPT_SHARE，即恢复操作无法由系统强制执行，需应用自行触发。
+ * @brief 定义音频中断是否由系统强制执行。
+ * <br>当用户监听到音频中断时，将获取此信息。
+ * <br>此类型表示音频中断提示{@link OH_AudioInterrupt_Hint}对应的操作是否已由系统强制执行，具体操作信息（如音频暂停、停止等）可通过{@link OH_AudioInterrupt_Hint}获取。
+ * <br>其中，AUDIOSTREAM_INTERRUPT_HINT_RESUME对应的{@link OH_AudioInterrupt_ForceType}一定为AUDIOSTREAM_INTERRUPT_SHARE，
+ * <br>即恢复操作无法由系统强制执行，需应用自行触发。
  *
  * @since 10
  */
 typedef enum {
     /**
-     * 强制执行类型，即打断提示{@link OH_AudioInterrupt_Hint}对应操作已由系统强制执行。
+     * 强制执行类型，即中断提示{@link OH_AudioInterrupt_Hint}对应的操作已由系统强制执行。
      * @since 10
      */
     AUDIOSTREAM_INTERRUPT_FORCE = 0,
@@ -613,7 +644,12 @@ typedef enum {
      * 低时延音频流状态。
      * @since 20
      */
-    AUDIOSTREAM_FASTSTATUS_FAST = 1
+    AUDIOSTREAM_FASTSTATUS_FAST = 1,
+    /**
+     * @brief 超低时延音频流状态。
+     * @since 26.1.0
+     */
+    AUDIOSTREAM_FASTSTATUS_ULTRA_FAST = 2
 } OH_AudioStream_FastStatus;
 
 /**
@@ -645,7 +681,7 @@ typedef struct OH_AudioCapturerStruct OH_AudioCapturer;
  * 避免未初始化的回调函数被系统调用，引起不可预知的行为。可参考开发指南-推荐使用OHAudio开发音频播放功能(C/C++)。
  *
  * @deprecated since 20
- * @useinstead Use the callback type: OH_AudioRenderer_OnWriteDataCallback, OH_AudioRenderer_OutputDeviceChangeCallback,
+ * @useinstead 请分别使用以下回调类型替代: OH_AudioRenderer_OnWriteDataCallback, OH_AudioRenderer_OutputDeviceChangeCallback,
  * OH_AudioRenderer_OnInterruptCallback, OH_AudioRenderer_OnErrorCallback separately.
  * @since 10
  */
@@ -741,7 +777,7 @@ typedef struct OH_AudioRenderer_Callbacks_Struct {
  * 但考虑到后续系统版本的可扩展性，建议使用0作为返回值。
  *
  * @deprecated since 20
- * @useinstead Use the callback type: OH_AudioCapturer_OnReadDataCallback, OH_AudioCapturer_OnDeviceChangeCallback,
+ * @useinstead 请分别使用以下的回调类型替代: OH_AudioCapturer_OnReadDataCallback, OH_AudioCapturer_OnDeviceChangeCallback,
  * OH_AudioCapturer_OnInterruptCallback and OH_AudioCapturer_OnErrorCallback separately.
  * @since 10
  */

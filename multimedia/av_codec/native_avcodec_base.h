@@ -513,6 +513,13 @@ extern const char *OH_AVCODEC_MIMETYPE_AUDIO_DTS;
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_COOK;
 
 /**
+ * @brief MIME type of the DSD audio decoder.
+ *
+ * @since 26.1.0
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_DSD;
+
+/**
  * @brief Pointer to the key that describes the MIME type of the MPEG2 video codec.
  * 
  * @since 17
@@ -617,6 +624,12 @@ extern const char *OH_AVCODEC_MIMETYPE_VIDEO_CINEPAK;
  * @since 22
  */
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MSVIDEO1;
+
+/**
+ * @brief MIME type of the WMV1 video codec.
+ * @since 26.1.0
+ */
+extern const char *OH_AVCODEC_MIMETYPE_VIDEO_WMV1;
 
 /**
  * @brief Pointer to the key that describes the MIME type of the WMV3 video codec.
