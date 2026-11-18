@@ -995,6 +995,16 @@ typedef enum {
      * @since 26.1.0
      */
     ARKUI_NAV_DESTINATION_STATE_ON_INACTIVE = 9,
+    /**
+     * NavDestination组件处于即将出现的状态。
+     * @since 26.1.0
+     */
+    ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_APPEAR = 10,
+    /**
+     * NavDestination组件处于即将消失的状态。
+     * @since 26.1.0
+     */
+    ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_DISAPPEAR = 11,
     /** NavDestination组件接收到返回操作时触发，例如用户点击返回键或调用返回导航接口。*/
     ARKUI_NAV_DESTINATION_STATE_ON_BACK_PRESS = 100,
 } ArkUI_NavDestinationState;
