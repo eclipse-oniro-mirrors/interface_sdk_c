@@ -20,7 +20,7 @@
  * @addtogroup netstack
  * @{
  *
- * @brief Provides C APIs for the SSL/TLS certificate chain verification module.
+ * @brief 提供SSL/TLS证书链校验模块的C接口。
  *
  * @since 11
  * @version 1.0
@@ -28,7 +28,7 @@
 
 /**
  * @file net_ssl_c_type.h
- * @brief Defines the data structures for the C APIs of the SSL/TLS certificate chain verification module.
+ * @brief 定义SSL/TLS证书链校验模块的C接口需要的数据结构。
  *
  * @library libnet_ssl.so
  * @kit NetworkKit
@@ -38,7 +38,11 @@
  */
 
 #include <stdint.h>
+#ifdef __cplusplus
 #include <cstddef>
+#else
+#include <stddef.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -72,11 +76,11 @@ enum NetStack_CertType {
  * @version 1.0
  */
 struct NetStack_CertBlob {
-/**
+    /**
      * 证书类型。
      */
     enum NetStack_CertType type;
-/**
+    /**
      * 证书内容长度。
      */
     uint32_t size;
@@ -123,7 +127,10 @@ typedef struct NetStack_CertificatePinning {
     NetStack_CertificatePinningKind kind;
     /** 哈希算法。 */
     NetStack_HashAlgorithm hashAlgorithm;
-    char *publicKeyHash;
+    /** 哈希值。 */
+    union {
+        char *publicKeyHash;
+    };
 } NetStack_CertificatePinning;
 
 /**
@@ -133,11 +140,11 @@ typedef struct NetStack_CertificatePinning {
  * @version 1.0
  */
 typedef struct NetStack_Certificates {
-/**
+    /**
      * 证书的PEM内容。
      */
     char **content;
-/**
+    /**
      * 证书数量。
      */
     size_t length;

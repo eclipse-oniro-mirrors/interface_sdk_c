@@ -17,22 +17,23 @@
  * @addtogroup netmanager_ext
  * @{
  *
- * @brief Provides C APIs for the ethernet module.
+ * @brief 为以太网网卡模块提供C接口。
  *
  * @since 26.0.0
  */
+
 /**
  * @addtogroup NetEthernet
  * @{
  *
- * @brief Provides C APIs for the ethernet module.
+ * @brief 为以太网网卡模块提供C接口。
  *
  * @since 26.0.0
  */
 
 /**
  * @file net_ethernet_type.h
- * @brief Defines the data structures for the C APIs of the Ethernet NIC module.
+ * @brief 为以太网网卡模块C接口定义数据结构。
  *
  * @library libnet_ethernet.so
  * @kit NetworkKit
@@ -42,6 +43,8 @@
 
 #ifndef NET_ETHERNET_TYPE_H
 #define NET_ETHERNET_TYPE_H
+
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -160,7 +163,7 @@ typedef struct Ethernet_NetAddrList {
      */
     Ethernet_NetAddrInfo netAddrList[ETHERNET_MAX_NET_SIZE];
     /**
-     * @brief netAddrInfo的实际大小。
+     * @brief netAddrList的实际大小。
      * @since 26.0.0
      */
     int32_t netAddrListSize;

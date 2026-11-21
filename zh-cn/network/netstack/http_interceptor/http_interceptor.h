@@ -17,33 +17,27 @@
  * @addtogroup netstack
  * @{
  *
- * @brief Defines the APIs for http global interceptor.
+ * @brief 定义HTTP全局拦截器模块的接口。
  *
  * @since 24
  */
 
 /**
  * @file http_interceptor.h
- * @brief Defines the APIs of the HTTP global interceptor module, which includes read-only interceptors and writable
- * interceptors. With global read-only interceptors, you can monitor all HTTP requests initiated by the application
- * through supported system network components to implement the logging feature. With global writable interceptors,
- * you can add custom logic to modify the request headers, response headers, and response bodies of HTTP requests
- * initiated by the application through supported system network components.
+ * @brief 定义HTTP全局拦截器模块的接口，分为只读拦截器与可修改拦截器两类。
+ * 通过全局只读拦截器，开发者可以监控应用内部通过所支持的系统网络组件发起的所有HTTP请求，实现日志记录功能。
+ * 通过全局可修改拦截器，开发者可以添加自定义逻辑，修改应用内部通过所支持的系统网络组件发起的HTTP请求的请求头、响应头和响应体。
  *
- * - Read-only interceptors are supported since API version 24. Writable interceptors are supported since API
- *   version 26.0.0.
- * - **Restrictions on read-only interceptors**: Do not modify the request and response content or release the pointer
- *   in a read-only interceptor. Even if you modify the content, the modification will not take effect on the request,
- *   but may affect the subsequent read-only interceptors' reading of the data packet content. In addition, setting
- *   **OH_ABORT** in a read-only interceptor will not take effect.
- * - **Supported components**:
- *   - Read-only interceptors currently support **\@ohos.net.http**, **net_http.h**, **rcp**, and
- *     **\@ohos.request.cacheDownload**.
- *   - Writable interceptors currently support **\@ohos.net.http** and **net_http.h**.
+ * - 只读拦截器自API版本24起支持，可修改拦截器自API版本26.0.0起支持。
+ * - **只读拦截器限制**：请勿在只读拦截器中修改请求和响应内容或释放指针。即使修改内容，也不会对请求生效，
+ *   但可能影响后续只读拦截器读取数据包内容。此外，在只读拦截器中设置**OH_ABORT**不会生效。
+ * - **支持的组件**：
+ *   - 只读拦截器当前支持**\@ohos.net.http**、**net_http.h**、**rcp**和**\@ohos.request.cacheDownload**。
+ *   - 可修改拦截器当前支持**\@ohos.net.http**和**net_http.h**。
  *
- * - **Trigger conditions**:
- *   - The intermediate process of automatic redirection is not intercepted (only the final response is exposed).
- *   - The response when a cache hit occurs is not intercepted (because there is no actual network request).
+ * - **触发条件**：
+ *   - 不拦截自动重定向的中间过程（仅暴露最终响应）。
+ *   - 不拦截缓存命中时的响应（因无实际的网络请求）。
  *
  * @library libhttp_interceptor.so
  * @kit NetworkKit
@@ -102,7 +96,7 @@ int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor *interceptor);
  * @brief 删除指定的HTTP全局拦截器。
  *
  * @param interceptor 待删除的拦截器，指向OH_Http_Interceptor结构体的指针。
- * @return 返回值为0表示执行成功；<br>201表示权限被拒绝；<br>401表示参数错误（如指针为 nullptr）。
+ * @return 返回值为0表示执行成功；<br>201表示权限被拒绝；<br>401表示参数错误（如指针为nullptr）。
  *     <br>详细错误码请参考{@link OH_HTTP_RESULT_OK}、{@link OH_HTTP_PERMISSION_DENIED}和{@link OH_HTTP_PARAMETER_ERROR}。
  * @permission ohos.permission.INTERNET
  * @since 24
@@ -149,40 +143,6 @@ int32_t OH_Http_StartAllInterceptors(int32_t groupId);
  * @since 24
  */
 int32_t OH_Http_StopAllInterceptors(int32_t groupId);
-
-/**
- * @brief 中获取HTTP响应的完整性能计时信息
- * 拦截器处理程序回调。
- *
- * @param response HTTP响应传递给拦截器处理程序，指针指向
- * {@link Http_Interceptor_Response}。不能为NULL。
- * @param timingInfo {@link Http_PerformanceTimingInfo}指针，用于接收定时数据。
- * 不能为NULL。
- * @return {@link OH_HTTP_RESULT_OK} 0 -如果操作成功。
- *     <br>{@link OH_HTTP_PARAMETER_ERROR} 401 -如果参数无效，或者响应不是由网络工具包创建，或时序信息不可用。
- * @see This function can only be called inside the interceptor handler callback with the
- *     response pointer passed to the handler. The response pointer is invalid after the
- *     callback returns, so does the timing information.
- * @since 26.1.0
- */
-int32_t OH_Http_GetResponsePerformanceTimingInfo(const struct OH_Http_Interceptor_Response *response,
-                                                 struct Http_PerformanceTimingInfo *timingInfo);
-
-/**
- * @brief 获取拦截器内部HTTP响应的额外连接信息
- * handler回调。
- *
- * @param response HTTP响应传递给拦截器处理程序，指针指向{@link Http_Interceptor_Response}。不能为NULL。
- * @param info 指向{@link Http_ConnectionExtraInfo}的指针，用于接收连接信息。不能为NULL。
- * @return {@link OH_HTTP_RESULT_OK} 0 -如果操作成功。
- *     <br>{@link OH_HTTP_PARAMETER_ERROR} 401 -如果参数无效，或者响应不是由网络工具包创建，或连接信息不可用。
- * @see This function can only be called inside the interceptor handler callback with the
- *     response pointer passed to the handler. The response pointer is invalid after the
- *     callback returns, so does the connection information.
- * @since 26.1.0
- */
-int32_t OH_Http_GetResponseConnectionExtraInfo(const struct OH_Http_Interceptor_Response *response,
-                                               struct Http_ConnectionExtraInfo *info);
 
 #ifdef __cplusplus
 }

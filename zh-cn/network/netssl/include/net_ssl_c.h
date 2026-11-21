@@ -20,7 +20,7 @@
  * @addtogroup netstack
  * @{
  *
- * @brief Provides C APIs for the SSL/TLS certificate chain verification module.
+ * @brief 定义SSL/TLS证书链校验模块的C接口。
  *
  * @since 11
  * @version 1.0
@@ -29,7 +29,7 @@
 /**
  * @file net_ssl_c.h
  *
- * @brief Defines C APIs for the SSL/TLS certificate chain verification module.
+ * @brief 定义SSL/TLS证书链校验模块C接口数据结构。
  *
  * @library libnet_ssl.so
  * @kit NetworkKit
@@ -37,6 +37,8 @@
  * @since 11
  * @version 1.0
  */
+
+#include <stdbool.h>
 
 #include "net_ssl_c_type.h"
 

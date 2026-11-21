@@ -21,6 +21,7 @@
  *
  * @since 26.0.0
  */
+
 /**
  * @addtogroup NetEthernet
  * @{
@@ -42,6 +43,8 @@
 
 #ifndef NET_ETHERNET_TYPE_H
 #define NET_ETHERNET_TYPE_H
+
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {

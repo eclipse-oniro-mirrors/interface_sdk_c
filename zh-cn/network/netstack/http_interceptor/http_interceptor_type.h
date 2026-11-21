@@ -17,16 +17,14 @@
  * @addtogroup netstack
  * @{
  *
- * @brief Defines the APIs for http global interceptor.
+ * @brief 定义HTTP全局拦截器模块的接口。
  *
  * @since 24
  */
 
 /**
  * @file http_interceptor_type.h
- * @brief Defines the data structures for the C APIs of the global HTTP interceptor module, including the interceptor
- * request/response header information, HTTP request/response data packet structure, interceptor configuration
- * information, and related enum types and function pointers.
+ * @brief 为HTTP全局拦截器模块提供C接口的数据结构定义，包含拦截器的请求/响应头信息、HTTP请求/响应数据包结构、拦截器配置信息以及相关的枚举类型和函数指针。
  *
  * @library libhttp_interceptor.so
  * @kit NetworkKit
@@ -50,128 +48,20 @@ extern "C" {
 #endif
 
 /**
- * @brief 定义连接的TLS版本，值与@ohos.net.http的TlsVersion枚举相同。
- *
- * @since 26.1.0
- */
-typedef enum OH_Http_TlsVersion {
-    /**
-     * 未知或默认的TLS版本。
-     *
-     * @since 26.1.0
-     */
-    OH_HTTP_TLS_VERSION_DEFAULT = 0,
-    /**
-     * TLSv1.0
-     *
-     * @since 26.1.0
-     */
-    OH_HTTP_TLS_VERSION_1_0 = 4,
-    /**
-     * TLSv1.1
-     *
-     * @since 26.1.0
-     */
-    OH_HTTP_TLS_VERSION_1_1 = 5,
-    /**
-     * TLSv1.2
-     *
-     * @since 26.1.0
-     */
-    OH_HTTP_TLS_VERSION_1_2 = 6,
-    /**
-     * TLSv1.3
-     *
-     * @since 26.1.0
-     */
-    OH_HTTP_TLS_VERSION_1_3 = 7
-} OH_Http_TlsVersion;
-
-/**
- * @brief 定义HTTP请求的完整性能时序，包括本地的
- * 测量的响应头/正文/总时长。
- *
- * @since 26.1.0
- */
-typedef struct OH_Http_PerformanceTimingInfo {
-    /**
-     * 从启动到解析远程主机名的时间（以毫秒为单位）。
-     *
-     * @since 26.1.0
-     */
-    double dnsTiming;
-    /**
-     * 从启动到远程主机（或代理）连接完成的时间（以毫秒为单位）。
-     *
-     * @since 26.1.0
-     */
-    double tcpTiming;
-    /**
-     * 从启动到SSL/SSH/etc连接/握手到远程主机的时间（毫秒）
-     * （或代理）已完成。
-     *
-     * @since 26.1.0
-     */
-    double tlsTiming;
-    /**
-     * 从开始到即将开始传输所用的时间（以毫秒为单位）。
-     *
-     * @since 26.1.0
-     */
-    double firstSendTiming;
-    /**
-     * 以毫秒为单位的时间，从开始到接收到第一个字节所花费的时间。
-     *
-     * @since 26.1.0
-     */
-    double firstReceiveTiming;
-    /**
-     * HTTP传输的总时间（以毫秒为单位），包括名称解析、TCP连接等。
-     *
-     * @since 26.1.0
-     */
-    double totalFinishTiming;
-    /**
-     * 所有重定向步骤（包括名称查找、连接等）所用的时间（以毫秒为单位）。
-     *
-     * @since 26.1.0
-     */
-    double redirectTiming;
-    /**
-     * 从请求开始到完全接收响应标头的时间（以毫秒为单位）。
-     *
-     * @since 26.1.0
-     */
-    double responseHeaderTiming;
-    /**
-     * 从请求开始到完全接收响应正文之间的时间（以毫秒为单位）。
-     *
-     * @since 26.1.0
-     */
-    double responseBodyTiming;
-    /**
-     * 从请求开始到整个请求完成的总时间（以毫秒为单位）。
-     *
-     * @since 26.1.0
-     */
-    double totalTiming;
-} OH_Http_PerformanceTimingInfo;
-
-/**
  * @brief 定义拦截器的请求/响应头信息。
  *
  * @since 24
  */
 typedef struct OH_Http_Interceptor_Headers {
-    /** 
-     * @brief Pointer to the request/response header information of the interceptor.
-     * 
+    /**
+     * @brief 拦截器请求/响应头信息。
+     *
      * @since 24
      */
     char *data;
     /**
-     * @brief Pointer to the next header information.
-     *     
+     * @brief 指向下一个头信息的指针。
+     *
      * @since 24
      */
     struct OH_Http_Interceptor_Headers *next;
@@ -183,9 +73,9 @@ typedef struct OH_Http_Interceptor_Headers {
  * @since 24
  */
 typedef struct OH_Http_Interceptor_Request {
-    /** 
+    /**
      * @brief 请求URL，详情请参考{@link Http_Buffer}定义。
-     * 
+     *
      * @since 24
      */
     Http_Buffer url;
@@ -202,8 +92,8 @@ typedef struct OH_Http_Interceptor_Request {
      */
     OH_Http_Interceptor_Headers *headers;
     /**
-     * @brief Request body. For details, see {@link Http_Buffer}.
-     * 
+     * @brief 请求体内容，详情请参考{@link Http_Buffer}定义。
+     *
      * @since 24
      */
     Http_Buffer body;
@@ -215,20 +105,20 @@ typedef struct OH_Http_Interceptor_Request {
  * @since 24
  */
 typedef struct OH_Http_Interceptor_Response {
-    /** 
+    /**
      * @brief 响应体内容，详情请参考{@link Http_Buffer}定义。
      *
      * @since 24
      */
     Http_Buffer body;
     /**
-     * @brief Response status code. For details, see {@link Http_ResponseCode}.
-     * 
+     * @brief 响应状态码，详情请参考{@link Http_ResponseCode}枚举定义。
+     *
      * @since 24
      */
     Http_ResponseCode responseCode;
     /**
-     * @brief 	HTTP响应头信息，详情请参考{@link OH_Http_Interceptor_Headers}定义。
+     * @brief HTTP响应头信息，详情请参考{@link OH_Http_Interceptor_Headers}定义。
      *
      * @since 24
      */
@@ -242,91 +132,6 @@ typedef struct OH_Http_Interceptor_Response {
 } OH_Http_Interceptor_Response;
 
 /**
- * @brief 定义HTTP响应的额外连接信息，字段与
- * @since 26.1.0
- */
-typedef struct OH_Http_ConnectionExtraInfo {
-    /**
-     * 连接的网络协议名称，例如“HTTP/1.1”、“HTTP/2”或“HTTP/3”。
-     * 如果未知，则为空字符串。
-     *
-     * @since 26.1.0
-     */
-    char networkProtocolName[32];
-
-    /**
-     * 连接的TLS版本，请参见{@link Http_TlsVersion}。
-     *
-     * @since 26.1.0
-     */
-    int32_t tlsVersion;
-
-    /**
-     * 协商算法套件的IANA标准名称，例如“TLS_AES_256_GCM_SHA384”。
-     * 如果未知或连接未受TLS保护，则为空字符串。
-     *
-     * @since 26.1.0
-     */
-    char cipherSuite[64];
-
-    /**
-     * 连接的本地IP地址。如果未知，则为空字符串。
-     *
-     * @since 26.1.0
-     */
-    char localAddress[48];
-
-    /**
-     * 连接的远端IP地址。如果未知，则为空字符串。
-     *
-     * @since 26.1.0
-     */
-    char remoteAddress[48];
-
-    /**
-     * 连接的本地端口，如果未知，则为-1。
-     *
-     * @since 26.1.0
-     */
-    int32_t localPort;
-
-    /**
-     * 连接的远程端口，如果未知，则为-1。
-     *
-     * @since 26.1.0
-     */
-    int32_t remotePort;
-
-    /**
-     * 连接是否复用，1代表true，0代表false。
-     *
-     * @since 26.1.0
-     */
-    int32_t isReusedConnection;
-
-    /**
-     * 是否使用代理连接，1代表true，0代表false。
-     *
-     * @since 26.1.0
-     */
-    int32_t isProxyConnection;
-
-    /**
-     * 响应是否从缓存中命中，1为真，0为假。
-     *
-     * @since 26.1.0
-     */
-    int32_t isCacheHit;
-
-    /**
-     * 请求的重定向计数。
-     *
-     * @since 26.1.0
-     */
-    int32_t redirectCount;
-} OH_Http_ConnectionExtraInfo;
-
-/**
  * @brief 定义拦截器的执行阶段。
  *
  * @since 24
@@ -334,13 +139,13 @@ typedef struct OH_Http_ConnectionExtraInfo {
 typedef enum OH_Interceptor_Stage {
     /**
      * @brief 拦截器处理请求。
-     * 
+     *
      * @since 24
      */
     OH_STAGE_REQUEST,
     /**
      * @brief 拦截器处理响应。
-     * 
+     *
      * @since 24
      */
     OH_STAGE_RESPONSE
@@ -354,11 +159,13 @@ typedef enum OH_Interceptor_Stage {
 typedef enum OH_Interceptor_Type {
     /**
      * @brief 只读拦截器。
+     *
      * @since 24
      */
     OH_TYPE_READ_ONLY,
     /**
      * @brief 可修改拦截器。仅针对Network Kit HTTP请求生效。
+     *
      * @since 26.0.0
      */
     OH_TYPE_MODIFY_NETWORK_KIT
@@ -372,13 +179,13 @@ typedef enum OH_Interceptor_Type {
 typedef enum OH_Interceptor_Result {
     /**
      * @brief 继续处理。
-     * 
+     *
      * @since 24
      */
     OH_CONTINUE,
     /**
      * @brief 拦截处理。
-     * 
+     *
      * @since 24
      */
     OH_ABORT
@@ -390,11 +197,11 @@ typedef enum OH_Interceptor_Result {
  * @param request HTTP请求数据包指针（仅在请求阶段有效）。
  * @param response HTTP响应数据包指针（仅在响应阶段有效）。
  * @param isModified 标识拦截器是否修改了数据包。对OH_TYPE_READ_ONLY类型拦截器无效，可配置为nullptr。
- *     <br>- 0表示未对数据执行修改操作。
- *     <br>- 非0表示已对数据执行修改操作。
+ *     <br>**0**：表示未对数据执行修改操作。
+ *     <br>**非0**：表示已对数据执行修改操作。
  * @return 拦截器处理结果。
- *     <br>- OH_CONTINUE：继续处理
- *     <br>- OH_ABORT：拦截处理
+ *     <br>**OH_CONTINUE**：继续处理。
+ *     <br>**OH_ABORT**：拦截处理。
  * @since 24
  */
 typedef OH_Interceptor_Result (*OH_Http_InterceptorHandler)(
@@ -408,15 +215,15 @@ typedef OH_Interceptor_Result (*OH_Http_InterceptorHandler)(
  * @since 24
  */
 typedef struct OH_Http_Interceptor {
-    /** 
+    /**
      * @brief 拦截器组ID。
-     * 
+     *
      * @since 24
      */
     int32_t groupId;
-    /** 
-     * @brief 拦截器的执行阶段，详情请参考{@link OH_Interceptor_Stage} 枚举定义。
-     * 
+    /**
+     * @brief 拦截器的执行阶段，详情请参考{@link OH_Interceptor_Stage}枚举定义。
+     *
      * @since 24
      */
     OH_Interceptor_Stage stage;
@@ -427,15 +234,14 @@ typedef struct OH_Http_Interceptor {
      */
     OH_Interceptor_Type type;
     /**
-     * @brief Interceptor handler. For details, see {@link OH_Http_InterceptorHandler}.
-     * 
+     * @brief 拦截器处理函数，详情请参考{@link OH_Http_InterceptorHandler}函数指针定义。
+     *
      * @since 24
      */
     OH_Http_InterceptorHandler handler;
     /**
-     * @brief Enabling status of the interceptor. The value **0** indicates that the interceptor is disabled, and a non-
-     * zero value indicates the opposite.
-     * 
+     * @brief 拦截器的启用状态。0代表未启用，非0代表启用。
+     *
      * @since 24
      */
     int32_t enabled;

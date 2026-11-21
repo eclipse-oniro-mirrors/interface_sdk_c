@@ -126,10 +126,7 @@ int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor *interceptor);
 int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor *interceptor);
 
 /**
- * @brief Removes all HTTP interceptors of a specified group ID. - The group ID is allocated and managed by the
- * application when the interceptors are created. - If multiple modules in the application use interceptors,
- * you must properly set group IDs to avoid conflicts. - If a group ID conflict occurs, interceptors of other
- * modules may be deleted unexpectedly when this function is called.
+ * @brief Removes all HTTP interceptors of a specified group ID.
  *
  * > **NOTE**
  * > The groupId is allocated and managed by the application itself when creating interceptors. If multiple modules
@@ -147,8 +144,9 @@ int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor *interceptor);
 int32_t OH_Http_RemoveAllInterceptors(int32_t groupId);
 
 /**
- * @brief Enables all HTTP interceptors of a specified group ID. - Call {@link OH_Http_StopAllInterceptors} to stop the
- * interceptors.
+ * @brief Enables all HTTP interceptors of a specified group ID.
+ *
+ * @note Call {@link OH_Http_StopAllInterceptors} to stop the interceptors.
  *
  * @param groupId Interceptor group ID.
  * @return <ul><li>**0**: Success.</li>
@@ -160,8 +158,9 @@ int32_t OH_Http_RemoveAllInterceptors(int32_t groupId);
 int32_t OH_Http_StartAllInterceptors(int32_t groupId);
 
 /**
- * @brief Disables all HTTP interceptors of a specified group ID. - Call {@link OH_Http_StartAllInterceptors} to enable
- * the interceptors again.
+ * @brief Disables all HTTP interceptors of a specified group ID.
+ *
+ * @note Call {@link OH_Http_StartAllInterceptors} to enable the interceptors again.
  *
  * @param groupId Interceptor group ID.
  * @return <ul><li>**0**: Success.</li>
@@ -171,56 +170,6 @@ int32_t OH_Http_StartAllInterceptors(int32_t groupId);
  * @since 24
  */
 int32_t OH_Http_StopAllInterceptors(int32_t groupId);
-
-/**
- * @brief Gets the complete performance timing information of an HTTP response inside the
- * interceptor handler callback.
- *
- * @param response [in] HTTP response passed to the interceptor handler, pointer to
- *     {@link OH_Http_Interceptor_Response}. Must not be NULL. The pointer is owned by the
- *     Network Kit and is only valid inside the interceptor handler callback; it becomes
- *     invalid after the callback returns, and must not be released by the caller.
- * @param timingInfo [out] Pointer to {@link Http_PerformanceTimingInfo} to receive the timing
- *     data. Must not be NULL. No initialization is required before the call; the fields are
- *     filled on success. On failure, the structure is left unchanged. The timing values are
- *     only valid inside the interceptor handler callback, and become invalid after the
- *     callback returns.
- * @return <ul><li>**0**: Success.</li>
- *     <li>**401**: Invalid parameter. The parameter is invalid, or the response is not created by the network kit, or
- *     the timing information is not available.</li></ul>
- *     For details about the error codes, see {@link OH_HTTP_RESULT_OK} and {@link OH_HTTP_PARAMETER_ERROR}.
- * @see This function can only be called inside the interceptor handler callback with the
- *     response pointer passed to the handler. The response pointer is invalid after the
- *     callback returns, so does the timing information.
- * @since 26.1.0
- */
-int32_t OH_Http_GetResponsePerformanceTimingInfo(const struct OH_Http_Interceptor_Response *response,
-                                                 struct Http_PerformanceTimingInfo *timingInfo);
-
-/**
- * @brief Gets the extra connection information of an HTTP response inside the interceptor
- * handler callback.
- *
- * @param response [in] HTTP response passed to the interceptor handler, pointer to
- *     {@link OH_Http_Interceptor_Response}. Must not be NULL. The pointer is owned by the
- *     Network Kit and is only valid inside the interceptor handler callback; it becomes
- *     invalid after the callback returns, and must not be released by the caller.
- * @param info [out] Pointer to {@link Http_ConnectionExtraInfo} to receive the connection
- *     information. Must not be NULL. No initialization is required before the call; the
- *     fields are filled on success. On failure, the structure is left unchanged. The
- *     connection information is only valid inside the interceptor handler callback, and
- *     becomes invalid after the callback returns.
- * @return <ul><li>**0**: Success.</li>
- *     <li>**401**: Invalid parameter. The parameter is invalid, or the response is not created by the network kit, or
- *     the connection information is not available.</li></ul>
- *     For details about the error codes, see {@link OH_HTTP_RESULT_OK} and {@link OH_HTTP_PARAMETER_ERROR}.
- * @see This function can only be called inside the interceptor handler callback with the
- *     response pointer passed to the handler. The response pointer is invalid after the
- *     callback returns, so does the connection information.
- * @since 26.1.0
- */
-int32_t OH_Http_GetResponseConnectionExtraInfo(const struct OH_Http_Interceptor_Response *response,
-                                               struct Http_ConnectionExtraInfo *info);
 
 #ifdef __cplusplus
 }

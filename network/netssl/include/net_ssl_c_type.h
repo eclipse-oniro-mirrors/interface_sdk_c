@@ -38,7 +38,11 @@
  */
 
 #include <stdint.h>
+#ifdef __cplusplus
 #include <cstddef>
+#else
+#include <stddef.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -127,7 +131,10 @@ typedef struct NetStack_CertificatePinning {
      * Hash algorithm.
      */
     NetStack_HashAlgorithm hashAlgorithm;
-    char *publicKeyHash;
+    /** Hash value */
+    union {
+        char *publicKeyHash;
+    };
 } NetStack_CertificatePinning;
 
 /**
