@@ -13,6 +13,9 @@
  * limitations under the License.
  */
 
+#ifndef NET_SSL_C_TYPE_H
+#define NET_SSL_C_TYPE_H
+
 /**
  * @addtogroup netstack
  * @{
@@ -34,15 +37,8 @@
  * @version 1.0
  */
 
-#ifndef NET_SSL_C_TYPE_H
-#define NET_SSL_C_TYPE_H
-
 #include <stdint.h>
-#ifdef __cplusplus
 #include <cstddef>
-#else
-#include <stddef.h>
-#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -98,7 +94,7 @@ struct NetStack_CertBlob {
  */
 typedef enum NetStack_CertificatePinningKind {
     /**
-     * Public key lock type.
+     * Public key pinning type.
      */
     PUBLIC_KEY
 } NetStack_CertificatePinningKind;
@@ -111,7 +107,7 @@ typedef enum NetStack_CertificatePinningKind {
  */
 typedef enum NetStack_HashAlgorithm {
     /**
-     * Sha256
+     * Sha256.
      */
     SHA_256
 } NetStack_HashAlgorithm;
@@ -123,14 +119,15 @@ typedef enum NetStack_HashAlgorithm {
  * @version 1.0
  */
 typedef struct NetStack_CertificatePinning {
-    /** Certificate lock type */
+    /**
+     * Certificate lock type.
+     */
     NetStack_CertificatePinningKind kind;
-    /** Hash algorithm */
+    /**
+     * Hash algorithm.
+     */
     NetStack_HashAlgorithm hashAlgorithm;
-    /** Hash value */
-    union {
-        char *publicKeyHash;
-    };
+    char *publicKeyHash;
 } NetStack_CertificatePinning;
 
 /**
@@ -155,4 +152,5 @@ typedef struct NetStack_Certificates {
 #endif
 
 /** @} */
+
 #endif // NET_SSL_C_TYPE_H

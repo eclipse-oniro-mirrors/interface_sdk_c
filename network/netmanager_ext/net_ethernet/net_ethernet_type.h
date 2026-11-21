@@ -14,6 +14,14 @@
  */
 
 /**
+ * @addtogroup netmanager_ext
+ * @{
+ *
+ * @brief Provides C APIs for the ethernet module.
+ *
+ * @since 26.0.0
+ */
+/**
  * @addtogroup NetEthernet
  * @{
  *
@@ -35,16 +43,22 @@
 #ifndef NET_ETHERNET_TYPE_H
 #define NET_ETHERNET_TYPE_H
 
-#include <stdint.h>
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 /**
+ * @brief Maximum number of Ethernet NIC connections.
+ *
  * @since 26.0.0
  */
 #define ETHERNET_MAX_NET_SIZE 32
+
+/**
+ * @brief Maximum length of the Ethernet NIC MAC address and IP address.
+ *
+ * @since 26.0.0
+ */
 #define ETHERNET_MAX_STR_LEN 256
 
 /**
@@ -54,12 +68,12 @@ extern "C" {
  */
 typedef struct Ethernet_MacAddressInfo  {
     /**
-     * The ethernet iface name.
+     * @brief Name of the Ethernet NIC.
      * @since 26.0.0
      */
     char ifaceName[ETHERNET_MAX_STR_LEN];
     /**
-     * The character array of device Mac address.
+     * @brief MAC address of the Ethernet NIC.
      * @since 26.0.0
      */
     char macAddr[ETHERNET_MAX_STR_LEN];
@@ -72,12 +86,12 @@ typedef struct Ethernet_MacAddressInfo  {
  */
 typedef struct Ethernet_MacAddrInfoList  {
     /**
-     * The ethernet mac address list.
+     * @brief MAC address list of Ethernet NICs.
      * @since 26.0.0
      */
     Ethernet_MacAddressInfo macInfoList[ETHERNET_MAX_NET_SIZE];
     /**
-     * Actual size of the **macInfoList** array.
+     * @brief Actual size of the **macInfoList** array.
      * @since 26.0.0
      */
     int32_t macInfoListSize;
@@ -90,22 +104,22 @@ typedef struct Ethernet_MacAddrInfoList  {
  */
 typedef struct Ethernet_NetAddr {
     /**
-     * Network address family. IPv4 = 1, IPv6 = 2.
+     * @brief Network address family. IPv4 = 1, IPv6 = 2.
      * @since 26.0.0
      */
     uint8_t family;
     /**
-     * Prefix length.
+     * @brief Prefix length.
      * @since 26.0.0
      */
     uint8_t prefixlen;
     /**
-     * Port number.
+     * @brief Port number.
      * @since 26.0.0
      */
     uint16_t port;
     /**
-     * IP address.
+     * @brief IP address.
      * @since 26.0.0
      */
     char address[ETHERNET_MAX_STR_LEN];
@@ -119,17 +133,17 @@ typedef struct Ethernet_NetAddr {
  */
 typedef struct Ethernet_NetAddrInfo  {
     /**
-     * The ethernet iface name.
+     * @brief Ethernet NIC name.
      * @since 26.0.0
      */
     char ifaceName[ETHERNET_MAX_STR_LEN];
     /**
-     * The network address.
+     * @brief Network address.
      * @since 26.0.0
      */
     Ethernet_NetAddr netAddrInfo[ETHERNET_MAX_NET_SIZE];
     /**
-     * Actual size of the **netAddrInfo** array.
+     * @brief Actual size of the **netAddrInfo** array.
      * @since 26.0.0
      */
     int32_t netAddrInfoSize;
@@ -142,12 +156,12 @@ typedef struct Ethernet_NetAddrInfo  {
  */
 typedef struct Ethernet_NetAddrList {
     /**
-     * The ethernet network address list.
+     * @brief Network address list of Ethernet NICs.
      * @since 26.0.0
      */
     Ethernet_NetAddrInfo netAddrList[ETHERNET_MAX_NET_SIZE];
     /**
-     * Actual size of **netAddrList**.
+     * @brief Actual size of **netAddrList**.
      * @since 26.0.0
      */
     int32_t netAddrListSize;

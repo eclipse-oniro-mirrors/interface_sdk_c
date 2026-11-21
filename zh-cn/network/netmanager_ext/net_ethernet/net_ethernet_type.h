@@ -14,17 +14,25 @@
  */
 
 /**
+ * @addtogroup netmanager_ext
+ * @{
+ *
+ * @brief Provides C APIs for the ethernet module.
+ *
+ * @since 26.0.0
+ */
+/**
  * @addtogroup NetEthernet
  * @{
  *
- * @brief 为以太网网卡模块提供C接口。
+ * @brief Provides C APIs for the ethernet module.
  *
  * @since 26.0.0
  */
 
 /**
  * @file net_ethernet_type.h
- * @brief 为以太网网卡模块C接口定义数据结构。
+ * @brief Defines the data structures for the C APIs of the Ethernet NIC module.
  *
  * @library libnet_ethernet.so
  * @kit NetworkKit
@@ -35,16 +43,22 @@
 #ifndef NET_ETHERNET_TYPE_H
 #define NET_ETHERNET_TYPE_H
 
-#include <stdint.h>
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 /**
+ * @brief 以太网网卡最大连接数量。
+ *
  * @since 26.0.0
  */
 #define ETHERNET_MAX_NET_SIZE 32
+
+/**
+ * @brief 以太网网卡MAC地址、IP地址最大长度。
+ *
+ * @since 26.0.0
+ */
 #define ETHERNET_MAX_STR_LEN 256
 
 /**
@@ -54,12 +68,12 @@ extern "C" {
  */
 typedef struct Ethernet_MacAddressInfo  {
     /**
-     * 以太网网卡名称。
+     * @brief 以太网网卡名。
      * @since 26.0.0
      */
     char ifaceName[ETHERNET_MAX_STR_LEN];
     /**
-     * 以太网网卡MAC地址。
+     * @brief 以太网网卡的MAC地址。
      * @since 26.0.0
      */
     char macAddr[ETHERNET_MAX_STR_LEN];
@@ -72,12 +86,12 @@ typedef struct Ethernet_MacAddressInfo  {
  */
 typedef struct Ethernet_MacAddrInfoList  {
     /**
-     * 以太网网卡MAC地址列表。
+     * @brief 以太网网卡MAC地址列表。
      * @since 26.0.0
      */
     Ethernet_MacAddressInfo macInfoList[ETHERNET_MAX_NET_SIZE];
     /**
-     * macInfoList数组的实际大小。
+     * @brief macInfoList数组的实际大小。
      * @since 26.0.0
      */
     int32_t macInfoListSize;
@@ -90,22 +104,22 @@ typedef struct Ethernet_MacAddrInfoList  {
  */
 typedef struct Ethernet_NetAddr {
     /**
-     * 网络地址族。IPv4 = 1，IPv6 = 2。
+     * @brief 网络地址族。IPv4 = 1，IPv6 = 2。
      * @since 26.0.0
      */
     uint8_t family;
     /**
-     * 前缀长度。
+     * @brief 前缀长度。
      * @since 26.0.0
      */
     uint8_t prefixlen;
     /**
-     * 端口号。
+     * @brief 端口号。
      * @since 26.0.0
      */
     uint16_t port;
     /**
-     * IP地址。
+     * @brief IP地址。
      * @since 26.0.0
      */
     char address[ETHERNET_MAX_STR_LEN];
@@ -118,17 +132,17 @@ typedef struct Ethernet_NetAddr {
  */
 typedef struct Ethernet_NetAddrInfo  {
     /**
-     * 以太网网卡名称。
+     * @brief 以太网网卡名称。
      * @since 26.0.0
      */
     char ifaceName[ETHERNET_MAX_STR_LEN];
     /**
-     * 网络地址。
+     * @brief 网络地址。
      * @since 26.0.0
      */
     Ethernet_NetAddr netAddrInfo[ETHERNET_MAX_NET_SIZE];
     /**
-     * 网络地址数组的实际大小。
+     * @brief netAddrInfo数组的实际大小。
      * @since 26.0.0
      */
     int32_t netAddrInfoSize;
@@ -141,12 +155,12 @@ typedef struct Ethernet_NetAddrInfo  {
  */
 typedef struct Ethernet_NetAddrList {
     /**
-     * 以太网网络地址列表。
+     * @brief 以太网网络地址列表。
      * @since 26.0.0
      */
     Ethernet_NetAddrInfo netAddrList[ETHERNET_MAX_NET_SIZE];
     /**
-     * netAddrList的实际大小。
+     * @brief netAddrInfo的实际大小。
      * @since 26.0.0
      */
     int32_t netAddrListSize;
