@@ -126,7 +126,10 @@ int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor *interceptor);
 int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor *interceptor);
 
 /**
- * @brief Removes all HTTP interceptors of a specified group ID.
+ * @brief Removes all HTTP interceptors of a specified group ID. - The group ID is allocated and managed by the
+ * application when the interceptors are created. - If multiple modules in the application use interceptors,
+ * you must properly set group IDs to avoid conflicts. - If a group ID conflict occurs, interceptors of other
+ * modules may be deleted unexpectedly when this function is called.
  *
  * > **NOTE**
  * > The groupId is allocated and managed by the application itself when creating interceptors. If multiple modules
@@ -144,9 +147,8 @@ int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor *interceptor);
 int32_t OH_Http_RemoveAllInterceptors(int32_t groupId);
 
 /**
- * @brief Enables all HTTP interceptors of a specified group ID.
- *
- * @note Call {@link OH_Http_StopAllInterceptors} to stop the interceptors.
+ * @brief Enables all HTTP interceptors of a specified group ID. - Call {@link OH_Http_StopAllInterceptors} to stop the
+ * interceptors.
  *
  * @param groupId Interceptor group ID.
  * @return <ul><li>**0**: Success.</li>
@@ -158,9 +160,8 @@ int32_t OH_Http_RemoveAllInterceptors(int32_t groupId);
 int32_t OH_Http_StartAllInterceptors(int32_t groupId);
 
 /**
- * @brief Disables all HTTP interceptors of a specified group ID.
- *
- * @note Call {@link OH_Http_StartAllInterceptors} to enable the interceptors again.
+ * @brief Disables all HTTP interceptors of a specified group ID. - Call {@link OH_Http_StartAllInterceptors} to enable
+ * the interceptors again.
  *
  * @param groupId Interceptor group ID.
  * @return <ul><li>**0**: Success.</li>
