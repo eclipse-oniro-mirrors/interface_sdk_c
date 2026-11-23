@@ -181,6 +181,11 @@ typedef enum OH_AVCapabilityFeature {
      * @since 26.0.0
      */
     VIDEO_ENCODER_PREPROC_CROP = 10,
+    /**
+     * @brief The decoder can decode only I frames  which is available only for video decoders.
+     * @since 26.1.0
+     */
+    VIDEO_DECODER_ONLY_I_FRAME = 12,
 } OH_AVCapabilityFeature;
 
 /**
