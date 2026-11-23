@@ -1669,6 +1669,22 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT;
 extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME;
 
 /**
+ * @brief Pointer to the key that describes the enabled status of open GOP encoding for the video encoder.
+ * The value type is int32_t (**0** or **1**). **1** if enabled, **0** otherwise. This key is optional and used only
+ * for video encoding. The default value is **0**.
+ *
+ * If the platform does not support this feature, the configuration of this key does not take effect.
+ *
+ * To check whether the platform supports open GOP encoding, use the {@link OH_AVCapability_IsFeatureSupported} API
+ * and the enumerated value {@link OH_AVCapabilityFeature} VIDEO_ENCODER_OPEN_GOP.
+ *
+ * This key is used only in the configuration phase.
+ *
+ * @since 26.1.0
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_OPEN_GOP;
+
+/**
  * @brief Pointer to the key that describes the maximum number of consecutive B-frames supported by the video encoder.
  * The value type is int32_t. Note: This key is used only to query the encoder capability.
  *

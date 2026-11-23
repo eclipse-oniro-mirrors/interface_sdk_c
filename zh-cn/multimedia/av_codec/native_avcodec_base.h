@@ -1355,6 +1355,20 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT;
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME;
 /**
+ * @brief 使能开放图像组（Open GOP）编码的键，值类型为int32_t（0或1）：1表示使能，0表示不使能。
+ *
+ * 该键是可选项，仅用于视频编码器，默认值为0。
+ *
+ * 对于不支持的平台，配置该键不会生效。
+ *
+ * 可通过{@link OH_AVCapability_IsFeatureSupported}接口和枚举值{@link OH_AVCapabilityFeature}.VIDEO_ENCODER_OPEN_GOP查询平台能力。
+ *
+ * 该键仅在configure阶段使用。
+ *
+ * @since 26.1.0
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_OPEN_GOP;
+/**
  * @brief 描述视频编码器支持的最大连续B帧数的键，值类型为int32_t。
  *
  * 注意：该键目前仅用于查询编码器能力。
