@@ -182,8 +182,7 @@ typedef enum OH_AVCapabilityFeature {
      */
     VIDEO_ENCODER_PREPROC_CROP = 10,
     /**
-     * @brief Feature for codec supports open GOP encoding. It is only used in video encoder.
-     *
+     * @brief The codec supports open GOP encoding.  which is available only for video encoders.
      * @since 26.1.0
      */
     VIDEO_ENCODER_OPEN_GOP = 11,

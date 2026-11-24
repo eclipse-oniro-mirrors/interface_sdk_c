@@ -1355,15 +1355,16 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT;
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME;
 /**
- * @brief 使能开放图像组（Open GOP）编码的键，值类型为int32_t（0或1）：1表示使能，0表示不使能。
+ * @brief 开启 openGOP 编码的KEY，值类型为 int32_t (0 或 1)：
+ * - **1**： 为 openGOP（关键帧允许为CRA(H.265)，后续帧可跨 GOP 引用），
+ * - **0** 为 closedGOP（关键帧为 IDR，后续帧不可跨 GOP 引用）。
+ * 该 KEY 为可选 KEY，仅用于视频编码器，默认值为 0（closed GOP）。
+ * openGOP在具备B 帧编码{@link OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME}能力的平台才有效。
+ * 不支持的平台配置该 KEY，将返回 {@link AV_ERR_INVALID_VAL}，建议开发者重新配置编码参数；或者先通过
+ * {@link OH_AVCapability_IsFeatureSupported} 配合
+ * {@link OH_AVCapabilityFeature::VIDEO_ENCODER_OPEN_GOP} 查询，确定平台能力支持后在进行编码器配置。
  *
- * 该键是可选项，仅用于视频编码器，默认值为0。
- *
- * 对于不支持的平台，配置该键不会生效。
- *
- * 可通过{@link OH_AVCapability_IsFeatureSupported}接口和枚举值{@link OH_AVCapabilityFeature}.VIDEO_ENCODER_OPEN_GOP查询平台能力。
- *
- * 该键仅在configure阶段使用。
+ * 该KEY是H.265编码可选配置，仅在配置{@link OH_VideoEncoder_Configure}阶段生效。
  *
  * @since 26.1.0
  */
