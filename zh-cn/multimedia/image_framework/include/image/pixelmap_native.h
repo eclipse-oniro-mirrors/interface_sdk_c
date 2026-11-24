@@ -1606,11 +1606,13 @@ Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
  * 普通或已取消关联的PixelMap、功能未启用，以及重建过程中同线程重入原图的执行操作均不支持。
  * 其他Pin执行失败使用IMAGE_PURGEABLE_PIN_FAILED。
  *
- * @param pixelmap 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
- * @return IMAGE_SUCCESS：操作成功。
- *     <br>IMAGE_INVALID_PARAMETER：Invalid parameter.
- *     <br>IMAGE_UNSUPPORTED_OPERATION：Unsupported operation, e.g. on cross-platform.
- *     <br>IMAGE_PURGEABLE_PIN_FAILED：Failed to pin purgeable PixelMap memory.
+ * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
+ * @return <ul>
+ *         <li>IMAGE_SUCCESS：操作成功。</li>
+ *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
+ *         <li>IMAGE_UNSUPPORTED_OPERATION：Unsupported operation, e.g. on cross-platform.</li>
+ *         <li>IMAGE_PURGEABLE_PIN_FAILED：Failed to pin purgeable PixelMap memory.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap);
@@ -1627,11 +1629,13 @@ Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap
  * 普通或已取消关联的PixelMap、功能未启用，以及重建过程中同线程重入原图的执行操作均不支持。
  * Pin计数无效或已经为0时，使用IMAGE_PURGEABLE_UNPIN_FAILED。
  *
- * @param pixelmap 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
- * @return IMAGE_SUCCESS：操作成功。
- *     <br>IMAGE_INVALID_PARAMETER：Invalid parameter.
- *     <br>IMAGE_UNSUPPORTED_OPERATION：Unsupported operation, e.g. on cross-platform.
- *     <br>IMAGE_PURGEABLE_UNPIN_FAILED：Failed to unpin purgeable PixelMap memory.
+ * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
+ * @return <ul>
+ *         <li>IMAGE_SUCCESS：操作成功。</li>
+ *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
+ *         <li>IMAGE_UNSUPPORTED_OPERATION：Unsupported operation, e.g. on cross-platform.</li>
+ *         <li>IMAGE_PURGEABLE_UNPIN_FAILED：Failed to unpin purgeable PixelMap memory.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelmap);
@@ -1644,12 +1648,14 @@ Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelm
  *
  * 底层返回约定范围外的状态时，使用IMAGE_PURGEABLE_QUERY_FAILED。
  *
- * @param pixelmap 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
- * @param isPurgeable 输出参数，指向调用方提供的可写bool变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值：
- *        已关联时为true；普通、已取消关联的PixelMap或功能未启用时为false。
- * @return IMAGE_SUCCESS：操作成功。
- *     <br>IMAGE_INVALID_PARAMETER：Invalid parameter.
- *     <br>IMAGE_PURGEABLE_QUERY_FAILED：Failed to query the purgeable association status of the PixelMap.
+ * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
+ * @param isPurgeable [out] 输出参数，指向调用方提供的可写bool变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值：
+ *     已关联时为true；普通、已取消关联的PixelMap或功能未启用时为false。
+ * @return <ul>
+ *         <li>IMAGE_SUCCESS：操作成功。</li>
+ *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
+ *         <li>IMAGE_PURGEABLE_QUERY_FAILED：Failed to query the purgeable association status of the PixelMap.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable);
@@ -1663,10 +1669,12 @@ Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool 
  *
  * 重建过程中同线程重入原图的执行操作不支持。底层Disable函数没有返回值，本接口无法反馈其内部恢复失败。
  *
- * @param pixelmap 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
- * @return IMAGE_SUCCESS：操作成功。
- *     <br>IMAGE_INVALID_PARAMETER：Invalid parameter.
- *     <br>IMAGE_UNSUPPORTED_OPERATION：Unsupported operation, e.g. on cross-platform.
+ * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
+ * @return <ul>
+ *         <li>IMAGE_SUCCESS：操作成功。</li>
+ *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
+ *         <li>IMAGE_UNSUPPORTED_OPERATION：Unsupported operation, e.g. on cross-platform.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap);

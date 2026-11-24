@@ -1595,13 +1595,14 @@ Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
  * Ordinary or disabled PixelMaps, disabled feature support, and execution re-entered during rebuilding
  * of the same PixelMap are unsupported. Other pin failures use IMAGE_PURGEABLE_PIN_FAILED.
  *
- * @param pixelmap Input pointer to a valid, unreleased PixelMap. Must not be NULL.
- *        This function does not take ownership of or release the PixelMap.
- * @return Function result code:
- *         {@link IMAGE_SUCCESS} on success.
- *         <br>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.
- *         <br>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation, e.g. on cross-platform.
- *         <br>{@link IMAGE_PURGEABLE_PIN_FAILED} Failed to pin purgeable PixelMap memory.
+ * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
+ *     This function does not take ownership of or release the PixelMap.
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} on success.</li>
+ *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
+ *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation, e.g. on cross-platform.</li>
+ *         <li>{@link IMAGE_PURGEABLE_PIN_FAILED} Failed to pin purgeable PixelMap memory.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap);
@@ -1619,13 +1620,14 @@ Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap
  * Ordinary or disabled PixelMaps, disabled feature support, and execution re-entered during rebuilding
  * of the same PixelMap are unsupported. An invalid or zero pin count uses IMAGE_PURGEABLE_UNPIN_FAILED.
  *
- * @param pixelmap Input pointer to a valid, unreleased PixelMap. Must not be NULL.
- *        This function does not take ownership of or release the PixelMap.
- * @return Function result code:
- *         {@link IMAGE_SUCCESS} on success.
- *         <br>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.
- *         <br>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation, e.g. on cross-platform.
- *         <br>{@link IMAGE_PURGEABLE_UNPIN_FAILED} Failed to unpin purgeable PixelMap memory.
+ * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
+ *     This function does not take ownership of or release the PixelMap.
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} on success.</li>
+ *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
+ *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation, e.g. on cross-platform.</li>
+ *         <li>{@link IMAGE_PURGEABLE_UNPIN_FAILED} Failed to unpin purgeable PixelMap memory.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelmap);
@@ -1639,15 +1641,17 @@ Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelm
  *
  * A backend status outside the agreed range uses IMAGE_PURGEABLE_QUERY_FAILED.
  *
- * @param pixelmap Input pointer to a valid, unreleased PixelMap. Must not be NULL.
- *        This function does not take ownership of or release the PixelMap.
- * @param isPurgeable Output pointer to a caller-provided writable bool. Must not be NULL.
- *        Use the output only when IMAGE_SUCCESS is returned: true for an associated PixelMap;
- *        false for an ordinary or disabled PixelMap, or when the feature is disabled.
- * @return Function result code:
- *         {@link IMAGE_SUCCESS} on success.
- *         <br>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.
- *         <br>{@link IMAGE_PURGEABLE_QUERY_FAILED} Failed to query the purgeable association status of the PixelMap.
+ * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
+ *     This function does not take ownership of or release the PixelMap.
+ * @param isPurgeable [out] Output pointer to a caller-provided writable bool. Must not be NULL.
+ *     Use the output only when IMAGE_SUCCESS is returned: true for an associated PixelMap;
+ *     false for an ordinary or disabled PixelMap, or when the feature is disabled.
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} on success.</li>
+ *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
+ *         <li>{@link IMAGE_PURGEABLE_QUERY_FAILED} Failed to query the purgeable association status of the
+ *         PixelMap.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable);
@@ -1664,12 +1668,13 @@ Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool 
  * Execution re-entered during rebuilding of the same PixelMap is unsupported. The backend Disable
  * function has no return value, so backend restoration failures cannot be reported by this API.
  *
- * @param pixelmap Input pointer to a valid, unreleased PixelMap. Must not be NULL.
- *        This function does not take ownership of or release the PixelMap.
- * @return Function result code:
- *         {@link IMAGE_SUCCESS} on success.
- *         <br>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.
- *         <br>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation, e.g. on cross-platform.
+ * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
+ *     This function does not take ownership of or release the PixelMap.
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} on success.</li>
+ *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
+ *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation, e.g. on cross-platform.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap);

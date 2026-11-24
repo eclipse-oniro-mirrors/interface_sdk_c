@@ -120,26 +120,26 @@ typedef enum {
  */
 typedef enum {
     /**
-     * 不请求关联purgeable内存。系统调试参数persist.multimedia.image.purgeable.enabled为true时，
-     * 框架仍按REBUILD模式的关联条件尝试接入。
+     * @brief 不请求关联purgeable内存。系统调试参数persist.multimedia.image.purgeable.enabled为true时，
+     *     框架仍按REBUILD模式的关联条件尝试接入。
      *
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_MODE_NONE = 0,
     /**
-     * 请求丢弃重建型内存。关联失败不影响解码成功，仍返回普通PixelMap。
-     * 成功关联时为调用方提供一次初始Pin引用。关联条件和回退行为见{@link OH_DecodingOptions_SetPurgeableMode}。
+     * @brief 请求丢弃重建型内存。关联失败不影响解码成功，仍返回普通PixelMap。
+     *     成功关联时为调用方提供一次初始Pin引用。关联条件和回退行为见{@link OH_DecodingOptions_SetPurgeableMode}。
      *
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_MODE_REBUILD = 1,
     /**
-     * 预留落盘换入模式，当前返回普通PixelMap。
+     * @brief 预留落盘换入模式，当前返回普通PixelMap。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_MODE_SWAP = 2,
     /**
-     * 预留扩展模式，当前返回普通PixelMap。
+     * @brief 预留扩展模式，当前返回普通PixelMap。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_MODE_RESERVED = 3,
@@ -504,10 +504,12 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *opti
  * 默认值为{@link IMAGE_PURGEABLE_MODE_NONE}。此值只表示请求的模式，不表示解码后的PixelMap已成功关联。
  * 实际关联状态通过{@link OH_PixelmapNative_IsPurgeable}查询。
  *
- * @param options 输入参数，指向有效且未释放的解码选项对象，不能为NULL。本接口不接管或释放该对象。
- * @param mode 输出参数，指向调用方提供的可写枚举变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值。
- * @return IMAGE_SUCCESS：操作成功。
- *     <br>IMAGE_INVALID_PARAMETER：Invalid parameter.
+ * @param options [in] 输入参数，指向有效且未释放的解码选项对象，不能为NULL。本接口不接管或释放该对象。
+ * @param mode [out] 输出参数，指向调用方提供的可写枚举变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值。
+ * @return <ul>
+ *         <li>IMAGE_SUCCESS：操作成功。</li>
+ *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, IMAGE_PURGEABLE_MODE *mode);
@@ -534,10 +536,12 @@ Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options,
  * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。若需保留编辑结果，
  * 应在释放保护这些编辑结果的Pin引用之前取消purgeable关联。
  *
- * @param options 输入参数，指向有效且未释放的解码选项对象，不能为NULL。本接口不接管或释放该对象。
- * @param mode 输入参数，请求的模式，取值见{@link IMAGE_PURGEABLE_MODE}。
- * @return IMAGE_SUCCESS：操作成功。
- *     <br>IMAGE_INVALID_PARAMETER：Invalid parameter.
+ * @param options [in] 输入参数，指向有效且未释放的解码选项对象，不能为NULL。本接口不接管或释放该对象。
+ * @param mode [in] 输入参数，请求的模式，取值见{@link IMAGE_PURGEABLE_MODE}。
+ * @return <ul>
+ *         <li>IMAGE_SUCCESS：操作成功。</li>
+ *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
+ *         </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, IMAGE_PURGEABLE_MODE mode);
