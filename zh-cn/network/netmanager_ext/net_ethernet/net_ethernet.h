@@ -14,10 +14,18 @@
  */
 
 /**
+ * @addtogroup netmanager_ext
+ * @{
+ *
+ * @brief 为以太网模块提供C接口。
+ *
+ * @since 26.0.0
+ */
+/**
  * @addtogroup NetEthernet
  * @{
  *
- * @brief 为以太网网卡模块提供C接口。
+ * @brief Provides C APIs for the ethernet module.
  *
  * @since 26.0.0
  */
@@ -49,9 +57,11 @@ extern "C" {
  *
  * @permission ohos.permission.GET_ETHERNET_LOCAL_MAC
  * @param macAddrList 以太网网卡MAC地址列表。
- * @return 0 - 成功。 201 - 缺少权限。
- *     <br>2200001 - 参数错误。 2200002 - 无法连接到服务。
- *     <br>2201005 - 设备信息不存在。
+ * @return **0**: 成功。
+ *     <br>**201**: 缺少权限。
+ *     <br>**2200001**: 参数错误。
+ *     <br>**2200002**: 无法连接到服务。
+ *     <br>**2201005**: 设备信息不存在。
  * @syscap SystemCapability.Communication.NetManager.Ethernet
  * @since 26.0.0
  */
@@ -62,9 +72,11 @@ int32_t OH_Ethernet_GetMacAddress(Ethernet_MacAddrInfoList *macAddrList);
  *
  * @permission ohos.permission.GET_NETWORK_INFO
  * @param netAddrList 以太网网卡IP地址列表。
- * @return 0 - 成功。 201 - 缺少权限。
- *     <br>2200001 - 参数错误。 2200002 - 无法连接到服务。
- *     <br>2201005 - 设备信息不存在。
+ * @return **0**: 成功。
+ *     <br>**201**: 缺少权限。
+ *     <br>**2200001**: 参数错误。
+ *     <br>**2200002**: 无法连接到服务。
+ *     <br>**2201005**: 设备信息不存在。
  * @syscap SystemCapability.Communication.NetManager.Ethernet
  * @since 26.0.0
  */
