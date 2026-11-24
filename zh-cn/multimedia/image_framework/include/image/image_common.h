@@ -327,17 +327,17 @@ typedef enum {
      */
     IMAGE_DATA_CONVERSION_FAILED = 7600306,
     /**
-     * @brief Failed to pin purgeable PixelMap memory.
+     * @brief 为PixelMap的可回收内存获取访问保护失败。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_PIN_FAILED = 7600307,
     /**
-     * @brief Failed to unpin purgeable PixelMap memory.
+     * @brief 释放PixelMap可回收内存的访问保护失败。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_UNPIN_FAILED = 7600308,
     /**
-     * @brief Failed to query the purgeable association status of the PixelMap.
+     * @brief 查询PixelMap的可回收内存关联状态失败。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_QUERY_FAILED = 7600309,
@@ -460,6 +460,37 @@ typedef enum {
      */
     IMAGE_ALLOCATOR_MODE_SHARED_MEMORY = 2,
 } IMAGE_ALLOCATOR_MODE;
+
+/**
+ * @brief 解码创建PixelMap时使用的purgeable模式。
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief 不请求关联purgeable内存。
+     *
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_MODE_NONE = 0,
+    /**
+     * @brief 请求丢弃重建型内存。关联失败不影响解码成功，仍返回普通PixelMap。
+     *     成功关联时为调用方提供一次初始Pin引用。关联条件和回退行为见{@link OH_DecodingOptions_SetPurgeableMode}。
+     *
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_MODE_REBUILD = 1,
+    /**
+     * @brief 预留落盘换入模式，当前返回普通PixelMap。
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_MODE_SWAP = 2,
+    /**
+     * @brief 预留扩展模式，当前返回普通PixelMap。
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_MODE_RESERVED = 3,
+} IMAGE_PURGEABLE_MODE;
 
 /**
  * @brief 创建OH_PictureMetadata指针。

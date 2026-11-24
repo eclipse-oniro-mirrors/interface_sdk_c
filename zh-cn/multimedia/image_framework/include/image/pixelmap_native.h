@@ -1609,9 +1609,9 @@ Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
  * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
  * @return <ul>
  *         <li>IMAGE_SUCCESS：操作成功。</li>
- *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
- *         <li>IMAGE_UNSUPPORTED_OPERATION：Unsupported operation, e.g. on cross-platform.</li>
- *         <li>IMAGE_PURGEABLE_PIN_FAILED：Failed to pin purgeable PixelMap memory.</li>
+ *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
+ *         <li>IMAGE_UNSUPPORTED_OPERATION：不支持此操作。</li>
+ *         <li>IMAGE_PURGEABLE_PIN_FAILED：为PixelMap的可回收内存获取访问保护失败。</li>
  *         </ul>
  * @since 26.1.0
  */
@@ -1632,9 +1632,9 @@ Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap
  * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
  * @return <ul>
  *         <li>IMAGE_SUCCESS：操作成功。</li>
- *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
- *         <li>IMAGE_UNSUPPORTED_OPERATION：Unsupported operation, e.g. on cross-platform.</li>
- *         <li>IMAGE_PURGEABLE_UNPIN_FAILED：Failed to unpin purgeable PixelMap memory.</li>
+ *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
+ *         <li>IMAGE_UNSUPPORTED_OPERATION：不支持此操作。</li>
+ *         <li>IMAGE_PURGEABLE_UNPIN_FAILED：释放PixelMap可回收内存的访问保护失败。</li>
  *         </ul>
  * @since 26.1.0
  */
@@ -1653,8 +1653,8 @@ Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelm
  *     已关联时为true；普通、已取消关联的PixelMap或功能未启用时为false。
  * @return <ul>
  *         <li>IMAGE_SUCCESS：操作成功。</li>
- *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
- *         <li>IMAGE_PURGEABLE_QUERY_FAILED：Failed to query the purgeable association status of the PixelMap.</li>
+ *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
+ *         <li>IMAGE_PURGEABLE_QUERY_FAILED：查询PixelMap的可回收内存关联状态失败。</li>
  *         </ul>
  * @since 26.1.0
  */
@@ -1672,8 +1672,8 @@ Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool 
  * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
  * @return <ul>
  *         <li>IMAGE_SUCCESS：操作成功。</li>
- *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
- *         <li>IMAGE_UNSUPPORTED_OPERATION：Unsupported operation, e.g. on cross-platform.</li>
+ *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
+ *         <li>IMAGE_UNSUPPORTED_OPERATION：不支持此操作。</li>
  *         </ul>
  * @since 26.1.0
  */

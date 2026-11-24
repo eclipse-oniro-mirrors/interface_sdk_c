@@ -114,38 +114,6 @@ typedef enum {
 } IMAGE_DYNAMIC_RANGE;
 
 /**
- * @brief 解码创建PixelMap时使用的purgeable模式。
- *
- * @since 26.1.0
- */
-typedef enum {
-    /**
-     * @brief 不请求关联purgeable内存。系统调试参数persist.multimedia.image.purgeable.enabled为true时，
-     *     框架仍按REBUILD模式的关联条件尝试接入。
-     *
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_NONE = 0,
-    /**
-     * @brief 请求丢弃重建型内存。关联失败不影响解码成功，仍返回普通PixelMap。
-     *     成功关联时为调用方提供一次初始Pin引用。关联条件和回退行为见{@link OH_DecodingOptions_SetPurgeableMode}。
-     *
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_REBUILD = 1,
-    /**
-     * @brief 预留落盘换入模式，当前返回普通PixelMap。
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_SWAP = 2,
-    /**
-     * @brief 预留扩展模式，当前返回普通PixelMap。
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_RESERVED = 3,
-} IMAGE_PURGEABLE_MODE;
-
-/**
  * @brief SVG资源限制级别的枚举。
  * 级别越高，解析和渲染SVG图片时允许使用的资源越少。
  * 无论指定哪个级别，系统资源限制都会生效。
@@ -508,7 +476,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *opti
  * @param mode [out] 输出参数，指向调用方提供的可写枚举变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值。
  * @return <ul>
  *         <li>IMAGE_SUCCESS：操作成功。</li>
- *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
+ *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
  *         </ul>
  * @since 26.1.0
  */
@@ -540,7 +508,7 @@ Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options,
  * @param mode [in] 输入参数，请求的模式，取值见{@link IMAGE_PURGEABLE_MODE}。
  * @return <ul>
  *         <li>IMAGE_SUCCESS：操作成功。</li>
- *         <li>IMAGE_INVALID_PARAMETER：Invalid parameter.</li>
+ *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
  *         </ul>
  * @since 26.1.0
  */

@@ -384,6 +384,38 @@ typedef enum {
 } IMAGE_ALLOCATOR_MODE;
 
 /**
+ * @brief Enumerates purgeable modes used when decoding a PixelMap.
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief Do not request purgeable memory.
+     *
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_MODE_NONE = 0,
+    /**
+     * @brief Request discard-and-rebuild memory. Association failure returns an ordinary PixelMap without failing
+     *     decoding. Successful association supplies one initial pin reference to the caller.
+     *     For association conditions and fallback behavior, see {@link OH_DecodingOptions_SetPurgeableMode}.
+     *
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_MODE_REBUILD = 1,
+    /**
+     * @brief Reserved for disk swap-in. Currently returns an ordinary PixelMap.
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_MODE_SWAP = 2,
+    /**
+     * @brief Reserved for future extension. Currently returns an ordinary PixelMap.
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_MODE_RESERVED = 3,
+} IMAGE_PURGEABLE_MODE;
+
+/**
  * @brief Creates the pointer to an OH_PictureMetadata struct.
  * 
  * @param metadataType Metadata type.
