@@ -112,16 +112,12 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
  *     Must not be null. The callback is invoked only when the framework creates
  *     a stream for this accessory, not when this function is called.
  * @param outOwnedAccessory [out] Returns the created accessory handle.
- * @release Call {@link OH_AudioAccessoryManager_Disconnected} to disconnect
- *     the accessory first if it has been connected, and then call
- *     {@link OH_AudioAccessoryManager_Destroy} to destroy the accessory handle.
- *     After a successful destroy, the accessory handle becomes invalid and must
- *     not be used again.
  * @return <ul>
  *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds.</li>
  *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if any parameter is null.</li>
  *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the manager is not initialized.</li>
  *         </ul>
+ * @release OH_AudioAccessoryManager_Destroy {outOwnedAccessory}
  * @since 26.0.0
  */
 OH_AudioCommon_Result OH_AudioAccessoryManager_CreateInput(
