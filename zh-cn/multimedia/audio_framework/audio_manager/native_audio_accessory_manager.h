@@ -83,6 +83,10 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
  * 函数执行成功时，系统通过outOwnedAccessory指针返回创建好的{@link OH_AudioAccessory}句柄。
  * 当应用请求从该音频配件采集音频时，系统会触发openInputStream回调函数。
  * 在一个音频配件的生命周期内，输入流可能被创建和释放多次。
+ * 如果需要释放outOwnedAccessory，请先调用
+ * {@link OH_AudioAccessoryManager_Disconnected}断开已连接的音频配件，
+ * 然后调用{@link OH_AudioAccessoryManager_Destroy}销毁音频配件句柄。
+ * 销毁成功后，音频配件句柄失效，不可再继续使用。
  *
  * @param manager [in] 指向通过{@link OH_AudioManager_GetAccessoryManager}获取的音频配件管理器实例。
  * @param info [in] 指向配件基本信息的指针，不可为NULL。

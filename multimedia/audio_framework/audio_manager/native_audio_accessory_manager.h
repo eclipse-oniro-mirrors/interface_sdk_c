@@ -104,6 +104,13 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
  * the release callback returns, the stream handle becomes invalid and must not
  * be used again. During the lifetime of one accessory handle, input streams
  * may be created and released multiple times.
+ * 
+ * If you want to release outOwnedAccessory, call
+ * {@link OH_AudioAccessoryManager_Disconnected} to disconnect the accessory
+ * first if it has been connected, and then call
+ * {@link OH_AudioAccessoryManager_Destroy} to destroy the accessory handle.
+ * After a successful destroy, the accessory handle becomes invalid and must
+ * not be used again.
  *
  * @param manager [in] Pointer to the audio accessory manager.
  * @param info [in] Pointer to the accessory basic information. Must not be null.
