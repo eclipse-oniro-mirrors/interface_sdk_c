@@ -327,12 +327,12 @@ typedef enum {
      */
     IMAGE_DATA_CONVERSION_FAILED = 7600306,
     /**
-     * @brief 为PixelMap的可回收内存获取访问保护失败。
+     * @brief 对PixelMap的可回收内存执行Pin操作失败。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_PIN_FAILED = 7600307,
     /**
-     * @brief 释放PixelMap可回收内存的访问保护失败。
+     * @brief 对PixelMap的可回收内存执行Unpin操作失败。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_UNPIN_FAILED = 7600308,

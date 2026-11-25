@@ -483,26 +483,25 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *opti
 Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, IMAGE_PURGEABLE_MODE *mode);
 
 /**
- * @brief 设置后续解码创建PixelMap时请求的purgeable模式。
+ * @brief 设置解码选项中的purgeable模式，用于后续解码时创建PixelMap。
  *
  * 此接口只修改解码选项，不会为已经存在的PixelMap建立关联。{@link IMAGE_PURGEABLE_MODE_REBUILD}模式的关联条件如下。
  *
- * 仅对解码新建的PixelMap尝试关联，不支持指定已有PixelMap来存放本次解码结果。
- * 以增量方式创建的ImageSource所解码得到的PixelMap不接入purgeable，即使该ImageSource随后已收到全部输入数据。
+ * 只有解码创建的新PixelMap才会关联purgeable，已有的PixelMap接收解码结果或增量解码场景得到的PixelMap不关联purgeable。
  * 解码后的像素必须使用共享内存或DMA内存。设置此选项不会改变解码流程选择的内存类型。
  *
  * 图片框架必须能够复制并在内存中保留完整的原始图片数据（解码前的编码数据，如PNG/JPEG数据），用于重建。
- * 原始图片数据的字节数不得超过像素实际分配字节数的50%，等于50%允许接入。
- * 像素实际分配字节数包含对齐填充字节，不是PixelMap对象的大小。
+ * 原始图片数据的大小超过像素缓冲区实际分配大小的50%时，拒绝关联purgeable。
+ * 这里的实际分配大小指像素缓冲区占用的内存大小，包含内存对齐产生的填充，而非PixelMap对象本身的大小。
  *
  * 设置此选项不保证关联成功。上述条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时，
- * 原本解码成功的结果仍作为普通PixelMap返回。实际状态通过{@link OH_PixelmapNative_IsPurgeable}确认。
+ * 只要解码成功，仍会返回普通的、未关联purgeable的PixelMap。实际状态通过{@link OH_PixelmapNative_IsPurgeable}确认。
  * 此设置接口返回{@link IMAGE_SUCCESS}只表示选项设置成功。
- * {@link IMAGE_PURGEABLE_MODE_SWAP}和{@link IMAGE_PURGEABLE_MODE_RESERVED}可以设置，但均返回普通PixelMap。
+ * 可以将模式设置为{@link IMAGE_PURGEABLE_MODE_SWAP}或{@link IMAGE_PURGEABLE_MODE_RESERVED}，但后续解码得到的是普通PixelMap。
  *
- * 成功关联时提供一次初始Pin引用供首次使用，首次使用结束后用一次Unpin释放。
- * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。若需保留编辑结果，
- * 应在释放保护这些编辑结果的Pin引用之前取消purgeable关联。
+ * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
+ * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。如需保留后续编辑结果，
+ * 应先取消purgeable关联，再释放用于保护当前像素内容的Pin引用。
  *
  * @param options [in] 输入参数，指向有效且未释放的解码选项对象，不能为NULL。本接口不接管或释放该对象。
  * @param mode [in] 输入参数，请求的模式，取值见{@link IMAGE_PURGEABLE_MODE}。
