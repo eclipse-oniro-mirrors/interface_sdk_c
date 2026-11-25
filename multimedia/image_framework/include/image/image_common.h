@@ -403,16 +403,6 @@ typedef enum {
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_MODE_REBUILD = 1,
-    /**
-     * @brief Reserved for disk swap-in. Currently returns an ordinary PixelMap.
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_SWAP = 2,
-    /**
-     * @brief Reserved for future extension. Currently returns an ordinary PixelMap.
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_RESERVED = 3,
 } IMAGE_PURGEABLE_MODE;
 
 /**

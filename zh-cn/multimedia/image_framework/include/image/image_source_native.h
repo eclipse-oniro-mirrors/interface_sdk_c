@@ -497,7 +497,8 @@ Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options,
  * 设置此选项不保证关联成功。上述条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时，
  * 只要解码成功，仍会返回普通的、未关联purgeable的PixelMap。实际状态通过{@link OH_PixelmapNative_IsPurgeable}确认。
  * 此设置接口返回{@link IMAGE_SUCCESS}只表示选项设置成功。
- * 可以将模式设置为{@link IMAGE_PURGEABLE_MODE_SWAP}或{@link IMAGE_PURGEABLE_MODE_RESERVED}，但后续解码得到的是普通PixelMap。
+ * 仅接受{@link IMAGE_PURGEABLE_MODE_NONE}和{@link IMAGE_PURGEABLE_MODE_REBUILD}。
+ * 传入其他值时返回{@link IMAGE_INVALID_PARAMETER}，且不修改已设置的模式。
  *
  * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
  * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。如需保留后续编辑结果，

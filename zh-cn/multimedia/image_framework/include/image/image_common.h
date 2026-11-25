@@ -480,16 +480,6 @@ typedef enum {
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_MODE_REBUILD = 1,
-    /**
-     * @brief 预留落盘换入模式，当前返回普通PixelMap。
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_SWAP = 2,
-    /**
-     * @brief 预留扩展模式，当前返回普通PixelMap。
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_RESERVED = 3,
 } IMAGE_PURGEABLE_MODE;
 
 /**
