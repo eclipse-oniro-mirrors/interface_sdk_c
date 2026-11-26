@@ -506,6 +506,8 @@ Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options,
  * 50% of the pixel buffer's actual allocation size. This allocation is the memory allocated for pixels,
  * including alignment padding; it is not the size of the PixelMap object.
  *
+ * If association supplies no initial pin, the framework attempts to disable it. If disabling also fails,
+ * decoding returns IMAGE_PURGEABLE_PIN_FAILED (7600307) without returning a PixelMap.
  * Setting this option does not guarantee association. If these conditions are not met, purgeable support is
  * disabled, backup creation fails, or memory association fails, a successful decode still returns an ordinary
  * PixelMap. Use {@link OH_PixelmapNative_IsPurgeable} to check the actual result.
@@ -672,6 +674,9 @@ Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNati
 /**
  * @brief Creates the pointer to an OH_PixelmapNative object based on decoding options.
  * 
+ * If purgeable association supplies no initial pin and cannot be disabled, this function returns
+ * IMAGE_PURGEABLE_PIN_FAILED without returning a PixelMap.
+ *
  * @param source Pointer to an OH_ImageSourceNative object.
  * @param  options Pointer to the decoding options.
  * @param pixelmap Double pointer to the OH_PixelmapNative object created at the C++ local layer.
@@ -679,6 +684,7 @@ Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNati
  *     <br>{@link IMAGE_BAD_PARAMETER} source is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_OPTIONS} unsupported options,
  *         e.g, cannot convert image into desired pixel format.
+ *     <br>{@link IMAGE_PURGEABLE_PIN_FAILED} Failed to pin purgeable PixelMap memory.
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source, OH_DecodingOptions *options,
@@ -690,11 +696,15 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source
  * By default, the system selects an appropriate memory type based on the image type, image size, and platform
  * capability. When processing the returned PixelMap object, consider the impact of stride.
  * 
+ * If purgeable association supplies no initial pin and cannot be disabled, this function returns
+ * IMAGE_PURGEABLE_PIN_FAILED without returning a PixelMap.
+ *
  * @param source Pointer to an OH_ImageSourceNative object.
  * @param options Pointer to the decoding options.
  * @param allocator Memory type used by the returned PixelMap.
  * @param pixelmap Double pointer to the OH_PixelmapNative object created at the C++ local layer.
  * @return Result code.
+ *     <br>{@link IMAGE_PURGEABLE_PIN_FAILED} Failed to pin purgeable PixelMap memory.
  * @since 15
  */
 Image_ErrorCode OH_ImageSourceNative_CreatePixelmapUsingAllocator(OH_ImageSourceNative *source,
@@ -706,6 +716,9 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmapUsingAllocator(OH_ImageSource
  * it can lead to significant memory usage. In these cases, you are advised to use the **Image** component for
  * displaying animations. The **Image** component decodes frames one by one, which uses less memory than this function.
  * 
+ * If purgeable association supplies no initial pin and cannot be disabled, this function returns
+ * IMAGE_PURGEABLE_PIN_FAILED without returning a PixelMap.
+ *
  * @param source Pointer to an OH_ImageSourceNative object.
  * @param  options Pointer to the decoding options.
  * @param resVecPixMap Indicates a pointer array to the <b>Pixelmap</b> objects obtained at the C++ native layer.
@@ -713,6 +726,7 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmapUsingAllocator(OH_ImageSource
  * @param size Size of the array. You can use {@link OH_ImageSourceNative_GetFrameCount} to obtain the size.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} source is nullptr, or options is nullptr, or resVecPixMap is nullptr.
+ *     <br>{@link IMAGE_PURGEABLE_PIN_FAILED} Failed to pin purgeable PixelMap memory.
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(OH_ImageSourceNative *source, OH_DecodingOptions *options,

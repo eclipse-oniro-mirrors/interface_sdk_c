@@ -1668,20 +1668,22 @@ Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool 
  * @brief 取消PixelMap与purgeable内存的关联，将像素内存转换为普通内存，并释放用于重建的资源。
  * 取消关联时会按需恢复像素内容，调用方无需提前调用Pin，也无需先释放已有的Pin引用。
  * 此操作不释放PixelMap对象及其像素内存。
- * 取消关联后，该PixelMap不能再次关联purgeable。调用{@link OH_PixelmapNative_IsPurgeable}查询时输出false，
+ * 取消关联成功后，该PixelMap不能再次关联purgeable。调用{@link OH_PixelmapNative_IsPurgeable}查询时输出false，
  * 调用Pin或Unpin返回IMAGE_UNSUPPORTED_OPERATION。
  * 对普通PixelMap或已取消关联的PixelMap调用本接口，均返回IMAGE_SUCCESS。
  * 不再使用PixelMap时，仍需通过{@link OH_PixelmapNative_Release}释放。
  * 此接口同步执行，恢复内容可能阻塞UI线程，应谨慎使用。
  *
  * 在重建回调中，同一线程不得对正在重建的PixelMap调用Pin、Unpin或DisablePurgeable；此类调用返回IMAGE_UNSUPPORTED_OPERATION。
- * 底层Disable函数没有返回值，本接口无法反馈其内部恢复失败。
+ * 取消关联过程中，底层Pin或像素内容恢复失败时，返回IMAGE_PURGEABLE_PIN_FAILED（7600307）。
+ * 此时保留purgeable关联及重建资源，不执行清理，调用方可以重试。
  *
  * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
  * @return <ul>
  *         <li>IMAGE_SUCCESS：操作成功。</li>
  *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
  *         <li>IMAGE_UNSUPPORTED_OPERATION：不支持此操作。</li>
+ *         <li>IMAGE_PURGEABLE_PIN_FAILED：对PixelMap的可回收内存执行Pin操作失败。</li>
  *         </ul>
  * @since 26.1.0
  */
