@@ -367,7 +367,7 @@ OH_CryptoPrivKey *OH_CryptoKeyPair_GetPrivKey(OH_CryptoKeyPair *keyCtx);
  * @brief Encodes the public key.
  * @param key [in] Public key. Cannot be NULL.
  * @param type [in] Encoding type.
- * @param encodingStandard [in] Encoding standard. Supports "X509". Cannot be NULL.
+ * @param encodingStandard [in] Encoding standard. Supports "X509" or "PKCS1". Only RSA keys support "PKCS1".
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the encoding result. Cannot be NULL. Initialize
  *     out to {0} before calling. Do not pre-allocate out->data.
  * @return <ul>

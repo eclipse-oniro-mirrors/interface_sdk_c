@@ -54,13 +54,13 @@ typedef struct OH_CryptoSymKeyGenerator OH_CryptoSymKeyGenerator;
 /**
  * @brief 根据给定的算法名称创建对称密钥生成器。例如AES256。
  * @param algoName [in] 对称密钥算法名称，不能为NULL。取值如下：
- *     - 从API version 12开始支持"AES128"、"AES192"、"AES256"、"3DES192"、"HMAC|SHA1"、"HMAC|SHA224"、
+ *     - 从API版本12开始支持"AES128"、"AES192"、"AES256"、"3DES192"、"HMAC|SHA1"、"HMAC|SHA224"、
  *     "HMAC|SHA256"、"HMAC|SHA384"、"HMAC|SHA512"、"HMAC|SM3"、"HMAC|MD5"。
- *     从API version 26.0.0开始支持"HMAC|SHA3-256"、"HMAC|SHA3-384"、"HMAC|SHA3-512"。
- *     - 从API version 12开始支持"SM4_128"。
- *     - 从API version 20开始支持"DES64"。
- *     - 从API version 22开始支持"ChaCha20"。
- *     - 从API version 26.0.0开始支持"RC2"、"RC4"、"Blowfish"、"CAST"。注意仅支持将对称密钥数据转换为对称密钥，不支持随机生成。
+ *     从API版本26.0.0开始支持"HMAC|SHA3-256"、"HMAC|SHA3-384"、"HMAC|SHA3-512"。
+ *     - 从API版本12开始支持"SM4_128"。
+ *     - 从API版本20开始支持"DES64"。
+ *     - 从API版本22开始支持"ChaCha20"。
+ *     - 从API版本26.0.0开始支持"RC2"、"RC4"、"Blowfish"、"CAST"。注意仅支持将对称密钥数据转换为对称密钥，不支持随机生成。
  * @param ctx [out] 指向对称密钥生成器指针的指针。ctx不能为NULL，*ctx必须为NULL。
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>

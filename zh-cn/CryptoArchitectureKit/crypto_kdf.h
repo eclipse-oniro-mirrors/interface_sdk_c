@@ -108,8 +108,8 @@ typedef enum {
 /**
  * @brief 创建KDF参数。
  * @param algoName [in] KDF参数算法名称，不能为NULL。取值如下：
- *     - 从API version 20开始支持"HKDF"、"PBKDF2"、"SCRYPT"。
- *     - 从API version 22开始支持"X963KDF"。
+ *     - 从API版本20开始支持"HKDF"、"PBKDF2"、"SCRYPT"。
+ *     - 从API版本22开始支持"X963KDF"。
  * @param params [out] 指向KDF参数指针的指针。params不能为NULL，*params必须为NULL。
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
@@ -153,17 +153,17 @@ void OH_CryptoKdfParams_Destroy(OH_CryptoKdfParams *params);
 /**
  * @brief 根据给定的算法名称创建KDF上下文。
  * @param algoName [in] KDF算法名称。不能为NULL。格式为"KDF类型|摘要算法"，取值如下：
- *     - 从API version 20开始支持"PBKDF2|SHA1"、"PBKDF2|SHA224"、"PBKDF2|SHA256"、
+ *     - 从API版本20开始支持"PBKDF2|SHA1"、"PBKDF2|SHA224"、"PBKDF2|SHA256"、
  *     "PBKDF2|SHA384"、"PBKDF2|SHA512"、"PBKDF2|SM3"。
- *     从API version 26.0.0开始支持"PBKDF2|SHA3-256"、"PBKDF2|SHA3-384"、"PBKDF2|SHA3-512"。
- *     - 从API version 20开始支持"HKDF|SHA1"、"HKDF|SHA224"、"HKDF|SHA256"、"HKDF|SHA384"、"HKDF|SHA512"、"HKDF|SM3"。
+ *     从API版本26.0.0开始支持"PBKDF2|SHA3-256"、"PBKDF2|SHA3-384"、"PBKDF2|SHA3-512"。
+ *     - 从API版本20开始支持"HKDF|SHA1"、"HKDF|SHA224"、"HKDF|SHA256"、"HKDF|SHA384"、"HKDF|SHA512"、"HKDF|SM3"。
  *     HKDF支持可选的第三个参数指定模式："EXTRACT_AND_EXPAND"（默认）、
  *     "EXTRACT_ONLY"、"EXPAND_ONLY"，示例："HKDF|SHA256|EXTRACT_ONLY"。
- *     从API version 26.0.0开始支持"HKDF|SHA3-256"、"HKDF|SHA3-384"、"HKDF|SHA3-512"。
- *     - 从API version 20开始支持"SCRYPT"。
- *     - 从API version 22开始支持"X963KDF|SHA1"、"X963KDF|SHA224"、
+ *     从API版本26.0.0开始支持"HKDF|SHA3-256"、"HKDF|SHA3-384"、"HKDF|SHA3-512"。
+ *     - 从API版本20开始支持"SCRYPT"。
+ *     - 从API版本22开始支持"X963KDF|SHA1"、"X963KDF|SHA224"、
  *     "X963KDF|SHA256"、"X963KDF|SHA384"、"X963KDF|SHA512"。
- *     从API version 26.0.0开始支持"X963KDF|SHA3-256"、"X963KDF|SHA3-384"、"X963KDF|SHA3-512"。
+ *     从API版本26.0.0开始支持"X963KDF|SHA3-256"、"X963KDF|SHA3-384"、"X963KDF|SHA3-512"。
  * @param ctx [out] 指向KDF上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>

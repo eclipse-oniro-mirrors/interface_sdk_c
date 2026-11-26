@@ -54,7 +54,7 @@ typedef enum {
     /**
      * @brief HMAC的消息摘要算法名称，通过{@link OH_CryptoMac_SetParam}设置。
      * 取值："SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"、"SM3"、"MD5"。
-     * 从API version 26.0.0开始支持"SHA3-256"、"SHA3-384"、"SHA3-512"。
+     * 从API版本26.0.0开始支持"SHA3-256"、"SHA3-384"、"SHA3-512"。
      * @since 20
      */
     CRYPTO_MAC_DIGEST_NAME_STR = 0,

@@ -48,8 +48,8 @@ typedef struct OH_CryptoDigest OH_CryptoDigest;
 /**
  * @brief 根据给定的算法名称创建摘要上下文。
  * @param algoName [in] 摘要算法名称，不能为NULL。取值如下：
- *     - 从API version 12开始支持"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"、"MD5"、"SM3"。
- *     - 从API version 22开始支持"SHA3-256"、"SHA3-384"、"SHA3-512"。
+ *     - 从API版本12开始支持"SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"、"MD5"、"SM3"。
+ *     - 从API版本22开始支持"SHA3-256"、"SHA3-384"、"SHA3-512"。
  * @param ctx [out] 指向摘要上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
