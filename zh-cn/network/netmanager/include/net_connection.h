@@ -437,9 +437,8 @@ int32_t OH_NetConn_QueryProbeResult(char *destination, int32_t duration, NetConn
 /**
  * @brief 查询网络跟踪路由。
  *
- * @note To call this API, the app needs to apply for the precise location permission. <!--RP1-->According to
- * [Applying for Location Permissions (ArkTS)](../../device/location/location-permission-guidelines.md)<!--RP1End-->,
- * the caller needs to apply for both ohos.permission.APPROXIMATELY_LOCATION and ohos.permission.LOCATION.
+ * @note 应用调用该接口需申请精确位置权限。 <!--RP1-->根据[申请位置权限开发指导](../../device/location/location-permission-guidelines.md)<!--RP1End-->,
+ * 调用方需同时申请ohos.permission.APPROXIMATELY_LOCATION和ohos.permission.LOCATION。
  * @param destination 目的地址。
  * @param option 路由参数选项。
  * @param traceRouteInfo 路由结果。需传入数组指针，数组大小代表路由跳数，默认30跳。若自定义跳数，则需保证数组大小与option

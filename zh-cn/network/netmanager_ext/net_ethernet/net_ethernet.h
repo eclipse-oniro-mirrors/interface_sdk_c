@@ -21,14 +21,6 @@
  *
  * @since 26.0.0
  */
-/**
- * @addtogroup NetEthernet
- * @{
- *
- * @brief Provides C APIs for the ethernet module.
- *
- * @since 26.0.0
- */
 
 /**
  * @file net_ethernet.h

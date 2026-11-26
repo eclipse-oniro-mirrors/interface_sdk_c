@@ -38,6 +38,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <stdint.h>
 #include <netdb.h>
 
@@ -564,7 +565,7 @@ typedef struct NetConn_ProbeResultInfo {
     */
     uint8_t lossRate;
     /**
-     * 时延结果，包含最小、最大、平均、标准差。
+     * 时延结果（单位：ms），包含最小、最大、平均、标准差。
      */
     uint32_t rtt[NETCONN_MAX_RTT_NUM];
 } NetConn_ProbeResultInfo;
