@@ -494,7 +494,6 @@ Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options,
  * 原始图片数据的大小超过像素缓冲区实际分配大小的50%时，拒绝关联purgeable。
  * 这里的实际分配大小指像素缓冲区占用的内存大小，包含内存对齐产生的填充，而非PixelMap对象本身的大小。
  *
- * 若关联后未获得初始Pin，框架会尝试取消关联；取消失败时，解码返回IMAGE_PURGEABLE_PIN_FAILED（7600307），不返回PixelMap。
  * 设置此选项不保证关联成功。上述条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时，
  * 只要解码成功，仍会返回普通的、未关联purgeable的PixelMap。实际状态通过{@link OH_PixelmapNative_IsPurgeable}确认。
  * 此设置接口返回{@link IMAGE_SUCCESS}只表示选项设置成功。
@@ -668,15 +667,12 @@ Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNati
  * OH_DecodingOptions和OH_ImageSourceNative对象不会因为创建PixelMap而自动释放，需要分别调用{@link OH_DecodingOptions_Release}和
  * {@link OH_ImageSourceNative_Release}释放。
  * 
- * 解码关联purgeable后，若缺少初始Pin且无法取消关联，则返回IMAGE_PURGEABLE_PIN_FAILED，不返回PixelMap。
- *
  * @param source 被操作的OH_ImageSourceNative指针。
  * @param  options 解码参数。
  * @param pixelmap 指向c++本地层创建的OH_PixelmapNative对象的指针。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：source为空。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_OPTIONS：不支持的选项。例如，无法将图像转换为所需的像素格式。
- *     <br>IMAGE_PURGEABLE_PIN_FAILED：对PixelMap的可回收内存执行Pin操作失败。
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source, OH_DecodingOptions *options,
@@ -691,8 +687,6 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source
  * <br>资源管理：成功创建的PixelMap需要调用{@link OH_PixelmapNative_Destroy}释放。读取或写入像素数据时，不能假设每行字节数等于宽度乘以每像素字节数，应通过
  * {@link OH_PixelmapImageInfo_GetRowStride}获取行跨距。
  * 
- * 解码关联purgeable后，若缺少初始Pin且无法取消关联，则返回IMAGE_PURGEABLE_PIN_FAILED，不返回PixelMap。
- *
  * @param source 被操作的OH_ImageSourceNative指针。
  * @param options 解码参数。
  * @param allocator 指示返回的PixelMap将使用哪种内存类型。
@@ -706,7 +700,6 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source
  *     <br>IMAGE_SOURCE_UNSUPPORTED_OPTIONS：不支持的选项。例如，无法将图像转换为所需的像素格式。
  *     <br>IMAGE_DECODE_FAILED：解码失败。
  *     <br>IMAGE_SOURCE_ALLOC_FAILED：内存分配失败。
- *     <br>IMAGE_PURGEABLE_PIN_FAILED：对PixelMap的可回收内存执行Pin操作失败。
  * @since 15
  */
 Image_ErrorCode OH_ImageSourceNative_CreatePixelmapUsingAllocator(OH_ImageSourceNative *source,
@@ -721,8 +714,6 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmapUsingAllocator(OH_ImageSource
  * <br>资源管理：resVecPixMap数组由调用方提供，数组中的每个OH_PixelmapNative对象创建成功后都由调用方持有。使用完成后，需要逐个调用{@link OH_PixelmapNative_Destroy}释放。
  * 如果接口返回失败，也应检查数组中已写入的非空PixelMap指针并释放。
  * 
- * 解码关联purgeable后，若缺少初始Pin且无法取消关联，则返回IMAGE_PURGEABLE_PIN_FAILED，不返回PixelMap。
- *
  * @param source 被操作的OH_ImageSourceNative指针。
  * @param  options 解码参数。
  * @param resVecPixMap Indicates a pointer array to the <b>Pixelmap</b> objects obtained at the C++ native layer.
@@ -730,7 +721,6 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmapUsingAllocator(OH_ImageSource
  * @param size 数组长度。 用户可以使用{@link OH_ImageSourceNative_GetFrameCount}获取。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：source为空，或者options为空，或者resVecPixMap为空。
- *     <br>IMAGE_PURGEABLE_PIN_FAILED：对PixelMap的可回收内存执行Pin操作失败。
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(OH_ImageSourceNative *source, OH_DecodingOptions *options,
