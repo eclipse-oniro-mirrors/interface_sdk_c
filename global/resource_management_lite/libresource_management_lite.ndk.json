@@ -1,0 +1,17 @@
+[
+  { "name": "OH_ResourceManager_Init" },
+  { "name": "OH_ResourceManager_Release" },
+  { "name": "OH_ResourceManager_GetStringByName" },
+  { "name": "OH_ResourceManager_GetMediaByName" },
+  { "name": "OH_ResourceManager_FreeString" },
+  { "name": "OH_ResourceManager_FreeMedia" },
+  { "name": "OH_ResourceManager_GetIntByName" },
+  { "name": "OH_ResourceManager_GetFloatByName" },
+  { "name": "OH_ResourceManager_GetBoolByName" },
+  { "name": "OH_ResourceManager_GetColorByName" },
+  { "name": "OH_ResourceManager_GetStringArrayByName" },
+  { "name": "OH_ResourceManager_ReleaseStringArray" },
+  { "name": "OH_ResourceManager_ConfigLanguage" },
+  { "name": "OH_ResourceManager_GetLanguage" },
+  { "name": "OH_ResourceManager_GetRegion" }
+]

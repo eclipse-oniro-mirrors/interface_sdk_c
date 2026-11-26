@@ -310,7 +310,15 @@ _ndk_lite_library_targets = [
   "//interface/sdk_c/Kernel/runtime_lite:runtime_lite_flat_ndk_header",
   "//interface/sdk_c/arkui/ui_lite:ui_lite_ndk_header",
   "//interface/sdk_c/arkui/ui_lite:libui_lite_ndk",
+  "//interface/sdk_c/arkui/jsi_lite:jsi_lite_sysroot_header",
+  "//interface/sdk_c/global/resource_management_lite:resource_management_lite_sysroot_header",
 ]
+
+if (ohos_kernel_type == "linux") {
+  _ndk_lite_library_targets += [
+    "//interface/sdk_c/global/resource_management_lite:libresource_management_lite_ndk_lite",
+  ]
+}
 
 _ndk_base_libs = [
   "//interface/sdk_c/third_party/musl/ndk_script/adapter:libc_ndk",
