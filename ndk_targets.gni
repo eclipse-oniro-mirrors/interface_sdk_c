@@ -306,6 +306,12 @@ _ndk_library_targets = [
 
 _ndk_lite_library_targets =
     [ "//interface/sdk_c/third_party/musl/ndk_script/adapter:libc_ndk_lite" ]
+_ndk_lite_library_targets += [
+  "//interface/sdk_c/AbilityKit/ability_lite:ability_lite_sysroot_header",
+  "//interface/sdk_c/AbilityKit/ability_lite:libability_lite_ndk_lite",
+  "//interface/sdk_c/bundlemanager/bundle_lite:bundle_lite_sysroot_header",
+  "//interface/sdk_c/bundlemanager/bundle_lite:libbundle_lite_ndk_lite",
+]
 
 _ndk_base_libs = [
   "//interface/sdk_c/third_party/musl/ndk_script/adapter:libc_ndk",
