@@ -373,6 +373,37 @@ InputMethod_ErrorCode OH_InputMethod_InputMethodController_GetCurrentInputMethod
  * @since 26.1.0
  */
 InputMethod_ErrorCode OH_InputMethodController_InjectText(const char *text, uint32_t textLen);
+
+/**
+ * @brief 向指定窗口所属应用进程的当前获焦、与输入法应用绑定且处于编辑状态的编辑框发送文本。
+ * <br>
+ * <br> > **注意**
+ * <br>
+ * <br> > 当目标窗口所在应用进程存在多个窗口时，若目标窗口为焦点窗口且该应用已于输入法绑定，仍可成功注入。
+ *
+ * @permission ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION or ohos.permission.CONTROL_DEVICE
+ * @param windowId [in] 被注入文本的目标窗口id。取值范围为大于等于0的整数。
+ *     <br>窗口ID不合法时，返回错误码IME_ERR_PARAMCHECK.
+ *     <br>窗口ID合法但窗口不存在时，返回错误码OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST.
+ *     <br>窗口ID合法且存在，但所在应用进程存在多个窗口时，返回错误码OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION.
+ * @param text [in] 指向被注入文本字符串的指针，要求为以NULL结尾的UTF-8编码字符串，不可为nullptr，至少有textLen字节可读。
+ *     缓冲区由调用方管理，须至少保持有效至函数返回，返回后可释放。
+ * @param textLen [in] 注入文本字符串长度（单位：字节），取值范围为[0, 512]，不含末尾终止符。
+ * @return 返回一个特定的错误码。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。请求发送成功，不确认编辑完成。</li>
+ *     <li>{@link IME_ERR_PARAMCHECK} - 参数错误，text为空指针或textLen不合法。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_PERMISSION_DENIED} - 权限验证失败。缺少注入文本所需权限时返回此错误，请申请相应权限后再试。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED} - 表示设备不支持。</li>
+ *     <li>{@link IME_ERR_IMCLIENT} - 表示输入法客户端错误。可能是无合法获焦且绑定的目标，或目标失效。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE} - 表示输入法客户端不可编辑。可能是不可编辑的目标客户端。</li>
+ *     <li>{@link IME_ERR_IMMS} - 表示输入法服务错误。可能是服务端异常。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST} - 指定窗口不存在。 请检查传入的窗口ID是否正确。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION} - 指定窗口不支持此操作。可能原因：同一应用进程内存在多个窗口。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen);
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */
