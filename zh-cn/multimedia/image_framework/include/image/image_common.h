@@ -474,7 +474,7 @@ typedef enum {
      */
     IMAGE_PURGEABLE_MODE_NONE = 0,
     /**
-     * @brief 请求丢弃重建型内存。关联失败不影响解码成功，仍返回普通PixelMap。
+     * @brief 请求丢弃重建型内存。关联失败不影响解码成功，仍返回未关联purgeable的PixelMap。
      *     成功关联时为调用方提供一次初始Pin引用。关联条件和回退行为见{@link OH_DecodingOptions_SetPurgeableMode}。
      *
      * @since 26.1.0

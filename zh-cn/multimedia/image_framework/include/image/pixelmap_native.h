@@ -1599,7 +1599,6 @@ Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
  * 如果像素内容已被回收，则先尝试重建。调用成功后，像素内容有效，且系统不能回收该内存。
  * 调用失败后不得访问未受保护的像素。
  * 每次成功调用增加一次Pin引用，调用方使用结束后，应调用一次{@link OH_PixelmapNative_UnpinPurgeableMemory}释放该引用。
- * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
  * Pin/Unpin不提供像素访问互斥锁，也不能替代{@link OH_PixelmapNative_Release}。
  * 解码时的关联条件见{@link OH_DecodingOptions_SetPurgeableMode}。
  * 此接口同步执行，重建可能阻塞UI线程，应谨慎使用。
@@ -1647,14 +1646,14 @@ Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelm
 /**
  * @brief 查询PixelMap是否关联purgeable内存，结果通过isPurgeable输出。
  * 查询成功时，已关联的PixelMap输出true，与Pin计数及像素内容是否已被回收无关；正在重建时也输出true。
- * 普通PixelMap、已取消关联或未启用purgeable功能时输出false。
+ * PixelMap未关联purgeable内存或未启用purgeable功能时输出false。
  * 此接口不执行Pin或重建，也不判断像素内容是否已被回收。查询结果仅表示查询时刻的关联状态，不能替代Pin操作。
  *
  * 查询关联状态失败时，返回IMAGE_PURGEABLE_QUERY_FAILED。
  *
  * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
  * @param isPurgeable [out] 输出参数，指向调用方提供的可写bool变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值：
- *     已关联时为true；普通、已取消关联的PixelMap或功能未启用时为false。
+ *     已关联时为true；PixelMap未关联purgeable内存或功能未启用时为false。
  * @return <ul>
  *         <li>IMAGE_SUCCESS：操作成功。</li>
  *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
@@ -1665,12 +1664,12 @@ Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelm
 Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable);
 
 /**
- * @brief 取消PixelMap与purgeable内存的关联，将像素内存转换为普通内存，并释放用于重建的资源。
+ * @brief 取消PixelMap与purgeable内存的关联，将像素内存转换为非purgeable内存，并释放用于重建的资源。
  * 取消关联时会按需恢复像素内容，调用方无需提前调用Pin，也无需先释放已有的Pin引用。
  * 此操作不释放PixelMap对象及其像素内存。
  * 取消关联成功后，该PixelMap不能再次关联purgeable。调用{@link OH_PixelmapNative_IsPurgeable}查询时输出false，
  * 调用Pin或Unpin返回IMAGE_UNSUPPORTED_OPERATION。
- * 对普通PixelMap或已取消关联的PixelMap调用本接口，均返回IMAGE_SUCCESS。
+ * 对未关联purgeable内存的PixelMap调用本接口，返回IMAGE_SUCCESS。
  * 不再使用PixelMap时，仍需通过{@link OH_PixelmapNative_Release}释放。
  * 此接口同步执行，恢复内容可能阻塞UI线程，应谨慎使用。
  *
