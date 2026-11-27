@@ -180,6 +180,10 @@ typedef enum OH_AVCapabilityFeature {
      * @since 26.0.0
      */
     VIDEO_ENCODER_PREPROC_CROP = 10,
+    /**
+     * @brief 解码器支持只解码I帧，仅用于视频解码器
+     * @since 26.1.0
+     */
 } OH_AVCapabilityFeature;
 
 /**
