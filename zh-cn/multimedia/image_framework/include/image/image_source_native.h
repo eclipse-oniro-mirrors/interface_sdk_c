@@ -164,8 +164,7 @@ typedef enum {
     OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0,
     /**
      * 请求关联可回收内存，内存回收后可重建。关联失败不影响解码成功，仍返回普通PixelMap对象。
-     * 关联成功后，Pin计数初始值为1。首次使用结束后，
-     * 应调用一次{@link OH_PixelmapNative_UnpinPurgeableMemory}释放该计数。
+     * 成功关联时为调用方提供一次内存驻留计数。
      *
      * @since 26.1.0
      */
