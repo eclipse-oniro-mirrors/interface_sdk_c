@@ -154,15 +154,14 @@ EffectErrorCode OH_Filter_Invert(OH_Filter* filter);
  * 适用于需要实现特定的颜色变换效果（如色彩校正、色调调整或色温调节等）的场景。
  *
  * @param filter [入参] 滤镜指针，需要通过OH_Filter_CreateEffect创建并添加滤镜效果。不能为NULL。
- * @param matrix [入参] 用来创建滤镜的自定义矩阵{@link OH_Filter_ColorMatrix}。不能为NULL。
+ * @param matrix [入参] 用来创建滤镜的自定义矩阵{@link OH_Filter_ColorMatrixParams}。不能为NULL。
  * @return <ul>
  *         <li>{@link EffectErrorCode#EFFECT_SUCCESS} 操作成功则返回EFFECT_SUCCESS。</li>
  *         <li>{@link EffectErrorCode#EFFECT_BAD_PARAMETER} 当filter或matrix为空指针时，返回EFFECT_BAD_PARAMETER。</li>
  *         </ul>
  * @since 12
- * @version 1.0
  */
-EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatrix* matrix);
+EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatrixParams* matrix);
 
 /**
  * @brief 获取滤镜生成的位图。
