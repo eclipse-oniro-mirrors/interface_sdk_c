@@ -151,6 +151,27 @@ typedef enum {
 } OH_ImageSource_SVGResourceLimitLevel;
 
 /**
+ * @brief 解码创建PixelMap对象时请求的可回收内存模式。
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * 不请求关联可回收内存。
+     *
+     * @since 26.1.0
+     */
+    OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0,
+    /**
+     * 请求关联可回收内存，内存回收后可重建。关联失败不影响解码成功，仍返回普通PixelMap对象。
+     * 成功关联时为调用方提供一次内存驻留计数。
+     *
+     * @since 26.1.0
+     */
+    OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1,
+} OH_ImageSource_PurgeableMode;
+
+/**
  * @brief 用于分配PixelMap内存的分配器类型。
  *
  * @since 15
@@ -467,52 +488,30 @@ Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *o
 Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *options, int32_t colorSpace);
 
 /**
- * @brief 获取解码选项中设置的purgeable模式。
+ * @brief 获取解码创建PixelMap时请求的可回收内存模式。
  *
- * 默认值为{@link IMAGE_PURGEABLE_MODE_NONE}。此值只表示请求的模式，不表示解码后的PixelMap已成功关联。
- * 实际关联状态通过{@link OH_PixelmapNative_IsPurgeable}查询。
- *
- * @param options [in] 输入参数，指向有效且未释放的解码选项对象，不能为NULL。本接口不接管或释放该对象。
- * @param mode [out] 输出参数，指向调用方提供的可写枚举变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值。
+ * @param options 解码参数。
+ * @param mode 解码参数中设置的可回收内存模式。
  * @return <ul>
- *         <li>IMAGE_SUCCESS：操作成功。</li>
- *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
+ *         <li>{@link IMAGE_SUCCESS}:操作成功。</li>
+ *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}: 参数错误，options或mode为空。</li>
  *         </ul>
  * @since 26.1.0
  */
-Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, IMAGE_PURGEABLE_MODE *mode);
+Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode *mode);
 
 /**
- * @brief 设置解码选项中的purgeable模式，用于后续解码时创建PixelMap。
+ * @brief 设置解码创建PixelMap时请求的可回收内存模式。
  *
- * 此接口只修改解码选项，不会为已经存在的PixelMap建立关联。{@link IMAGE_PURGEABLE_MODE_REBUILD}模式的关联条件如下。
- *
- * 只有解码创建的新PixelMap才会关联purgeable，已有的PixelMap接收解码结果或增量解码场景得到的PixelMap不关联purgeable。
- * 解码后的像素必须使用共享内存或DMA内存。设置此选项不会改变解码流程选择的内存类型。
- *
- * 图片框架必须能够复制并在内存中保留完整的原始图片数据（解码前的编码数据，如PNG/JPEG数据），用于重建。
- * 原始图片数据的大小超过像素缓冲区实际分配大小的50%时，拒绝关联purgeable。
- * 这里的实际分配大小指像素缓冲区占用的内存大小，包含内存对齐产生的填充，而非PixelMap对象本身的大小。
- *
- * 设置此选项不保证关联成功。上述条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时，
- * 只要解码成功，仍会返回普通的、未关联purgeable的PixelMap。实际状态通过{@link OH_PixelmapNative_IsPurgeable}确认。
- * 此设置接口返回{@link IMAGE_SUCCESS}只表示选项设置成功。
- * 仅接受{@link IMAGE_PURGEABLE_MODE_NONE}和{@link IMAGE_PURGEABLE_MODE_REBUILD}。
- * 传入其他值时返回{@link IMAGE_INVALID_PARAMETER}，且不修改已设置的模式。
- *
- * 关联成功后，调用方已持有一次初始Pin引用，可直接进行首次访问；首次使用结束后，应调用一次Unpin释放该引用。
- * 内置重建器保留原始图片数据和解码选项，不记录后续像素编辑。如需保留后续编辑结果，
- * 应先取消purgeable关联，再释放用于保护当前像素内容的Pin引用。
- *
- * @param options [in] 输入参数，指向有效且未释放的解码选项对象，不能为NULL。本接口不接管或释放该对象。
- * @param mode [in] 输入参数，请求的模式，取值见{@link IMAGE_PURGEABLE_MODE}。
+ * @param options 解码参数。
+ * @param mode 期望的可回收内存模式。
  * @return <ul>
- *         <li>IMAGE_SUCCESS：操作成功。</li>
- *         <li>IMAGE_INVALID_PARAMETER：参数无效。</li>
+ *         <li>{@link IMAGE_SUCCESS}:操作成功。</li>
+ *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}:参数错误。options为空，或者传入了不支持的mode。</li>
  *         </ul>
  * @since 26.1.0
  */
-Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, IMAGE_PURGEABLE_MODE mode);
+Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode mode);
 
 /**
  * @brief 获取解码参数中设置的色彩空间。

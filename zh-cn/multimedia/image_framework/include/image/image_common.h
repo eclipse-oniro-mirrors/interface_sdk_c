@@ -462,27 +462,6 @@ typedef enum {
 } IMAGE_ALLOCATOR_MODE;
 
 /**
- * @brief 解码创建PixelMap时使用的purgeable模式。
- *
- * @since 26.1.0
- */
-typedef enum {
-    /**
-     * @brief 不请求关联purgeable内存。
-     *
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_NONE = 0,
-    /**
-     * @brief 请求丢弃重建型内存。关联失败不影响解码成功，仍返回未关联purgeable的PixelMap。
-     *     成功关联时为调用方提供一次初始Pin引用。关联条件和回退行为见{@link OH_DecodingOptions_SetPurgeableMode}。
-     *
-     * @since 26.1.0
-     */
-    IMAGE_PURGEABLE_MODE_REBUILD = 1,
-} IMAGE_PURGEABLE_MODE;
-
-/**
  * @brief 创建OH_PictureMetadata指针。
  * <br>使用约束：metadata不能为空指针。接口返回失败时，输出参数内容不应使用。
  * <br>资源管理：接口成功返回的OH_PictureMetadata对象由调用方管理，使用完成后应调用{@link OH_PictureMetadata_Release}释放。
