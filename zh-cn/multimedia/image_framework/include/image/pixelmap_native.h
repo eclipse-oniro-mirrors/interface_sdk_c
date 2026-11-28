@@ -1676,7 +1676,7 @@ Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool 
  * 此接口同步执行，恢复内容可能阻塞UI线程，应谨慎使用。
  *
  * 在重建回调中，同一线程不得对正在重建的PixelMap调用Pin、Unpin或DisablePurgeable；此类调用返回IMAGE_UNSUPPORTED_OPERATION。
- * 取消关联过程中，底层Pin或像素内容恢复失败时，返回IMAGE_PURGEABLE_PIN_FAILED（7600307）。
+ * 取消关联过程中，系统Pin或像素内容恢复失败时，返回IMAGE_PURGEABLE_PIN_FAILED（7600307）。
  * 此时保留purgeable关联及重建资源，不执行清理，调用方可以重试。
  *
  * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。

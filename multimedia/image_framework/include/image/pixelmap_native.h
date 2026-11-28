@@ -1680,7 +1680,7 @@ Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool 
  *
  * During a rebuild callback, the same thread must not call Pin, Unpin, or DisablePurgeable on the PixelMap
  * being rebuilt; such calls return IMAGE_UNSUPPORTED_OPERATION.
- * If the internal Pin or pixel restoration fails, this API returns IMAGE_PURGEABLE_PIN_FAILED (7600307).
+ * If the system Pin operation or pixel restoration fails, this API returns IMAGE_PURGEABLE_PIN_FAILED (7600307).
  * The purgeable association and rebuilding resources are retained, allowing the caller to retry.
  *
  * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
