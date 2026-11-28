@@ -1581,9 +1581,10 @@ Image_ErrorCode OH_PixelmapNative_AccessPixels(OH_PixelmapNative *pixelmap, void
 Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
 
 /**
- * @brief Pins purgeable PixelMap memory to ensure valid pixel content and prevent reclamation during use.
- * Success means that the content is valid and protected from reclamation. Reclaimed content is rebuilt before
- * success is reported. If this call fails, do not access the unprotected pixel content.
+ * @brief Pins the PixelMap's purgeable memory.
+ * If the pixel content has been reclaimed by the system, rebuilding is attempted first.
+ * On success, the pixel content can be accessed normally and the system cannot reclaim the memory.
+ * If this call fails, do not access the unprotected pixel content.
  * Each successful Pin adds one reference. After use, the caller must release that reference with one
  * {@link OH_PixelmapNative_UnpinPurgeableMemory} call.
  * Pin/Unpin do not provide an exclusive pixel access lock and do not replace {@link OH_PixelmapNative_Release}.
@@ -1600,7 +1601,9 @@ Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
  * @return <ul>
  *         <li>{@link IMAGE_SUCCESS} on success.</li>
  *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
- *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation, e.g. on cross-platform.</li>
+ *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation. The PixelMap is not associated with
+ *         purgeable memory, purgeable support is disabled, or this API is called on the PixelMap being rebuilt
+ *         from its rebuild callback on the same thread.</li>
  *         <li>{@link IMAGE_PURGEABLE_PIN_FAILED} Failed to pin purgeable PixelMap memory.</li>
  *         </ul>
  * @since 26.1.0
@@ -1629,7 +1632,9 @@ Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap
  * @return <ul>
  *         <li>{@link IMAGE_SUCCESS} on success.</li>
  *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
- *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation, e.g. on cross-platform.</li>
+ *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation. The PixelMap is not associated with
+ *         purgeable memory, purgeable support is disabled, or this API is called on the PixelMap being rebuilt
+ *         from its rebuild callback on the same thread.</li>
  *         <li>{@link IMAGE_PURGEABLE_UNPIN_FAILED} Failed to unpin purgeable PixelMap memory.</li>
  *         </ul>
  * @since 26.1.0
@@ -1683,7 +1688,8 @@ Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool 
  * @return <ul>
  *         <li>{@link IMAGE_SUCCESS} on success.</li>
  *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
- *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation, e.g. on cross-platform.</li>
+ *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation. This API is called on the PixelMap
+ *         being rebuilt from its rebuild callback on the same thread.</li>
  *         <li>{@link IMAGE_PURGEABLE_PIN_FAILED} Failed to pin purgeable PixelMap memory.</li>
  *         </ul>
  * @since 26.1.0
