@@ -480,7 +480,7 @@ typedef struct CloudDisk_SyncFolder {
 } CloudDisk_SyncFolder;
 
 /**
- * @brief 定义带占位符支持的云盘同步文件夹。
+ * @brief 定义带占位符支持的云盘同步根。
  * 必须将版本字段设置为有效的版本宏(例如{@link OH_CLOUD_DISK_SYNC_FOLDER_EX_VERSION_1})，然后才能传递结构到任何API。
  * 运行时使用版本来确定字段有效；当指定低版本时，在较高版本中引入的字段将被忽略。
  *
@@ -500,19 +500,19 @@ typedef struct OH_CloudDisk_SyncFolderEx {
      */
     CloudDisk_SyncFolderPath path;
     /**
-     * @brief 指示同步文件夹的状态。
+     * @brief 指示同步根的状态。
      *
      * @since 26.0.1
      */
     CloudDisk_SyncFolderState state;
     /**
-     * @brief 同步文件夹的displayName信息。
+     * @brief 同步根的displayName信息。
      *
      * @since 26.0.1
      */
     CloudDisk_DisplayNameInfo displayNameInfo;
     /**
-     * @brief 同步文件夹是否支持占位符。
+     * @brief 同步根是否支持占位符。
      *
      * @since 26.0.1
      */
@@ -848,7 +848,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChanges(const CloudDisk_SyncFolder
                                                       CloudDisk_ChangesResult **changesResult);
 
 /**
- * @brief 注册用于监听同步文件夹变更的回调函数，并按指定的操作类型筛选事件。
+ * @brief 注册用于监听同步根变更的回调函数，并按指定的操作类型筛选事件。
  *
  * @param syncFolderPath [in] 表示同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @param operationTypes [in] 表示用于筛选文件变更的数组，参考：{@link OH_CloudDisk_OperationTypeArray}。
@@ -926,7 +926,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetFileSyncStates(const CloudDisk_SyncFolderPat
 CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolder(const CloudDisk_SyncFolder *syncFolder);
 
 /**
- * @brief 应用取消注册同步根。
+ * @brief 应用取消注册同步根。取消注册时自动批量清理同步根下的占位符文件：未水合/部分水合的占位符被删除，完全水合的文件保留（移除占位符状态扩展属性），普通文件不受影响。
  *
  * @param syncFolderPath 需要取消注册的同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
@@ -984,6 +984,7 @@ CloudDisk_ErrorCode OH_CloudDisk_UpdateCustomAlias(
  * @param placeholderInfo 占位符文件元数据信息。
  * @param customInfo 可选的不透明自定义信息。传NULL表示不提供。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
+ * <br>如果placeholderInfo中logicalSize超过上限，则返回{@link OH_CLOUD_DISK_FILE_TOO_LARGE}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
@@ -998,7 +999,7 @@ CloudDisk_ErrorCode OH_CloudDisk_CreatePlaceholder(const CloudDisk_SyncFolderPat
  * @param syncFolderPath 已注册同步根路径。
  * @param relativePathInfo 同步根内相对路径。
  * @param isPlaceholder 输出参数。仅当返回值为{@link CLOUD_DISK_OK}时有效。
- * 如果文件是占位符文件，则返回true；否则返回false。错误时设置为false。
+ * 如果文件是占位符文件，则返回true；否则返回false；返回非{@link CLOUD_DISK_NOT_SUPPORTED}的错误码时置false，返回{@link CLOUD_DISK_NOT_SUPPORTED}时该值不被修改。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
@@ -1069,6 +1070,8 @@ CloudDisk_ErrorCode OH_CloudDisk_UnmarkPlaceholderFile(const CloudDisk_SyncFolde
  * @param placeholderInfo [in] 待更新的占位符文件元数据信息。
  * @param customInfo [in] 可选的不透明自定义信息。传NULL表示保留现有值。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
+ * <br>如果存在进行中的水合任务，则返回{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS}；
+ * <br>如果placeholderInfo中logicalSize超过上限，则返回{@link OH_CLOUD_DISK_FILE_TOO_LARGE}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
@@ -1133,7 +1136,7 @@ CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqH
                                          OH_CloudDisk_CallbackResponse rsp);
 
 /**
- * @brief 主动水合占位符文件或取消水合。
+ * @brief 主动水合占位符文件或取消水合。取消水合时，已收到的部分数据保留在文件中。
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param filePath [in] 同步根内相对路径。
@@ -1163,9 +1166,9 @@ CloudDisk_ErrorCode OH_CloudDisk_DehydrateFile(const CloudDisk_SyncFolderPath *s
                                                const CloudDisk_PathInfo *filePath);
 
 /**
- * @brief 使用占位符支持信息注册同步文件夹。
+ * @brief 使用占位符支持信息注册同步根。
  *
- * @param syncFolder 指示具有占位符支持的同步文件夹。
+ * @param syncFolder 指示具有占位符支持的同步根。
  * @return 如果操作成功，则返回{@link CLOUD_DISK_OK}；
  *     <br> 否则返回{@link CloudDisk_ErrorCode}中定义的错误代码。
  * @since 26.0.1
@@ -1173,11 +1176,11 @@ CloudDisk_ErrorCode OH_CloudDisk_DehydrateFile(const CloudDisk_SyncFolderPath *s
 CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderEx(const OH_CloudDisk_SyncFolderEx *syncFolder);
 
 /**
- * @brief 获取具有占位符支持信息的同步文件夹。
+ * @brief 获取具有占位符支持信息的同步根。
  *
  * @param syncFolders 输出参数。
- *     <br> 返回{@link OH_CloudDisk_SyncFolderEx}的数组，用于存储同步文件夹。
- * @param count 输出参数。返回同步文件夹的数量。
+ *     <br> 返回{@link OH_CloudDisk_SyncFolderEx}的数组，用于存储同步根。
+ * @param count 输出参数。返回同步根的数量。
  * @return 如果操作成功，则返回{@link CLOUD_DISK_OK}；
  *     <br> 否则返回{@link CloudDisk_ErrorCode}中定义的错误代码。
  * @since 26.0.1
