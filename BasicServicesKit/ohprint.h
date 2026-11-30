@@ -1141,6 +1141,7 @@ void OH_Print_ReleasePrinterProperties(Print_PropertyList *propertyList);
  *     <br>{@link PRINT_ERROR_NO_PERMISSION}: The **ohos.permission.PRINT** permission is required.
  *     <br>{@link PRINT_ERROR_RPC_FAILURE}: The print service fails to be connected.
  * @since 12
+ * @deprecated since 26.1.0
  */
 Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Print_PropertyList *propertyList);
 
@@ -1156,6 +1157,7 @@ Print_ErrorCode OH_Print_UpdatePrinterProperties(const char *printerId, const Pr
  *     <br>{@link PRINT_ERROR_NO_PERMISSION}: The **ohos.permission.PRINT** permission is required.
  *     <br>{@link PRINT_ERROR_RPC_FAILURE}: The print service fails to be connected.
  * @since 12
+ * @deprecated since 26.1.0
  */
 Print_ErrorCode OH_Print_RestorePrinterProperties(const char *printerId, const Print_StringList *propertyKeyList);
 
