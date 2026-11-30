@@ -91,7 +91,7 @@ typedef enum {
      * @brief The **XComponent** does not support the requested operation. For details about the error code, see
      * {@link XComponent Error Codes}.
      *
-     * @since 18
+     * @since 26.1.0
      */
     ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED = 103502,
     /**
