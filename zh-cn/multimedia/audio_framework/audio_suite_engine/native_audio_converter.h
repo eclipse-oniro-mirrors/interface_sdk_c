@@ -74,44 +74,36 @@ typedef struct OH_AudioConverter_Format {
 } OH_AudioConverter_Format;
 
 /**
- * @brief 定义扩展音频转换器格式信息结构体，用于描述支持任意采样率的音频格式。
+ * @brief 定义扩展音频转换器的格式信息结构体。采样率须为10Hz的整数倍并且在[8000Hz, 5644800Hz]范围内；11025Hz除外。
  *
  * @systemapi
  * @since 26.1.0
  */
 typedef struct OH_AudioSuite_ConverterFormatEx {
     /**
-     * @brief 音频编码格式类型。
+     * @brief 音频编码格式。
      *
      * @since 26.1.0
      */
     OH_Audio_EncodingType encodingType;
     /**
      * @brief 音频采样率，单位为赫兹（Hz）。
-     * 支持[8000, 5644800]范围内10Hz整数倍的采样率，以及11025Hz。
+     * 支持[8000Hz, 5644800Hz]范围内10Hz整数倍的采样率，以及11025Hz。
      *
      * @since 26.1.0
      */
     int32_t samplingRate;
     /**
      * @brief 音频声道布局。
-     * 支持的取值范围为{@link OH_AudioChannelLayout}.CH_LAYOUT_MONO、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO、{@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO_DOWNMIX、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_SURROUND、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD_SIDE、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD、{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT0POINT2、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1POINT2、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0_FRONT、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_HEXAGONAL、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_FRONT、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0_FRONT、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK。
+     * 取值范围如下：
+     * 1声道：CH_LAYOUT_MONO
+     * 2声道：CH_LAYOUT_STEREO、CH_LAYOUT_STEREO_DOWNMIX
+     * 3声道：CH_LAYOUT_2POINT1、CH_LAYOUT_3POINT0、CH_LAYOUT_SURROUND
+     * 4声道：CH_LAYOUT_3POINT1、CH_LAYOUT_4POINT0、CH_LAYOUT_QUAD、CH_LAYOUT_QUAD_SIDE、CH_LAYOUT_2POINT0POINT2
+     * 5声道：CH_LAYOUT_4POINT1、CH_LAYOUT_5POINT0、CH_LAYOUT_5POINT0_BACK、CH_LAYOUT_2POINT1POINT2、CH_LAYOUT_3POINT0POINT2
+     * 6声道：CH_LAYOUT_5POINT1、CH_LAYOUT_5POINT1_BACK、CH_LAYOUT_6POINT0、CH_LAYOUT_3POINT1POINT2、CH_LAYOUT_6POINT0_FRONT、CH_LAYOUT_HEXAGONAL
+     * 7声道：CH_LAYOUT_6POINT1、CH_LAYOUT_6POINT1_BACK、CH_LAYOUT_6POINT1_FRONT、CH_LAYOUT_7POINT0、CH_LAYOUT_7POINT0_FRONT
+     * 8声道：CH_LAYOUT_7POINT1、CH_LAYOUT_OCTAGONAL、CH_LAYOUT_5POINT1POINT2、CH_LAYOUT_7POINT1_WIDE、CH_LAYOUT_7POINT1_WIDE_BACK
      *
      * @since 26.1.0
      */
@@ -132,7 +124,7 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
  */
 typedef struct OH_AudioSuite_ConverterInputInfo {
     /**
-     * @brief 输入音频数据缓冲区指针，指向音频原始数据，由调用者分配。
+     * @brief 输入音频数据缓冲区指针，指向音频原始数据，由调用者分配，
      * 具体数据类型由采样格式{@link OH_Audio_SampleFormat}决定。
      * 调用{@link OH_AudioSuite_ConverterDirectProcess}期间必须保持有效。不能为NULL。
      *
@@ -140,7 +132,7 @@ typedef struct OH_AudioSuite_ConverterInputInfo {
      */
     const void *data;
     /**
-     * @brief 输入缓冲区容量，单位为字节。必须大于0。
+     * @brief 输入音频数据字节数，即本次传入的有效数据长度。必须大于0，且必须是最小输入字节数的整数倍。
      *
      * @since 26.1.0
      */
@@ -148,7 +140,8 @@ typedef struct OH_AudioSuite_ConverterInputInfo {
 } OH_AudioSuite_ConverterInputInfo;
 
 /**
- * @brief 定义音频转换器输出数据结构体，用于直接处理模式接收转换后的音频数据。
+ * @brief 定义用于接收音频转换结果的输出数据结构体。该结构体用于接收通过直接处理模式进行格式转换的音频数据。
+ * 直接处理模式指通过直接传入输入数据（非回调模式）进行转换的处理方式。
  *
  * @systemapi
  * @since 26.1.0
@@ -164,7 +157,7 @@ typedef struct OH_AudioSuite_ConverterOutputInfo {
      */
     void *data;
     /**
-     * @brief 输出缓冲区容量，单位为字节，必须大于0。
+     * @brief 输出缓冲区容量，单位为字节（byte），必须大于0。
      *
      * @since 26.1.0
      */
@@ -242,7 +235,7 @@ typedef enum {
      */
     AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP = 202,
     /**
-     * @brief 操作不支持。
+     * @brief 操作不支持。例如在已设置输入回调的情况下再以直接传入数据的方式处理音频。
      * @since 26.1.0
      */
     AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION = 6800104,
@@ -377,20 +370,20 @@ OH_AudioConverter_Result OH_AudioConverter_Process(
 );
 
 /**
- * @brief 创建支持扩展格式的音频转换器。
+ * @brief 创建支持扩展格式的音频转换器。支持不设置数据读取回调函数，通过直接传入数据的方式进行处理。
  *
  * @systemapi
- * @param inputFormat [入参] 输入音频格式配置指针。不能为NULL，调用期间必须保持有效。
+ * @param inputFormat [入参] 指向输入音频格式的指针。不可为NULL，且调用者须保证其在本次调用返回前始终有效。
  * @param outputFormat [入参] 输出音频格式配置指针。不能为NULL，调用期间必须保持有效。
- * @param outOwnedConverter [出参] 用于接收创建的音频转换器实例的指针。调用方拥有该结果并必须使用
- *     {@link OH_AudioConverter_Destroy}释放。不能为NULL，无需初始化。调用失败时不会写入内容。
+ * @param outOwnedConverter [出参] 用于接收所创建的音频转换器实例的指针。该实例的所有权归调用方，须调用
+ *     {@link OH_AudioConverter_Destroy}将其释放。该指针参数不可为NULL，且无需预先初始化。调用失败时，不会向该参数写入任何内容。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
- *     <li>202 权限校验失败，非系统应用使用了系统API。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
- *     <br>1. inputFormat为NULL。
- *     <br>2. outputFormat为NULL。
- *     <br>3. outOwnedConverter为NULL。</li>
+ *     <br>inputFormat为NULL。
+ *     <br>outputFormat为NULL。
+ *     <br>outOwnedConverter为NULL。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} inputFormat/outputFormat中的音频格式不支持。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} 内存分配失败。</li>
  *     </ul>
@@ -403,21 +396,21 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(
     OH_AudioConverter **outOwnedConverter);
 
 /**
- * @brief 计算保证输出为整数采样数的最小输入字节数及对应输出字节数。
+ * @brief 计算所需的最小输入字节数以及与之对应的输出字节数，以确保输出为整数个采样点。
  *
- * 最小字节数由创建转换器时设置的输入和输出格式共同决定，与采样率、通道数、位深均相关。
+ * 最小输入字节数由创建转换器时设置的输入、输出格式共同决定，取决于两者的采样率之比、通道数与采样位宽。
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
  *     不能为NULL，调用期间必须保持有效。
- * @param inputMinSize [出参] 返回最小输入字节数，单位为字节。不能为NULL，无需初始化；调用失败时不会写入内容。
- * @param outputMinSize [出参] 返回对应最小输出字节数，单位为字节。不能为NULL，无需初始化；调用失败时不会写入内容。
+ * @param inputMinSize [出参] 返回最小输入字节数，单位为字节（byte）。inputMinSize不能为NULL，inputMinSize指向的变量无需初始化；调用失败时不会写入内容。
+ * @param outputMinSize [出参] 返回对应最小输出字节数，单位为字节（byte）。outputMinSize不能为NULL，outputMinSize指向的变量无需初始化；调用失败时不会写入内容。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
- *     <li>202 权限校验失败，非系统应用使用了系统API。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
- *     <br>1. converter为NULL。
- *     <br>2. inputMinSize为NULL。
- *     <br>3. outputMinSize为NULL。</li>
+ *     <br>converter为NULL。
+ *     <br>inputMinSize为NULL。
+ *     <br>outputMinSize为NULL。</li>
  *     </ul>
  * @since 26.1.0
  */
@@ -425,36 +418,36 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
     OH_AudioConverter *converter, uint32_t *inputMinSize, uint32_t *outputMinSize);
 
 /**
- * @brief 执行音频格式转换，由调用方直接传入输入数据。
+ * @brief 执行音频格式转换，输入数据由调用方直接传入。
  *
- * 该接口处理调用者直接传入的输入数据，每次调用最多支持输入1000ms长度的音频数据。
- * 同一转换器实例不可同时通过{@link OH_AudioConverter_SetInputCallback}设置回调或由本接口传入数据，二者只能选择一种。
- * 当输入和输出采样率不同时，首次调用及每次调用{@link OH_AudioSuite_ConverterFlush}后的首次调用，
- * 会在输出数据前面填充一定长度的静音数据。采样率相同时不会填充。
- * 填充静音数据的字节数可通过{@link OH_AudioSuite_ConverterGetDelaySize}获取。
+ * 该接口处理由调用方直接传入的输入数据，每次调用最多可输入1000毫秒的音频数据。
+ * 同一转换器实例同一时刻只能选用一种数据传入方式：通过{@link OH_AudioConverter_SetInputCallback}设置输入回调，或通过本接口传入数据。
+ * 输入与输出采样率不同时，首次调用，以及每次调用{@link OH_AudioSuite_ConverterFlush}后的首次调用，
+ * 之后的首次调用，输出数据前都会填充一段静音数据；采样率相同时不填充。
+ * 所填充静音数据的字节数可通过{@link OH_AudioSuite_ConverterGetDelaySize}获取。
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
  *     不能为NULL，调用期间必须保持有效。
  * @param inData [入参] 输入音频数据描述符指针。不能为NULL，调用期间必须保持有效。
  *     **inData->size**为输入字节数，必须是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
- * @param outData [入参，出参] 输出音频数据描述符指针。不能为NULL，调用期间必须保持有效。
- *     <br>调用者需分配输出缓冲区并设置**outData->data**和**outData->size**。
- *     若**inData->size**是最小输入字节数的k倍，则**outData->size**必须大于最小输出字节数的k倍，
- *     其中最小输入字节数和最小输出字节数由{@link OH_AudioSuite_ConverterGetMinInOutSizes}获取。
- *     <br>转换结果写入**outData->data**，实际写入字节数通过**outData->writeSize**返回。
- *     <br>调用失败时不会写入内容。
+ * @param outData [入参，出参] 输出音频数据描述符的指针。该参数不可为NULL，且在本次调用期间必须保持有效。
+ *     <br>调用方须分配输出缓冲区，并设置**outData->data**与**outData->size**。
+ *     若**inData->size**为最小输入字节数的k倍，则**outData->size**不得小于最小输出字节数的k倍，
+ *     最小输入字节数与最小输出字节数由{@link OH_AudioSuite_ConverterGetMinInOutSizes}获取。
+ *     <br>转换结果写入**outData->data**，实际写入的字节数通过**outData->writeSize**回传。
+ *     <br>调用失败时，不会向**outData->data**写入任何内容。。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
- *     <li>202 权限校验失败，非系统应用使用了系统API。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
- *     <br>1. converter为NULL。
- *     <br>2. inData为NULL。
- *     <br>3. **inData->data**为NULL。
- *     <br>4. **inData->size**为0。
- *     <br>5. **inData->size**不是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
- *     <br>6. **inData->size**对应的音频时长超过1000毫秒。
- *     <br>7. outData为NULL。
- *     <br>8. **outData->data**为NULL。</li>
+ *     <br>converter为NULL。
+ *     <br>inData为NULL。
+ *     <br>**inData->data**为NULL。
+ *     <br>**inData->size**为0。
+ *     <br>**inData->size**不是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
+ *     <br>**inData->size**对应的音频时长超过1000毫秒。
+ *     <br>outData为NULL。
+ *     <br>**outData->data**为NULL。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION} 已通过{@link OH_AudioConverter_SetInputCallback}设置回调。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL} 输出缓冲区不足。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} 系统内部错误。</li>
@@ -467,19 +460,19 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(
     OH_AudioSuite_ConverterOutputInfo *outData);
 
 /**
- * @brief 获取采样率转换时首次输出数据前面填充的静音数据字节数。
+ * @brief 获取采样率转换时首次输出数据前面所填充的静音数据字节数。
  *
- * 需在{@link OH_AudioSuite_ConverterDirectProcess}产生静音填充后调用。
- * 调用{@link OH_AudioSuite_ConverterFlush}后静音填充会重新产生。
- * 采样率相同时返回0。
+ * 需在{@link OH_AudioSuite_ConverterDirectProcess}产生静音填充之后调用，否则返回0。
+ * 调用{@link OH_AudioSuite_ConverterFlush}后，静音填充会重新产生。
+ * 输入与输出采样率相同时返回0。
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
  *     不能为NULL，调用期间必须保持有效。
- * @param delaySize [出参] 返回首次输出数据前面填充的静音数据字节数，单位为字节。
+ * @param delaySize [出参] 返回首次输出数据前面填充的静音数据字节数，单位为字节（byte）。
  *     不能为NULL，无需初始化；调用失败时不会写入内容。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
- *     <li>202 权限校验失败，非系统应用使用了系统API。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
  *     <br>1. converter为NULL。
  *     <br>2. delaySize为NULL。</li>
@@ -489,17 +482,17 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(
 OH_AudioConverter_Result OH_AudioSuite_ConverterGetDelaySize(OH_AudioConverter *converter, uint32_t *delaySize);
 
 /**
- * @brief 清空音频转换器内部缓存和处理状态。
+ * @brief 清空音频转换器内部的缓冲区与处理状态。
  *
- * 当音频数据不连续时（例如快进、快退场景），或者在一个音频流处理结束前、重新开始一个新的音频流时，
- * 需要调用此接口清空转换器内部缓存和处理状态。使转换器恢复到初始状态。
- * 调用后转换器可继续接收新的音频数据进行转换，无需销毁重建。
+ * 当音频数据不连续（例如快进、快退）时，或在某个音频流尚未处理完成就重新开始新的音频流时，
+ * 需调用本接口，使转换器恢复至初始状态。
+ * 调用后转换器可直接接收新的音频数据进行转换，无需销毁并重建。
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
  *     不能为NULL，调用期间必须保持有效。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
- *     <li>202 权限校验失败，非系统应用使用了系统API。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，converter为NULL。</li>
  *     </ul>
  * @since 26.1.0
