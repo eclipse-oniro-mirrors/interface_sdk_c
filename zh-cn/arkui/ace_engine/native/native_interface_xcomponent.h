@@ -1673,6 +1673,21 @@ int32_t OH_ArkUI_SurfaceHolder_SetSurfaceConfig(
  */
 int32_t OH_ArkUI_XComponent_EnableSurfaceVisibilityLifecycle(
     OH_NativeXComponent *component, bool isVisibilityLifecycle);
+
+/**
+ * @brief 上报XComponent组件的组件节点路径信息
+ *
+ * @param component 表示指向{@link OH_NativeXComponent}实例的指针，不能为NULL。
+ * @param path 表示组件节点路径字符串，不能为NULL或空字符串。
+ * @return 返回执行结果
+ *         <ul>
+ *         <li>{@link ARKUI_ERROR_CODE_NO_ERROR} - 执行成功</li>
+ *         <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} - 传入参数异常，component为空指针，或path为空指针或空字符串</li>
+ *         <li>{@link ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED} - 当前XComponent不支持节点路径上报。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent *component, const char* path);
 #ifdef __cplusplus
 };
 #endif

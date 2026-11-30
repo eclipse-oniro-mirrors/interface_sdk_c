@@ -84,6 +84,12 @@ typedef enum {
      */
     ARKUI_ERROR_CODE_XCOMPONENT_STATE_INVALID = 103501,
     /**
+     * @brief 当前XComponent不支持所请求的操作。错误码的详细介绍请参见{@link XComponent组件错误码}。
+     *
+     * @since 26.1.0
+     */
+    ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED = 103502,
+    /**
      * @brief 组件不支持特定的属性或者事件。错误码的详细介绍请参见{@link 交互事件错误码}。
      *
      * @since 12
