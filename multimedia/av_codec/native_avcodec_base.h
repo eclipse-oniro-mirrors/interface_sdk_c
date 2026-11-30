@@ -1310,20 +1310,15 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_PREPROC_DROP_TO_FRAME_RATE;
 extern const char *OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
 
 /**
- * @brief Key for querying the maximum ROI count supported by the video encoder. The value type is int32_t.
- * This key supports only querying and cannot be set. To configure ROI regions,
- * use {@link OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS}.
- *
- * The steps to obtain the value of this key are as follows:
- * 1. Query {@link VIDEO_ENCODER_ROI} through {@link OH_AVCapability_IsFeatureSupported}. If true is returned,
- *    ROI encoding is supported, and you can continue to step 2. If false is returned, ROI encoding is not
- *    supported, and the query ends.
- * 2. Use {@link VIDEO_ENCODER_ROI} as the input parameter and obtain {@link OH_AVFormat} through
- *    {@link OH_AVCapability_GetFeatureProperties}.
- * 3. Read the value of this key through {@link OH_AVFormat_GetIntValue}. If true is returned, the value is
- *    obtained successfully, and the maximum ROI count is written to the output parameter. If false is returned,
- *    the value fails to be obtained, and the output parameter is not modified. It is recommended to initialize
- *    the output parameter to 0.
+ * @brief Key for querying the maximum number of ROIs supported by a video encoder. The value type is int32_t. This key
+ * value can only be queried but cannot be set. Use {@link OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS} to configure the ROI. To
+ * obtain the key value, perform the following steps: 1. Run {@link OH_AVCapability_IsFeatureSupported} to query
+ * {@link VIDEO_ENCODER_ROI}. If true is returned, ROI encoding is supported. Go to step 2. If false is returned, the
+ * query is complete. 2. Use {@link VIDEO_ENCODER_ROI} as the input parameter and use
+ * {@link OH_AVCapability_GetFeatureProperties} to obtain {@link OH_AVFormat}. 3. Use {@link OH_AVFormat_GetIntValue} to
+ * read the key value. If true is returned, the key value is obtained successfully. Write the maximum number of ROIs to
+ * the output parameter. If false is returned, the query fails and the output parameter is not modified. You are advised
+ * to initialize the output parameter to 0.
  *
  * @since 26.1.0
  */
