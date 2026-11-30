@@ -1061,7 +1061,7 @@ CloudDisk_ErrorCode OH_CloudDisk_UnmarkPlaceholderFile(const CloudDisk_SyncFolde
                                                        const CloudDisk_PathInfo relativePathInfo);
 
 /**
- * @brief 更新占位符文件的元数据，仅支持占位符文件（不支持普通文件）。更新会清空本地已水合数据，
+ * @brief 更新同步根路径下文件的元数据，仅支持占位符文件（不支持普通文件）。更新会清空本地已水合数据，
  * 占位符回到未水合状态；若存在进行中的水合任务，则返回{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS}。
  *
  * @param syncFolderPath [in] 已注册同步根路径。
