@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Huawei Device Co., Ltd.
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -16,7 +16,7 @@
  * @addtogroup CloudDisk
  * @{
  *
- * @brief Provides APIs and error code for managing cloud disks.
+ * @brief 提供云盘管理的API和错误码。
  *
  * @since 21
  * @version 1.0
@@ -47,7 +47,7 @@ extern "C" {
 #endif
 
 /**
- * @brief OH_CloudDisk_SyncFolderEx服务的版本1。
+ * @brief 表示OH_CloudDisk_SyncFolderEx的版本1。读取方应先校验version字段再访问对应字段，避免访问未定义内存。
  * 当结构体被扩展时，将定义新的版本宏。
  * 运行库使用版本字段确定哪些字段有效。
  *
@@ -81,7 +81,7 @@ typedef enum CloudDisk_SyncState {
      */
     SYNC_SUCCEEDED = 2,
     /**
-     * @brief 	文件同步失败。
+     * @brief 文件同步失败。
      *
      * @since 21
      */
@@ -162,7 +162,7 @@ typedef enum CloudDisk_OperationType {
  */
 typedef struct OH_CloudDisk_OperationTypeArray {
     /**
-     * 指向元素类型为{@link CloudDisk_OperationType}数组的指针。
+     * @brief 指向元素类型为{@link CloudDisk_OperationType}数组的指针。
      *
      * @since 26.1.0
      */
@@ -226,7 +226,7 @@ typedef struct CloudDisk_PathInfo {
      */
     char *value;
     /**
-     * @brief 文件路径的长度，不包括结尾的'0'字符。
+     * @brief 文件路径的长度，不包括结尾的'\0'字符。
      *
      * @since 21
      */
@@ -494,7 +494,7 @@ typedef struct OH_CloudDisk_SyncFolderEx {
      */
     uint32_t version;
     /**
-     * @brief sync文件夹路径。
+     * @brief 同步根路径。
      *
      * @since 26.0.1
      */
@@ -530,7 +530,7 @@ typedef struct OH_CloudDisk_PlaceholderInfo {
      */
     uint64_t logicalSize;
     /**
-     * @brief 占位文件的创建时间，对应文件在云端创建的实际时间。
+     * @brief 占位文件的创建时间，对应文件在云侧创建的实际时间。
      * @since 26.0.1
      */
     uint64_t atimeMs;
@@ -540,6 +540,58 @@ typedef struct OH_CloudDisk_PlaceholderInfo {
      */
     uint64_t mtimeMs;
 } OH_CloudDisk_PlaceholderInfo;
+
+/**
+ * @brief 与占位符关联的不透明自定义信息。
+ *
+ * @since 26.0.1
+ */
+typedef struct OH_CloudDisk_PlaceholderCustomInfo {
+    /**
+     * @brief 自定义信息的长度，以字节为单位。
+     *
+     * @since 26.0.1
+     */
+    size_t dataLength;
+    /**
+     * @brief 自定义信息的指针。
+     *
+     * @since 26.0.1
+     */
+    const uint8_t *data;
+} OH_CloudDisk_PlaceholderCustomInfo;
+
+/**
+ * @brief 占位符状态。
+ *
+ * @since 26.0.1
+ */
+typedef enum OH_CloudDisk_PlaceholderState {
+    /**
+     * @brief 文件不是占位符。
+     *
+     * @since 26.0.1
+     */
+    OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE = 0,
+    /**
+     * @brief 占位符没有本地数据。
+     *
+     * @since 26.0.1
+     */
+    OH_CLOUD_DISK_PLACEHOLDER_STATE_UNHYDRATED = 1,
+    /**
+     * @brief 占位符有部分本地数据。
+     *
+     * @since 26.0.1
+     */
+    OH_CLOUD_DISK_PLACEHOLDER_STATE_PARTIALLY_HYDRATED = 2,
+    /**
+     * @brief 占位符有完整的本地数据。
+     *
+     * @since 26.0.1
+     */
+    OH_CLOUD_DISK_PLACEHOLDER_STATE_FULLY_HYDRATED = 3
+} OH_CloudDisk_PlaceholderState;
 
 /**
  * @brief 云盘数据缓冲区信息。
@@ -568,13 +620,13 @@ typedef struct OH_CloudDisk_DataBuf {
  */
 typedef enum OH_CloudDisk_CallbackType {
     /**
-     * @brief 获取云端文件数据，用于水合。
+     * @brief 获取云侧文件数据，用于水合。
      *
      * @since 26.0.1
      */
     OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_DATA = 0,
     /**
-     * @brief 取消获取云端文件数据。
+     * @brief 取消获取云侧文件数据。
      *
      * @since 26.0.1
      */
@@ -686,19 +738,19 @@ typedef struct OH_CloudDisk_FetchDataRequest {
  */
 typedef union OH_CloudDisk_CallbackContext {
     /**
-     * @brief 获取数据请求。当callbackType为{@link CLOUD_DISK_CALLBACK_TYPE_FETCH_DATA}时生效。
+     * @brief 取数请求。当callbackType为{@link OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_DATA}时生效。
      *
      * @since 26.0.1
      */
     OH_CloudDisk_FetchDataRequest *fetchData;
     /**
-     * @brief 取消获取数据请求。当callbackType为{@link CLOUD_DISK_CALLBACK_TYPE_CANCEL_FETCH_DATA}时生效。
+     * @brief 取消取数请求。当callbackType为{@link OH_CLOUD_DISK_CALLBACK_TYPE_CANCEL_FETCH_DATA}时生效。
      *
      * @since 26.0.1
      */
     CloudDisk_PathInfo *cancelFetchData;
     /**
-     * @brief 脱水授权请求。当callbackType为{@link CLOUD_DISK_CALLBACK_TYPE_DEHYDRATE}时生效。
+     * @brief 脱水授权请求。当callbackType为{@link OH_CLOUD_DISK_CALLBACK_TYPE_DEHYDRATE}时生效。
      *
      * @since 26.0.1
      */
@@ -706,7 +758,7 @@ typedef union OH_CloudDisk_CallbackContext {
 } OH_CloudDisk_CallbackContext;
 
 /**
- * @brief 云端文件数据获取结果。
+ * @brief 云侧文件数据获取结果。
  *
  * @since 26.0.1
  */
@@ -724,7 +776,7 @@ typedef struct OH_CloudDisk_FetchData {
      */
     uint64_t size;
     /**
-     * @brief 云端文件总大小，以字节为单位。由首次调用OH_CloudDisk_Execute()回传时决定，
+     * @brief 云侧文件总大小，以字节为单位。由首次调用OH_CloudDisk_Execute()回传时决定，
      * 后续回传需保持一致。
      *
      * @since 26.0.1
@@ -834,8 +886,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChangesWithEvents(const CloudDisk_
  * @brief 应用设置同步根路径下文件的同步状态。
  *
  * @param syncFolderPath 待设置的同步根路径，参考：{@link CloudDisk_PathInfo}。
- * @param fileSyncStates The array of {@link CloudDisk_FileSyncState} specifying the file paths and their target sync
- *     states.
+ * @param fileSyncStates 指定文件路径及其目标同步状态的{@link CloudDisk_FileSyncState}数组。
  * @param bufferLength 待设置同步状态数组的长度，范围：[1, 100]。
  * @param failedLists 输出参数。返回一个指向{@link CloudDisk_FailedList}数组的指针，该数组包含设置失败的文件。
  * @param failedCount 输出参数。设置同步状态失败的文件列表数组长度。
@@ -852,7 +903,7 @@ CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPat
  * @brief 应用查询同步根路径下文件同步状态。
  *
  * @param syncFolderPath 待查询的同步根路径，参考：{@link CloudDisk_PathInfo}。
- * @param paths The array of file paths to query.
+ * @param paths 待查询的文件路径数组。
  * @param bufferLength 待查询同步状态的数组的长度，范围：[1, 100]。
  * @param resultLists 输出参数。返回一个查询到的文件同步操作结果，详情可参考：{@link CloudDisk_ResultList}。
  * @param resultCount 输出参数。返回失败的文件数量。
@@ -925,19 +976,21 @@ CloudDisk_ErrorCode OH_CloudDisk_UpdateCustomAlias(
 
 /**
  * @brief 在已注册的同步根路径下创建占位符文件。创建时系统将本地文件大小设置为placeholderInfo中
- * 预设的logicalSize，系统不保障本地占位符文件与云端文件大小的一致性，应用需通过
- * OH_CloudDisk_UpdatePlaceholder()接口保障本地占位符文件的元数据与云端文件元数据的一致性。
+ * 预设的logicalSize，系统不保障本地占位符文件与云侧文件大小的一致性，应用需通过
+ * OH_CloudDisk_UpdatePlaceholder()接口保障本地占位符文件的元数据与云侧文件元数据的一致性。
  *
  * @param syncFolderPath 已注册同步根路径。
- * @param relativePathInfo 同步根内相对路径。
+ * @param relativePathInfo 同步根内相对路径。路径不能为空，不能以"/"开头或结尾，且不能包含"./"、"../"路径段。
  * @param placeholderInfo 占位符文件元数据信息。
+ * @param customInfo 可选的不透明自定义信息。传NULL表示不提供。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_CreatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath,
                                                    const CloudDisk_PathInfo relativePathInfo,
-                                                   const OH_CloudDisk_PlaceholderInfo placeholderInfo);
+                                                   const OH_CloudDisk_PlaceholderInfo placeholderInfo,
+                                                   const OH_CloudDisk_PlaceholderCustomInfo *customInfo);
 
 /**
  * @brief 检查同步根中的文件是否为占位符文件。
@@ -955,6 +1008,20 @@ CloudDisk_ErrorCode OH_CloudDisk_IsPlaceholderFile(const CloudDisk_SyncFolderPat
                                                    bool *isPlaceholder);
 
 /**
+ * @brief 获取已注册同步根中文件的占位符状态。
+ *
+ * @param syncFolderPath [in] 已注册同步根路径。
+ * @param relativePathInfo [in] 同步根内相对路径。
+ * @param state [out] 输出参数。占位符状态。错误时设置为{@link OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE}。
+ * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
+ * <br>如果存储的状态无效，则返回{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE}；
+ * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @since 26.0.1
+ */
+CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderState(const CloudDisk_SyncFolderPath syncFolderPath,
+    const CloudDisk_PathInfo relativePathInfo, OH_CloudDisk_PlaceholderState *state);
+
+/**
  * @brief 将占位符文件转换为0字节普通文件。
  *
  * @param syncFolderPath 已注册同步根路径。
@@ -967,17 +1034,63 @@ CloudDisk_ErrorCode OH_CloudDisk_ConvertPlaceholderToFile(const CloudDisk_SyncFo
     const CloudDisk_PathInfo relativePathInfo);
 
 /**
- * @brief 更新文件元数据（支持占位符和普通文件）。
+ * @brief 将普通文件标记为完全水合的占位符文件，不改变其数据或元数据。
  *
- * @param syncFolderPath 已注册同步根路径。
- * @param relativePathInfo 同步根内相对路径。
- * @param placeholderInfo 占位符文件元数据信息。
+ * @param syncFolderPath [in] 已注册同步根路径。
+ * @param relativePathInfo [in] 同步根内相对路径。
+ * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
+ * <br>如果文件已是占位符，则返回{@link OH_CLOUD_DISK_IS_A_PLACEHOLDER}；
+ * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @since 26.0.1
+ */
+CloudDisk_ErrorCode OH_CloudDisk_MarkFileAsPlaceholder(const CloudDisk_SyncFolderPath syncFolderPath,
+                                                       const CloudDisk_PathInfo relativePathInfo);
+
+/**
+ * @brief 将完全水合的占位符文件转换为普通文件，不改变其数据或元数据。
+ *
+ * @param syncFolderPath [in] 已注册同步根路径。
+ * @param relativePathInfo [in] 同步根内相对路径。
+ * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
+ * <br>如果文件不是占位符，则返回{@link OH_CLOUD_DISK_NOT_A_PLACEHOLDER}；
+ * <br>如果文件未完全水合，则返回{@link OH_CLOUD_DISK_PLACEHOLDER_NOT_FULLY_HYDRATED}；
+ * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @since 26.0.1
+ */
+CloudDisk_ErrorCode OH_CloudDisk_UnmarkPlaceholderFile(const CloudDisk_SyncFolderPath syncFolderPath,
+                                                       const CloudDisk_PathInfo relativePathInfo);
+
+/**
+ * @brief 更新占位符文件的元数据，仅支持占位符文件（不支持普通文件）。更新会清空本地已水合数据，
+ * 占位符回到未水合状态；若存在进行中的水合任务，则返回{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS}。
+ *
+ * @param syncFolderPath [in] 已注册同步根路径。
+ * @param relativePathInfo [in] 同步根内相对路径。
+ * @param placeholderInfo [in] 待更新的占位符文件元数据信息。
+ * @param customInfo [in] 可选的不透明自定义信息。传NULL表示保留现有值。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_UpdatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath,
-    const CloudDisk_PathInfo relativePathInfo, const OH_CloudDisk_PlaceholderInfo placeholderInfo);
+    const CloudDisk_PathInfo relativePathInfo, const OH_CloudDisk_PlaceholderInfo placeholderInfo,
+    const OH_CloudDisk_PlaceholderCustomInfo *customInfo);
+
+/**
+ * @brief 获取与占位符关联的不透明自定义信息。
+ *
+ * @param syncFolderPath [in] 已注册同步根路径。
+ * @param relativePathInfo [in] 同步根内相对路径。
+ * @param dataBuf [out] 调用方分配的输出缓冲区。
+ * @param inOutDataLength [out] 输入为预分配的缓冲区容量，输出为实际数据长度。
+ * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
+ * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @since 26.0.1
+ */
+CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderCustomInfo(const CloudDisk_SyncFolderPath syncFolderPath,
+                                                          const CloudDisk_PathInfo relativePathInfo,
+                                                          uint8_t *dataBuf,
+                                                          size_t *inOutDataLength);
 
 /**
  * @brief 注册用于水合和脱水请求的回调表。
@@ -1036,11 +1149,13 @@ CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPa
                                                     OH_CloudDisk_HydratePriority priority);
 
 /**
- * @brief 对完全水合的占位符文件执行脱水。
+ * @brief 对完全或部分水合的占位符文件执行脱水。对于部分水合的占位符，已水合的数据将被丢弃；
+ * 对未水合的占位符调用直接返回成功，无实际动作。
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param filePath [in] 同步根内相对路径。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
+ * <br>如果应用在DEHYDRATE回调中拒绝脱水，则返回{@link OH_CLOUD_DISK_DEHYDRATE_DENIED}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
