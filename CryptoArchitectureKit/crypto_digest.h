@@ -50,7 +50,7 @@ typedef struct OH_CryptoDigest OH_CryptoDigest;
  * @param algoName [in] Digest algorithm name. Cannot be NULL. Values:
  *     - "SHA1", "SHA224", "SHA256", "SHA384", "SHA512", "MD5", "SM3" supported since API version 12.
  *     - "SHA3-256", "SHA3-384", "SHA3-512" supported since API version 22.
- * @param ctx [out] a pointer to the digest context. ctx cannot be NULL, *ctx must be NULL.
+ * @param ctx [out] A pointer to the digest context. ctx cannot be NULL, *ctx must be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx is NULL, algoName is NULL,
@@ -68,7 +68,7 @@ OH_Crypto_ErrCode OH_CryptoDigest_Create(const char *algoName, OH_CryptoDigest *
 /**
  * @brief Updates MD data.
  * @param ctx [in] Digest context. Cannot be NULL.
- * @param in [in] the data whose digest is to be calculated. The value cannot be null.
+ * @param in [in] The data whose digest is to be calculated. The value cannot be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or in is NULL.</li>
@@ -84,9 +84,9 @@ OH_Crypto_ErrCode OH_CryptoDigest_Update(OH_CryptoDigest *ctx, Crypto_DataBlob *
 /**
  * @brief Finalizes the digest operation and outputs the digest result.
  * @param ctx [in] Digest context. Cannot be NULL.
- * @param out [out] a pointer to the **Crypto_DataBlob** struct used to store the digest result. The value
- *     cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field
- *     of **out**.
+ * @param out [out] A pointer to the **Crypto_DataBlob** struct used to store the digest result. The value
+ *     cannot be NULL. Before calling this method, initialize the structure pointed to by **out** to {0}.
+ *     Do not pre-allocate out->data.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or out is NULL.</li>
@@ -102,7 +102,7 @@ OH_Crypto_ErrCode OH_CryptoDigest_Final(OH_CryptoDigest *ctx, Crypto_DataBlob *o
 /**
  * @brief Obtains the length of the digest result.
  * @param ctx [in] Digest context. Cannot be NULL.
- * @return Length of the digest result, in bytes. Note: If the input parameter **ctx** is null, **401** is
+ * @return Length of the digest result, in bytes. Note: If the input parameter **ctx** is NULL, **401** is
  *     returned. In other failure scenarios, **0** is returned.
  * @since 12
  */

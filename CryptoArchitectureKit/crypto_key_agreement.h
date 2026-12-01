@@ -76,12 +76,12 @@ OH_Crypto_ErrCode OH_CryptoKeyAgreement_Create(const char *algoName, OH_CryptoKe
 
 /**
  * @brief Generates a shared secret value.
- * @param ctx [in] a pointer to the key agreement context. The value cannot be null.
- * @param privkey [in] a private key. The value cannot be null.
- * @param pubkey [in] a public key. The value cannot be null.
- * @param secret [out] a pointer to the **Crypto_DataBlob** struct used to store the shared secret value. The value
- *     cannot be null. Before calling this method, initialize **secret** to 0. Do not set the **data** field
- *     of **secret**.
+ * @param ctx [in] A pointer to the key agreement context. The value cannot be NULL.
+ * @param privkey [in] A private key. The value cannot be NULL.
+ * @param pubkey [in] A public key. The value cannot be NULL.
+ * @param secret [out] A pointer to the **Crypto_DataBlob** struct used to store the shared secret value. The value
+ *     cannot be NULL. Before calling this method, initialize the structure pointed to by **secret** to {0}.
+ *     Do not pre-allocate secret->data.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx, privkey, pubkey, or secret is NULL.</li>

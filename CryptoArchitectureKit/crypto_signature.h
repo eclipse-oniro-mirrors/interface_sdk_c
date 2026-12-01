@@ -137,7 +137,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify *
  * @since 12
  * @see {@link OH_CryptoVerify_Update} for updating the message data to be verified.
  * @see {@link OH_CryptoVerify_Final} for verifying message data.
- * @see {@link OH_CryptoVerify_Recover} for restoring the signing data.
+ * @see {@link OH_CryptoVerify_Recover} for recovering the raw signature data.
  */
 OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx, OH_CryptoPubKey *pubKey);
 
@@ -171,7 +171,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify *ctx, Crypto_DataBlob *
 bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_DataBlob *signData);
 
 /**
- * @brief Recovers the message data from the signature. Only the RSA algorithm is supported.
+ * @brief Recovers the raw signature data. Only the RSA algorithm is supported.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param signData [in] Signature data. Cannot be NULL.
  * @param rawSignData [out] Pointer to the Crypto_DataBlob structure for storing the raw signature data. Cannot be NULL.

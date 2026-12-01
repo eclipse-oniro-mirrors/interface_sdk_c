@@ -107,10 +107,10 @@ typedef enum {
 
 /**
  * @brief Creates KDF parameters.
- * @param algoName [in] the KDF algorithm name. Cannot be NULL. Values:
+ * @param algoName [in] The KDF algorithm name. Cannot be NULL. Values:
  *     - "HKDF", "PBKDF2", "SCRYPT" supported since API version 20.
  *     - "X963KDF" supported since API version 22.
- * @param params [out] a pointer to the KDF parameter. params cannot be NULL, *params must be NULL.
+ * @param params [out] A pointer to the KDF parameter. params cannot be NULL, *params must be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if algoName or params is NULL,
@@ -129,7 +129,7 @@ OH_Crypto_ErrCode OH_CryptoKdfParams_Create(const char *algoName, OH_CryptoKdfPa
  * @brief Sets KDF parameters.
  * @param params [in] KDF parameters. Cannot be NULL.
  * @param type [in] KDF parameter type.
- * @param value [in] KDF parameter value. This API performs deep copy of the data in **value**. The
+ * @param value [in] KDF parameter value. This API performs a deep copy of the data in **value**. The
  *     caller can immediately release **value** after the API returns a result. Cannot be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
@@ -184,9 +184,9 @@ OH_Crypto_ErrCode OH_CryptoKdf_Create(const char *algoName, OH_CryptoKdf **ctx);
  * @param ctx [in] KDF context. Cannot be NULL.
  * @param params [in] KDF parameters. Cannot be NULL.
  * @param keyLen [in] Byte length of the derived key.
- * @param key [out] a pointer to the **Crypto_DataBlob** struct used to store the derived key. The value
- *     cannot be null. Before calling this method, initialize **key** to 0. Do not set the **data** field
- *     of **key**.
+ * @param key [out] A pointer to the **Crypto_DataBlob** struct used to store the derived key. The value
+ *     cannot be NULL. Before calling this method, initialize the structure pointed to by **key** to {0}.
+ *     Do not pre-allocate key->data.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx, params, or key is NULL,

@@ -94,9 +94,9 @@ OH_Crypto_ErrCode OH_CryptoSymCipherParams_Create(OH_CryptoSymCipherParams **par
  * @brief Sets cipher parameters.
  * @param params [in] Cipher parameters. Cannot be NULL.
  * @param paramsType [in] Cipher parameter type to set.
- * @param value [in] Parameter value. This API performs shallow copy and does not copy the data in
- *     **value**. The caller must ensure that the memory to which **value** points remains valid
- *     before the {@link OH_CryptoSymCipher_Init} call is complete. Cannot be NULL.
+ * @param value [in] Parameter value. This API performs a shallow copy and does not copy the data in
+ *     **value**. The caller must ensure that the memory to which **value** points remains valid until the
+ *     {@link OH_CryptoSymCipher_Init} call completes. Cannot be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if params or value is NULL, or
@@ -184,7 +184,7 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCi
  *         </ul>
  * @since 12
  * @see {@link OH_CryptoSymCipher_Update} Updates cipher data, outputting encrypted or decrypted data.
- * @see {@link OH_CryptoSymCipher_Final} finalizing the cipher operation and outputting the final result.
+ * @see {@link OH_CryptoSymCipher_Final} for finalizing the cipher operation and outputting the final result.
  */
 OH_Crypto_ErrCode OH_CryptoSymCipher_Init(OH_CryptoSymCipher *ctx, Crypto_CipherMode mod,
     OH_CryptoSymKey *key, OH_CryptoSymCipherParams *params);
@@ -205,12 +205,12 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Init(OH_CryptoSymCipher *ctx, Crypto_Cipher
  *         </ul>
  * @release crypto_common/OH_Crypto_FreeDataBlob {out}
  * @since 12
- * @see {@link OH_CryptoSymCipher_Final} finalizing the cipher operation and outputting the final result.
+ * @see {@link OH_CryptoSymCipher_Final} for finalizing the cipher operation and outputting the final result.
  */
 OH_Crypto_ErrCode OH_CryptoSymCipher_Update(OH_CryptoSymCipher *ctx, Crypto_DataBlob *in, Crypto_DataBlob *out);
 
 /**
- * @brief Finalizes the cipher operation and output the final result.
+ * @brief Finalizes the cipher operation and outputs the final result.
  * @param ctx [in] Symmetric cipher context. Cannot be NULL.
  * @param in [in] Data to be encrypted or decrypted. Can be NULL if all data has been updated via
  *     {@link OH_CryptoSymCipher_Update}.

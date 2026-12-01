@@ -361,12 +361,14 @@ OH_CryptoPrivKey *OH_CryptoKeyPair_GetPrivKey(OH_CryptoKeyPair *keyCtx);
  * @brief 对公钥进行编码。
  * @param key [in] 公钥。不能为NULL。
  * @param type [in] 编码类型。
- * @param encodingStandard [in] 编码标准，支持"X509"或"PKCS1"，只有RSA密钥才支持"PKCS1"。
+ * @param encodingStandard [in] 编码标准，支持"X509"或"PKCS1"。"PKCS1"仅支持RSA公钥，自API version 26.0.0起支持。
+ *     对于PEM编码类型，该参数不能为NULL。对于DER编码类型，该参数可以为NULL，此时使用默认编码标准。如果密钥类型为ECC且
+ *     编码类型为DER，取值必须为"X509|COMPRESSED"或"X509|UNCOMPRESSED"。
  * @param out [out] 指向用于存储编码结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} key、out或encodingStandard为NULL，type不是
- *            有效的Crypto_EncodingType，或编码标准与密钥类型不兼容。</li>
+ *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} key或out为NULL，type不是有效的Crypto_EncodingType，
+ *            编码标准与密钥类型不兼容，或使用PEM编码类型时encodingStandard为NULL。</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 不支持的编码格式。</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存分配失败。</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 编码失败。</li>
@@ -483,13 +485,14 @@ void OH_CryptoPrivKeyEncodingParams_Destroy(OH_CryptoPrivKeyEncodingParams *ctx)
  * @brief 对私钥进行编码。
  * @param key [in] 私钥。不能为NULL。
  * @param type [in] 编码类型。
- * @param encodingStandard [in] 编码标准，支持"PKCS8"和"PKCS1"。其中"PKCS1"仅支持RSA私钥。不能为NULL。
+ * @param encodingStandard [in] 编码标准，支持"PKCS8"和"PKCS1"。其中"PKCS1"仅支持RSA私钥。对于PEM编码类型，该参数
+ *     不能为NULL。对于DER编码类型，该参数可以为NULL，此时使用默认编码标准。
  * @param params [in] 私钥编码参数，可以为NULL，如果需要加密私钥，应设置此参数。
  * @param out [out] 指向用于存储编码结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} key、out或encodingStandard为NULL，
- *            type不是有效的Crypto_EncodingType，或编码标准与密钥类型不兼容。</li>
+ *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} key或out为NULL，type不是有效的Crypto_EncodingType，
+ *            编码标准与密钥类型不兼容，或使用PEM编码类型时encodingStandard为NULL。</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 不支持的编码格式。</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存分配失败。</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 编码失败。</li>

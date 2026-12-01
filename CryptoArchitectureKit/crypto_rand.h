@@ -47,7 +47,7 @@ typedef struct OH_CryptoRand OH_CryptoRand;
 
 /**
  * @brief Creates a random number generator context.
- * @param ctx [out] a pointer to the random number generator context. ctx cannot be NULL, *ctx must be NULL.
+ * @param ctx [out] A pointer to the random number generator context. ctx cannot be NULL, *ctx must be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx is NULL.</li>
@@ -64,9 +64,9 @@ OH_Crypto_ErrCode OH_CryptoRand_Create(OH_CryptoRand **ctx);
  * @brief Generates random numbers.
  * @param ctx [in] Random number generator context. Cannot be NULL.
  * @param len [in] Byte length of the random number.
- * @param out [out] a pointer to the **Crypto_DataBlob** struct used to store the random number. The value
- *     cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field
- *     of **out**.
+ * @param out [out] A pointer to the **Crypto_DataBlob** struct used to store the random number. The value
+ *     cannot be NULL. Before calling this method, initialize the structure pointed to by **out** to {0}.
+ *     Do not pre-allocate out->data.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx or out is NULL, or len is less than
@@ -92,8 +92,8 @@ const char *OH_CryptoRand_GetAlgoName(OH_CryptoRand *ctx);
 /**
  * @brief Sets the seed of a random number generator.
  * @param ctx [in] Random number generator context. Cannot be NULL.
- * @param seed [in] the seed data. This API performs deep copy of the data in **seed**. The caller can
- *     immediately release **seed** after the API returns a result. The value cannot be null.
+ * @param seed [in] The seed data. This API performs a deep copy of the data in **seed**. The caller can
+ *     immediately release **seed** after the API returns a result. The value cannot be NULL.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx is NULL, or seed is invalid

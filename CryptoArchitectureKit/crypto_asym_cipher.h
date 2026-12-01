@@ -194,7 +194,7 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_GetItem(OH_CryptoSm2CiphertextSpec 
  * @brief Sets a specified item in the SM2 ciphertext specifications.
  * @param spec [in] SM2 ciphertext specification. Cannot be NULL.
  * @param item [in] SM2 ciphertext specification item.
- * @param in [in] Input data. Cannot be NULL. This API performs deep copy of the input data. The
+ * @param in [in] Input data. Cannot be NULL. This API performs a deep copy of the input data. The
  *     caller can immediately release the input data after the API returns a result.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>

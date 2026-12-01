@@ -367,13 +367,18 @@ OH_CryptoPrivKey *OH_CryptoKeyPair_GetPrivKey(OH_CryptoKeyPair *keyCtx);
  * @brief Encodes the public key.
  * @param key [in] Public key. Cannot be NULL.
  * @param type [in] Encoding type.
- * @param encodingStandard [in] Encoding standard. Supports "X509" or "PKCS1". Only RSA keys support "PKCS1".
+ * @param encodingStandard [in] Encoding standard. Supports "X509" or "PKCS1". "PKCS1" is supported only for
+ *     RSA public keys and is available since API version 26.0.0. For the PEM encoding type, this parameter
+ *     cannot be NULL. For the DER encoding type, this parameter can be NULL, in which case the default
+ *     encoding standard is used. If the key type is ECC and the encoding type is DER, the value must be
+ *     "X509|COMPRESSED" or "X509|UNCOMPRESSED".
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the encoding result. Cannot be NULL. Initialize
  *     out to {0} before calling. Do not pre-allocate out->data.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if key, out, or encodingStandard is NULL, type is
- *            not a valid Crypto_EncodingType, or the encoding standard is incompatible with the key type.</li>
+ *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if key or out is NULL, type is
+ *            not a valid Crypto_EncodingType, the encoding standard is incompatible with the key type,
+ *            or the PEM encoding type is used while encodingStandard is NULL.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the encoding format is not supported.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if encoding fails.</li>
@@ -409,8 +414,8 @@ OH_Crypto_ErrCode OH_CryptoPubKey_GetParam(OH_CryptoPubKey *key, CryptoAsymKey_P
  * {@link OH_CryptoAsymKeyGenerator_Convert} to convert the encrypted private key data into a key pair,
  * call this method to set the password.
  * @param ctx [in] Asymmetric key generator. Cannot be NULL.
- * @param password [in] Password. This API performs deep copy of the data in **password**. The caller
- *     can immediately release **password** after the API returns a result.
+ * @param password [in] Password. This API performs a deep copy of the data in **password**. The caller
+ *     can immediately release **password** after the API returns a result. Cannot be NULL.
  * @param passwordLen [in] Byte length of the password. Must be greater than 0.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
@@ -498,16 +503,17 @@ void OH_CryptoPrivKeyEncodingParams_Destroy(OH_CryptoPrivKeyEncodingParams *ctx)
  * @param key [in] Private key. Cannot be NULL.
  * @param type [in] Encoding type.
  * @param encodingStandard [in] Encoding standard. Supports "PKCS8" and "PKCS1". "PKCS1" is only supported for RSA
- *     private keys. Cannot be NULL.
+ *     private keys. For the PEM encoding type, this parameter cannot be NULL. For the DER encoding type, this
+ *     parameter can be NULL, in which case the default encoding standard is used.
  * @param params [in] Private key encoding parameters. Can be NULL. Set this parameter if the private key needs to be
  *     encrypted.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the encoding result. Cannot be NULL.
  *     Initialize out to {0} before calling. Do not pre-allocate out->data.
  * @return <ul>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if key, out, or encodingStandard is NULL,
- *            type is not a valid Crypto_EncodingType, or the encoding standard is incompatible
- *            with the key type.</li>
+ *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if key or out is NULL, type is
+ *            not a valid Crypto_EncodingType, the encoding standard is incompatible with the key type,
+ *            or the PEM encoding type is used while encodingStandard is NULL.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the encoding format is not supported.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
  *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if encoding fails.</li>

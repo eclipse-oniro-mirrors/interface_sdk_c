@@ -117,8 +117,8 @@ typedef enum {
 } Crypto_CipherMode;
 
 /**
- * @brief Releases the memory of BLOB.
- * @param dataBlob [in] a pointer to the BLOB to be released.
+ * @brief Releases the memory of a data blob.
+ * @param dataBlob [in] A pointer to the data blob to be released.
  * @since 12
  */
 void OH_Crypto_FreeDataBlob(Crypto_DataBlob *dataBlob);
