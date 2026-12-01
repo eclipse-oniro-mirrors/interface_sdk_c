@@ -1310,6 +1310,21 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_PREPROC_DROP_TO_FRAME_RATE;
 extern const char *OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
 
 /**
+ * @brief Key for querying the maximum number of ROIs supported by a video encoder. The value type is int32_t. This key
+ * value can only be queried but cannot be set. Use {@link OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS} to configure the ROI. To
+ * obtain the key value, perform the following steps: 1. Run {@link OH_AVCapability_IsFeatureSupported} to query
+ * {@link VIDEO_ENCODER_ROI}. If true is returned, ROI encoding is supported. Go to step 2. If false is returned, the
+ * query is complete. 2. Use {@link VIDEO_ENCODER_ROI} as the input parameter and use
+ * {@link OH_AVCapability_GetFeatureProperties} to obtain {@link OH_AVFormat}. 3. Use {@link OH_AVFormat_GetIntValue} to
+ * read the key value. If true is returned, the key value is obtained successfully. Write the maximum number of ROIs to
+ * the output parameter. If false is returned, the query fails and the output parameter is not modified. You are advised
+ * to initialize the output parameter to 0.
+ *
+ * @since 26.1.0
+ */
+extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_ROI_COUNT;
+
+/**
  * @brief Pointer to the key that specifies whether the current frame is marked as an LTR frame. The value type is
  * int32_t. **1** if marked, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero value,
  * the value **1** is used.

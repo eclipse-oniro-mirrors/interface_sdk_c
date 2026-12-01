@@ -477,6 +477,11 @@
         "name": "OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT"
     },
     {
+        "first_introduced": "26.1.0",
+        "name": "OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_ROI_COUNT",
+        "type": "variable"
+    },
+    {
         "first_introduced": "12",
         "name": "OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_MARK_LTR"
     },

@@ -191,6 +191,12 @@ typedef enum OH_AVCapabilityFeature {
      * @since 26.1.0
      */
     VIDEO_DECODER_ONLY_I_FRAME = 12,
+    /*
+     * @brief Queries whether a video encoder supports ROI encoding.
+     *
+     * @since 26.1.0
+     */
+    VIDEO_ENCODER_ROI = 13,
 } OH_AVCapabilityFeature;
 
 /**
