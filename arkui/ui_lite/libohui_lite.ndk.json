@@ -1,0 +1,1223 @@
+[
+  {
+    "name": "OH_UI_AnalogClock_Create"
+  },
+  {
+    "name": "OH_UI_AnalogClock_SetHandImage"
+  },
+  {
+    "name": "OH_UI_AnalogClock_SetHandLine"
+  },
+  {
+    "name": "OH_UI_AnalogClock_SetTime"
+  },
+  {
+    "name": "OH_UI_AnalogClock_SetWorkMode"
+  },
+  {
+    "name": "OH_UI_Animator_Create"
+  },
+  {
+    "name": "OH_UI_Animator_Delete"
+  },
+  {
+    "name": "OH_UI_Animator_GetState"
+  },
+  {
+    "name": "OH_UI_Animator_GetTime"
+  },
+  {
+    "name": "OH_UI_Animator_MoveTo"
+  },
+  {
+    "name": "OH_UI_Animator_Pause"
+  },
+  {
+    "name": "OH_UI_Animator_ResizeTo"
+  },
+  {
+    "name": "OH_UI_Animator_Resume"
+  },
+  {
+    "name": "OH_UI_Animator_SetDuration"
+  },
+  {
+    "name": "OH_UI_Animator_SetEasingCurve"
+  },
+  {
+    "name": "OH_UI_Animator_SetFrameCallback"
+  },
+  {
+    "name": "OH_UI_Animator_SetRepeat"
+  },
+  {
+    "name": "OH_UI_Animator_SetStopCallback"
+  },
+  {
+    "name": "OH_UI_Animator_SetTarget"
+  },
+  {
+    "name": "OH_UI_Animator_Start"
+  },
+  {
+    "name": "OH_UI_Animator_Stop"
+  },
+  {
+    "name": "OH_UI_ArcLabel_Create"
+  },
+  {
+    "name": "OH_UI_ArcLabel_SetAngle"
+  },
+  {
+    "name": "OH_UI_ArcLabel_SetCenter"
+  },
+  {
+    "name": "OH_UI_ArcLabel_SetFont"
+  },
+  {
+    "name": "OH_UI_ArcLabel_SetFontId"
+  },
+  {
+    "name": "OH_UI_ArcLabel_SetOrientation"
+  },
+  {
+    "name": "OH_UI_ArcLabel_SetRadius"
+  },
+  {
+    "name": "OH_UI_ArcLabel_SetRollCount"
+  },
+  {
+    "name": "OH_UI_ArcLabel_SetRollSpeed"
+  },
+  {
+    "name": "OH_UI_ArcLabel_SetText"
+  },
+  {
+    "name": "OH_UI_ArcLabel_Start"
+  },
+  {
+    "name": "OH_UI_ArcLabel_Stop"
+  },
+  {
+    "name": "OH_UI_Axis_SetDataRange"
+  },
+  {
+    "name": "OH_UI_Axis_SetEnableReverse"
+  },
+  {
+    "name": "OH_UI_Axis_SetLineColor"
+  },
+  {
+    "name": "OH_UI_Axis_SetMarkInterval"
+  },
+  {
+    "name": "OH_UI_Axis_SetMarkNum"
+  },
+  {
+    "name": "OH_UI_BoxProgress_Create"
+  },
+  {
+    "name": "OH_UI_Button_Create"
+  },
+  {
+    "name": "OH_UI_Button_Disable"
+  },
+  {
+    "name": "OH_UI_Button_Enable"
+  },
+  {
+    "name": "OH_UI_Button_SetImageSrc"
+  },
+  {
+    "name": "OH_UI_Button_SetText"
+  },
+  {
+    "name": "OH_UI_Canvas_ArcTo"
+  },
+  {
+    "name": "OH_UI_Canvas_BeginPath"
+  },
+  {
+    "name": "OH_UI_Canvas_Clear"
+  },
+  {
+    "name": "OH_UI_Canvas_ClosePath"
+  },
+  {
+    "name": "OH_UI_Canvas_Create"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawArc"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawCircle"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawCurve"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawImage"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawLabel"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawLabelWithWidth"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawLine"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawPath"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawRect"
+  },
+  {
+    "name": "OH_UI_Canvas_DrawSector"
+  },
+  {
+    "name": "OH_UI_Canvas_FillPath"
+  },
+  {
+    "name": "OH_UI_Canvas_LineTo"
+  },
+  {
+    "name": "OH_UI_Canvas_MeasureText"
+  },
+  {
+    "name": "OH_UI_Canvas_MoveTo"
+  },
+  {
+    "name": "OH_UI_Canvas_Restore"
+  },
+  {
+    "name": "OH_UI_Canvas_Save"
+  },
+  {
+    "name": "OH_UI_ChartSerial_AddPoints"
+  },
+  {
+    "name": "OH_UI_ChartSerial_Create"
+  },
+  {
+    "name": "OH_UI_ChartSerial_SetLineColor"
+  },
+  {
+    "name": "OH_UI_ChartSerial_SetMaxCount"
+  },
+  {
+    "name": "OH_UI_Chart_AddSerial"
+  },
+  {
+    "name": "OH_UI_Chart_Create"
+  },
+  {
+    "name": "OH_UI_Chart_Refresh"
+  },
+  {
+    "name": "OH_UI_Chart_SetAxisRange"
+  },
+  {
+    "name": "OH_UI_Checkbox_Create"
+  },
+  {
+    "name": "OH_UI_Checkbox_IsChecked"
+  },
+  {
+    "name": "OH_UI_Checkbox_SetChecked"
+  },
+  {
+    "name": "OH_UI_Checkbox_SetImages"
+  },
+  {
+    "name": "OH_UI_Checkbox_SetOnChangeListener"
+  },
+  {
+    "name": "OH_UI_Checkbox_SetSelectedStateColor"
+  },
+  {
+    "name": "OH_UI_CircleProgress_Create"
+  },
+  {
+    "name": "OH_UI_CircleProgress_SetCenterPosition"
+  },
+  {
+    "name": "OH_UI_CircleProgress_SetRadius"
+  },
+  {
+    "name": "OH_UI_Dialog_Create"
+  },
+  {
+    "name": "OH_UI_Dialog_Dismiss"
+  },
+  {
+    "name": "OH_UI_Dialog_EnableAutoCancel"
+  },
+  {
+    "name": "OH_UI_Dialog_SetButton"
+  },
+  {
+    "name": "OH_UI_Dialog_SetButtonColor"
+  },
+  {
+    "name": "OH_UI_Dialog_SetContent"
+  },
+  {
+    "name": "OH_UI_Dialog_SetOnCancelListener"
+  },
+  {
+    "name": "OH_UI_Dialog_SetText"
+  },
+  {
+    "name": "OH_UI_Dialog_SetTitle"
+  },
+  {
+    "name": "OH_UI_Dialog_Show"
+  },
+  {
+    "name": "OH_UI_DigitalClock_Create"
+  },
+  {
+    "name": "OH_UI_DigitalClock_SetColor"
+  },
+  {
+    "name": "OH_UI_DigitalClock_SetDisplayMode"
+  },
+  {
+    "name": "OH_UI_DigitalClock_SetFont"
+  },
+  {
+    "name": "OH_UI_EditText_Create"
+  },
+  {
+    "name": "OH_UI_EditText_DeleteBackward"
+  },
+  {
+    "name": "OH_UI_EditText_GetCursorIndex"
+  },
+  {
+    "name": "OH_UI_EditText_GetInputType"
+  },
+  {
+    "name": "OH_UI_EditText_GetIsFocus"
+  },
+  {
+    "name": "OH_UI_EditText_GetText"
+  },
+  {
+    "name": "OH_UI_EditText_InsertText"
+  },
+  {
+    "name": "OH_UI_EditText_SetCursorColor"
+  },
+  {
+    "name": "OH_UI_EditText_SetCursorIndex"
+  },
+  {
+    "name": "OH_UI_EditText_SetFont"
+  },
+  {
+    "name": "OH_UI_EditText_SetHint"
+  },
+  {
+    "name": "OH_UI_EditText_SetInputType"
+  },
+  {
+    "name": "OH_UI_EditText_SetMaxLength"
+  },
+  {
+    "name": "OH_UI_EditText_SetOnChangeListener"
+  },
+  {
+    "name": "OH_UI_EditText_SetPlaceholderColor"
+  },
+  {
+    "name": "OH_UI_EditText_SetStyle"
+  },
+  {
+    "name": "OH_UI_EditText_SetText"
+  },
+  {
+    "name": "OH_UI_EditText_SetTextColor"
+  },
+  {
+    "name": "OH_UI_EnableFPSLog"
+  },
+  {
+    "name": "OH_UI_ExtendImageView_Create"
+  },
+  {
+    "name": "OH_UI_ExtendImageView_SetBitmap"
+  },
+  {
+    "name": "OH_UI_ExtendImageView_SetCanvas"
+  },
+  {
+    "name": "OH_UI_ExtendImageView_SetSource"
+  },
+  {
+    "name": "OH_UI_FlexLayout_Create"
+  },
+  {
+    "name": "OH_UI_FlexLayout_SetAlign"
+  },
+  {
+    "name": "OH_UI_FlexLayout_SetDirection"
+  },
+  {
+    "name": "OH_UI_FlexLayout_SetFlexWrap"
+  },
+  {
+    "name": "OH_UI_FlexLayout_SetMajorAxisAlign"
+  },
+  {
+    "name": "OH_UI_FlexLayout_SetSecondaryAxisAlign"
+  },
+  {
+    "name": "OH_UI_Font_GetId"
+  },
+  {
+    "name": "OH_UI_Font_RegisterFont"
+  },
+  {
+    "name": "OH_UI_Font_SetFontPath"
+  },
+  {
+    "name": "OH_UI_Font_UnregisterFont"
+  },
+  {
+    "name": "OH_UI_GetScreenSize"
+  },
+  {
+    "name": "OH_UI_GridLayout_Create"
+  },
+  {
+    "name": "OH_UI_GridLayout_SetCols"
+  },
+  {
+    "name": "OH_UI_GridLayout_SetRows"
+  },
+  {
+    "name": "OH_UI_ImageAnimator_Create"
+  },
+  {
+    "name": "OH_UI_ImageAnimator_SetImages"
+  },
+  {
+    "name": "OH_UI_ImageAnimator_SetRepeat"
+  },
+  {
+    "name": "OH_UI_ImageAnimator_SetRepeatTimes"
+  },
+  {
+    "name": "OH_UI_ImageAnimator_SetUpdateTime"
+  },
+  {
+    "name": "OH_UI_ImageAnimator_Start"
+  },
+  {
+    "name": "OH_UI_ImageAnimator_Stop"
+  },
+  {
+    "name": "OH_UI_Image_Create"
+  },
+  {
+    "name": "OH_UI_Image_GetHeader"
+  },
+  {
+    "name": "OH_UI_Image_GetSourceType"
+  },
+  {
+    "name": "OH_UI_Image_PreParse"
+  },
+  {
+    "name": "OH_UI_Image_SetAutoEnable"
+  },
+  {
+    "name": "OH_UI_Image_SetBitmap"
+  },
+  {
+    "name": "OH_UI_Image_SetEdgeSmoothRadius"
+  },
+  {
+    "name": "OH_UI_Image_SetResizeMode"
+  },
+  {
+    "name": "OH_UI_Image_SetSource"
+  },
+  {
+    "name": "OH_UI_InjectPointEvent"
+  },
+  {
+    "name": "OH_UI_LabelButton_Create"
+  },
+  {
+    "name": "OH_UI_LabelButton_GetText"
+  },
+  {
+    "name": "OH_UI_LabelButton_SetAlign"
+  },
+  {
+    "name": "OH_UI_LabelButton_SetDirect"
+  },
+  {
+    "name": "OH_UI_LabelButton_SetFont"
+  },
+  {
+    "name": "OH_UI_LabelButton_SetLabelPosition"
+  },
+  {
+    "name": "OH_UI_LabelButton_SetLabelStyle"
+  },
+  {
+    "name": "OH_UI_LabelButton_SetText"
+  },
+  {
+    "name": "OH_UI_LabelButton_SetTextColor"
+  },
+  {
+    "name": "OH_UI_Label_Create"
+  },
+  {
+    "name": "OH_UI_Label_GetFontId"
+  },
+  {
+    "name": "OH_UI_Label_GetLetterIndex"
+  },
+  {
+    "name": "OH_UI_Label_GetMetaTextWidth"
+  },
+  {
+    "name": "OH_UI_Label_GetPositionByLetterIndex"
+  },
+  {
+    "name": "OH_UI_Label_GetText"
+  },
+  {
+    "name": "OH_UI_Label_GetTextHeight"
+  },
+  {
+    "name": "OH_UI_Label_GetTextWidth"
+  },
+  {
+    "name": "OH_UI_Label_MeasureText"
+  },
+  {
+    "name": "OH_UI_Label_SetAlign"
+  },
+  {
+    "name": "OH_UI_Label_SetDirect"
+  },
+  {
+    "name": "OH_UI_Label_SetEliminateTrailingSpaces"
+  },
+  {
+    "name": "OH_UI_Label_SetExpand"
+  },
+  {
+    "name": "OH_UI_Label_SetFont"
+  },
+  {
+    "name": "OH_UI_Label_SetFontId"
+  },
+  {
+    "name": "OH_UI_Label_SetFontSize"
+  },
+  {
+    "name": "OH_UI_Label_SetFontSizeScale"
+  },
+  {
+    "name": "OH_UI_Label_SetLineBreakMode"
+  },
+  {
+    "name": "OH_UI_Label_SetRollSpeed"
+  },
+  {
+    "name": "OH_UI_Label_SetSpannableText"
+  },
+  {
+    "name": "OH_UI_Label_SetStyle"
+  },
+  {
+    "name": "OH_UI_Label_SetSupportBaseline"
+  },
+  {
+    "name": "OH_UI_Label_SetText"
+  },
+  {
+    "name": "OH_UI_Label_SetTextColor"
+  },
+  {
+    "name": "OH_UI_Label_SetVerticalAlign"
+  },
+  {
+    "name": "OH_UI_List_AddItem"
+  },
+  {
+    "name": "OH_UI_List_Create"
+  },
+  {
+    "name": "OH_UI_List_EnableAutoAlign"
+  },
+  {
+    "name": "OH_UI_List_GetScrollBarWidth"
+  },
+  {
+    "name": "OH_UI_List_RefreshList"
+  },
+  {
+    "name": "OH_UI_List_RemoveAll"
+  },
+  {
+    "name": "OH_UI_List_ScrollBy"
+  },
+  {
+    "name": "OH_UI_List_ScrollTo"
+  },
+  {
+    "name": "OH_UI_List_SetAdapter"
+  },
+  {
+    "name": "OH_UI_List_SetAdapterV2"
+  },
+  {
+    "name": "OH_UI_List_SetAutoAlignTime"
+  },
+  {
+    "name": "OH_UI_List_SetDirection"
+  },
+  {
+    "name": "OH_UI_List_SetLoopState"
+  },
+  {
+    "name": "OH_UI_List_SetOnScrollListener"
+  },
+  {
+    "name": "OH_UI_List_SetScrollBarCenter"
+  },
+  {
+    "name": "OH_UI_List_SetScrollBarSide"
+  },
+  {
+    "name": "OH_UI_List_SetScrollStateListener"
+  },
+  {
+    "name": "OH_UI_List_SetSelectPosition"
+  },
+  {
+    "name": "OH_UI_List_SetXScrollBarVisible"
+  },
+  {
+    "name": "OH_UI_List_SetYScrollBarVisible"
+  },
+  {
+    "name": "OH_UI_Paint_Create"
+  },
+  {
+    "name": "OH_UI_Paint_Delete"
+  },
+  {
+    "name": "OH_UI_Paint_SetCapStyle"
+  },
+  {
+    "name": "OH_UI_Paint_SetColor"
+  },
+  {
+    "name": "OH_UI_Paint_SetFillColor"
+  },
+  {
+    "name": "OH_UI_Paint_SetLineJoin"
+  },
+  {
+    "name": "OH_UI_Paint_SetOpacity"
+  },
+  {
+    "name": "OH_UI_Paint_SetStrokeWidth"
+  },
+  {
+    "name": "OH_UI_Paint_SetStyle"
+  },
+  {
+    "name": "OH_UI_Picker_ClearValues"
+  },
+  {
+    "name": "OH_UI_Picker_Create"
+  },
+  {
+    "name": "OH_UI_Picker_GetSelected"
+  },
+  {
+    "name": "OH_UI_Picker_SetAutoAlignTime"
+  },
+  {
+    "name": "OH_UI_Picker_SetBackgroundColor"
+  },
+  {
+    "name": "OH_UI_Picker_SetBackgroundFont"
+  },
+  {
+    "name": "OH_UI_Picker_SetDragACCLevel"
+  },
+  {
+    "name": "OH_UI_Picker_SetHighlightFont"
+  },
+  {
+    "name": "OH_UI_Picker_SetItemHeight"
+  },
+  {
+    "name": "OH_UI_Picker_SetItems"
+  },
+  {
+    "name": "OH_UI_Picker_SetLoopState"
+  },
+  {
+    "name": "OH_UI_Picker_SetOnSelectedListener"
+  },
+  {
+    "name": "OH_UI_Picker_SetRange"
+  },
+  {
+    "name": "OH_UI_Picker_SetReboundSize"
+  },
+  {
+    "name": "OH_UI_Picker_SetScrollBlankSize"
+  },
+  {
+    "name": "OH_UI_Picker_SetSelected"
+  },
+  {
+    "name": "OH_UI_Picker_SetSwipeACCLevel"
+  },
+  {
+    "name": "OH_UI_Picker_SetTextColor"
+  },
+  {
+    "name": "OH_UI_Progress_GetValue"
+  },
+  {
+    "name": "OH_UI_Progress_SetBackgroundColor"
+  },
+  {
+    "name": "OH_UI_Progress_SetBackgroundStyle"
+  },
+  {
+    "name": "OH_UI_Progress_SetBorderRadius"
+  },
+  {
+    "name": "OH_UI_Progress_SetCapType"
+  },
+  {
+    "name": "OH_UI_Progress_SetColor"
+  },
+  {
+    "name": "OH_UI_Progress_SetDirection"
+  },
+  {
+    "name": "OH_UI_Progress_SetForegroundStyle"
+  },
+  {
+    "name": "OH_UI_Progress_SetOpacity"
+  },
+  {
+    "name": "OH_UI_Progress_SetRange"
+  },
+  {
+    "name": "OH_UI_Progress_SetStep"
+  },
+  {
+    "name": "OH_UI_Progress_SetValue"
+  },
+  {
+    "name": "OH_UI_Qrcode_Create"
+  },
+  {
+    "name": "OH_UI_Qrcode_SetColors"
+  },
+  {
+    "name": "OH_UI_Qrcode_SetContent"
+  },
+  {
+    "name": "OH_UI_Radio_Create"
+  },
+  {
+    "name": "OH_UI_Radio_IsChecked"
+  },
+  {
+    "name": "OH_UI_Radio_SetChecked"
+  },
+  {
+    "name": "OH_UI_Radio_SetGroup"
+  },
+  {
+    "name": "OH_UI_Radio_SetOnChangeListener"
+  },
+  {
+    "name": "OH_UI_RepeatButton_Create"
+  },
+  {
+    "name": "OH_UI_RepeatButton_GetInterval"
+  },
+  {
+    "name": "OH_UI_RepeatButton_SetInterval"
+  },
+  {
+    "name": "OH_UI_RootView_ClearOnKeyEventListener"
+  },
+  {
+    "name": "OH_UI_RootView_GetInstance"
+  },
+  {
+    "name": "OH_UI_RootView_Invalidate"
+  },
+  {
+    "name": "OH_UI_RootView_SetOnKeyEventListener"
+  },
+  {
+    "name": "OH_UI_ScreenBitmap_GetData"
+  },
+  {
+    "name": "OH_UI_Screen_Capture"
+  },
+  {
+    "name": "OH_UI_Screen_FreeBitmap"
+  },
+  {
+    "name": "OH_UI_Screen_GetShape"
+  },
+  {
+    "name": "OH_UI_ScrollView_Create"
+  },
+  {
+    "name": "OH_UI_ScrollView_GetHorizontalScrollState"
+  },
+  {
+    "name": "OH_UI_ScrollView_GetScrollBarWidth"
+  },
+  {
+    "name": "OH_UI_ScrollView_GetVerticalScrollState"
+  },
+  {
+    "name": "OH_UI_ScrollView_ScrollBy"
+  },
+  {
+    "name": "OH_UI_ScrollView_SetHorizontalScrollEnabled"
+  },
+  {
+    "name": "OH_UI_ScrollView_SetOnScrollListener"
+  },
+  {
+    "name": "OH_UI_ScrollView_SetScrollBarCenter"
+  },
+  {
+    "name": "OH_UI_ScrollView_SetScrollBarSide"
+  },
+  {
+    "name": "OH_UI_ScrollView_SetVerticalScrollEnabled"
+  },
+  {
+    "name": "OH_UI_Slider_Create"
+  },
+  {
+    "name": "OH_UI_Slider_GetDirection"
+  },
+  {
+    "name": "OH_UI_Slider_GetValue"
+  },
+  {
+    "name": "OH_UI_Slider_SetDirection"
+  },
+  {
+    "name": "OH_UI_Slider_SetKnobColor"
+  },
+  {
+    "name": "OH_UI_Slider_SetKnobImage"
+  },
+  {
+    "name": "OH_UI_Slider_SetKnobRadius"
+  },
+  {
+    "name": "OH_UI_Slider_SetKnobWidth"
+  },
+  {
+    "name": "OH_UI_Slider_SetOnChangeListener"
+  },
+  {
+    "name": "OH_UI_Slider_SetOnReleaseCallback"
+  },
+  {
+    "name": "OH_UI_Slider_SetRange"
+  },
+  {
+    "name": "OH_UI_Slider_SetSliderColor"
+  },
+  {
+    "name": "OH_UI_Slider_SetSliderImage"
+  },
+  {
+    "name": "OH_UI_Slider_SetValue"
+  },
+  {
+    "name": "OH_UI_Spannable_Create"
+  },
+  {
+    "name": "OH_UI_Spannable_Delete"
+  },
+  {
+    "name": "OH_UI_Spannable_GetBackgroundColor"
+  },
+  {
+    "name": "OH_UI_Spannable_GetFontId"
+  },
+  {
+    "name": "OH_UI_Spannable_GetFontSize"
+  },
+  {
+    "name": "OH_UI_Spannable_GetForegroundColor"
+  },
+  {
+    "name": "OH_UI_Spannable_GetLineBackgroundColor"
+  },
+  {
+    "name": "OH_UI_Spannable_GetTextStyle"
+  },
+  {
+    "name": "OH_UI_Spannable_Reset"
+  },
+  {
+    "name": "OH_UI_Spannable_SetBackgroundColor"
+  },
+  {
+    "name": "OH_UI_Spannable_SetFontId"
+  },
+  {
+    "name": "OH_UI_Spannable_SetFontSize"
+  },
+  {
+    "name": "OH_UI_Spannable_SetFontSizeScale"
+  },
+  {
+    "name": "OH_UI_Spannable_SetForegroundColor"
+  },
+  {
+    "name": "OH_UI_Spannable_SetLineBackgroundColor"
+  },
+  {
+    "name": "OH_UI_Spannable_SetStyleRange"
+  },
+  {
+    "name": "OH_UI_Spannable_SetText"
+  },
+  {
+    "name": "OH_UI_SurfaceView_Create"
+  },
+  {
+    "name": "OH_UI_SurfaceView_GetSurface"
+  },
+  {
+    "name": "OH_UI_SwipeView_AddPage"
+  },
+  {
+    "name": "OH_UI_SwipeView_Create"
+  },
+  {
+    "name": "OH_UI_SwipeView_GetCurrentPage"
+  },
+  {
+    "name": "OH_UI_SwipeView_InsertPage"
+  },
+  {
+    "name": "OH_UI_SwipeView_RemovePage"
+  },
+  {
+    "name": "OH_UI_SwipeView_SetAlignMode"
+  },
+  {
+    "name": "OH_UI_SwipeView_SetAnimatorTime"
+  },
+  {
+    "name": "OH_UI_SwipeView_SetBlankSize"
+  },
+  {
+    "name": "OH_UI_SwipeView_SetCurrentPage"
+  },
+  {
+    "name": "OH_UI_SwipeView_SetDirection"
+  },
+  {
+    "name": "OH_UI_SwipeView_SetLoopState"
+  },
+  {
+    "name": "OH_UI_SwipeView_SetOnSwipeListener"
+  },
+  {
+    "name": "OH_UI_Tabs_AddTab"
+  },
+  {
+    "name": "OH_UI_Tabs_Create"
+  },
+  {
+    "name": "OH_UI_Tabs_GetCurrentTab"
+  },
+  {
+    "name": "OH_UI_Tabs_SetCurrentTab"
+  },
+  {
+    "name": "OH_UI_Tabs_SetOnTabChangeListener"
+  },
+  {
+    "name": "OH_UI_Tabs_SetSwipeAnimatorTime"
+  },
+  {
+    "name": "OH_UI_Tabs_SetTabBarColor"
+  },
+  {
+    "name": "OH_UI_Tabs_SetTabBarHeight"
+  },
+  {
+    "name": "OH_UI_TextureMapper_Cancel"
+  },
+  {
+    "name": "OH_UI_TextureMapper_Create"
+  },
+  {
+    "name": "OH_UI_TextureMapper_Reset"
+  },
+  {
+    "name": "OH_UI_TextureMapper_SetDelayTime"
+  },
+  {
+    "name": "OH_UI_TextureMapper_SetDurationTime"
+  },
+  {
+    "name": "OH_UI_TextureMapper_SetEasingCurve"
+  },
+  {
+    "name": "OH_UI_TextureMapper_SetPivot"
+  },
+  {
+    "name": "OH_UI_TextureMapper_SetRotate"
+  },
+  {
+    "name": "OH_UI_TextureMapper_SetRotateStart"
+  },
+  {
+    "name": "OH_UI_TextureMapper_SetScale"
+  },
+  {
+    "name": "OH_UI_TextureMapper_SetScaleStart"
+  },
+  {
+    "name": "OH_UI_TextureMapper_SetSource"
+  },
+  {
+    "name": "OH_UI_TextureMapper_Start"
+  },
+  {
+    "name": "OH_UI_TimePicker_Create"
+  },
+  {
+    "name": "OH_UI_TimePicker_EnableSecond"
+  },
+  {
+    "name": "OH_UI_TimePicker_GetSelected"
+  },
+  {
+    "name": "OH_UI_TimePicker_SetBackgroundFont"
+  },
+  {
+    "name": "OH_UI_TimePicker_SetHighlightFont"
+  },
+  {
+    "name": "OH_UI_TimePicker_SetItemHeight"
+  },
+  {
+    "name": "OH_UI_TimePicker_SetLoopState"
+  },
+  {
+    "name": "OH_UI_TimePicker_SetOnSelectedListener"
+  },
+  {
+    "name": "OH_UI_TimePicker_SetSelected"
+  },
+  {
+    "name": "OH_UI_TimePicker_SetTextColor"
+  },
+  {
+    "name": "OH_UI_Timer_Create"
+  },
+  {
+    "name": "OH_UI_Timer_Delete"
+  },
+  {
+    "name": "OH_UI_Toggle_Create"
+  },
+  {
+    "name": "OH_UI_Toggle_EnableRtl"
+  },
+  {
+    "name": "OH_UI_Toggle_GetState"
+  },
+  {
+    "name": "OH_UI_Toggle_SetOnChangeListener"
+  },
+  {
+    "name": "OH_UI_Toggle_SetState"
+  },
+  {
+    "name": "OH_UI_Video_Create"
+  },
+  {
+    "name": "OH_UI_Video_GetCurrentTime"
+  },
+  {
+    "name": "OH_UI_Video_GetDuration"
+  },
+  {
+    "name": "OH_UI_Video_Pause"
+  },
+  {
+    "name": "OH_UI_Video_Play"
+  },
+  {
+    "name": "OH_UI_Video_SetEventListener"
+  },
+  {
+    "name": "OH_UI_Video_SetSource"
+  },
+  {
+    "name": "OH_UI_Video_SetVolume"
+  },
+  {
+    "name": "OH_UI_Video_Stop"
+  },
+  {
+    "name": "OH_UI_View_AddChild"
+  },
+  {
+    "name": "OH_UI_View_AlignToSibling"
+  },
+  {
+    "name": "OH_UI_View_Create"
+  },
+  {
+    "name": "OH_UI_View_Delete"
+  },
+  {
+    "name": "OH_UI_View_Invalidate"
+  },
+  {
+    "name": "OH_UI_View_InvalidateRect"
+  },
+  {
+    "name": "OH_UI_View_IsFocusable"
+  },
+  {
+    "name": "OH_UI_View_LayoutToSibling"
+  },
+  {
+    "name": "OH_UI_View_RemoveChild"
+  },
+  {
+    "name": "OH_UI_View_RequestFocus"
+  },
+  {
+    "name": "OH_UI_View_ResetTransform"
+  },
+  {
+    "name": "OH_UI_View_Rotate"
+  },
+  {
+    "name": "OH_UI_View_Scale"
+  },
+  {
+    "name": "OH_UI_View_SetAlignInParent"
+  },
+  {
+    "name": "OH_UI_View_SetBackgroundColor"
+  },
+  {
+    "name": "OH_UI_View_SetBorderRadius"
+  },
+  {
+    "name": "OH_UI_View_SetBorderWidth"
+  },
+  {
+    "name": "OH_UI_View_SetCameraDistance"
+  },
+  {
+    "name": "OH_UI_View_SetDragParentInstead"
+  },
+  {
+    "name": "OH_UI_View_SetDraggable"
+  },
+  {
+    "name": "OH_UI_View_SetFocusable"
+  },
+  {
+    "name": "OH_UI_View_SetHeightPercent"
+  },
+  {
+    "name": "OH_UI_View_SetLinearGradient"
+  },
+  {
+    "name": "OH_UI_View_SetOnClick"
+  },
+  {
+    "name": "OH_UI_View_SetOnDragListener"
+  },
+  {
+    "name": "OH_UI_View_SetOnDragListenerEx"
+  },
+  {
+    "name": "OH_UI_View_SetOnLongPressListener"
+  },
+  {
+    "name": "OH_UI_View_SetOnTouchListener"
+  },
+  {
+    "name": "OH_UI_View_SetOpacity"
+  },
+  {
+    "name": "OH_UI_View_SetPadding"
+  },
+  {
+    "name": "OH_UI_View_SetPosition"
+  },
+  {
+    "name": "OH_UI_View_SetSize"
+  },
+  {
+    "name": "OH_UI_View_SetStyleEx"
+  },
+  {
+    "name": "OH_UI_View_SetTransformMatrix"
+  },
+  {
+    "name": "OH_UI_View_SetViewId"
+  },
+  {
+    "name": "OH_UI_View_SetVisible"
+  },
+  {
+    "name": "OH_UI_View_SetWidthPercent"
+  },
+  {
+    "name": "OH_UI_View_SetXPercent"
+  },
+  {
+    "name": "OH_UI_View_SetYPercent"
+  },
+  {
+    "name": "OH_UI_View_SetZIndex"
+  },
+  {
+    "name": "OH_UI_View_Translate"
+  },
+  {
+    "name": "OH_UI_XAxis_Create"
+  },
+  {
+    "name": "OH_UI_YAxis_Create"
+  }
+]
