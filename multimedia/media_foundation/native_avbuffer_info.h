@@ -81,7 +81,13 @@ typedef enum OH_AVCodecBufferFlags {
      * I.e. Non-reference frames.
      * @since 12
      */
-    AVCODEC_BUFFER_FLAGS_DISPOSABLE = 1 << 5
+    AVCODEC_BUFFER_FLAGS_DISPOSABLE = 1 << 5,
+    /**
+     * @brief Indicates that the frame is discarded. This parameter is valid only when
+     * {@OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME} is enabled.
+     * @since 26.1.0
+     */
+    AVCODEC_BUFFER_FLAGS_FRAME_DROPPED = 1 << 6,
 } OH_AVCodecBufferFlags;
 
 /**
