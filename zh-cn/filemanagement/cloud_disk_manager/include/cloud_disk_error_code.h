@@ -220,6 +220,12 @@ typedef enum CloudDisk_ErrorCode {
      */
     OH_CLOUD_DISK_FILE_TOO_LARGE = 34400026,
     /**
+     * @brief 未找到与占位符关联的自定义信息。
+     *
+     * @since 26.0.1
+     */
+    OH_CLOUD_DISK_PLACEHOLDER_CUSTOM_INFO_NOT_FOUND = 34400027,
+    /**
      * @brief 占位符文件未完全水合。
      *
      * @since 26.0.1
@@ -250,7 +256,13 @@ typedef enum CloudDisk_ErrorCode {
      */
     OH_CLOUD_DISK_NO_HYDRATION_IN_PROGRESS = 34400032,
     /**
-     * @brief 待处理的占位符水合任务数量达到上限。
+     * @brief 占位符状态无效。
+     *
+     * @since 26.0.1
+     */
+    OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE = 34400033,
+    /**
+     * @brief 待处理的占位符水合任务数量已达到上限。
      *
      * @since 26.0.1
      */
