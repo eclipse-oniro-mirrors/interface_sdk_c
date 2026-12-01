@@ -96,6 +96,7 @@ OH_AVErrCode OH_VideoDecoder_Destroy(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to a decoder instance.
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @deprecated 11
  * @useinstead OH_VideoDecoder_RegisterCallback
  * @since 9
@@ -114,6 +115,7 @@ OH_AVErrCode OH_VideoDecoder_SetCallback(OH_AVCodec *codec, OH_AVCodecAsyncCallb
  *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to a decoder instance.
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 11
  */
 OH_AVErrCode OH_VideoDecoder_RegisterCallback(OH_AVCodec *codec, OH_AVCodecCallback callback, void *userData);
@@ -134,6 +136,7 @@ OH_AVErrCode OH_VideoDecoder_RegisterCallback(OH_AVCodec *codec, OH_AVCodecCallb
  *     to a decoder instance. <br>2. The value of **window** is nullptr.
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 9
  */
 OH_AVErrCode OH_VideoDecoder_SetSurface(OH_AVCodec *codec, OHNativeWindow *window);
@@ -173,6 +176,7 @@ OH_AVErrCode OH_VideoDecoder_SetSurface(OH_AVCodec *codec, OHNativeWindow *windo
  *     <br>{@link AV_ERR_INVALID_STATE}: The function is not called prior to {@link OH_VideoDecoder_Prepare}.
  *     <br>{@link AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION}: Color Space Conversion is not supported.
  *     <br>{@link AV_ERR_UNSUPPORT}: The pixel format is not supported.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 9
  */
 OH_AVErrCode OH_VideoDecoder_Configure(OH_AVCodec *codec, OH_AVFormat *format);
@@ -189,6 +193,7 @@ OH_AVErrCode OH_VideoDecoder_Configure(OH_AVCodec *codec, OH_AVFormat *format);
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}:<br>1. The operation is not allowed.
  *     <br>2. Color Space Conversion is configured, but the decoder is in buffer mode.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 9
  */
 OH_AVErrCode OH_VideoDecoder_Prepare(OH_AVCodec *codec);
@@ -206,6 +211,7 @@ OH_AVErrCode OH_VideoDecoder_Prepare(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}:<br>1. The operation is not allowed.
  *     <br>2. Color Space Conversion is configured, but {@link OH_VideoDecoder_Prepare} is not called.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 9
  */
 OH_AVErrCode OH_VideoDecoder_Start(OH_AVCodec *codec);
@@ -223,6 +229,7 @@ OH_AVErrCode OH_VideoDecoder_Start(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 9
  */
 OH_AVErrCode OH_VideoDecoder_Stop(OH_AVCodec *codec);
@@ -240,6 +247,7 @@ OH_AVErrCode OH_VideoDecoder_Stop(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 9
  */
 OH_AVErrCode OH_VideoDecoder_Flush(OH_AVCodec *codec);
@@ -254,6 +262,7 @@ OH_AVErrCode OH_VideoDecoder_Flush(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to a decoder instance.
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 9
  */
 OH_AVErrCode OH_VideoDecoder_Reset(OH_AVCodec *codec);
@@ -286,6 +295,7 @@ OH_AVFormat *OH_VideoDecoder_GetOutputDescription(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 9
  */
 OH_AVErrCode OH_VideoDecoder_SetParameter(OH_AVCodec *codec, OH_AVFormat *format);
@@ -309,6 +319,7 @@ OH_AVErrCode OH_VideoDecoder_SetParameter(OH_AVCodec *codec, OH_AVFormat *format
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @deprecated 11
  * @useinstead OH_VideoDecoder_PushInputBuffer
  * @since 9
@@ -331,6 +342,7 @@ OH_AVErrCode OH_VideoDecoder_PushInputData(OH_AVCodec *codec, uint32_t index, OH
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @deprecated 11
  * @useinstead OH_VideoDecoder_RenderOutputBuffer
  * @since 9
@@ -349,6 +361,7 @@ OH_AVErrCode OH_VideoDecoder_RenderOutputData(OH_AVCodec *codec, uint32_t index)
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @deprecated 11
  * @useinstead OH_VideoDecoder_FreeOutputBuffer
  * @since 9
@@ -380,6 +393,7 @@ OH_AVErrCode OH_VideoDecoder_FreeOutputData(OH_AVCodec *codec, uint32_t index);
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_DRM_DECRYPT_FAILED}: The DRM-protected video buffer fails to be decrypted.
  *     You are advised to view logs.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 11
  */
 OH_AVErrCode OH_VideoDecoder_PushInputBuffer(OH_AVCodec *codec, uint32_t index);
@@ -400,6 +414,7 @@ OH_AVErrCode OH_VideoDecoder_PushInputBuffer(OH_AVCodec *codec, uint32_t index);
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 11
  */
 OH_AVErrCode OH_VideoDecoder_RenderOutputBuffer(OH_AVCodec *codec, uint32_t index);
@@ -440,6 +455,7 @@ OH_AVErrCode OH_VideoDecoder_RenderOutputBuffer(OH_AVCodec *codec, uint32_t inde
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 12
  */
 OH_AVErrCode OH_VideoDecoder_RenderOutputBufferAtTime(OH_AVCodec *codec, uint32_t index, int64_t renderTimestampNs);
@@ -460,6 +476,7 @@ OH_AVErrCode OH_VideoDecoder_RenderOutputBufferAtTime(OH_AVCodec *codec, uint32_
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 11
  */
 OH_AVErrCode OH_VideoDecoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index);
@@ -483,6 +500,7 @@ OH_AVErrCode OH_VideoDecoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index)
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: This function is called in asynchronous mode.
  *     <br>{@link AV_ERR_TRY_AGAIN_LATER}: The query fails. Try again after a short interval.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 20
  */
 OH_AVErrCode OH_VideoDecoder_QueryInputBuffer(struct OH_AVCodec *codec, uint32_t *index, int64_t timeoutUs);
@@ -525,6 +543,7 @@ OH_AVBuffer *OH_VideoDecoder_GetInputBuffer(struct OH_AVCodec *codec, uint32_t i
  *     <br>{@link AV_ERR_STREAM_CHANGED}: The stream format has changed. You can call
  *     {@link OH_VideoDecoder_GetOutputDescription} to obtain the new stream information.
  *     <br>{@link AV_ERR_TRY_AGAIN_LATER}: The query fails. Try again after a short interval.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 20
  */
 OH_AVErrCode OH_VideoDecoder_QueryOutputBuffer(struct OH_AVCodec *codec, uint32_t *index, int64_t timeoutUs);
@@ -569,6 +588,7 @@ OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec *codec, bool *isValid);
  *     <br>{@link AV_ERR_INVALID_VAL}:<br>1. The value of **codec** is nullptr or does not point to a decoder instance.
  *     <br>2. The valueof **mediaKeySession** is nullptr or invalid.
  *     <br>{@link AV_ERR_NO_MEMORY}: The decoder instance has been destroyed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
  * @since 11
  */
 OH_AVErrCode OH_VideoDecoder_SetDecryptionConfig(OH_AVCodec *codec, MediaKeySession *mediaKeySession,
