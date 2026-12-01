@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 Huawei Device Co., Ltd.
+ * Copyright (c) 2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -16,7 +16,7 @@
  * @addtogroup CloudDisk
  * @{
  *
- * @brief 提供云盘管理的API和错误码。
+ * @brief 提供网盘管理的API和错误码。
  *
  * @since 21
  * @version 1.0
@@ -24,7 +24,7 @@
 /**
  * @file oh_cloud_disk_manager.h
  *
- * @brief 云盘管理模块的接口定义。
+ * @brief 网盘管理模块的接口定义。
  *
  * @library libohclouddiskmanager.so
  * @kit CoreFileKit
@@ -480,7 +480,7 @@ typedef struct CloudDisk_SyncFolder {
 } CloudDisk_SyncFolder;
 
 /**
- * @brief 定义带占位符支持的云盘同步根。
+ * @brief 定义带占位符支持的网盘同步根。
  * 必须将版本字段设置为有效的版本宏(例如{@link OH_CLOUD_DISK_SYNC_FOLDER_EX_VERSION_1})，然后才能传递结构到任何API。
  * 运行时使用版本来确定字段有效；当指定低版本时，在较高版本中引入的字段将被忽略。
  *
@@ -594,7 +594,7 @@ typedef enum OH_CloudDisk_PlaceholderState {
 } OH_CloudDisk_PlaceholderState;
 
 /**
- * @brief 云盘数据缓冲区信息。
+ * @brief 网盘数据缓冲区信息。
  *
  * @since 26.0.1
  */
@@ -614,7 +614,7 @@ typedef struct OH_CloudDisk_DataBuf {
 } OH_CloudDisk_DataBuf;
 
 /**
- * @brief 云盘回调类型枚举值。
+ * @brief 网盘回调类型枚举值。
  *
  * @since 26.0.1
  */
@@ -666,7 +666,7 @@ typedef enum OH_CloudDisk_HydratePriority {
 } OH_CloudDisk_HydratePriority;
 
 /**
- * @brief 云盘回调请求头信息。
+ * @brief 网盘回调请求头信息。
  *
  * @since 26.0.1
  */
@@ -815,7 +815,7 @@ typedef union OH_CloudDisk_CallbackResponse {
  *
  * @param syncFolderPath 表示同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @param callback 注册的回调函数。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -827,7 +827,7 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChanges(const CloudDisk_SyncF
  * @brief 应用取消注册同步根路径下文件变更的回调。
  *
  * @param syncFolderPath 表示同步根路径，参考：{@link CloudDisk_PathInfo}。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath);
@@ -839,7 +839,7 @@ CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolderChanges(const CloudDisk_Syn
  * @param startUsn 查询起始的变更序列，范围：[0, 2^64 - 1]。
  * @param count 查询文件变更的数量，范围：[1, 100]。
  * @param changesResult 表示查询文件变更的结果。详情请参阅{@link CloudDisk_ChangesResult}。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -890,7 +890,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChangesWithEvents(const CloudDisk_
  * @param bufferLength 待设置同步状态数组的长度，范围：[1, 100]。
  * @param failedLists 输出参数。返回一个指向{@link CloudDisk_FailedList}数组的指针，该数组包含设置失败的文件。
  * @param failedCount 输出参数。设置同步状态失败的文件列表数组长度。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -907,7 +907,7 @@ CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPat
  * @param bufferLength 待查询同步状态的数组的长度，范围：[1, 100]。
  * @param resultLists 输出参数。返回一个查询到的文件同步操作结果，详情可参考：{@link CloudDisk_ResultList}。
  * @param resultCount 输出参数。返回失败的文件数量。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_GetFileSyncStates(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -920,7 +920,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetFileSyncStates(const CloudDisk_SyncFolderPat
  * @brief 应用注册同步根。
  *
  * @param syncFolder 待注册的同步根路径，参考：{@link CloudDisk_SyncFolder}。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolder(const CloudDisk_SyncFolder *syncFolder);
@@ -929,7 +929,7 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolder(const CloudDisk_SyncFolder *
  * @brief 应用取消注册同步根。取消注册时自动批量清理同步根下的占位符文件：未水合/部分水合的占位符被删除，完全水合的文件保留（移除占位符状态扩展属性），普通文件不受影响。
  *
  * @param syncFolderPath 需要取消注册的同步根路径，参考：{@link CloudDisk_PathInfo}。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolder(const CloudDisk_SyncFolderPath syncFolderPath);
@@ -938,7 +938,7 @@ CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolder(const CloudDisk_SyncFolder
  * @brief 应用激活同步根。
  *
  * @param syncFolderPath 需要激活监听的同步根路径，参考：{@link CloudDisk_PathInfo}。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_ActiveSyncFolder(const CloudDisk_SyncFolderPath syncFolderPath);
@@ -947,7 +947,7 @@ CloudDisk_ErrorCode OH_CloudDisk_ActiveSyncFolder(const CloudDisk_SyncFolderPath
  * @brief 应用取消激活同步根。
  *
  * @param syncFolderPath 取消激活监听的同步根路径，参考：{@link CloudDisk_PathInfo}。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_DeactiveSyncFolder(const CloudDisk_SyncFolderPath syncFolderPath);
@@ -957,7 +957,7 @@ CloudDisk_ErrorCode OH_CloudDisk_DeactiveSyncFolder(const CloudDisk_SyncFolderPa
  *
  * @param syncFolders 输出参数。返回同步根路径数组{@link CloudDisk_SyncFolder}。
  * @param count 输出参数。当前网盘注册的所有同步根的数量。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolders(CloudDisk_SyncFolder **syncFolders, size_t *count);
@@ -968,7 +968,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolders(CloudDisk_SyncFolder **syncFolde
  * @param syncFolderPath 待更新别名的同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @param customAlias 用户定义的别名，不能包含字符：\\\/\*\?\<\>\|\:\"，以及不能以"."、".."和纯空格作为完整名称。
  * @param customAliasLength 用户定义的别名长度，范围：[0, 255]。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回云盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_UpdateCustomAlias(
