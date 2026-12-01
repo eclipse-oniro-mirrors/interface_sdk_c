@@ -43,20 +43,27 @@
 
 #ifdef __cplusplus
 extern "C" {
+#endif
+
+/** 下方废弃接口使用C++引用参数，仅对C++编译单元可见。 */
+#ifdef __cplusplus
 /**
   * @brief 获取本地设备显示名。
   * 设备显示名称涉及用户的隐私数据，需要应用提供相关隐私声明，声明设备显示名的用途。
+  * 该接口仅支持C++调用，C工程请使用{@link OH_DeviceManager_GetLocalDeviceNameC}；
+  * 迁移时len参数由引用改为传地址（&len -> *len）。
   *
   * @permission ohos.permission.READ_LOCAL_DEVICE_NAME
-  * @param localDeviceName 表示本地设备显示名字符串的地址指针。使用后需要手动释放空间资源。
+  * @param localDeviceName [out] 表示本地设备显示名字符串的地址指针。
+  *     使用后需要使用delete[]释放内存（delete[] *localDeviceName;）。
   *     应用具备 ohos.permission.READ_LOCAL_DEVICE_NAME 权限，返回设备显示名称；否则返回设备默认名称。
-  * @param len 表示本地设备显示名的长度，单位：字节。
+  * @param len [out] 表示本地设备显示名的长度，单位：字节。
   * @return 返回执行的错误码。错误码定义详见{@link DeviceManager_ErrorCode}。
-  *          <br>返回{@link ERR_OK}，表示执行成功。
-  *          <br>返回{@link DM_ERR_FAILED}，表示函数执行失败。
-  *          <br>返回{@link DM_ERR_OBTAIN_SERVICE}，表示获取设备管理服务失败。
-  *          <br>返回{@link DM_ERR_OBTAIN_BUNDLE_NAME}，表示获取bundleName失败。
-  *          <br>返回{@link ERR_INVALID_PARAMETER}，表示参数localDeviceName是空指针或者*localDeviceName是非空指针。
+  *     <br>返回{@link ERR_OK}，表示执行成功。
+  *     <br>返回{@link DM_ERR_FAILED}，表示函数执行失败。
+  *     <br>返回{@link DM_ERR_OBTAIN_SERVICE}，表示获取设备管理服务失败。
+  *     <br>返回{@link DM_ERR_OBTAIN_BUNDLE_NAME}，表示获取bundleName失败。
+  *     <br>返回{@link ERR_INVALID_PARAMETER}，表示参数localDeviceName是空指针或者*localDeviceName是非空指针。
   * @since 20
   * @deprecated since 26.0.0
   * @useinstead OH_DeviceManager_GetLocalDeviceNameC
@@ -70,21 +77,22 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
   * 设备显示名称涉及用户的隐私数据，需要应用提供相关隐私声明，声明设备显示名的用途。
   *
   * @permission ohos.permission.READ_LOCAL_DEVICE_NAME
-  * @param localDeviceName 表示本地设备显示名字符串的地址指针。使用后需要手动释放空间资源。
+  * @param localDeviceName [out] 表示本地设备显示名字符串的地址指针。
+  *     使用后需要使用delete[]释放内存（delete[] *localDeviceName;）。
   *     应用具备 ohos.permission.READ_LOCAL_DEVICE_NAME 权限，返回设备显示名称；否则返回设备默认名称。
-  * @param len 表示本地设备显示名字符串长度的地址指针，单位：字节。使用后需要手动释放空间资源。
+  * @param len [out] 表示本地设备显示名字符串长度的地址指针，单位：字节。
   * @return 返回执行的错误码。错误码定义详见{@link DeviceManager_ErrorCode}。
-  *          <br>返回{@link ERR_OK}，表示执行成功。
-  *          <br>返回{@link DM_ERR_FAILED}，表示函数执行失败。
-  *          <br>返回{@link DM_ERR_OBTAIN_SERVICE}，表示获取设备管理服务失败。
-  *          <br>返回{@link DM_ERR_OBTAIN_BUNDLE_NAME}，表示获取bundleName失败。
-  *          <br>返回{@link ERR_INVALID_PARAMETER}，表示参数localDeviceName是空指针或者*localDeviceName是非空指针或者len是空指针。
+  *     <br>返回{@link ERR_OK}，表示执行成功。
+  *     <br>返回{@link DM_ERR_FAILED}，表示函数执行失败。
+  *     <br>返回{@link DM_ERR_OBTAIN_SERVICE}，表示获取设备管理服务失败。
+  *     <br>返回{@link DM_ERR_OBTAIN_BUNDLE_NAME}，表示获取bundleName失败。
+  *     <br>返回{@link ERR_INVALID_PARAMETER}，表示参数localDeviceName是空指针或者*localDeviceName是非空指针或者len是空指针。
   * @since 26.0.0
   */
 int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned int *len);
 
 #ifdef __cplusplus
-};
+}
 #endif
 
 /** @} */
