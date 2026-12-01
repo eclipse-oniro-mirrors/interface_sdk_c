@@ -984,7 +984,6 @@ CloudDisk_ErrorCode OH_CloudDisk_UpdateCustomAlias(
  * @param placeholderInfo 占位符文件元数据信息。
  * @param customInfo 可选的不透明自定义信息。传NULL表示不提供。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果placeholderInfo中logicalSize超过上限，则返回{@link OH_CLOUD_DISK_FILE_TOO_LARGE}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
@@ -1015,7 +1014,7 @@ CloudDisk_ErrorCode OH_CloudDisk_IsPlaceholderFile(const CloudDisk_SyncFolderPat
  * @param relativePathInfo [in] 同步根内相对路径。
  * @param state [out] 输出参数。占位符状态。错误时设置为{@link OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE}。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果存储的状态无效，则返回{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE}；
+ * <br>如果占位符状态无效，则返回{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
@@ -1063,15 +1062,13 @@ CloudDisk_ErrorCode OH_CloudDisk_UnmarkPlaceholderFile(const CloudDisk_SyncFolde
 
 /**
  * @brief 更新同步根路径下文件的元数据，仅支持占位符文件（不支持普通文件）。更新会清空本地已水合数据，
- * 占位符回到未水合状态；若存在进行中的水合任务，则返回{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS}。
+ * 占位符回到未水合状态。
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param relativePathInfo [in] 同步根内相对路径。
  * @param placeholderInfo [in] 待更新的占位符文件元数据信息。
  * @param customInfo [in] 可选的不透明自定义信息。传NULL表示保留现有值。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果存在进行中的水合任务，则返回{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS}；
- * <br>如果placeholderInfo中logicalSize超过上限，则返回{@link OH_CLOUD_DISK_FILE_TOO_LARGE}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
