@@ -14,7 +14,7 @@
  */
 
 /**
- * @addtogroup NetEthernet
+ * @addtogroup netmanager_ext
  * @{
  *
  * @brief Provides C APIs for the ethernet module.
@@ -49,10 +49,11 @@ extern "C" {
  *
  * @permission ohos.permission.GET_ETHERNET_LOCAL_MAC
  * @param macAddrList Pointer to the MAC address list of NICs.
- * @return **0**: Success.
- *     <br>**201**: Missing permissions.
- *     <br>**2200001**: Parameter error. **2200002**: Service connection failure.
- *     <br>**2201005**: Device information does not exist.
+ * @return <ul><li>**0**: Success.</li>
+ *     <li>**201**: Permission denied.</li>
+ *     <li>**2200001**: Parameter error.</li>
+ *     <li>**2200002**: Service connection failure.</li>
+ *     <li>**2201005**: Device information does not exist.</li></ul>
  * @syscap SystemCapability.Communication.NetManager.Ethernet
  * @since 26.0.0
  */
@@ -63,10 +64,11 @@ int32_t OH_Ethernet_GetMacAddress(Ethernet_MacAddrInfoList *macAddrList);
  *
  * @permission ohos.permission.GET_NETWORK_INFO
  * @param netAddrList Pointer to the IP address list of NICs.
- * @return **0**: Success.
- *     <br>**201**: Missing permissions.
- *     <br>**2200001**: Parameter error. **2200002**: Service connection failure.
- *     <br>**2201005**: Device information does not exist.
+ * @return <ul><li>**0**: Success.</li>
+ *     <li>**201**: Permission denied.</li>
+ *     <li>**2200001**: Parameter error.</li>
+ *     <li>**2200002**: Service connection failure.</li>
+ *     <li>**2201005**: Device information does not exist.</li></ul>
  * @syscap SystemCapability.Communication.NetManager.Ethernet
  * @since 26.0.0
  */

@@ -402,5 +402,9 @@
     {
         "first_introduced": "26.1.0",
         "name": "OH_InputMethodController_InjectText"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_InputMethodController_InjectTextWithWindowId"
     }
 ]

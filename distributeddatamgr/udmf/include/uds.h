@@ -976,24 +976,6 @@ void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item);
 int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size);
 
 /**
- * @brief The file size that must be set for the virtual file node is cleared during the build process.
- *
- * After clearing, the non-negative file size must be set again via {@link OH_UDMF_SetVirtualFileSize} before the node
- * can be added to the directory or used to create
- * Virtual file information; The stat callback cannot replace this step.
- *
- * @param item [in,out] Virtual file node.
- * @return Return the execution status code. For details, see {@link Udmf_ErrCode}.
- * <ul>
- * <li>{@link UDMF_E_OK} indicates that the deletion is successful. </li>
- * <li>{@link UDMF_E_INVALID_PARAM} indicates that <code>item</code> is invalid or is not a file node. </li>
- * </ul>
- * @see Udmf_ErrCode
- * @since 26.1.0
- */
-int OH_UDMF_ClearVirtualFileSize(OH_UDMF_VirtualItem* item);
-
-/**
  * @brief Adds a child node to the virtual directory.
  *
  * This interface copies <code>child</code>, and the caller still retains the ownership of the original node.

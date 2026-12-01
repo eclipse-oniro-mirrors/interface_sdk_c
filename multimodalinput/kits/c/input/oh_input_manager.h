@@ -808,24 +808,28 @@ void OH_Input_SetKeySwitch(struct Input_KeyState* keyState, int32_t keySwitch);
 
 /**
  * @brief Injects a key event.
- * <br>This API does not take effect if the user has not granted authorization and the caller does not have the
- * ohos.permission.CONTROL_DEVICE permission.
- * <br>Since API version 20, you are advised to use {@link OH_Input_RequestInjection} to request the required
+ * <br>This API does not take effect if the user has not granted authorization and the caller does not have
+ * ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission.
+ * Since API version 20, you are advised to use {@link OH_Input_RequestInjection} to request the required
  * permission before calling this API. If the status returned by {@link OH_Input_QueryAuthorizedStatus} is
  * {@link AUTHORIZED}, then you can call this API.
- * <br>Since API version 22, if the key press event (**KEY_ACTION_DOWN**) of a modifier key
- * (**KEYCODE_META_LEFT**, **KEYCODE_META_RIGHT**, **KEYCODE_CTRL_LEFT**, **KEYCODE_CTRL_RIGHT**,
- * **KEYCODE_ALT_LEFT**, **KEYCODE_ALT_RIGHT**, **KEYCODE_SHIFT_LEFT**, **KEYCODE_SHIFT_RIGHT**,
- * **KEYCODE_CAPS_LOCK**, **KEYCODE_SCROLL_LOCK**, or **KEYCODE_NUM_LOCK**) is injected, the release event
- * (**KEY_ACTION_UP**) of the key needs to be injected in a timely manner to avoid the key being pressed
+ * <br>Since API version 22, if the key press event (KEY_ACTION_DOWN) of a modifier key
+ * (KEYCODE_META_LEFT, KEYCODE_META_RIGHT, KEYCODE_CTRL_LEFT, KEYCODE_CTRL_RIGHT,
+ * KEYCODE_ALT_LEFT, KEYCODE_ALT_RIGHT, KEYCODE_SHIFT_LEFT, KEYCODE_SHIFT_RIGHT,
+ * KEYCODE_CAPS_LOCK, KEYCODE_SCROLL_LOCK, or KEYCODE_NUM_LOCK) is injected, the release event
+ * (KEY_ACTION_UP) of the key needs to be injected in a timely manner to avoid the key being pressed
  * for a long time.
  * <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API
  * directly.
+ * <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or
+ * ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API.
+ * directly.
  *
- * @permission ohos.permission.CONTROL_DEVICE
- * @param keyEvent [in] **KeyEvent** object, which can be created through {@link OH_Input_CreateKeyEvent}. You can call
- *     {@link OH_Input_SetKeyEventKeyCode} and {@link OH_Input_SetKeyEventAction} to set the key value and key
- *     event type of the key event object.
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
+ * @param keyEvent [in] KeyEvent object, which can be created through {@link OH_Input_CreateKeyEvent}. You can call
+ * {@link OH_Input_SetKeyEventKeyCode} and {@link OH_Input_SetKeyEventAction} to set the key value and key
+ * event type of the key event object.
  *     <br>If the key event object is no longer needed, destroy it by calling {@link OH_Input_DestroyKeyEvent}.
  * @return Return value of the OH_Input_InjectKeyEvent function.
  *     <ul>
@@ -1033,15 +1037,18 @@ Input_Result OH_Input_DispatchToNextHandler(int32_t eventId);
 /**
  * @brief Injects a mouse event by using coordinates in the relative coordinate system with the upper-left corner of
  * the specified screen as the origin.
- * <br>This API does not take effect if the user has not granted authorization and the caller does not have the
- * ohos.permission.CONTROL_DEVICE permission.
+ * <br>This API does not take effect if the user has not granted authorization and the caller does not have
+ * ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission.
  * <br>Since API version 20, you are advised to use {@link OH_Input_RequestInjection} to request the required
  * permission before calling this API. If the status returned by {@link OH_Input_QueryAuthorizedStatus} is
  * {@link AUTHORIZED}, then you can call this API.
  * <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API
  * directly.
+ * <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or
+ * ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API.
  *
- * @permission ohos.permission.CONTROL_DEVICE
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
  * @param mouseEvent [in] Mouse event object. You can call {@link OH_Input_CreateMouseEvent} to create a mouse event
  *     object.
  *     <br>If the mouse event object is no longer needed, destroy it by calling {@link OH_Input_DestroyMouseEvent}.
@@ -1058,15 +1065,18 @@ int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent* mouseEvent);
 /**
  * @brief Injects a mouse event by using coordinates in the global coordinate system with the upper-left corner of the
  * primary screen as the origin.
- * <br>This API does not take effect if the user has not granted authorization and the caller does not have the
- * ohos.permission.CONTROL_DEVICE permission.
+ * <br>This API does not take effect if the user has not granted authorization and the caller does not have
+ * ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission.
  * <br>Since API version 20, you are advised to use {@link OH_Input_RequestInjection} to request the required
  * permission before calling this API. If the status returned by {@link OH_Input_QueryAuthorizedStatus} is
  * {@link AUTHORIZED}, then you can call this API.
  * <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API
  * directly.
+ * <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or
+ * ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API.
  *
- * @permission ohos.permission.CONTROL_DEVICE
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
  * @param mouseEvent [in] Mouse event object. You can call {@link OH_Input_CreateMouseEvent} to create a mouse event
  *     object.
  *     <br>If the mouse event object is no longer needed, destroy it by calling {@link OH_Input_DestroyMouseEvent}.
@@ -1352,15 +1362,18 @@ int32_t OH_Input_GetMouseEventGlobalY(const struct Input_MouseEvent* mouseEvent)
 /**
  * @brief Injects a touch event by using coordinates in the relative coordinate system with the upper-left corner of
  * the specified screen as the origin.
- * <br>This API does not take effect if the user has not granted authorization and the caller does not have the
- * ohos.permission.CONTROL_DEVICE permission.
+ * <br>This API does not take effect if the user has not granted authorization and the caller does not have
+ * ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission.
  * <br>Since API version 20, you are advised to use {@link OH_Input_RequestInjection} to request the required
  * permission before calling this API. If the status returned by {@link OH_Input_QueryAuthorizedStatus} is
  * {@link AUTHORIZED}, then you can call this API.
  * <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API
  * directly.
+ * <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or
+ * ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API.
  *
- * @permission ohos.permission.CONTROL_DEVICE
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
  * @param touchEvent [in] **TouchEvent** object, which can be created through {@link OH_Input_CreateTouchEvent}.
  *     <br>If the **TouchEvent** object is no longer needed, destroy it by calling {@link OH_Input_DestroyTouchEvent}.
  * @return Return value of the OH_Input_InjectTouchEvent function.
@@ -1375,16 +1388,20 @@ int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent* touchEvent);
 /**
  * @brief Injects a touch event by using coordinates in the global coordinate system with the upper-left corner of the
  * primary screen as the origin.
- * <br>This API does not take effect if the user has not granted authorization and the caller does not have
- * the ohos.permission.CONTROL_DEVICE permission.
+ * <br>This API does not take effect if the event injection authorization is not granted and the caller does not have
+ * ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission.
  * <br>Since API version 20, you are advised to use {@link OH_Input_RequestInjection} to request the required
  * permission before calling this API. If the status returned by {@link OH_Input_QueryAuthorizedStatus} is
  * {@link AUTHORIZED}, then you can call this API.
  * <br>Since API version 26.0.0, callers that have the ohos.permission.CONTROL_DEVICE permission can use this API
  * directly.
+ * <br>Since API version 26.1.0, callers that have ohos.permission.CONTROL_DEVICE or
+ * ohos.permission.ENTERPRISE_CONTROL_DEVICE permission can use this API.
  *
- * @permission ohos.permission.CONTROL_DEVICE
- * @param touchEvent [in] **TouchEvent** object, which can be created through {@link OH_Input_CreateTouchEvent}.
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
+ *
+ * @param touchEvent [in] TouchEvent object, which can be created through {@link OH_Input_CreateTouchEvent}.
  *     <br>If the **TouchEvent** object is no longer needed, destroy it by calling {@link OH_Input_DestroyTouchEvent}.
  * @return Result code of the OH_Input_InjectTouchEventGlobal function.
  *     <ul>
@@ -1738,6 +1755,9 @@ Input_TouchEventToolType OH_Input_GetTouchEventToolType(const struct Input_Touch
  * <br>Since API version 26.0.0, if the ohos.permission.CONTROL_DEVICE permission has been granted, you do not need to
  * request the injection permission. The behavior of this API is independent of the ohos.permission.CONTROL_DEVICE
  * permission.
+ * <br>Since API version 26.1.0, if ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE
+ * permission has been granted, you do not need to request the injection permission. The behavior of this API is
+ * independent of ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE permission.
  *
  * @param callback [in] Callback used to return the permission authorization status. For details, see
  *     {@link Input_InjectAuthorizeCallback}.
@@ -1769,6 +1789,9 @@ void OH_Input_CancelInjection();
  * @brief Queries the injection permission authorization status of the current application.
  * <br>Since API version 26.0.0, this API returns only the dialog authorization status. It does not indicate whether
  * the caller has injection capability due to holding the ohos.permission.CONTROL_DEVICE permission.
+ * <br>Since API version 26.1.0, this API returns only the dialog authorization status. It does not indicate whether
+ * the caller has injection capability due to holding the ohos.permission.CONTROL_DEVICE permission or
+ * ohos.permission.ENTERPRISE_CONTROL_DEVICE.
  *
  * @param status [out] Injection permission authorization status of the current application. See
  *     {@link Input_InjectionStatus}.
@@ -3202,15 +3225,15 @@ typedef uint64_t OH_Input_EventTypeMask;
 #define OH_INPUT_EVENT_TYPE_MASK_AXIS  (1ULL << OH_INPUT_EVENT_AXIS)
 
 /**
- * @brief Defines the function invoked when the handler receives an input event.
+ * @brief Defines the function that the handler invokes when receiving an input event.
  *
  * @param handler [in] The handler object that receives the event.
  * @param event [in] The incoming event. Always non-NULL.
- * @return Returns the event to pass it through, or NULL to delete it.
+ * @return If this event is returned, it is passed to subsequent processing. If NULL is returned, it is intercepted.
  * @since 26.1.0
  */
-typedef const OH_Input_Event* (*OH_Input_EventHandler_OnEventFunc)(OH_Input_EventHandler* handler,
-    const OH_Input_Event* event);
+typedef const OH_Input_Event *(*OH_Input_EventHandler_OnEventFunc)(OH_Input_EventHandler *handler,
+    const OH_Input_Event *event);
 
 /**
  * @brief Defines the function invoked when the handler is disabled. When this function is invoked,
@@ -3220,21 +3243,20 @@ typedef const OH_Input_Event* (*OH_Input_EventHandler_OnEventFunc)(OH_Input_Even
  * @since 26.1.0
  */
 typedef void (*OH_Input_EventHandler_OnDisabledFunc)(OH_Input_EventHandler* handler);
-
 /**
  * @brief Creates an input event handler.
  *
  * @permission ohos.permission.HOOK_INPUT_EVENT
  * @param mask [in] Bit mask that specifies the set of input event types to be observed.
- *                         See {@link OH_Input_EventTypeMask}.
+ *     See {@link OH_Input_EventTypeMask}.
  * @param onEventFunc [in] Function invoked when an observed event is received.
- *                         See {@link OH_Input_EventHandler_OnEventFunc}.
+ *     See {@link OH_Input_EventHandler_OnEventFunc}.
  * @param onDisabledFunc [in] Function invoked when the handler is disabled due to timeout.
- *                         See {@link OH_Input_EventHandler_OnDisabledFunc}.
- * @param handler [out] Pointer to the {@link OH_Input_EventHandler} object. On success,
- *                       handler points to the newly created handler.
+ *     See {@link OH_Input_EventHandler_OnDisabledFunc}.
+ * @param handler [out] Pointer to the {@link OH_Input_EventHandler} object. If the operation is successful, the
+ *     handler points to the newly created handler.
  * @return Return value of the OH_Input_EventHandler_Create function.
- *     <br>{@link INPUT_SUCCESS}Creating the handler succeeded.
+ *     <br>{@link INPUT_SUCCESS}The handler is successfully created.
  *     <br>{@link INPUT_PERMISSION_DENIED}Permission verification failed.
  *     <br>{@link INPUT_PARAMETER_ERROR}Parameter check failed. Cause: The mask is 0.
  *     OnEventFunc is NULL, onDisabledFunc is NULL, and handler is NULL,
@@ -3252,25 +3274,25 @@ Input_Result OH_Input_EventHandler_Create(OH_Input_EventTypeMask mask,
 /**
  * @brief Destroys an input event handler and releases resources.
  *
- * @param handler [in] The {@link OH_Input_EventHandler} object to destroy.
- *     Passing in NULL does not perform any operation.
+ * @param handler [in] {@link OH_Input_EventHandler} object to be destroyed. No action is performed when NULL is
+ *     passed in.
  * @since 26.1.0
  */
 void OH_Input_EventHandler_Destroy(OH_Input_EventHandler* handler);
 
 /**
- * @brief Enables or disables an input event handler. Only one handler is allowed per process.
+ * @brief Enables or disables the input event handler. Only one handler can be enabled for each process.
  *
  * @permission ohos.permission.HOOK_INPUT_EVENT
  * @param handler [in] The {@link OH_Input_EventHandler} object.
  * @param enable [in] Whether to enable the handler. The value true means to enable the handler,
- *                and false means to disable it.
+ *     and false means to disable it.
  * @return OH_Input_EventHandler_Enable function result code.
- *         <br>{@link INPUT_SUCCESS} Operation successful.
- *         <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: handler is NULL.
- *         <br>{@link INPUT_PERMISSION_DENIED} Permission verification failed.
- *         <br>{@link INPUT_SERVICE_EXCEPTION} Input service exception, please try again.
- *         <br>{@link INPUT_REPEAT_HANDLER} A handler already exists in this process.
+ *     <br>{@link INPUT_SUCCESS} Operation successful.
+ *     <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: handler is NULL.
+ *     <br>{@link INPUT_PERMISSION_DENIED} Permission verification failed.
+ *     <br>{@link INPUT_SERVICE_EXCEPTION} Input service exception, please try again.
+ *     <br>{@link INPUT_REPEAT_HANDLER} A handler already exists in this process.
  * @since 26.1.0
  */
 Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool enable);
@@ -3279,13 +3301,13 @@ Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool e
  * @brief Queries whether an input event handler is enabled.
  *
  * @param handler [in] The {@link OH_Input_EventHandler} object.
- * @param enabled [out] Pointer to the enabled state. The value true means the handler is enabled,
- *                and false means the handler is disabled.
+ * @param enabled [out] Pointer to the enabled state. true indicates that the handler is enabled, and false
+ *     indicates that the handler is disabled.
  * @return OH_Input_EventHandler_IsEnabled function result code.
- *         <br>{@link INPUT_SUCCESS} Operation successful.
- *         <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: handler is NULL
- *             or enabled is NULL.
- *         <br>{@link INPUT_SERVICE_EXCEPTION} Input service exception, please try again.
+ *     <br>{@link INPUT_SUCCESS} Operation successful.
+ *     <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: handler is NULL
+ *     or enabled is NULL.
+ *     <br>{@link INPUT_SERVICE_EXCEPTION} Input service exception, please try again.
  * @since 26.1.0
  */
 Input_Result OH_Input_EventHandler_IsEnabled(const OH_Input_EventHandler* handler, bool* enabled);
@@ -3295,11 +3317,11 @@ Input_Result OH_Input_EventHandler_IsEnabled(const OH_Input_EventHandler* handle
  *
  * @param handler [in] The {@link OH_Input_EventHandler} object.
  * @param mask [out] Pointer to the event type mask. On success, Its value is the value passed to
- *                {@link OH_Input_EventHandler_Create}. See {@link OH_Input_EventTypeMask}.
+ *     {@link OH_Input_EventHandler_Create}. See {@link OH_Input_EventTypeMask}.
  * @return OH_Input_EventHandler_GetMask function result code.
- *         <br>{@link INPUT_SUCCESS} Operation successful.
- *         <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: handler is NULL
- *             or mask is NULL.
+ *     <br>{@link INPUT_SUCCESS} Operation successful.
+ *     <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: handler is NULL
+ *     or mask is NULL.
  * @since 26.1.0
  */
 Input_Result OH_Input_EventHandler_GetMask(const OH_Input_EventHandler* handler,
@@ -3311,89 +3333,80 @@ Input_Result OH_Input_EventHandler_GetMask(const OH_Input_EventHandler* handler,
  * @param event [in] The {@link OH_Input_Event} object.
  * @param type [out] Pointer to the event type. See {@link OH_Input_EventType}.
  * @return OH_Input_Event_GetType function result code.
- *         <br>{@link INPUT_SUCCESS} Operation successful.
- *         <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL
- *             or type is NULL.
+ *     <br>{@link INPUT_SUCCESS} Operation successful.
+ *     <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL
+ *     or type is NULL.
  * @since 26.1.0
  */
 Input_Result OH_Input_Event_GetType(const OH_Input_Event* event, OH_Input_EventType* type);
 
 /**
- * @brief Obtains a read-only {@link Input_KeyEvent} view from a unified input event.
- * Only valid when the event type is {@link OH_INPUT_EVENT_KEY}.
- * The returned keyEvent is a non-owning, read-only view borrowed from event.
- * It is valid only during the current invocation (while event is alive).
- * Do not free it with {@link OH_Input_DestroyKeyEvent}; do not call Set* functions on it.
- * Use the existing Get* accessors (for example, {@link OH_Input_GetKeyEventKeyCode}) to
- * read key event fields.
+ * @brief Gets the read-only {@link Input_KeyEvent} from the input event. This parameter is valid only when the event
+ * type is {@link OH_INPUT_EVENT_KEY}. The returned pointer is a non-owned, read-only pointer whose lifetime is
+ * dependent on the event. This parameter is valid only during the current call(that is, during the event validity
+ * period). Do not use {@link OH_Input_DestroyKeyEvent} to release the pointer, and do not call Set* functions on it.
+ * Use an existing Get* accessor(e.g. {@link OH_Input_GetKeyEventKeyCode}) to read the key event field.
  *
  * @param event [in] The {@link OH_Input_Event} object obtained in the handler function.
  * @param keyEvent [out] Pointer to the borrowed {@link Input_KeyEvent} view.
  * @return OH_Input_Event_AsKeyEvent function result code.
- *         <br>{@link INPUT_SUCCESS} Operation successful.
- *         <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL,
- *             keyEvent is NULL, or the event type is not {@link OH_INPUT_EVENT_KEY}.
+ *     <br>{@link INPUT_SUCCESS} Operation successful.
+ *     <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL,
+ *     keyEvent is NULL, or the event type is not {@link OH_INPUT_EVENT_KEY}.
  * @since 26.1.0
  */
 Input_Result OH_Input_Event_AsKeyEvent(const OH_Input_Event* event, const Input_KeyEvent** keyEvent);
 
 /**
- * @brief Obtains a read-only {@link Input_MouseEvent} view from a unified input event.
- * Only valid when the event type is {@link OH_INPUT_EVENT_MOUSE}.
- * The returned pointer is a non-owning, read-only view borrowed from event.
- * It is valid only during the current invocation (while event is alive).
- * Do NOT free it with {@link OH_Input_DestroyMouseEvent}; do NOT call Set* functions on it.
- * Use the existing Get* accessors (for example, {@link OH_Input_GetMouseEventAction}) to
- * read mouse event fields.
+ * @brief Gets the read-only {@link Input_MouseEvent} from the input event. This parameter is valid only when the event
+ * type is {@link OH_INPUT_EVENT_MOUSE}. The returned pointer is a non-owned, read-only pointer whose lifetime is
+ * dependent on the event. This parameter is valid only during the current call(that is, during the event validity
+ * period). Do not use {@link OH_Input_DestroyMouseEvent} to release the pointer, and do not call Set* functions on it.
+ * Use an existing Get* accessor(for example, {@link OH_Input_GetMouseEventAction}) to read the mouse event field.
  *
  * @param event [in] The {@link OH_Input_Event} object obtained in the handler function.
  * @param mouseEvent [out] Pointer to the borrowed {@link Input_MouseEvent} view.
  * @return OH_Input_Event_AsMouseEvent function result code.
- *         <br>{@link INPUT_SUCCESS} Operation successful.
- *         <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL,
- *             mouseEvent is NULL, or the event type is not {@link OH_INPUT_EVENT_MOUSE}.
+ *     <br>{@link INPUT_SUCCESS} Operation successful.
+ *     <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL,
+ *     mouseEvent is NULL, or the event type is not {@link OH_INPUT_EVENT_MOUSE}.
  * @since 26.1.0
  */
 Input_Result OH_Input_Event_AsMouseEvent(const OH_Input_Event* event, const Input_MouseEvent** mouseEvent);
 
 /**
- * @brief Obtains a read-only {@link Input_TouchEvent} view from a unified input event.
- * Only valid when the event type is {@link OH_INPUT_EVENT_TOUCH}.
- * The returned pointer is a non-owning, read-only view borrowed from event.
- * It is valid only during the current invocation (while event is alive).
- * Do NOT free it with {@link OH_Input_DestroyTouchEvent}; do NOT call Set* functions on it.
- * Use the existing Get* accessors (for example, {@link OH_Input_GetTouchEventAction}) to
- * read touch event fields.
+ * @brief Gets the read-only {@link Input_TouchEvent} from the input event. This parameter is valid only when the event
+ * type is {@link OH_INPUT_EVENT_TOUCH}. The returned pointer is a non-owned, read-only pointer whose lifetime is
+ * dependent on the event. This parameter is valid only during the current call(that is, during the event validity
+ * period). Do not use {@link OH_Input_DestroyTouchEvent} to release the pointer, and do not call Set* functions on it.
+ * Use an existing Get* accessor(e.g. {@link OH_Input_GetTouchEventAction}) to read the touch event field.
  *
  * @param event [in] The {@link OH_Input_Event} object obtained in the handler function.
  * @param touchEvent [out] Pointer to the borrowed {@link Input_TouchEvent} view.
  * @return OH_Input_Event_AsTouchEvent function result code.
- *         <br>{@link INPUT_SUCCESS} Operation successful.
- *         <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL,
- *             touchEvent is NULL, or the event type is not {@link OH_INPUT_EVENT_TOUCH}.
+ *     <br>{@link INPUT_SUCCESS} Operation successful.
+ *     <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL,
+ *     touchEvent is NULL, or the event type is not {@link OH_INPUT_EVENT_TOUCH}.
  * @since 26.1.0
  */
 Input_Result OH_Input_Event_AsTouchEvent(const OH_Input_Event* event, const Input_TouchEvent** touchEvent);
 
 /**
- * @brief Obtains a read-only {@link Input_AxisEvent} view from a unified input event.
- * Only valid when the event type is {@link OH_INPUT_EVENT_AXIS}.
- * The returned pointer is a non-owning, read-only view borrowed from event.
- * It is valid only during the current invocation (while event is alive).
- * Do NOT free it with {@link OH_Input_DestroyAxisEvent}; do NOT call Set* functions on it.
- * Use the existing Get* accessors (for example, {@link OH_Input_GetAxisEventAction}) to
- * read axis event fields.
+ * @brief Gets the read-only {@link Input_AxisEvent} from the input event. This parameter is valid only when the event
+ * type is {@link OH_INPUT_EVENT_AXIS}. The returned pointer is a non-owned, read-only pointer whose lifetime is
+ * dependent on the event. This parameter is valid only during the current call(that is, during the event validity
+ * period). Do not use {@link OH_Input_DestroyAxisEvent} to release the pointer, and do not call Set* functions on it.
+ * Use an existing Get* accessor(for example, {@link OH_Input_GetAxisEventAction}) to read the axis event field.
  *
  * @param event [in] The {@link OH_Input_Event} object obtained in the handler function.
  * @param axisEvent [out] Pointer to the borrowed {@link Input_AxisEvent} view.
  * @return OH_Input_Event_AsAxisEvent function result code.
- *         <br>{@link INPUT_SUCCESS} Operation successful.
- *         <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL,
- *             axisEvent is NULL, or the event type is not {@link OH_INPUT_EVENT_AXIS}.
+ *     <br>{@link INPUT_SUCCESS} Operation successful.
+ *     <br>{@link INPUT_PARAMETER_ERROR} Parameter check failed. Reason: event is NULL,
+ *     axisEvent is NULL, or the event type is not {@link OH_INPUT_EVENT_AXIS}.
  * @since 26.1.0
  */
 Input_Result OH_Input_Event_AsAxisEvent(const OH_Input_Event* event, const Input_AxisEvent** axisEvent);
-
 #ifdef __cplusplus
 }
 #endif
