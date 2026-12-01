@@ -422,8 +422,8 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
  *
  * 该接口处理由调用方直接传入的输入数据，每次调用最多可输入1000毫秒的音频数据。
  * 同一转换器实例同一时刻只能选用一种数据传入方式：通过{@link OH_AudioConverter_SetInputCallback}设置输入回调，或通过本接口传入数据。
- * 输入与输出采样率不同时，首次调用，以及每次调用{@link OH_AudioSuite_ConverterFlush}后的首次调用，
- * 之后的首次调用，输出数据前都会填充一段静音数据；采样率相同时不填充。
+ * 输入与输出采样率不同时，首次调用，以及每次调用{@link OH_AudioSuite_ConverterFlush}之后的首次调用，
+ * 输出数据前都会填充一段静音数据；采样率相同时不填充。
  * 所填充静音数据的字节数可通过{@link OH_AudioSuite_ConverterGetDelaySize}获取。
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
