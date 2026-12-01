@@ -180,11 +180,17 @@ typedef enum OH_AVCapabilityFeature {
      * @since 26.0.0
      */
     VIDEO_ENCODER_PREPROC_CROP = 10,
-    /**
+    /*
      * @brief 编解码器支持 open GOP 编码的特性。仅用于视频编码器。
      * @since 26.1.0
      */
     VIDEO_ENCODER_OPEN_GOP = 11,
+    /**
+     * @brief 用于查询视频编码器是否支持ROI编码的特性。
+     *
+     * @since 26.1.0
+     */
+    VIDEO_ENCODER_ROI = 13,
 } OH_AVCapabilityFeature;
 
 /**
