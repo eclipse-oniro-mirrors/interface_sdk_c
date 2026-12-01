@@ -151,26 +151,6 @@ typedef struct OH_UDMF_VirtualItem OH_UDMF_VirtualItem;
 typedef struct OH_UDMF_VirtualFileInfo OH_UDMF_VirtualFileInfo;
 
 /**
- * @brief 描述虚拟节点类型。
- *
- * @since 26.1.0
- */
-typedef enum OH_UDMF_VirtualItemType {
-    /**
-     * @brief 虚拟文件。
-     *
-     * @since 26.1.0
-     */
-    OH_UDMF_VIRTUAL_ITEM_FILE = 0,
-    /**
-     * @brief 虚拟目录。
-     *
-     * @since 26.1.0
-     */
-    OH_UDMF_VIRTUAL_ITEM_DIRECTORY = 1,
-} OH_UDMF_VirtualItemType;
-
-/**
  * @brief 需要获取虚拟文件元数据时调用。
  *
  * 返回的节点必须由{@link OH_UDMF_CreateVirtualFileItem}创建，其所有权将转移给UDMF，回调返回后不得销毁该节点。
@@ -973,23 +953,6 @@ void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item);
  * @since 26.1.0
  */
 int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size);
-
-/**
- * @brief 在构建过程中清除虚拟文件节点必须设置的文件大小。
- *
- * 清除后，必须再次通过{@link OH_UDMF_SetVirtualFileSize}设置非负文件大小，才能将节点添加到目录或用于创建
- * 虚拟文件信息；stat回调不能替代此步骤。
- *
- * @param item [in,out] 虚拟文件节点。
- * @return 返回执行状态码。具体请参阅{@link Udmf_ErrCode}。
- *         <ul>
- *         <li>{@link UDMF_E_OK} 表示清除成功。</li>
- *         <li>{@link UDMF_E_INVALID_PARAM} 表示<code>item</code>无效或不是文件节点。</li>
- *         </ul>
- * @see Udmf_ErrCode
- * @since 26.1.0
- */
-int OH_UDMF_ClearVirtualFileSize(OH_UDMF_VirtualItem* item);
 
 /**
  * @brief 向虚拟目录添加子节点。

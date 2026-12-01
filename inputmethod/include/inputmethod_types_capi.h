@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
+* Copyright (c) 2024-2026 Huawei Device Co., Ltd.
 * Licensed under the Apache License, Version 2.0 (the "License");
 * you may not use this file except in compliance with the License.
 * You may obtain a copy of the License at
@@ -289,22 +289,32 @@ typedef enum InputMethod_CommandValueType {
 } InputMethod_CommandValueType;
 
 /**
- * @brief Enumeration of error codes of the input method, which defines the error codes that may occur in the input
- * method framework, covering various error scenarios such as parameter check failure, package management exception,
- * input method application exception, and text box client exception. Developers need to determine the error type based
- * on the specific error code and take corresponding measures to rectify the error. For details, see
- * [Input Method Framework Error Codes](errorcode-inputmethod-framework.md). <br> <br>Function: Identifies the execution
- * results and error types of various operations in the input method framework, which is used to determine interface
- * return values and handle errors. <br> <br>Suggested value: After invoking the input method C API, check whether the
- * return value is IME_ERR_OK(0). If a value other than IME_ERR_OK is returned, rectify the fault based on the error
- * code: IME_ERR_NULL_POINTER checks whether the parameter value is NULL. IME_ERR_PARAMCHECK checks the parameter type
- * and range. The IME_ERR_IMCLIENT/IME_ERR_DETACHED checks the connection between the input box and the input method
- * service. IME_ERR_IMENGINE checks the running status of the input method application. IME_ERR_QUERY_FAILED checks the
- * query conditions and data status. <br> <br> Relationship between enumerated values: Enumerated values are classified
- * into three groups: common error codes(0, 1, 401), framework service error codes(12800001-12800029), and C API error
- * codes(12802000-12802001). Common error codes are applicable to all interfaces. Framework service error codes are
- * related to system service status. Error codes dedicated to C APIs apply to null pointers and query failure scenarios
- * specific to C language interfaces. IME_ERR_OK(0) indicates success, and other values indicate error.
+ * @brief Input method error code enumeration, which defines the error codes that may occur in the input method
+ * framework, including parameter check failure, package management exception, input method application exception, and
+ * text box client exception.
+ * Various error scenarios. Developers need to determine the error type based on the specific error code and take
+ * corresponding measures to rectify the error. For details, see [Input Method Framework Error Codes](
+ * errorcode-inputmethod-framework.md).
+ * <br>
+ * <br>Function: Identifies the execution results and error types of various operations in the input method framework,
+ * which is used to determine interface return values and handle errors.
+ * <br>
+ * <br>Recommendation: After invoking the input method C API, check whether the return value is IME_ERR_OK(0). If the
+ * returned value is not IME_ERR_OK, take measures based on the error code.
+ * IME_ERR_NULL_POINTER checks whether the parameter value is NULL. IME_ERR_PARAMCHECK checks the parameter type and
+ * range, and IME_ERR_IMCLIENT/IME_ERR_DETACHED checks the input.
+ * Status of the connection between the input box and the input method service; IME_ERR_IMENGINE checks the running
+ * status of the input method application. IME_ERR_QUERY_FAILED checks the query conditions and data status.
+ * <br>
+ * <br>Relationship between enumerated values: Enumerated values are classified into three groups: common error codes(0,
+ * 1, 401), framework service error codes(12800001-12800031), and C API error codes.
+ * (12802000-12802001). Common error codes are applicable to all interfaces.
+ * Framework service error codes are related to system service status. Error codes dedicated to C APIs apply to null
+ * pointers and query failure scenarios specific to C language interfaces. IME_ERR_OK(0) indicates the success flag.
+ * Other values are as follows:
+ * Error ID.
+ *
+ *
  * @since 12
  */
 typedef enum InputMethod_ErrorCode {
@@ -318,9 +328,19 @@ typedef enum InputMethod_ErrorCode {
      */
     IME_ERR_UNDEFINED = 1,
     /**
+     * @brief Permission verification failed.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_PERMISSION_DENIED = 201,
+    /**
      * @error Parameter check failed.
      */
     IME_ERR_PARAMCHECK = 401,
+    /**
+     * @brief The current device does not support this interface.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED = 801,
     /**
      * @error Package management error.
      */
@@ -369,6 +389,18 @@ typedef enum InputMethod_ErrorCode {
      * @since 26.1.0
      */
     OH_INPUTMETHOD_ERR_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED = 12800029,
+    /**
+     * @brief The specified window does not exist. Verify that the input window ID is correct. This error code is
+     * returned when the target window does not exist.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST = 12800030,
+    /**
+     * @brief The specified window does not support this operation. Possible cause: Multiple windows exist in the same
+     * application process.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION = 12800031,
     /**
      * @error Null pointer.
      */

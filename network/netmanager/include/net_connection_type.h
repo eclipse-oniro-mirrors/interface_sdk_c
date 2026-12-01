@@ -47,57 +47,50 @@ extern "C" {
 #endif
 
 /**
- * @brief Length of the netHandles array in the member variable of NetConn_NetHandleList.
- *
+ * @brief Length of the **netHandles** array of the {@link NetConn_NetHandleList} member variable.
  * @since 11
  */
 #define NETCONN_MAX_NET_SIZE 32
 
 /**
- * @brief Length of the bearerTypes array in the NetConn_NetCapabilities member variable.
- *
+ * @brief Length of the **bearerTypes** array of the {@link NetConn_NetCapabilities} member variable.
  * @since 11
  */
 #define NETCONN_MAX_BEARER_TYPE_SIZE 32
 
 /**
- * @brief Length of the netCaps array in the NetConn_NetCapabilities member variable.
- *
+ * @brief Length of the **netCaps** array of the {@link NetConn_NetCapabilities} member variable.
  * @since 11
  */
 #define NETCONN_MAX_CAP_SIZE 32
 
 /**
- * @brief Length of the netAddrlist and dnsList arrays in the NetConn_ConnectionProperties member variable.
- *
+ * @brief Length of the **netAddrList** and **dnsList** arrays of the {@link NetConn_ConnectionProperties} member
+ * variable.
  * @since 11
  */
 #define NETCONN_MAX_ADDR_SIZE 32
 
 /**
- * @brief Length of the routeList array in the NetConn_ConnectionProperties member variable.
- *
+ * @brief Length of **routeList** array of {@link NetConn_ConnectionProperties} member variable.
  * @since 11
  */
 #define NETCONN_MAX_ROUTE_SIZE 64
 
 /**
- * @brief Length of the exclusionList array in the NetConn_HttpProxy member variable.
- *
+ * @brief Length of the **exclusionList** array of {@link NetConn_HttpProxy} member variable.
  * @since 11
  */
 #define NETCONN_MAX_EXCLUSION_SIZE 256
 
 /**
- * @brief Length of the host array of the NetConn_HttpProxy member variable.
- *
+ * @brief Length of the **host** array of {@link NetConn_HttpProxy} member variable.
  * @since 11
  */
 #define NETCONN_MAX_STR_LEN 256
 
 /**
- * @brief Length of the rtts array in the NetConn_ProbeResultlnfo member variable.
- *
+ * @brief Length of the **rtt** array, which is a member variable of {@link NetConn_ProbeResultInfo}.
  * @since 20
  */
 #define NETCONN_MAX_RTT_NUM 4
@@ -126,16 +119,16 @@ typedef enum NetConn_NetCap {
      */
     NETCONN_NET_CAPABILITY_NOT_VPN = 15,
     /**
-     * Verified.
+     *Verified.
      */
     NETCONN_NET_CAPABILITY_VALIDATED = 16,
     /**
-     * Portal.
+     * @brief Portal.
      * @since 12
      */
     NETCONN_NET_CAPABILITY_PORTAL = 17,
     /**
-     * Connectivity check.
+     * @brief Connectivity check.
      * @since 12
      */
     NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY = 31
@@ -153,11 +146,11 @@ typedef enum NetConn_NetBearerType {
      */
     NETCONN_BEARER_CELLULAR = 0,
     /**
-     * Wi-Fi.
+     * Wi-Fi
      */
     NETCONN_BEARER_WIFI = 1,
     /**
-     * Bluetooth.
+     * @brief Bluetooth.
      * @since 12
      */
     NETCONN_BEARER_BLUETOOTH = 2,
@@ -166,7 +159,7 @@ typedef enum NetConn_NetBearerType {
      */
     NETCONN_BEARER_ETHERNET = 3,
     /**
-     * VPN.
+     * @brief VPN.
      * @since 12
      */
     NETCONN_BEARER_VPN = 4
@@ -183,7 +176,7 @@ typedef enum NetConn_ErrorCode {
      */
     NETCONN_SUCCESS = 0,
     /**
-     * Missing permissions.
+     * Permission denied.
      */
     NETCONN_PERMISSION_DENIED = 201,
     /**
@@ -195,8 +188,8 @@ typedef enum NetConn_ErrorCode {
      */
     NETCONN_OPERATION_FAILED = 2100002,
     /**
-     * Internal error.1. Memory-related error, for example, insufficient memory, memory data copy failure, or memory
-     * request failure.2. Null pointer, for example, access to a released memory pointer.
+     * Internal error. 1. Memory exception, for example, insufficient memory or memory copy failure.
+     * 2. Null pointer, for example, accessing a pointer to released memory.
      */
     NETCONN_INTERNAL_ERROR = 2100003
 } NetConn_ErrorCode;
@@ -245,13 +238,13 @@ typedef struct NetConn_NetCapabilities {
      * Downlink bandwidth.
      */
     uint32_t linkDownBandwidthKbps;
-    /** Network capability list */
+    /** List of network capabilities. */
     NetConn_NetCap netCaps[NETCONN_MAX_CAP_SIZE];
     /**
      * Actual size of the network capability list.
      */
     int32_t netCapsSize;
-    /** Bearer type list */
+    /** List of bearer types. */
     NetConn_NetBearerType bearerTypes[NETCONN_MAX_BEARER_TYPE_SIZE];
     /**
      * Actual size of the bearer type list.
@@ -278,7 +271,7 @@ typedef struct NetConn_NetAddr {
      * Port number.
      */
     uint8_t port;
-    /** Address */
+    /** Network address. */
     char address[NETCONN_MAX_STR_LEN];
 } NetConn_NetAddr;
 
@@ -289,14 +282,14 @@ typedef struct NetConn_NetAddr {
  * @version 1.0
  */
 typedef struct NetConn_Route {
-    /** Network interface */
+    /** Network interface. */
     char iface[NETCONN_MAX_STR_LEN];
     /**
      * Destination address.
      */
     NetConn_NetAddr destination;
     /**
-     * Gateway IP address.
+     * Gateway address.
      */
     NetConn_NetAddr gateway;
     /**
@@ -304,7 +297,7 @@ typedef struct NetConn_Route {
      */
     int32_t hasGateway;
     /**
-     * Whether the default route is used.
+     * Whether it is the default route.
      */
     int32_t isDefaultRoute;
 } NetConn_Route;
@@ -316,7 +309,7 @@ typedef struct NetConn_Route {
  * @version 1.0
  */
 typedef struct NetConn_HttpProxy {
-    /** Host name */
+    /** Host name. */
     char host[NETCONN_MAX_STR_LEN];
     /** Exclusion list of proxy servers */
     char exclusionList[NETCONN_MAX_EXCLUSION_SIZE][NETCONN_MAX_STR_LEN];
@@ -337,29 +330,29 @@ typedef struct NetConn_HttpProxy {
  * @version 1.0
  */
 typedef struct NetConn_ConnectionProperties {
-    /** Network interface name */
+    /** Network interface name. */
     char ifaceName[NETCONN_MAX_STR_LEN];
-    /** Domain name of the network connection */
+    /** Domain name of the network connection. */
     char domain[NETCONN_MAX_STR_LEN];
-    /** TCP buffer size */
+    /** TCP buffer size. */
     char tcpBufferSizes[NETCONN_MAX_STR_LEN];
     /**
      * Maximum transmission unit.
      */
     uint16_t mtu;
-    /** Address list */
+    /** Address list. */
     NetConn_NetAddr netAddrList[NETCONN_MAX_ADDR_SIZE];
     /**
      * Actual size of the address list.
      */
     int32_t netAddrListSize;
-    /** DNS list */
+    /** DNS list. */
     NetConn_NetAddr dnsList[NETCONN_MAX_ADDR_SIZE];
     /**
      * Actual size of the DNS list.
      */
     int32_t dnsListSize;
-    /** Route list */
+    /** Route list. */
     NetConn_Route routeList[NETCONN_MAX_ROUTE_SIZE];
     /**
      * Actual size of the route list.
@@ -378,7 +371,7 @@ typedef struct NetConn_ConnectionProperties {
  * @version 1.0
  */
 typedef struct NetConn_NetHandleList {
-    /** Network handle list */
+    /** List of network handles. */
     NetConn_NetHandle netHandles[NETCONN_MAX_NET_SIZE];
     /**
      * Actual size of the network handle list.
@@ -402,26 +395,21 @@ typedef int (*OH_NetConn_CustomDnsResolver)(const char *host, const char *serv,
 /**
  * @brief Defines the callback invoked when the HTTP proxy information of the application changes.
  *
- * @param proxy Proxy configuration information (probably a null pointer).
+ * @param proxy Changed proxy information, which may be a null pointer.
  * @since 12
  * @version 1.0
  */
 typedef void (*OH_NetConn_AppHttpProxyChange)(NetConn_HttpProxy *proxy);
 
 /**
- * @brief Defines the one-shot callback used to receive the global HTTP proxy re-authentication result.
- *
- * This callback is invoked at most once for each successful call to
- * OH_NetConn_RefreshGlobalHttpProxyWithCallback.
- *
- * @param result The re-authentication result. 0 indicates success. Other values indicate failure.
- * @param proxy The refreshed global HTTP proxy information when result is 0. If re-authentication
- *     fails, proxy is NULL.<br>
- *     The proxy object is owned by the system and is valid only during this callback
- *     invocation. The caller must not free or modify it. If the caller needs to use the
- *     proxy information after the callback returns, the caller must make a deep copy.
- * @param userContext The user-defined data passed to OH_NetConn_RefreshGlobalHttpProxyWithCallback. The system
- *     does not access, copy, or release it.
+ * @brief Triggered for the result of global HTTP proxy re-authentication.
+ * @param result Re-authentication result. **0** indicates success, and other values indicate failure.
+ * @param proxy When re-authentication succeeds (**result** is **0**), indicates the refreshed global HTTP proxy
+ *     information. When re-authentication fails (**result** is not **0**), **proxy** is **NULL**. This **proxy**
+ *     object is held by the system and is valid only within this callback function. The caller must not release or
+ *     modify it. If the caller needs to continue using the proxy information after the callback returns, a deep copy
+ *     must be made.
+ * @param userContext User-defined data. The system does not access, copy, or release this data.
  *
  * @since 26.0.0
  */
@@ -533,8 +521,8 @@ typedef struct NetConn_NetConnCallback {
      */
     OH_NetConn_NetLost onNetLost;
     /**
-     * Callback invoked when the network is unavailable. This callback is triggered when the network is not activated
-     * within the specified timeout interval. If the timeout interval is not set, this callback is not triggered.
+     * Callback for the network unavailable event. This callback is triggered when the network is not activated
+     * within the specified timeout period. If no timeout period is set, this callback will not be triggered.
      */
     OH_NetConn_NetUnavailable onNetUnavailable;
     /**
@@ -592,7 +580,7 @@ typedef struct NetConn_TraceRouteInfo {
      */
     char address[NETCONN_MAX_STR_LEN];
     /**
-     * Round-trip time in ms, including the maximum, minimum, average, and standard deviations.
+     * Round-trip time (in ms), including the maximum, minimum, average, and standard deviation.
      */
     uint32_t rtt[NETCONN_MAX_RTT_NUM];
 } NetConn_TraceRouteInfo;

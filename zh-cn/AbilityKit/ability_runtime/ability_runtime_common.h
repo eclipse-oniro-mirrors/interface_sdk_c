@@ -25,9 +25,10 @@
  *
  * @brief 声明AbilityRuntime模块的错误码。
  *
+ * @syscap SystemCapability.Ability.AbilityRuntime.Core
+ * @include <AbilityKit/ability_runtime/ability_runtime_common.h>
  * @library libability_runtime.so
  * @kit AbilityKit
- * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @since 13
  */
 
@@ -258,7 +259,19 @@ typedef enum {
      *
      * @since 26.0.1
      */
-    ABILITY_RUNTIME_ERROR_CODE_BUFFER_TOO_SMALL = 16000179
+    ABILITY_RUNTIME_ERROR_CODE_BUFFER_TOO_SMALL = 16000179,
+    /**
+     * @brief 指定的服务已发布。
+     *
+     * @since 26.1.0
+     */
+    ABILITY_RUNTIME_ERROR_CODE_ALREADY_PUBLISHED = 16000217,
+    /**
+     * @brief 指定的服务无效。
+     *
+     * @since 26.1.0
+     */
+    ABILITY_RUNTIME_ERROR_CODE_INVALID_SERVICE = 16000218
 } AbilityRuntime_ErrorCode;
 
 #ifdef __cplusplus
