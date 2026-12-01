@@ -1593,12 +1593,9 @@ Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
  *
  * This synchronous operation can block the UI thread during rebuilding.
  *
- * Calling this API returns {@link IMAGE_UNSUPPORTED_OPERATION} in any of the following cases:
- * 1. The PixelMap is not associated with purgeable memory.
- *
- * 2. Purgeable support is disabled.
- *
- * 3. It is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+ * Calling this API returns {@link IMAGE_UNSUPPORTED_OPERATION} if the PixelMap is not associated with purgeable
+ * memory, if purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild
+ * callback on the same thread.
  *
  * If content protection or rebuilding fails, {@link IMAGE_PURGEABLE_PIN_FAILED} is returned; do not access the
  * unprotected PixelMap content in that case.
@@ -1631,12 +1628,9 @@ Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap
  *
  * If the pin count is already zero, {@link IMAGE_PURGEABLE_UNPIN_FAILED} (7600308) is returned and the count is
  * not decremented.
- * Calling this API returns {@link IMAGE_UNSUPPORTED_OPERATION} in any of the following cases:
- * 1. The PixelMap is not associated with purgeable memory.
- *
- * 2. Purgeable support is disabled.
- *
- * 3. It is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+ * Calling this API returns {@link IMAGE_UNSUPPORTED_OPERATION} if the PixelMap is not associated with purgeable
+ * memory, if purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild
+ * callback on the same thread.
  * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
  *     This function does not take ownership of or release the PixelMap.
  * @return <ul>

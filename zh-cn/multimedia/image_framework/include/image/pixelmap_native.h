@@ -1603,12 +1603,7 @@ Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
  *
  * 此接口同步执行，重建可能阻塞UI线程。
  *
- * 以下情况返回IMAGE_UNSUPPORTED_OPERATION：
- * 1. PixelMap未关联可回收内存。
- *
- * 2. 可回收内存功能未启用。
- *
- * 3. 在重建回调中，同一线程对正在重建的PixelMap调用本接口。
+ * PixelMap未关联可回收内存、可回收内存功能未启用，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，返回IMAGE_UNSUPPORTED_OPERATION。
  *
  * 内容保护或重建失败时，返回IMAGE_PURGEABLE_PIN_FAILED；此时不得访问未受保护的PixelMap内容。
  * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
@@ -1633,12 +1628,7 @@ Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap
  * 此接口同步执行。
  *
  * Pin计数已经为0时，返回IMAGE_PURGEABLE_UNPIN_FAILED（7600308），计数不变。
- * 以下情况返回IMAGE_UNSUPPORTED_OPERATION：
- * 1. PixelMap未关联可回收内存。
- *
- * 2. 可回收内存功能未启用。
- *
- * 3. 在重建回调中，同一线程对正在重建的PixelMap调用本接口。
+ * PixelMap未关联可回收内存、可回收内存功能未启用，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，返回IMAGE_UNSUPPORTED_OPERATION。
  * @param pixelmap [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。
  * @return <ul>
  *         <li>IMAGE_SUCCESS：操作成功。</li>
