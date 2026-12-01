@@ -1070,10 +1070,10 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
  *
  * 获取本键值的步骤如下：
  * 1. 通过{@link OH_AVCapability_IsFeatureSupported}查询{@link VIDEO_ENCODER_ROI}：
- *    返回true表示支持ROI编码，继续步骤2；返回false表示不支持，查询结束。
+ * 返回true表示支持ROI编码，继续步骤2；返回false表示不支持，查询结束。
  * 2. 以{@link VIDEO_ENCODER_ROI}为入参，通过{@link OH_AVCapability_GetFeatureProperties}获取{@link OH_AVFormat}。
  * 3. 通过{@link OH_AVFormat_GetIntValue}读取本键值：
- *    返回true表示获取成功，最大ROI数量写入出参；返回false表示获取失败，出参不被修改。建议将出参初始化为0。
+ * 返回true表示获取成功，最大ROI数量写入出参；返回false表示获取失败，出参不被修改。建议将出参初始化为0。
  *
  * @since 26.1.0
  */
