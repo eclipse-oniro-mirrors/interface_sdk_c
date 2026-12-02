@@ -74,29 +74,29 @@ typedef struct OH_AudioConverter_Format {
 } OH_AudioConverter_Format;
 
 /**
- * @brief Defines the format information of the extended audio converter, which is used to describe the audio format
- * that supports any sampling rate.
+ * @brief Defines a struct for the extended audio converter format, which is used to describe the audio format that
+ * supports any sampling rate.
  *
  * @systemapi
  * @since 26.1.0
  */
 typedef struct OH_AudioSuite_ConverterFormatEx {
     /**
-     * @brief Audio encoding format type.
+     * @brief Defines the audio encoding type.
      *
      * @since 26.1.0
      */
     OH_Audio_EncodingType encodingType;
     /**
      * @brief Audio sampling rate, in Hz.
-     * The sampling rate is an integer multiple of 10 Hz in the range [8000, 5644800] and 11025 Hz.
+     * The sampling rate can be an integer multiple of 10 Hz within the range of [8000, 5644800] or 11,025 Hz.
      *
      * @since 26.1.0
      */
     int32_t samplingRate;
     /**
-     * @brief Audio channel layout.
-     * The supported value range is {@link OH_AudioChannelLayout}.CH_LAYOUT_MONO,
+     * @brief Enumerates the layouts of audio channels.
+     * The supported values are {@link OH_AudioChannelLayout}.CH_LAYOUT_MONO,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO, {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO_DOWNMIX,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_SURROUND, {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1,
@@ -112,13 +112,13 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0, {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0_FRONT,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1POINT2, {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE,
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK.
+     * and {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK.
      *
      * @since 26.1.0
      */
     OH_AudioChannelLayout channelLayout;
     /**
-     * @brief Audio sampling format.
+     * @brief Defines the audio sample format.
      *
      * @since 26.1.0
      */
@@ -126,23 +126,24 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
 } OH_AudioSuite_ConverterFormatEx;
 
 /**
- * @brief Defines the input data structure of the audio converter.
+ * @brief Defines the input data struct of the audio converter.
  *
  * @systemapi
  * @since 26.1.0
  */
 typedef struct OH_AudioSuite_ConverterInputInfo {
     /**
-     * @brief Pointer to the input audio data buffer, which points to the original audio data and is allocated by the
-     * caller.
-     * The specific data type is determined by the sampling format {@link OH_Audio_SampleFormat}.
-     * Must remain valid during a call to {@link OH_AudioSuite_ConverterDirectProcess}. The value cannot be NULL.
+     * @brief Pointer to the input audio data buffer, pointing to the original audio data. The buffer is allocated by
+     * the caller.
+     * The data type is specified by {@link OH_Audio_SampleFormat}.
+     * This pointer must remain valid when {@link OH_AudioSuite_ConverterDirectProcess} is called. The value cannot be
+     * null.
      *
      * @since 26.1.0
      */
     const void *data;
     /**
-     * @brief Indicates the size of the input buffer, in bytes. Must be greater than 0.
+     * @brief Capacity of the input buffer, in bytes. The value must be greater than 0.
      *
      * @since 26.1.0
      */
@@ -150,7 +151,7 @@ typedef struct OH_AudioSuite_ConverterInputInfo {
 } OH_AudioSuite_ConverterInputInfo;
 
 /**
- * @brief Defines the output data structure of the audio converter, which is used to receive the converted audio data in
+ * @brief Defines the output data struct of the audio converter, which is used to receive the audio data converted in
  * direct processing mode.
  *
  * @systemapi
@@ -158,23 +159,24 @@ typedef struct OH_AudioSuite_ConverterInputInfo {
  */
 typedef struct OH_AudioSuite_ConverterOutputInfo {
     /**
-     * @brief Pointer to the buffer of the output audio data, which is allocated by the caller.
-     * Conversion results will be written to this buffer.
-     * The specific data type is determined by the sampling format {@link OH_Audio_SampleFormat}.
-     * Must remain valid during a call to {@link OH_AudioSuite_ConverterDirectProcess}. The value cannot be NULL.
+     * @brief Pointer to the output audio data buffer, which is allocated by the caller.
+     * The conversion result will be written to this buffer.
+     * The data type is specified by {@link OH_Audio_SampleFormat}.
+     * This pointer must remain valid when {@link OH_AudioSuite_ConverterDirectProcess} is called. The value cannot be
+     * null.
      *
      * @since 26.1.0
      */
     void *data;
     /**
-     * @brief Size of the output buffer, in bytes. The value must be greater than 0.
+     * @brief Capacity of the output buffer, in bytes. The value must be greater than 0.
      *
      * @since 26.1.0
      */
     uint32_t size;
     /**
-     * @brief Output parameter, which returns the number of bytes actually written to the output buffer.
-     * No initialization is required before invoking. No content is written when the call fails.
+     * @brief [out] Size of data actually written to the output buffer, in bytes.
+     * No initialization is required before this API is called. If the call fails, no content is written.
      *
      * @since 26.1.0
      */
@@ -363,31 +365,29 @@ typedef int32_t (*OH_AudioConverter_RequestDataCallback)(
 );
 
 /**
- * @brief Set converter request data callback.
+ * @brief Sets a callback function for the converter request data. This function binds the callback function for the
+ * input data of the audio converter. The callback function is called by {@link OH_AudioConverter_Process} to obtain the
+ * input audio data for processing.
  *
- * This function binds the input data callback function for the audio converter.
- * The callback is used by {@link OH_AudioConverter_Process} to pull input audio data dynamically.
- *
- * @param converter Reference created by OH_AudioConverter_Create.
- * @param callback Callback function that will be invoked during {@link OH_AudioConverter_Process}
- * to actively request input audio data.
- * @param userData Pointer to an application data structure that will be passed to the callback functions.
- * @return<ul>
- * <li>{@link #AUDIOCONVERTER_SUCCESS} Succeeded in setting the input callback function, and subsequent processes can be
- * properly executed. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_INVALID_PARAM} The input parameter of the function is invalid,
- * Check whether the input audio format converter pointer is a non-null pointer. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_NOT_INITIALIZATION}The audio format converter is not initialized,
- * Check whether the current audio format converter is valid. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_CALLBACK_INVALID} The callback function is invalid,
- * Check whether the amount of data returned by the input callback function is within the allowed range. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_CALLBACK_NOT_SET}The callback function is not set. Check whether the callback
- * function pointer is empty. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_SYSTEM} System error. Check whether the format conversion is performed using the
- * destroyed audio format converter. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION} The current processing process does not support callback
- * setting. [since 26.1.0]</li>
- * </ul>
+ * @param converter Audio converter created bycalling {@link OH_AudioConverter_Create}.
+ * @param callback Callback function used to write audio data.
+ * @param userData Pointer to the app data structure to be passed to the callback function.
+ * @return <ul>
+ *     <li>{@link AUDIOCONVERTER_SUCCESS} The input callback function is set successfully, and the subsequent process
+ *     can be performed normally. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The input parameter is invalid.
+ *     Check whether the passed pointer to the audio converter is a null pointer. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_INITIALIZED} The audio converter is not initialized.
+ *     Check whether the current audio converter is valid. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_CALLBACK_INVALID} The callback function is invalid.
+ *     Check whether the amount of data returned by the input callback function is within the allowed range. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_CALLBACK_NOT_SET} The callback function is not set. Check whether the pointer to
+ *     the callback function is null. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} A system error occurred. Check whether you are performing format
+ *     conversion using a destroyed converter. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION} Callback setting is not supported in the current
+ *     process. [since 26.1.0]</li>
+ *     </ul>
  * @since 26.0.0
  */
 OH_AudioConverter_Result OH_AudioConverter_SetInputCallback(
@@ -431,28 +431,27 @@ OH_AudioConverter_Result OH_AudioConverter_Process(
 );
 
 /**
- * @brief Create an audio converter that supports extended formats.
+ * @brief Creates an audio adapter that supports extended formats.
  *
  * @systemapi
- * @param inputFormat [Input parameter] Pointer to the input audio format. Cannot be NULL and must remain valid for
- *         the duration of the call.
- * @param outputFormat [Input parameter] Pointer to the output audio format. Cannot be NULL and must remain valid
- *         for the duration of the call.
- * @param outOwnedConverter [Output parameter] Pointer to the created audio converter instance. The caller owns the
- *         result and must use the
- *     {@link OH_AudioConverter_Destroy} Release. The value cannot be NULL and does not need to be initialized. No
- *     content
- *     is written when the call fails.
+ * @param inputFormat [in] Pointer to the input audio format. The value cannot be null and must be valid during the
+ *     call.
+ * @param outputFormat [in] Pointer to the output audio format. The value cannot be null and must be valid during
+ *     the call.
+ * @param outOwnedConverter [out] Pointer to the created audio converter instance. The caller owns the result and
+ *     must use
+ *     {@link OH_AudioConverter_Destroy} to destroy the instance. The value cannot be null and the parameter does not
+ *     need to be initialized. No content is written when the call fails.
  * @return <ul>
- *     <li>{@link AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- *     <li>202 Permission verification failed because a non-system application uses the system API. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The parameter is invalid. The possible causes are as follows:
- *     <br>1. The value of inputFormat is NULL.
- *     <br>2. The value of outputFormat is NULL.
- *     <br>3. outOwnedConverter is NULL. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} The audio format in inputFormat/outputFormat is not
- *     supported. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} Memory allocation failed. </li>
+ *     <li>{@link AUDIOCONVERTER_SUCCESS} The operation is successful. </li>
+ *     <li>202 Permission verification failed. A non-system application calls a system API. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} Invalid parameter. The possible causes are as follows:
+ *     <br>1. **inputFormat** is null.
+ *     <br>2. **outputFormat** is null.
+ *     <br>3. **outOwnedConverter** is null. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} Unsupported audio format in **inputFormat** or
+ *     **outputFormat**. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} The memory allocation fails. </li>
  *     </ul>
  * @release OH_AudioConverter_Destroy {outOwnedConverter}
  * @since 26.1.0
@@ -463,80 +462,80 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(
     OH_AudioConverter **outOwnedConverter);
 
 /**
- * @brief Calculate the minimum number of input bytes and the corresponding number of output bytes to ensure that the
- * output is an integer sample number.
+ * @brief Obtains the minimum input data size that can ensure that the output is an integer number of samples and the
+ * corresponding output data size, in bytes.
  *
- * The minimum number of bytes is determined by the input and output formats set when the converter was created, and is
- * related to the sampling rate, number of channels, and bit depth.
+ * The minimum data size(in bytes) is determined by the input and output formats set when the converter is created, and
+ * is related to the sampling rate, number of channels, and bit depth.
  * @systemapi
- * @param converter [Input parameter] Converter instance created by the {@link OH_AudioSuite_ConverterCreateEx} or
+ * @param converter [in] Converter instance created by calling {@link OH_AudioSuite_ConverterCreateEx} or
  *     {@link OH_AudioConverter_Create}.
- * cannot be null and must remain valid during the call.
- * @param inputMinSize [Output parameter] Minimum number of input bytes, in bytes. The value cannot be NULL and does
- *     not need to be initialized. No content is written when the call fails.
- * @param outputMinSize [Output parameter] Minimum number of output bytes, in bytes. The value cannot be NULL and
- *     does not need to be initialized. No content is written when the call fails.
- * @return<ul>
- * <li>{@link #AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- * <li>202 Permission verification failed because a non-system application uses the system API. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_INVALID_PARAM}The parameter is invalid. The possible causes are as follows:
- * <br>1. The converter is NULL.
- * <br>2. The value of inputMinSize is NULL.
- * <br>3. The value of outputMinSize is NULL. </li>
- * </ul>
+ *     The value cannot be null and must be valid during the call.
+ * @param inputMinSize [out] Minimum input data size, in bytes The value cannot be null. No initialization is
+ *     required. If the call fails, no content is written.
+ * @param outputMinSize [out] Minimum output data size, in bytes The value cannot be null. No initialization is
+ *     required. If the call fails, no content is written.
+ * @return <ul>
+ *     <li>{@link AUDIOCONVERTER_SUCCESS} The operation is successful. </li>
+ *     <li>202 Permission verification failed. A non-system application calls a system API. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} Invalid parameter. The possible causes are as follows:
+ *     <br>1. **converter** is null.
+ *     <br>2. **inputMinSize** is null.
+ *     <br>3. **outputMinSize** is null. </li>
+ *     </ul>
  * @since 26.1.0
  */
 OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
     OH_AudioConverter *converter, uint32_t *inputMinSize, uint32_t *outputMinSize);
 
 /**
- * @brief Converts the audio format and transfers the input data to the invoking party.
+ * @brief Converts the audio format. The input data is directly passed by the caller.
  *
- * This interface processes the input data directly transferred by the invoker. A maximum of 1000 ms audio data can be
- * input each time the interface is invoked.
- * The same converter instance cannot set callback through {@link OH_AudioConverter_SetInputCallback} or transfer data
- * through this interface at the same time.
- * When the input and output sampling rates are different, the first call and the first call after each call
- * {@link OH_AudioSuite_ConverterFlush} are called,
- * The output data is preceded by a certain length of silence data. No padding is performed when the sampling rate is
- * the same.
- * The number of bytes to fill in the silence data can be obtained from {@link OH_AudioSuite_ConverterGetDelaySize}.
+ * This API processes the input data directly passed by the caller. A maximum of 1000 ms audio data can be input at a
+ * time.
+ * For the same converter instance, you cannot set a callback using {@link OH_AudioConverter_SetInputCallback} and pass
+ * data using this API at the same time. You can only choose one of them.
+ * If the input and output sampling rates are different, when this API is called for the first time or for the first
+ * time after {@link OH_AudioSuite_ConverterFlush} is called,
+ * a certain length of silence data will be padded before the output data. No padding is performed when the input and
+ * output sampling rates are the same.
+ * The size of the silence data to be padded can be obtained by calling {@link OH_AudioSuite_ConverterGetDelaySize}.
  * @systemapi
- * @param converter [Input parameter] Converter instance created by the {@link OH_AudioSuite_ConverterCreateEx} or
+ * @param converter [in] Converter instance created by calling {@link OH_AudioSuite_ConverterCreateEx} or
  *     {@link OH_AudioConverter_Create}.
- * cannot be null and must remain valid during the call.
- * @param inData [Input parameter] Pointer to the input audio data descriptor. Cannot be NULL and must remain valid
- *     for the duration of the call.
- * **inData->size** indicates the number of input bytes, which must be an integer multiple of the minimum number of
- * input bytes returned by the {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
- * @param outData [Input parameter, output parameter] Pointer to the output audio data descriptor. Cannot be NULL
- *     and must remain valid for the duration of the call.
- * <br>The caller needs to allocate the output buffer and set **outData->data** and **outData->size**.
- * If **inData->size** is k times the minimum number of input bytes, **outData->size** must be greater than k times the
- * minimum number of output bytes,
- * The minimum number of input bytes and the minimum number of output bytes are obtained from
- * {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
- * <br>The conversion result is written to **outData->data**. The actual number of written bytes is returned through
- * **outData->writeSize**.
- * <br>No content is written when the call fails.
- * @return<ul>
- * <li>{@link #AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- * <li>202 Permission verification failed because a non-system application uses the system API. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_INVALID_PARAM}The parameter is invalid. The possible causes are as follows:
- * <br>1. The converter is NULL.
- * <br>2. The value of inData is NULL.
- * <br>3. **inData->data** is NULL.
- * <br>4. **inData->size** is 0.
- * <br>5. **inData->size** is not an integer multiple of the minimum number of input bytes returned by the
- * {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
- * <br>6. **inData->size** The audio duration exceeds 1000 ms.
- * <br>7. The value of outData is NULL.
- * <br>8. **outData->data** is NULL. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION} The callback has been set through
- * {@link OH_AudioConverter_SetInputCallback}. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL}The output buffer is insufficient. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_SYSTEM} An internal system error occurs. </li>
- * </ul>
+ *     The value cannot be null and must be valid during the call.
+ * @param inData [in] Pointer to the input audio data descriptor. The value cannot be null and must be valid during
+ *     the call.
+ *     **inData->size** indicates the input data size, which must be an integer multiple of the minimum input data size
+ *     returned by {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
+ * @param outData [in,out] Pointer to the output audio data descriptor. The value cannot be null and must be valid
+ *     during the call.
+ *     <br>The caller needs to allocate the output buffer and set **outData->data** and **outData->size**.
+ *     If **inData->size** is *k* times the minimum input data size, **outData->size** must be greater than *k* times
+ *     the minimum output data size.
+ *     The minimum input and output data sizes can be obtained by calling
+ *     {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
+ *     <br>The conversion result is written to **outData->data**, and the actual size of data written is returned
+ *     through **outData->writeSize**.
+ *     <br>No content is written when the call fails.
+ * @return <ul>
+ *     <li>{@link AUDIOCONVERTER_SUCCESS} The operation is successful. </li>
+ *     <li>202 Permission verification failed. A non-system application calls a system API. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} Invalid parameter. The possible causes are as follows:
+ *     <br>1. **converter** is null.
+ *     <br>2. **inData** is null.
+ *     <br>3. **inData->data** is null.
+ *     <br>4. **inData->size** is **0**.
+ *     <br>5. **inData->size** is not an integer multiple of the minimum input data size returned by
+ *     {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
+ *     <br>6. The audio duration corresponding to **inData->size** exceeds 1000 ms.
+ *     <br>7. **outData** is null.
+ *     <br>8. **outData->data** is null. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION} The callback is set through
+ *     {@link OH_AudioConverter_SetInputCallback}. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL} The output buffer is insufficient. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} An internal system error occurs. </li>
+ *     </ul>
  * @since 26.1.0
  */
 OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(
@@ -545,46 +544,46 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(
     OH_AudioSuite_ConverterOutputInfo *outData);
 
 /**
- * @brief Obtains the number of silent data bytes padded before the first output data during sampling rate conversion.
+ * @brief Obtains the size of silent data padded before the first output data during sampling rate conversion.
  *
- * This interface is invoked after the {@link OH_AudioSuite_ConverterDirectProcess} generates mute filling.
- * The mute padding is re-created after {@link OH_AudioSuite_ConverterFlush} is called.
- * If the sampling rates are the same, 0 is returned.
+ * This API must be called after silent data padding is generated by {@link OH_AudioSuite_ConverterDirectProcess}.
+ * Silent data padding will be generated again after {@link OH_AudioSuite_ConverterFlush} is called.
+ * The value **0** is returned when the input and output sampling rates are the same.
  * @systemapi
- * @param converter [Input parameter] Converter instance created by the {@link OH_AudioSuite_ConverterCreateEx} or
+ * @param converter [in] Converter instance created by calling {@link OH_AudioSuite_ConverterCreateEx} or
  *     {@link OH_AudioConverter_Create}.
- * cannot be null and must remain valid during the call.
- * @param delaySize [Output parameter] Number of bytes filled before the first output data, in bytes.
- * cannot be NULL and does not need to be initialized. No content is written when the call fails.
- * @return<ul>
- * <li>{@link #AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- * <li>202 Permission verification failed because a non-system application uses the system API. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_INVALID_PARAM}The parameter is invalid. The possible causes are as follows:
- * <br>1. The converter is NULL.
- * <br>2. The value of delaySize is NULL. </li>
- * </ul>
+ *     The value cannot be null and must be valid during the call.
+ * @param delaySize [out] Size of silent data padded before the first output data, in bytes.
+ *     The value cannot be null. No initialization is required. If the call fails, no content is written.
+ * @return <ul>
+ *     <li>{@link AUDIOCONVERTER_SUCCESS} The operation is successful. </li>
+ *     <li>202 Permission verification failed. A non-system application calls a system API. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} Invalid parameter. The possible causes are as follows:
+ *     <br>1. **converter** is null.
+ *     <br>2. **delaySize** is null. </li>
+ *     </ul>
  * @since 26.1.0
  */
 OH_AudioConverter_Result OH_AudioSuite_ConverterGetDelaySize(OH_AudioConverter *converter, uint32_t *delaySize);
 
 /**
- * @brief Clears the internal buffer and processing status of the audio converter.
+ * @brief Flushes the internal buffer and processing status of the audio converter.
  *
- * when the audio data is discontinuous(e.g., fast forward, fast rewind scene), or when a new audio stream is restarted
- * before the processing of an audio stream is completed,
- * This interface needs to be called to clear the internal cache and processing status of the converter. Restore the
- * converter to its original state.
- * After the call, the converter can continue to receive new audio data for conversion without destroying and
- * rebuilding.
+ * When the audio data is discontinuous(for example, during fast-forward or rewind), or when a new audio stream starts
+ * before the processing of the current audio stream is complete,
+ * you need to call this API to flush the internal buffer and processing status of the converter. Restores the converter
+ * to the initial state.
+ * After this API is called, the converter can continue to receive new audio data for conversion without being destroyed
+ * and re-created.
  * @systemapi
- * @param converter [Input parameter] Converter instance created by the {@link OH_AudioSuite_ConverterCreateEx} or
+ * @param converter [in] Converter instance created by calling {@link OH_AudioSuite_ConverterCreateEx} or
  *     {@link OH_AudioConverter_Create}.
- * cannot be null and must remain valid during the call.
- * @return<ul>
- * <li>{@link #AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- * <li>202 Permission verification failed because a non-system application uses the system API. </li>
- * <li>{@link #AUDIOCONVERTER_ERROR_INVALID_PARAM} The parameter is invalid. The converter is NULL. </li>
- * </ul>
+ *     The value cannot be null and must be valid during the call.
+ * @return <ul>
+ *     <li>{@link AUDIOCONVERTER_SUCCESS} The operation is successful. </li>
+ *     <li>202 Permission verification failed. A non-system application calls a system API. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} Invalid parameter. **converter** is null. </li>
+ *     </ul>
  * @since 26.1.0
  */
 OH_AudioConverter_Result OH_AudioSuite_ConverterFlush(OH_AudioConverter *converter);
