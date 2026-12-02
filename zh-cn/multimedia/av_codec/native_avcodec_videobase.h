@@ -135,6 +135,21 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_WITH_LOWPOWER_CAMERA;
 extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_OPEN_GOP;
 
 /**
+ * @brief 配置视频解码器只解码I帧的KEY。取值类型：int32_t（0或1）。
+ * - **1**: 视频解码器只解码I帧
+ * - **0**（默认值）：视频解码器解码所有帧
+ * 该KEY为视频解码可选参数，仅适用于视频解码器
+ *
+ * 如果KEY是在不支持的平台上配置的，则返回{@link AV_ERR_INVALID_VAL}。
+ * 建议开发人员重新配置解码参数。
+ * 或者先使用{@link OH_AVCapability_IsFeatureSupported}。
+ * 查询{@link OH_AVCapabilityFeature::VIDEO_DECODER_ONLY_I_FRAME}，再配置解码器，
+ * 该KEY仅在{@link OH_VideoDecoder_Configure}配置中生效
+ * 阶段。
+ * @since 26.1.0
+ */
+
+/**
  * @brief 视频编码中感兴趣区域（ROI）的语义标签。
  *
  * @since 26.0.0
