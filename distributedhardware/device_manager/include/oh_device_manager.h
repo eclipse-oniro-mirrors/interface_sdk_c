@@ -51,25 +51,28 @@
 
 #ifdef __cplusplus
 extern "C" {
+#endif
+
+/** The deprecated API below uses a C++ reference parameter, so it is visible to C++ compilations only. */
+#ifdef __cplusplus
 /**
-  * @brief Obtains the display name of the local device.
-  * The device display name involves user privacy.
-  * You need to provide a privacy statement to declare the purpose of the device display name.
-  *
+  * @brief Gets the display name of the local device. The device display name involves user privacy. A privacy statement
+  * must be provided to declare the usage of the device display name. This interface can be invoked only by C++. For C
+  * projects, use {@link OH_DeviceManager_GetLocalDeviceNameC}. During migration, the len parameter is changed from
+  * reference to address(&len -> *len).
   * @permission ohos.permission.READ_LOCAL_DEVICE_NAME
-  * @param localDeviceName Pointer to the display name of the local device.
-  *     After using this API, you need to manually release resources to free up space.
-  *     If the application has the ohos.permission.READ_LOCAL_DEVICE_NAME permission,
-  *     the device display name is returned.
-  *     Otherwise, the default device name is returned.
-  * @param len Character length of the display name of the local device.
+  * @param localDeviceName [out] indicates the address pointer of the display name string of the local device. Run
+  *     delete[] to release memory(delete[] *localDeviceName;). If the application has the
+  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default
+  *     device name is returned.
+  * @param len [out] indicates the length of the display name of the local device, in bytes.
   * @return Error code. For details about the error code definitions, see {@link DeviceManager_ErrorCode}.
-  *      <br>Returns {@link ERR_OK} is returned if the execution is successful.
-  *      <br>Returns {@link DM_ERR_FAILED} is returned if the function fails to be executed.
-  *      <br>Returns {@link DM_ERR_OBTAIN_SERVICE} is returned if the device management service fails to be obtained.
-  *      <br>Returns {@link DM_ERR_OBTAIN_BUNDLE_NAME} is returned if the bundle name fails to be obtained.
-  *      <br>Returns {@link ERR_INVALID_PARAMETER} is returned if the localDeviceName is nullptr or
-  *                                            *localDeviceName is not nullptr.
+  *     <br>Returns {@link ERR_OK} is returned if the execution is successful.
+  *     <br>Returns {@link DM_ERR_FAILED} is returned if the function fails to be executed.
+  *     <br>Returns {@link DM_ERR_OBTAIN_SERVICE} is returned if the device management service fails to be obtained.
+  *     <br>Returns {@link DM_ERR_OBTAIN_BUNDLE_NAME} is returned if the bundle name fails to be obtained.
+  *     <br>Returns {@link ERR_INVALID_PARAMETER} is returned if the localDeviceName is nullptr or
+  *     *localDeviceName is not nullptr.
   * @since 20
   * @deprecated since 26.0.0
   * @useinstead OH_DeviceManager_GetLocalDeviceNameC
@@ -79,31 +82,28 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
 #endif
 
 /**
-  * @brief Obtains the display name of the local device.
-  * The device display name involves user privacy.
-  * You need to provide a privacy statement to declare the purpose of the device display name.
+  * @brief Gets the display name of the local device. The device display name involves user privacy. A privacy statement
+  * must be provided to declare the usage of the device display name.
   *
   * @permission ohos.permission.READ_LOCAL_DEVICE_NAME
-  * @param localDeviceName Pointer to the display name of the local device.
-  *     After using this API, you need to manually release resources to free up space.
-  *     If the application has the ohos.permission.READ_LOCAL_DEVICE_NAME permission,
-  *     the device display name is returned.
-  *     Otherwise, the default device name is returned.
-  * @param len Pointer to the length of the display name of the local device.
-  *     After using this API, you need to manually release resources to free up space.
+  * @param localDeviceName [out] indicates the address pointer of the display name string of the local device. Run
+  *     delete[] to release memory(delete[] *localDeviceName;). If the application has the
+  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default
+  *     device name is returned.
+  * @param len [out] Pointer to the address of the display name of the local device, in bytes.
   * @return Error code. For details about the error code definitions, see {@link DeviceManager_ErrorCode}.
-  *      <br>Returns {@link ERR_OK} is returned if the execution is successful.
-  *      <br>Returns {@link DM_ERR_FAILED} is returned if the function fails to be executed.
-  *      <br>Returns {@link DM_ERR_OBTAIN_SERVICE} is returned if the device management service fails to be obtained.
-  *      <br>Returns {@link DM_ERR_OBTAIN_BUNDLE_NAME} is returned if the bundle name fails to be obtained.
-  *      <br>Returns {@link ERR_INVALID_PARAMETER} is returned if the localDeviceName is nullptr or
-  *                                            *localDeviceName is not nullptr or len is nullptr.
+  *     <br>Returns {@link ERR_OK} is returned if the execution is successful.
+  *     <br>Returns {@link DM_ERR_FAILED} is returned if the function fails to be executed.
+  *     <br>Returns {@link DM_ERR_OBTAIN_SERVICE} is returned if the device management service fails to be obtained.
+  *     <br>Returns {@link DM_ERR_OBTAIN_BUNDLE_NAME} is returned if the bundle name fails to be obtained.
+  *     <br>Returns {@link ERR_INVALID_PARAMETER} is returned if the localDeviceName is nullptr or
+  *     *localDeviceName is not nullptr or len is nullptr.
   * @since 26.0.0
   */
 int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned int *len);
 
 #ifdef __cplusplus
-};
+}
 #endif
 
 /** @} */
