@@ -24,7 +24,6 @@
  * applications.
  *
  * @since 8
- * @version 1.0
  */
 
 /**
@@ -42,14 +41,15 @@
  *     OH_HiAppEvent_DestroyParamList(list);
  * </pre>
  *
- * @kit PerformanceAnalysisKit
- * @library libhiappevent_ndk.z.so
  * @syscap SystemCapability.HiviewDFX.HiAppEvent
+ * @include <hiappevent/hiappevent_param.h>
+ * @library libhiappevent_ndk.z.so
+ * @kit PerformanceAnalysisKit
  * @since 8
- * @version 1.0
  */
 #ifndef HIVIEWDFX_HIAPPEVENT_PARAM_H
 #define HIVIEWDFX_HIAPPEVENT_PARAM_H
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -57,21 +57,18 @@ extern "C" {
  * @brief Preset param name, user id param.
  *
  * @since 8
- * @version 1.0
  */
 #define PARAM_USER_ID "user_id"
 /**
  * @brief Preset param name, distributed service name param.
  *
  * @since 8
- * @version 1.0
  */
 #define PARAM_DISTRIBUTED_SERVICE_NAME "ds_name"
 /**
  * @brief Preset param name, distributed service instance id param.
  *
  * @since 8
- * @version 1.0
  */
 #define PARAM_DISTRIBUTED_SERVICE_INSTANCE_ID "ds_instance_id"
 

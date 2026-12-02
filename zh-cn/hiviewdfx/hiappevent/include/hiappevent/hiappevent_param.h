@@ -42,6 +42,7 @@
  * </pre>
  *
  * @syscap SystemCapability.HiviewDFX.HiAppEvent
+ * @include <hiappevent/hiappevent_param.h>
  * @library libhiappevent_ndk.z.so
  * @kit PerformanceAnalysisKit
  * @since 8
