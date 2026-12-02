@@ -1,0 +1,7 @@
+[
+  { "name": "OH_Bundle_GetInfo" },
+  { "name": "OH_Bundle_GetSelfInfo" },
+  { "name": "OH_Bundle_QueryAbilityInfo", "api_type": "system" },
+  { "name": "OH_Bundle_Install", "api_type": "system" },
+  { "name": "OH_Bundle_Uninstall", "api_type": "system" }
+]
