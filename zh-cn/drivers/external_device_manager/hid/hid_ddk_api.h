@@ -123,7 +123,8 @@ int32_t OH_Hid_Init(void);
 int32_t OH_Hid_Release(void);
 
 /**
- * @brief 打开deviceId和interfaceIndex指定的设备。适用于需要与特定HID设备进行通信的场景，在使用完毕后调用{@link OH_Hid_Close}释放设备资源。
+ * @brief 打开deviceId和interfaceIndex指定的设备。适用于需要与特定HID设备进行通信的场景，在使用完毕后或
+ * 接口调用失败且dev输出参数已被赋值时，调用{@link OH_Hid_Close}释放设备资源，避免内存泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_HID
  * @param deviceId 操作设备的ID，可通过{@link OH_Usb_GetDevices}查询获取。
