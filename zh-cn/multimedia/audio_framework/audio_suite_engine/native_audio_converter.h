@@ -370,11 +370,11 @@ OH_AudioConverter_Result OH_AudioConverter_Process(
 );
 
 /**
- * @brief 创建支持扩展格式的音频转换器。支持不设置数据读取回调函数，通过直接传入数据的方式进行处理。
+ * @brief 创建支持扩展格式的音频转换器。支持不通过{@link OH_AudioConverter_SetInputCallback}设置数据读取回调函数，通过直接传入数据的方式进行处理。
  *
  * @systemapi
  * @param inputFormat [入参] 指向输入音频格式的指针。不可为NULL，且调用者须保证其在本次调用返回前始终有效。
- * @param outputFormat [入参] 输出音频格式配置指针。不能为NULL，调用期间必须保持有效。
+ * @param outputFormat [入参] 指向输出音频格式的指针。不可为NULL，且调用者须保证其在本次调用返回前始终有效。
  * @param outOwnedConverter [出参] 用于接收所创建的音频转换器实例的指针。该实例的所有权归调用方，须调用
  *     {@link OH_AudioConverter_Destroy}将其释放。该指针参数不可为NULL，且无需预先初始化。调用失败时，不会向该参数写入任何内容。
  * @return <ul>
@@ -398,7 +398,7 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(
 /**
  * @brief 计算所需的最小输入字节数以及与之对应的输出字节数，以确保输出为整数个采样点。
  *
- * 最小输入字节数由创建转换器时设置的输入、输出格式共同决定，取决于两者的采样率之比、通道数与采样位宽。
+ * 最小输入字节数由创建转换器时设置的输入、输出格式共同决定，与两者的采样率之比、通道数和位深均相关。
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
  *     不能为NULL，调用期间必须保持有效。
@@ -428,7 +428,7 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
  *     不能为NULL，调用期间必须保持有效。
- * @param inData [入参] 输入音频数据描述符指针。不能为NULL，调用期间必须保持有效。
+ * @param inData [入参] 输入音频数据描述符指针。该参数不可为NULL，且在本次调用期间必须保持有效。
  *     **inData->size**为输入字节数，必须是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
  * @param outData [入参，出参] 输出音频数据描述符的指针。该参数不可为NULL，且在本次调用期间必须保持有效。
  *     <br>调用方须分配输出缓冲区，并设置**outData->data**与**outData->size**。
@@ -474,8 +474,8 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
- *     <br>1. converter为NULL。
- *     <br>2. delaySize为NULL。</li>
+ *     <br>converter为NULL。
+ *     <br>delaySize为NULL。</li>
  *     </ul>
  * @since 26.1.0
  */
