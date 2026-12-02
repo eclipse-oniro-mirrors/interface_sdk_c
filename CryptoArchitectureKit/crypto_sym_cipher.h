@@ -78,15 +78,15 @@ typedef struct OH_CryptoSymCipherParams OH_CryptoSymCipherParams;
  * @brief Creates symmetric cipher parameters.
  * @param params [out] Pointer to the cipher parameters pointer. params cannot be NULL, *params must be NULL.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if params is NULL.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
- * @release crypto_sym_cipher/OH_CryptoSymCipherParams_Destroy {params}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if params is NULL.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_sym_cipher.h/OH_CryptoSymCipherParams_Destroy {params}
+ * @see OH_CryptoSymCipherParams_SetParam
  * @since 12
- * @see {@link OH_CryptoSymCipherParams_SetParam} for setting cipher parameters.
  */
 OH_Crypto_ErrCode OH_CryptoSymCipherParams_Create(OH_CryptoSymCipherParams **params);
 
@@ -98,13 +98,13 @@ OH_Crypto_ErrCode OH_CryptoSymCipherParams_Create(OH_CryptoSymCipherParams **par
  *     **value**. The caller must ensure that the memory to which **value** points remains valid until the
  *     {@link OH_CryptoSymCipher_Init} call completes. Cannot be NULL.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if params or value is NULL, or
- *            paramsType is unrecognized.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if params or value is NULL, or
+ *     paramsType is unrecognized.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
  * @since 12
  */
 OH_Crypto_ErrCode OH_CryptoSymCipherParams_SetParam(OH_CryptoSymCipherParams *params,
@@ -153,16 +153,16 @@ void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
  *     as NoPadding.
  * @param ctx [out] Pointer to the symmetric cipher context pointer. ctx cannot be NULL, *ctx must be NULL.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or algoName is NULL.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the algorithm is not supported.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if parameters are invalid. [since 20]</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
- * @release crypto_sym_cipher/OH_CryptoSymCipher_Destroy {ctx}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or algoName is NULL.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the algorithm is not supported.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if parameters are invalid. [since 20]</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_sym_cipher.h/OH_CryptoSymCipher_Destroy {ctx}
+ * @see OH_CryptoSymCipher_Init
  * @since 12
- * @see {@link OH_CryptoSymCipher_Init} Initializes the cipher operation with the given mode, key, and parameters.
  */
 OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCipher **ctx);
 
@@ -173,18 +173,18 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCi
  * @param key [in] Symmetric key. Cannot be NULL.
  * @param params [in] Algorithm parameters, e.g. IV. Must be NULL for ECB mode; cannot be NULL for other modes.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or key is NULL,
- *            or IV is missing or has wrong length for non-ECB modes.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the operation is not supported.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if parameters are invalid. [since 20]</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if cipher init fails. Possible causes:
- *            key length does not match the algorithm.</li>
- *         </ul>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or key is NULL,
+ *     or IV is missing or has wrong length for non-ECB modes.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the operation is not supported.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if parameters are invalid. [since 20]</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if cipher init fails. Possible causes:
+ *     key length does not match the algorithm.</li>
+ *     </ul>
+ * @see OH_CryptoSymCipher_Update
+ * @see OH_CryptoSymCipher_Final
  * @since 12
- * @see {@link OH_CryptoSymCipher_Update} Updates cipher data, outputting encrypted or decrypted data.
- * @see {@link OH_CryptoSymCipher_Final} for finalizing the cipher operation and outputting the final result.
  */
 OH_Crypto_ErrCode OH_CryptoSymCipher_Init(OH_CryptoSymCipher *ctx, Crypto_CipherMode mod,
     OH_CryptoSymKey *key, OH_CryptoSymCipherParams *params);
@@ -196,16 +196,16 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Init(OH_CryptoSymCipher *ctx, Crypto_Cipher
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the updated data. Cannot be NULL. Initialize
  *     out to {0} before calling. Do not pre-allocate out->data.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx, in, or out is NULL.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if parameters are invalid. [since 20]</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if cipher update fails.</li>
- *         </ul>
- * @release crypto_common/OH_Crypto_FreeDataBlob {out}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx, in, or out is NULL.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if parameters are invalid. [since 20]</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if cipher update fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {out}
+ * @see OH_CryptoSymCipher_Final
  * @since 12
- * @see {@link OH_CryptoSymCipher_Final} for finalizing the cipher operation and outputting the final result.
  */
 OH_Crypto_ErrCode OH_CryptoSymCipher_Update(OH_CryptoSymCipher *ctx, Crypto_DataBlob *in, Crypto_DataBlob *out);
 
@@ -217,18 +217,18 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Update(OH_CryptoSymCipher *ctx, Crypto_Data
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the final result. Cannot be NULL. Initialize
  *     out to {0} before calling. Do not pre-allocate out->data.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or out is NULL.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if parameters are invalid. [since 20]</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if cipher final fails. Possible causes:
- *            incorrect IV or key during decryption; AEAD (GCM/CCM) authentication tag verification
- *            failure due to incorrect TAG, AAD, ciphertext, or key; block cipher (e.g. AES-CBC/ECB)
- *            decryption where ciphertext length is not a multiple of the block size; block cipher
- *            encryption with NoPadding where plaintext length is not a multiple of the block size.</li>
- *         </ul>
- * @release crypto_common/OH_Crypto_FreeDataBlob {out}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or out is NULL.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if parameters are invalid. [since 20]</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if cipher final fails. Possible causes:
+ *     incorrect IV or key during decryption; AEAD (GCM/CCM) authentication tag verification
+ *     failure due to incorrect TAG, AAD, ciphertext, or key; block cipher (e.g. AES-CBC/ECB)
+ *     decryption where ciphertext length is not a multiple of the block size; block cipher
+ *     encryption with NoPadding where plaintext length is not a multiple of the block size.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {out}
  * @since 12
  */
 OH_Crypto_ErrCode OH_CryptoSymCipher_Final(OH_CryptoSymCipher *ctx, Crypto_DataBlob *in, Crypto_DataBlob *out);

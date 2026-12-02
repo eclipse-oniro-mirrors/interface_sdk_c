@@ -64,16 +64,16 @@ typedef struct OH_CryptoSymKeyGenerator OH_CryptoSymKeyGenerator;
  *     is supported, random generation is not.
  * @param ctx [out] Pointer to the symmetric key generator pointer. ctx cannot be NULL, *ctx must be NULL.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or algoName is NULL.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the algorithm is not supported.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
- * @release crypto_sym_key/OH_CryptoSymKeyGenerator_Destroy {ctx}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or algoName is NULL.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the algorithm is not supported.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_sym_key.h/OH_CryptoSymKeyGenerator_Destroy {ctx}
+ * @see OH_CryptoSymKeyGenerator_Generate
+ * @see OH_CryptoSymKeyGenerator_Convert
  * @since 12
- * @see {@link OH_CryptoSymKeyGenerator_Generate} for randomly generating a symmetric key.
- * @see {@link OH_CryptoSymKeyGenerator_Convert} for converting binary data into a symmetric key.
  */
 OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Create(const char *algoName, OH_CryptoSymKeyGenerator **ctx);
 
@@ -82,16 +82,16 @@ OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Create(const char *algoName, OH_Crypt
  * @param ctx [in] Symmetric key generator. Cannot be NULL.
  * @param keyCtx [out] Pointer to the symmetric key pointer. keyCtx cannot be NULL, *keyCtx must be NULL.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or keyCtx is NULL.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_CALL} if the function call is invalid. Possible causes:
- *            the algorithm does not support random key generation (e.g. RC2, RC4, Blowfish, CAST),
- *            use OH_CryptoSymKeyGenerator_Convert interface instead.[since 26.0.0]</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
- * @release crypto_sym_key/OH_CryptoSymKey_Destroy {keyCtx}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or keyCtx is NULL.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_CALL} if the function call is invalid. Possible causes:
+ *     the algorithm does not support random key generation (e.g. RC2, RC4, Blowfish, CAST),
+ *     use OH_CryptoSymKeyGenerator_Convert interface instead. [since 26.0.0]</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_sym_key.h/OH_CryptoSymKey_Destroy {keyCtx}
  * @since 12
  */
 OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Generate(OH_CryptoSymKeyGenerator *ctx, OH_CryptoSymKey **keyCtx);
@@ -102,13 +102,13 @@ OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Generate(OH_CryptoSymKeyGenerator *ct
  * @param keyData [in] Data used to generate the symmetric key. Cannot be NULL.
  * @param keyCtx [out] Pointer to the symmetric key pointer. keyCtx cannot be NULL, *keyCtx must be NULL.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx, keyData, or keyCtx is NULL.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
- * @release crypto_sym_key/OH_CryptoSymKey_Destroy {keyCtx}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx, keyData, or keyCtx is NULL.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_sym_key.h/OH_CryptoSymKey_Destroy {keyCtx}
  * @since 12
  */
 OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Convert(OH_CryptoSymKeyGenerator *ctx,
@@ -145,13 +145,13 @@ const char *OH_CryptoSymKey_GetAlgoName(OH_CryptoSymKey *keyCtx);
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the key data. Cannot be NULL.
  *     Initialize out to {0} before calling. Do not pre-allocate out->data.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if keyCtx or out is NULL.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
- * @release crypto_common/OH_Crypto_FreeDataBlob {out}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if keyCtx or out is NULL.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {out}
  * @since 12
  */
 OH_Crypto_ErrCode OH_CryptoSymKey_GetKeyData(OH_CryptoSymKey *keyCtx, Crypto_DataBlob *out);
