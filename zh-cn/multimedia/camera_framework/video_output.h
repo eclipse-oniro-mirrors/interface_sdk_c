@@ -17,7 +17,22 @@
  * @addtogroup OH_Camera
  * @{
  *
- * @brief Provide the definition of the C interface for the camera module.
+ * @brief 为相机模块提供C接口的定义。
+ *
+ * 开发者可根据实际的开发需求，参考对应的开发指南及样例：
+ *
+ * - [相机管理](docroot://media/camera/native-camera-device-management.md)
+ * - [设备输入](docroot://media/camera/native-camera-device-input.md)
+ * - [会话管理](docroot://media/camera/native-camera-session-management.md)
+ * - [预览](docroot://media/camera/native-camera-preview.md)
+ * - [预览流二次处理](docroot://media/camera/native-camera-preview-imageReceiver.md)
+ * - [拍照](docroot://media/camera/native-camera-shooting.md)
+ * - [分段式拍照](docroot://media/camera/native-camera-deferred-capture.md)
+ * - [录像](docroot://media/camera/native-camera-recording.md)
+ * - [元数据](docroot://media/camera/native-camera-metadata.md)
+ * - [手电筒使用](docroot://media/camera/native-camera-torch-use.md)
+ * - [压力管控](docroot://media/camera/native-camera-system-pressure.md)
+ * <!--RP1--><!--RP1End-->
  *
  * @since 11
  * @version 1.0
