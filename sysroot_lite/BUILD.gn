@@ -1,0 +1,97 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/lite/config/component/lite_component.gni")
+capi_libs = []
+if (ohos_kernel_type == "liteos_m") {
+  capi_libs = [
+    "//base/global/resource_management_lite/frameworks/native_capi:oh_resource_capi",
+    "//base/global/resource_management_lite/frameworks/resmgr_lite:global_resmgr",
+    "//foundation/arkui/ace_engine_lite/frameworks/common:ace_common",
+    "//foundation/arkui/ace_engine_lite/frameworks/module_manager:ace_module_manager",
+    "//foundation/arkui/ace_engine_lite/frameworks/native_engine:ace_native_engine",
+    "//foundation/arkui/ace_engine_lite/frameworks/native_engine:jsi",
+    "//third_party/bounds_checking_function:libsec_static",
+    "//third_party/jerryscript/jerry-core:jerry-core_static",
+    "//third_party/jerryscript/jerry-ext:jerry-ext_static",
+    "//third_party/jerryscript/jerry-port/default:jerry-port-default_static",
+  ]
+} else {
+  capi_libs = [
+    "//base/global/resource_management_lite/frameworks/native_capi:oh_resource_capi",
+
+    # The target emits libjsi.a on liteos_m and libjsi.so on small systems.
+    "//foundation/arkui/ace_engine_lite/frameworks/common:ace_common",
+    "//foundation/arkui/ace_engine_lite/frameworks/native_engine:jsi",
+    "//third_party/musl:sysroot_lite",
+  ]
+}
+
+capi_lib_names = [ "liboh_resource_capi.so" ]
+
+if (ohos_kernel_type == "liteos_m") {
+  capi_lib_names = [
+    "liboh_resource_capi.a",
+    "libglobal_resmgr.a",
+    "libjsi.a",
+    "libace_native_engine.a",
+    "libace_module_manager.a",
+    "libace_common.a",
+    "libjerry-core_static.a",
+    "libjerry-ext_static.a",
+    "libjerry-port-default_static.a",
+    "libsec_static.a",
+  ]
+} else {
+  # Install the JSI engine and musl runtime so that
+  # `clang --sysroot=sysroot_lite` can link JS+Native applications and
+  # standard C/POSIX dependencies on small systems.
+  capi_lib_names += [
+    "libace_common.so",
+    "libjsi.so",
+    "libc.so",
+  ]
+}
+
+group("capi_sysroot_lite") {
+  deps = capi_libs + [
+           ":install_capi_libs",
+           ":install_sysroot_headers",
+         ]
+}
+
+action("install_sysroot_headers") {
+  script = "//interface/sdk_c/sysroot_lite/install_headers.py"
+  _sdk_root = rebase_path("//interface/sdk_c")
+  _out_dir = rebase_path("$root_out_dir")
+  args = [
+    _sdk_root,
+    _out_dir,
+  ]
+  inputs = [
+    "//interface/sdk_c/global/resource_management_lite/oh_resource.h",
+    "//interface/sdk_c/arkui/jsi_lite/jsi.h",
+    "//interface/sdk_c/arkui/jsi_lite/jsi_module.h",
+    "//interface/sdk_c/arkui/jsi_lite/jsi_types.h",
+    "//interface/sdk_c/arkui/jsi_lite/memory_heap.h",
+  ]
+  outputs = [ "$root_out_dir/sysroot_lite/include/.installed" ]
+}
+
+action("install_capi_libs") {
+  script = "//interface/sdk_c/sysroot_lite/install_libs.py"
+  _out_dir = rebase_path("$root_out_dir")
+  args = [ _out_dir ] + capi_lib_names
+  deps = capi_libs
+  outputs = [ "$root_out_dir/sysroot_lite/lib/.installed" ]
+}
