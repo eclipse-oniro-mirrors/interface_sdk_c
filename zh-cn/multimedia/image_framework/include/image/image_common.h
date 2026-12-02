@@ -327,17 +327,17 @@ typedef enum {
      */
     IMAGE_DATA_CONVERSION_FAILED = 7600306,
     /**
-     * @brief 对PixelMap的可丢弃内存（purgeable memory）执行Pin操作失败。
+     * @brief 对PixelMap的可回收内存（purgeable memory）执行Pin操作失败。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_PIN_FAILED = 7600307,
     /**
-     * @brief 对PixelMap的可丢弃内存（purgeable memory）执行Unpin操作失败。
+     * @brief 对PixelMap的可回收内存（purgeable memory）执行Unpin操作失败。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_UNPIN_FAILED = 7600308,
     /**
-     * @brief 查询PixelMap的可丢弃内存（purgeable memory）关联状态失败。
+     * @brief 查询PixelMap的可回收内存（purgeable memory）关联状态失败。
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_QUERY_FAILED = 7600309,
