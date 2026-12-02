@@ -2119,6 +2119,7 @@ extern const char *OH_MD_KEY_VIDEO_SET_DMABUF_NAME_SUFFIX;
 * Phase.
 * @since 26.1.0
 */
+extern const char *OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME;
 
 /**
  * @brief Enumerates the media types.
