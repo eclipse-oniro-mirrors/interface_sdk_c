@@ -92,6 +92,12 @@ typedef enum OH_AVCodecBufferFlags {
      * @since 12
      */
     AVCODEC_BUFFER_FLAGS_DISPOSABLE = 1 << 5,
+    /**
+     * @brief 表示帧被丢弃，只在{@OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME}使能的时候生效。
+     * 
+     * @since 26.1.0
+     */
+    AVCODEC_BUFFER_FLAGS_FRAME_DROPPED = 1 << 6,
 } OH_AVCodecBufferFlags;
 
 /**
