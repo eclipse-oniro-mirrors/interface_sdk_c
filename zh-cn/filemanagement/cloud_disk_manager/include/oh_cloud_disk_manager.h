@@ -574,19 +574,19 @@ typedef enum OH_CloudDisk_PlaceholderState {
      */
     OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE = 0,
     /**
-     * @brief 占位符没有本地数据。
+     * @brief 占位符处于未水合状态，没有本地数据。
      *
      * @since 26.0.1
      */
     OH_CLOUD_DISK_PLACEHOLDER_STATE_UNHYDRATED = 1,
     /**
-     * @brief 占位符有部分本地数据。
+     * @brief 占位符处于部分水合状态，有部分本地数据。
      *
      * @since 26.0.1
      */
     OH_CLOUD_DISK_PLACEHOLDER_STATE_PARTIALLY_HYDRATED = 2,
     /**
-     * @brief 占位符有完整的本地数据。
+     * @brief 占位符处于完全水合状态，有完整的本地数据。
      *
      * @since 26.0.1
      */
