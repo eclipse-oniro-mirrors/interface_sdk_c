@@ -1581,123 +1581,101 @@ Image_ErrorCode OH_PixelmapNative_AccessPixels(OH_PixelmapNative *pixelmap, void
 Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
 
 /**
- * @brief Pins the PixelMap's purgeable memory so that the PixelMap content cannot be reclaimed by the system until the
- * pin count drops to zero.
- * If the PixelMap content has already been reclaimed, it is rebuilt synchronously first; on success the
- * PixelMap content can be accessed normally. For decoding-time association conditions,
- * see {@link OH_DecodingOptions_SetPurgeableMode}.
- *
- * Each successful call increases the pin count by one; after use, call
- * {@link OH_PixelmapNative_UnpinPurgeableMemory} once to release the pin reference added by this call.
- * Pin/Unpin do not provide an exclusive PixelMap access lock and do not replace {@link OH_PixelmapNative_Release}.
- *
- * This synchronous operation can block the UI thread during rebuilding.
- *
- * Calling this API returns {@link IMAGE_UNSUPPORTED_OPERATION} if the PixelMap is not associated with purgeable
- * memory, if purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild
- * callback on the same thread.
- *
- * If content protection or rebuilding fails, {@link IMAGE_PURGEABLE_PIN_FAILED} is returned; do not access the
- * unprotected PixelMap content in that case.
- * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
- *     This function does not take ownership of or release the PixelMap.
+ * @brief Performs a pin operation on the recoverable memory associated with the PixelMap so that the PixelMap content
+ * is not reclaimed by the system until the pin count decreases to 0. If the PixelMap content has been reclaimed by the
+ * system, the PixelMap content is recreated synchronously. After the interface is invoked successfully, the PixelMap
+ * content can be accessed. For details about the association conditions during decoding, see
+ * {@link OH_DecodingOptions_SetPurgeableMode}. The pin count is increased by 1 each time the function is successfully
+ * invoked. After the function is used, {@link OH_PixelmapNative_UnpinPurgeableMemory} should be invoked to release the
+ * added pin reference. Pin/Unpin does not provide a PixelMap access mutex, nor is it a substitute for
+ * {@link OH_PixelmapNative_Release}. This interface is executed synchronously. The UI thread may be blocked during
+ * reconstruction. When the PixelMap is not associated with the recyclable memory, the recyclable memory function is not
+ * enabled, or the same thread invokes this interface for the PixelMap being rebuilt in the rebuilding callback, the
+ * result is Image_UNSUPPORTED_OPERATION. When content protection or re-establishment fails, the value
+ * ofImage_POUGHABLE_PIN_FAILED is returned. Unprotected PixelMap content must not be accessed at this time.
+ * @param pixelmap [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null.
+ *     This interface does not take over or release the object.
  * @return <ul>
- *         <li>{@link IMAGE_SUCCESS} on success.</li>
- *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
- *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation. The PixelMap is not associated with
- *         purgeable memory, purgeable support is disabled, or this API is called on the PixelMap being rebuilt
- *         from its rebuild callback on the same thread.</li>
- *         <li>{@link IMAGE_PURGEABLE_PIN_FAILED} Failed to pin purgeable PixelMap memory.</li>
- *         </ul>
- * @see OH_PixelmapNative
+ *     <li>IMAGE_SUCCESS: The operation is successful. </li>
+ *     <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li>
+ *     <li>IMAGE_UNSUPPORTED_OPERATION: This operation is not supported. PixelMap is not associated with recyclable
+ *     memory, and the recyclable memory function is not enabled,
+ *     Or the same thread operates the PixelMap being rebuilt again in the rebuild callback. </li>
+ *     <li>IMAGE_POUGHABLE_PIN_FAILED: Failed to perform the pin operation on the recyclable memory of the PixelMap.
+ *     </li>
+ *     </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap);
 
 /**
- * @brief Unpins the PixelMap's purgeable memory by decreasing the pin count by one.
- * When the pin count reaches zero, the system can reclaim the PixelMap memory under memory pressure; this does not
- * mean that the memory will be reclaimed immediately.
- *
- * Call this API after the caller stops reading or writing the PixelMap content. The first Unpin after decoding can
- * release the initial reference without a preceding explicit Pin.
- * This operation does not release the PixelMap object; do not read or write unprotected PixelMap content once the
- * count has dropped to zero.
- *
- * This operation is synchronous.
- *
- * If the pin count is already zero, {@link IMAGE_PURGEABLE_UNPIN_FAILED} (7600308) is returned and the count is
- * not decremented.
- * Calling this API returns {@link IMAGE_UNSUPPORTED_OPERATION} if the PixelMap is not associated with purgeable
- * memory, if purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild
- * callback on the same thread.
- * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
- *     This function does not take ownership of or release the PixelMap.
+ * @brief Perform the Unpin operation on the PixelMap's recyclable memory to decrement the pin count by 1. After the
+ * count decreases to 0, the system can reclaim the PixelMap memory under memory pressure, but it does not mean that the
+ * PixelMap memory will be reclaimed immediately. Should be called after the PixelMap content has stopped reading and
+ * writing. The first decoded Unpin can release the initial reference directly without calling Pin first. This operation
+ * does not release the PixelMap object. Unprotected PixelMap content cannot be read or written after the count is
+ * reduced to 0. This interface is executed synchronously. When the pin count is 0, IMAGE_PURGEABLE_UNPIN_FAILED(
+ * 7600308) is returned and the count remains unchanged. When the PixelMap is not associated with the recyclable memory,
+ * the recyclable memory function is disabled, or the same thread invokes this API for the PixelMap being rebuilt in the
+ * rebuilding callback process, the value ofImage_UNSUPPORTED_OPERATION is returned.
+ * @param pixelmap [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null.
+ *     This interface does not take over or release the object.
  * @return <ul>
- *         <li>{@link IMAGE_SUCCESS} on success.</li>
- *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
- *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation. The PixelMap is not associated with
- *         purgeable memory, purgeable support is disabled, or this API is called on the PixelMap being rebuilt
- *         from its rebuild callback on the same thread.</li>
- *         <li>{@link IMAGE_PURGEABLE_UNPIN_FAILED} Failed to unpin purgeable PixelMap memory.</li>
- *         </ul>
- * @see OH_PixelmapNative
+ *     <li>IMAGE_SUCCESS: The operation is successful. </li>
+ *     <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li>
+ *     <li>IMAGE_UNSUPPORTED_OPERATION: This operation is not supported. The PixelMap is not associated with recyclable
+ *     memory, and the recyclable memory function is not enabled,
+ *     Or the same thread operates the PixelMap being rebuilt again in the rebuild callback. </li>
+ *     <li>IMAGE_POUGHABLE_UNPIN_FAILED: Failed to unpin the recyclable memory of the PixelMap. </li>
+ *     </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelmap);
 
 /**
- * @brief Queries whether the PixelMap is associated with purgeable memory and outputs the result in isPurgeable.
- * Returns true while the PixelMap is associated with purgeable memory or being rebuilt, regardless of the pin
- * count or whether the PixelMap content has been reclaimed; returns false when it is not associated.
- * This query does not acquire a pin, rebuild content, or report whether reclamation has occurred.
- * The result only describes the association at the time of the query and does not replace a Pin call.
- *
- * Failure to query the association status returns IMAGE_PURGEABLE_QUERY_FAILED.
- * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
- *     This function does not take ownership of or release the PixelMap.
- * @param isPurgeable [out] Output pointer to a caller-provided writable bool. Must not be NULL.
- *     Use the output only when IMAGE_SUCCESS is returned: true for an associated PixelMap;
- *     false for a PixelMap not associated with purgeable memory, or when the feature is disabled.
+ * @brief Queries whether the PixelMap is associated with the reclaimable memory. The result is output through
+ * isPurgeable. If the recyclable memory has been associated or is being rebuilt, true is output, regardless of the pin
+ * count and whether the PixelMap content is reclaimed. If no recyclable memory is associated, false is displayed. This
+ * interface does not perform pin or rebuild, and does not determine whether the PixelMap content is reclaimed. The
+ * query result indicates the association status at the query time and cannot replace the pin operation. When the
+ * association status fails to be queried, the system returns theImage_PEAKABLE_QUERY_FAILED.
+ * @param pixelmap [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null.
+ *     This interface does not take over or release the object.
+ * @param isPurgeable [out] Output parameter, pointing to the writable bool variable provided by the caller. The
+ *     value cannot be NULL. The output value is read only when Image_SUCCESS is returned: true if recyclable memory is
+ *     associated; False if PixelMap is not associated with recyclable memory or the feature is not enabled.
  * @return <ul>
- *         <li>{@link IMAGE_SUCCESS} on success.</li>
- *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
- *         <li>{@link IMAGE_PURGEABLE_QUERY_FAILED} Failed to query the purgeable association status of the
- *         PixelMap.</li>
- *         </ul>
- * @see OH_PixelmapNative
+ *     <li>IMAGE_SUCCESS: The operation is successful. </li>
+ *     <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li>
+ *     <li>IMAGE_POUGHABLE_QUERY_FAILED: Failed to query the recyclable memory association status of the PixelMap. </li>
+ *     </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable);
 
 /**
- * @brief Disables the PixelMap's purgeable association, converts the PixelMap memory to non-purgeable memory, and
- * releases the resources used for rebuilding.
- * PixelMap content is restored as needed. After successful disabling, {@link OH_PixelmapNative_IsPurgeable} outputs
- * false, this PixelMap cannot be re-associated with purgeable memory, and Pin or Unpin returns
- * {@link IMAGE_UNSUPPORTED_OPERATION}.
- *
- * The caller does not need to Pin first or reduce the pin count to zero, and no Unpin is needed after success.
- * This operation does not release the PixelMap object or its memory; the PixelMap must still be released
- * through {@link OH_PixelmapNative_Release} when no longer needed.
- * Calling this API on a PixelMap not associated with purgeable memory returns {@link IMAGE_SUCCESS}.
- *
- * This synchronous operation can block the UI thread during restoration.
- *
- * Calling this API on the PixelMap being rebuilt from its rebuild callback on the same thread returns
- * {@link IMAGE_UNSUPPORTED_OPERATION}.
- * If the system Pin operation or PixelMap content restoration fails, {@link IMAGE_PURGEABLE_PIN_FAILED} (7600307) is
- * returned; the purgeable association and rebuilding resources are retained, allowing the caller to retry.
- * @param pixelmap [in] Input pointer to a valid, unreleased PixelMap. Must not be NULL.
- *     This function does not take ownership of or release the PixelMap.
+ * @brief Disassociate the PixelMap from the reclaimable memory, convert the PixelMap memory to non-recyclable memory,
+ * and release resources for reconstruction. The PixelMap content is restored on demand when you disassociate it. On
+ * success, the {@link OH_PixelmapNative_IsPurgeable} query returns false, the PixelMap cannot be associated with
+ * recyclable memory, and Pin/Unpin returns Image_UNSUPPORTED_OPERATION. The caller does not need to call Pin first, nor
+ * does it need to reduce the Pin count to 0. You do not need to invoke Unpin after the operation is successful. This
+ * operation preserves the PixelMap object and its memory and does not replace {@link OH_PixelmapNative_Release}. If
+ * this API is called for a PixelMap that is not associated with recyclable memory, the result is Image_SUCCESS. This
+ * interface is executed synchronously. Restoring content may block the UI thread. In the rebuild callback, when the
+ * same thread invokes this interface for the PixelMap that is being rebuilt, the result is Image_UNSUPPORTED_OPERATION.
+ * If the pin or PixelMap fails to be restored during the disassociation process, IMAGE_PURGEABLE_PIN_FAILED(7600307) is
+ * returned. In this case, the association of the recyclable memory is retained and the resource is rebuilt, and the
+ * caller can retry.
+ * @param pixelmap [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null.
+ *     This interface does not take over or release the object.
  * @return <ul>
- *         <li>{@link IMAGE_SUCCESS} on success.</li>
- *         <li>{@link IMAGE_INVALID_PARAMETER} Invalid parameter.</li>
- *         <li>{@link IMAGE_UNSUPPORTED_OPERATION} Unsupported operation. This API is called on the PixelMap
- *         being rebuilt from its rebuild callback on the same thread.</li>
- *         <li>{@link IMAGE_PURGEABLE_PIN_FAILED} Failed to pin purgeable PixelMap memory.</li>
- *         </ul>
- * @see OH_PixelmapNative
+ *     <li>IMAGE_SUCCESS: The operation is successful. </li>
+ *     <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li>
+ *     <li>IMAGE_UNSUPPORTED_OPERATION: This operation is not supported. In the rebuilding callback, the same thread
+ *     invokes this interface for the PixelMap being rebuilt. </li>
+ *     <li>IMAGE_POUGHABLE_PIN_FAILED: Failed to perform the pin operation on the recyclable memory of the PixelMap.
+ *     </li>
+ *     </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap);

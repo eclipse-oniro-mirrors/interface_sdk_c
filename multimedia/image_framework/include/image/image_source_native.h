@@ -158,21 +158,21 @@ typedef enum {
 } OH_ImageSource_SVGResourceLimitLevel;
 
 /**
- * @brief Enumerates the purgeable memory modes requested when decoding creates a PixelMap object.
+ * @brief Decode the recyclable memory mode requested when creating a PixelMap object.
  *
  * @since 26.1.0
  */
 typedef enum {
     /**
-     * Do not request association with purgeable memory.
+     * Associated recyclable memory is not requested.
      *
      * @since 26.1.0
      */
     OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0,
     /**
-     * Request association with purgeable memory whose contents can be rebuilt after reclamation.
-     * Association failure does not affect successful decoding; an ordinary PixelMap object is still returned.
-     * Successful association provides the caller with one memory residency reference.
+     * Recyclable memory is associated with the request. The memory can be rebuilt after being reclaimed. The association
+     * failure does not affect the decoding success. The common PixelMap object is still returned. Provides a
+     * memory-resident count for the caller once on a successful association.
      *
      * @since 26.1.0
      */
@@ -494,27 +494,28 @@ Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *o
 Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *options, int32_t colorSpace);
 
 /**
- * @brief Gets the purgeable memory mode requested when decoding creates a PixelMap.
+ * @brief Gets the recyclable memory mode requested when the PixelMap is created during decoding.
  *
- * @param options Decoding options.
- * @param mode Purgeable memory mode set in the decoding options.
+ * @param options Decoding parameters.
+ * @param mode Recyclable memory mode set in decoding parameters.
  * @return <ul>
- *         <li>{@link IMAGE_SUCCESS}: The operation is successful.</li>
- *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}: Invalid parameter. options or mode is null.</li>
- *         </ul>
+ *     <li>{@link IMAGE_SUCCESS}: Operation succeeded. </li>
+ *     <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}: The parameter is incorrect. Options or mode is empty. </li>
+ *     </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode *mode);
 
 /**
- * @brief Sets the purgeable memory mode requested when decoding creates a PixelMap.
+ * @brief Sets the recyclable memory mode requested when a PixelMap is created during decoding.
  *
- * @param options Decoding options.
- * @param mode Desired purgeable memory mode.
+ * @param options Decoding parameters.
+ * @param mode The desired recyclable memory mode.
  * @return <ul>
- *         <li>{@link IMAGE_SUCCESS}: The operation is successful.</li>
- *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}: Invalid parameter. options is null or mode is unsupported.</li>
- *         </ul>
+ *     <li>{@link IMAGE_SUCCESS}: Operation succeeded. </li>
+ *     <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}: The parameter is incorrect. Options is empty, or an unsupported mode
+ *     is transferred. </li>
+ *     </ul>
  * @since 26.1.0
  */
 Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode mode);

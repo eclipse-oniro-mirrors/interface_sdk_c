@@ -253,17 +253,17 @@ typedef enum {
      */
     IMAGE_DATA_CONVERSION_FAILED = 7600306,
     /**
-     * @brief Failed to pin purgeable PixelMap memory.
+     * @brief Pin operation failed on PixelMap's recyclable memory.
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_PIN_FAILED = 7600307,
     /**
-     * @brief Failed to unpin purgeable PixelMap memory.
+     * @brief Unpin operation failed on PixelMap's reclaimable memory.
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_UNPIN_FAILED = 7600308,
     /**
-     * @brief Failed to query the purgeable association status of the PixelMap.
+     * @brief Failed to query the recoverable memory association status of the PixelMap.
      * @since 26.1.0
      */
     IMAGE_PURGEABLE_QUERY_FAILED = 7600309,
