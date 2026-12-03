@@ -626,7 +626,7 @@ typedef enum OH_CloudDisk_CallbackType {
      */
     OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_DATA = 0,
     /**
-     * @brief 取消取数。
+     * @brief 取消从云侧取数。
      *
      * @since 26.0.1
      */
