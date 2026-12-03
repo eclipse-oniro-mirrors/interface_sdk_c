@@ -268,7 +268,7 @@ typedef struct CloudDisk_FileSyncState {
 } CloudDisk_FileSyncState;
 
 /**
- * @brief 定义了同步根路径下单个文件变更事件的数据结构。该结构包含有关文件变更的详细信息，包括唯一ID、父目录的唯一ID、相对路径、变更类型、文件大小和时间戳。
+ * @brief 定义了同步根路径下单个文件变更事件的数据结构体。该结构体包含有关文件变更的详细信息，包括唯一ID、父目录的唯一ID、相对路径、变更类型、文件大小和时间戳。
  *
  * @since 21
  */
@@ -356,7 +356,7 @@ typedef struct CloudDisk_ChangesResult {
 } CloudDisk_ChangesResult;
 
 /**
- * @brief 同步操作中失败的文件列表信息。该结构包含文件路径信息以及失败的具体错误原因。
+ * @brief 同步操作中失败的文件列表信息。该结构体包含文件路径信息以及失败的具体错误原因。
  *
  * @since 21
  */
@@ -472,7 +472,7 @@ typedef struct CloudDisk_SyncFolder {
      */
     CloudDisk_SyncFolderState state;
     /**
-     * @brief 同步根路径别名信息。
+     * @brief 同步根路径显示名称信息。
      *
      * @since 21
      */
@@ -481,7 +481,7 @@ typedef struct CloudDisk_SyncFolder {
 
 /**
  * @brief 定义带占位符支持的网盘同步根。
- * 必须将版本字段设置为有效的版本宏(例如{@link OH_CLOUD_DISK_SYNC_FOLDER_EX_VERSION_1})，然后才能传递结构到任何API。
+ * 必须将版本字段设置为有效的版本宏(例如{@link OH_CLOUD_DISK_SYNC_FOLDER_EX_VERSION_1})，然后才能传递结构体到任何API。
  * 运行时使用版本来确定字段有效；当指定低版本时，在较高版本中引入的字段将被忽略。
  *
  * @since 26.0.1
@@ -506,7 +506,7 @@ typedef struct OH_CloudDisk_SyncFolderEx {
      */
     CloudDisk_SyncFolderState state;
     /**
-     * @brief 同步根的displayName信息。
+     * @brief 同步根的显示名称信息。
      *
      * @since 26.0.1
      */
@@ -530,7 +530,7 @@ typedef struct OH_CloudDisk_PlaceholderInfo {
      */
     uint64_t logicalSize;
     /**
-     * @brief 占位符文件的创建时间，对应文件在云侧创建的实际时间。
+     * @brief 占位符文件的访问时间，对应文件在云侧的实际访问时间。
      * @since 26.0.1
      */
     uint64_t atimeMs;

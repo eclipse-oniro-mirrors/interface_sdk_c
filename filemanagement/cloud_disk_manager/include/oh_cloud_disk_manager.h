@@ -1191,7 +1191,9 @@ CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPa
                                                     OH_CloudDisk_HydratePriority priority);
 
 /**
- * @brief Dehydrates a fully hydrated placeholder file.
+ * @brief Dehydrates a fully or partially hydrated placeholder file. For a partially hydrated
+ * placeholder file, the hydrated data will be discarded; for an unhydrated placeholder file,
+ * the API returns success directly without any action. The target must not be hydrating.
  *
  * @param syncFolderPath [in] Indicates the registered sync folder path.
  * @param filePath [in] Indicates the relative path in the sync folder.
