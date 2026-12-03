@@ -118,8 +118,10 @@ void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
 /**
  * @brief 根据给定的算法名称创建对称密钥加解密上下文。
  * @param algoName [in] 对称加解密算法名称，不能为NULL。格式为"算法|模式|填充"，各部分以"|"分隔。
- *     算法包括：AES128、AES192、AES256、SM4_128、3DES192、DES64、ChaCha20、RC2、Blowfish、CAST。
- *     模式包括：ECB、CBC、CTR、OFB、CFB、CFB1、CFB8、CFB64、CFB128、GCM、CCM、XTS、Poly1305。
+ *     算法包括：AES128、AES192、AES256、AES128_WRAP、AES192_WRAP、AES256_WRAP、SM4_128、3DES192、
+ *     DES64、RC4、ChaCha20、RC2、Blowfish、CAST。
+ *     模式包括：ECB、CBC、CTR、OFB、CFB、CFB128、GCM、CCM、XTS。Poly1305不是独立模式，
+ *     仅支持"ChaCha20|Poly1305"组合。
  *     填充包括：NoPadding、PKCS5、PKCS7。
  *     各算法支持情况如下：
  *     - 从API版本12开始支持AES系列：AES128、AES192、AES256算法，ECB、CBC、CTR、OFB、CFB、GCM、CCM模式，填充为NoPadding、
@@ -142,7 +144,7 @@ void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
  *     填充说明：
  *     - ECB、CBC模式涉及填充：当明文长度不是算法分组大小的整数倍时，必须使用PKCS5或PKCS7填充；使用NoPadding时，输入数据
  *     长度必须是算法分组大小的整数倍（AES和SM4为16字节，DES、3DES、RC2、Blowfish和CAST为8字节）。
- *     - CTR、OFB、CFB、CFB1、CFB8、CFB64、CFB128、GCM、CCM模式将分组密码转化为流模式，不需要填充，指定任意填充均按NoPadding处理。
+ *     - CTR、OFB、CFB、CFB128、GCM、CCM模式将分组密码转化为流模式，不需要填充，指定任意填充均按NoPadding处理。
  *     - XTS模式不涉及填充，不需要指定填充字段，指定任意填充均按NoPadding处理。
  *     - ChaCha20为流密码算法，不需要指定填充字段，指定任意填充均按NoPadding处理。
  * @param ctx [out] 指向对称密钥加解密上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。
@@ -165,10 +167,11 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCi
  * @param ctx [in] 对称密钥加解密上下文。不能为NULL。
  * @param mod [in] 加解密模式，加密或解密。
  * @param key [in] 对称密钥。不能为NULL。
- * @param params [in] 算法参数，例如IV。ECB模式下需为NULL，其他模式不能为NULL。
+ * @param params [in] 算法参数，例如IV。ECB模式和RC4必须为NULL；AES WRAP算法可以为NULL，
+ *     也可以传入8字节IV；需要IV/nonce的模式不能为NULL：CBC、CTR、OFB、CFB、CFB128、GCM、CCM、XTS、ChaCha20。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
- *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} ctx或key为NULL，或非ECB模式下IV缺失或长度错误。</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} ctx或key为NULL，或需要IV的模式下IV缺失或长度错误。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 不支持的操作。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存分配失败。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} 参数无效。 [since 20]</li>

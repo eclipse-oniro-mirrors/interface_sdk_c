@@ -362,8 +362,8 @@ OH_CryptoPrivKey *OH_CryptoKeyPair_GetPrivKey(OH_CryptoKeyPair *keyCtx);
  * @param key [in] 公钥。不能为NULL。
  * @param type [in] 编码类型。
  * @param encodingStandard [in] 编码标准，支持"X509"或"PKCS1"。"PKCS1"仅支持RSA公钥，自API version 26.0.0起支持。
- *     对于PEM编码类型，该参数不能为NULL。对于DER编码类型，该参数可以为NULL，此时使用默认编码标准。如果密钥类型为ECC且
- *     编码类型为DER，取值必须为"X509|COMPRESSED"或"X509|UNCOMPRESSED"。
+ *     对于PEM编码类型，该参数不能为NULL。对于DER编码类型，该参数可以为NULL，此时使用默认编码标准。
+ *     对于ECC密钥且编码类型为DER，若该参数不为NULL，取值必须为"X509|COMPRESSED"或"X509|UNCOMPRESSED"。
  * @param out [out] 指向用于存储编码结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
@@ -731,7 +731,7 @@ typedef struct OH_CryptoEcPoint OH_CryptoEcPoint;
  * @param curveName [in] 椭圆曲线的NID（Name Identifier）字符串名称，不能为NULL。例如"NID_X9_62_prime256v1"、"NID_secp384r1"、
  *     "NID_secp521r1"、"NID_sm2"。
  * @param ecKeyData [in] 椭圆曲线点数据，支持"04 || x || y"、"02 || x"或"03 || x"格式。可以为NULL。如果ecKeyData参数为NULL，
- * 将创建一个空的椭圆曲线点规格。
+ *     将创建一个空的椭圆曲线点规格。
  * @param point [out] 指向椭圆曲线点指针的指针。point不能为NULL，*point必须为NULL。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>

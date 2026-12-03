@@ -370,8 +370,8 @@ OH_CryptoPrivKey *OH_CryptoKeyPair_GetPrivKey(OH_CryptoKeyPair *keyCtx);
  * @param encodingStandard [in] Encoding standard. Supports "X509" or "PKCS1". "PKCS1" is supported only for
  *     RSA public keys and is available since API version 26.0.0. For the PEM encoding type, this parameter
  *     cannot be NULL. For the DER encoding type, this parameter can be NULL, in which case the default
- *     encoding standard is used. If the key type is ECC and the encoding type is DER, the value must be
- *     "X509|COMPRESSED" or "X509|UNCOMPRESSED".
+ *     encoding standard is used. For ECC keys with the DER encoding type, if this parameter is not NULL,
+ *     it must be "X509|COMPRESSED" or "X509|UNCOMPRESSED".
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the encoding result. Cannot be NULL. Initialize
  *     out to {0} before calling. Do not pre-allocate out->data.
  * @return <ul>

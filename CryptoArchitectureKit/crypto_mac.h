@@ -160,8 +160,8 @@ OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac *ctx, Crypto_DataBlob *out);
 /**
  * @brief Obtains the length of the MAC result.
  * @param ctx [in] MAC context. Cannot be NULL.
- * @param length [out] The length of the MAC result, in bytes. The value cannot be NULL. The caller
- *     allocates the memory.
+ * @param length [out] Pointer to a uint32_t variable that receives the MAC result length, in bytes.
+ *     Cannot be NULL.
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx or length is NULL.</li>

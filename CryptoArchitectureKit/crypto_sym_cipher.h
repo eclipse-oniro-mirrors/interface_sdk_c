@@ -120,9 +120,13 @@ void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
 /**
  * @brief Creates a symmetric key cipher context based on the given algorithm name.
  * @param algoName [in] Symmetric cipher algorithm name. Cannot be NULL. Format: "Algorithm|Mode|Padding",
- *     separated by "|". Algorithms: AES128, AES192, AES256, SM4_128, 3DES192, DES64, ChaCha20, RC2,
- *     Blowfish, CAST. Modes: ECB, CBC, CTR, OFB, CFB, CFB1, CFB8, CFB64, CFB128, GCM, CCM, XTS,
- *     Poly1305. Padding: NoPadding, PKCS5, PKCS7. Supported combinations:
+ *     separated by "|".
+ *     Algorithms: AES128, AES192, AES256, AES128_WRAP, AES192_WRAP, AES256_WRAP, SM4_128, 3DES192,
+ *     DES64, RC4, ChaCha20, RC2, Blowfish, CAST.
+ *     Modes: ECB, CBC, CTR, OFB, CFB, CFB128, GCM, CCM, XTS. Poly1305 is not a standalone mode; it is
+ *     only supported as "ChaCha20|Poly1305".
+ *     Padding: NoPadding, PKCS5, PKCS7.
+ *     Supported combinations:
  *     - AES series since API version 12: AES128, AES192, AES256 algorithms, ECB, CBC, CTR, OFB, CFB,
  *     GCM, CCM modes, NoPadding or PKCS7. Examples: "AES128|GCM", "AES256|CBC|PKCS7".
  *     - 3DES series since API version 12: 3DES192 algorithm, ECB, CBC, OFB, CFB modes, NoPadding,
@@ -145,8 +149,8 @@ void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
  *     - ECB and CBC modes require padding: when plaintext length is not a multiple of the algorithm block size,
  *     PKCS5 or PKCS7 must be used; with NoPadding, input length must be a multiple of the
  *     block size (16 bytes for AES/SM4, 8 bytes for DES/3DES/RC2/Blowfish/CAST).
- *     - CTR, OFB, CFB, CFB1, CFB8, CFB64, CFB128, GCM, CCM modes convert block ciphers to stream
- *     mode and do not need padding. Any specified padding is treated as NoPadding.
+ *     - CTR, OFB, CFB, CFB128, GCM, CCM modes convert block ciphers to stream mode and do not need
+ *     padding. Any specified padding is treated as NoPadding.
  *     - XTS mode does not involve padding and does not require a padding field. Any specified padding is treated
  *     as NoPadding.
  *     - ChaCha20 is a stream cipher algorithm and does not require a padding field. Any specified padding is treated
@@ -171,11 +175,13 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCi
  * @param ctx [in] Symmetric cipher context. Cannot be NULL.
  * @param mod [in] Cipher mode, encryption or decryption.
  * @param key [in] Symmetric key. Cannot be NULL.
- * @param params [in] Algorithm parameters, e.g. IV. Must be NULL for ECB mode; cannot be NULL for other modes.
+ * @param params [in] Algorithm parameters, e.g. IV. Must be NULL for ECB mode and RC4; may be NULL for
+ *     AES WRAP algorithms (optional 8-byte IV); cannot be NULL for modes requiring an IV/nonce: CBC,
+ *     CTR, OFB, CFB, CFB128, GCM, CCM, XTS, ChaCha20.
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} if ctx or key is NULL,
- *     or IV is missing or has wrong length for non-ECB modes.</li>
+ *     or the IV is missing or has an invalid length for modes that require an IV.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the operation is not supported.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if parameters are invalid. [since 20]</li>

@@ -154,7 +154,7 @@ OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac *ctx, Crypto_DataBlob *out);
 /**
  * @brief 获取MAC结果的长度。
  * @param ctx [in] MAC上下文。不能为NULL。
- * @param length [out] MAC结果的字节长度。不能为NULL。由调用者分配内存。
+ * @param length [out] 指向uint32_t变量的指针，用于接收MAC结果的字节长度。不能为NULL。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} ctx或length为NULL。</li>
