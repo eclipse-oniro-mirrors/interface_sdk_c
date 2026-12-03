@@ -103,11 +103,9 @@ typedef enum {
 } BatteryInfo_BatteryPluggedType;
 
 /**
- * @brief Obtains the current battery capacity in percent. It can be used for battery monitoring applications to display
- * battery level information, and yhe low battery alert function to determine whether to notify users.
+ * @brief Obtains the current battery capacity in percent.
  *
- * @return Indicates the current battery level percentage. The valid value is an integer ranging from 0 to 100. If -1 is
- * returned, the battery level percentage fails to be obtained.
+ * @return A number in the range from 0 to 100.d.
  * @since 13
  */
 int32_t OH_BatteryInfo_GetCapacity();
