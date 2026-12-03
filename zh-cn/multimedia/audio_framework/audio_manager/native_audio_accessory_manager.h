@@ -83,6 +83,10 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
  * 函数执行成功时，系统通过outOwnedAccessory指针返回创建好的{@link OH_AudioAccessory}句柄。
  * 当应用请求从该音频配件采集音频时，系统会触发openInputStream回调函数。
  * 在一个音频配件的生命周期内，输入流可能被创建和释放多次。
+ * 如果需要释放outOwnedAccessory，请先调用
+ * {@link OH_AudioAccessoryManager_Disconnected}断开已连接的音频配件，
+ * 然后调用{@link OH_AudioAccessoryManager_Destroy}销毁音频配件句柄。
+ * 销毁成功后，音频配件句柄失效，不可再继续使用。
  *
  * @param manager [in] 指向通过{@link OH_AudioManager_GetAccessoryManager}获取的音频配件管理器实例。
  * @param info [in] 指向配件基本信息的指针，不可为NULL。
@@ -90,9 +94,6 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
  * @param openInputStream [in] 音频配件打开输入流的回调函数，不可为NULL。
  *     此回调仅在应用请求从该音频配件采集音频时调用，而非在调用此函数时调用。
  * @param outOwnedAccessory [out] 指向OH_AudioAccessory指针的地址，用于接收创建好的音频配件实例。
- * @release 如果音频配件已连接，应先调用{@link OH_AudioAccessoryManager_Disconnected}断开连接，
- *     再调用{@link OH_AudioAccessoryManager_Destroy}销毁音频配件句柄。
- *     销毁成功后，音频配件句柄失效，不得再次使用。
  * @return <ul>
  *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：函数执行成功。</li>
  *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数无效，包括info为NULL、capabilities为NULL、
@@ -102,6 +103,7 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
  *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：参数manager未通过
  *             {@link OH_AudioManager_GetAccessoryManager}进行初始化。</li>
  *         </ul>
+ * @release OH_AudioAccessoryManager_Destroy {outOwnedAccessory}
  * @since 26.0.0
  */
 OH_AudioCommon_Result OH_AudioAccessoryManager_CreateInput(

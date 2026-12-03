@@ -79,49 +79,45 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
 /**
  * @brief Creates an input audio accessory instance and registers its capabilities.
  *
- * This function creates only the audio accessory instance. It does not create
- * any input stream immediately.
+ * This function creates only the audio accessory instance. It does not create any input stream immediately.<br>* The
+ * framework performs a deep copy of the accessoryName, manufacturer,<br>* modelNumber, and macAddress fields. The
+ * caller may free these buffers<br>* after this function returns.<br>* The framework also performs a deep copy of the
+ * streamProperties array<br>* in capabilities. The caller may free this array after this function returns.
+ * On success, the framework allocates an {@link OH_AudioAccessory} handle and returns it through accessory pointer.
+ * <br>* Input streams are created lazily by the framework when an application<br>* actually starts recording from this
+ * accessory. At that time, the framework<br>* creates a new {@link OH_AudioAccessoryInputStream} handle and
+ * invokes<br>* open stream. The callback receives the newly created stream handle<br>* and the requested stream
+ * information, and is where the caller must register<br>* the required stream callbacks.
+ * The stream handle is managed by the framework and must not be released by<br>* the caller. A stream remains valid
+ * until the framework invokes<br>* {@link OH_AudioAccessoryInputStream_ReleaseCallback} for that stream. After<br>* the
+ * release callback returns, the stream handle becomes invalid and must not<br>* be used again.
+ * During the lifetime of one accessory handle, input streams may be created and released multiple times.
+ * To release **outOwnedAccessory**, call {@link OH_AudioAccessoryManager_Disconnected}
+ * to disconnect the connected audio accessory first.
+ * Then, call {@link OH_AudioAccessoryManager_Destroy} to destroy the audio accessory handle.
+ * After the audio accessory handle is destroyed successfully, the handle becomes invalid and cannot be used anymore.
  *
- * The framework performs a deep copy of the accessoryName, manufacturer,
- * modelNumber, and macAddress fields. The caller may free these buffers
- * after this function returns.
- * The framework also performs a deep copy of the streamProperties array
- * in capabilities. The caller may free this array after this function returns.
- *
- * On success, the framework allocates an {@link OH_AudioAccessory} handle and
- * returns it through accessory pointer.
- *
- * Input streams are created lazily by the framework when an application
- * actually starts recording from this accessory. At that time, the framework
- * creates a new {@link OH_AudioAccessoryInputStream} handle and invokes
- * open stream. The callback receives the newly created stream handle
- * and the requested stream information, and is where the caller must register
- * the required stream callbacks.
- *
- * The stream handle is managed by the framework and must not be released by
- * the caller. A stream remains valid until the framework invokes
- * {@link OH_AudioAccessoryInputStream_ReleaseCallback} for that stream. After
- * the release callback returns, the stream handle becomes invalid and must not
- * be used again. During the lifetime of one accessory handle, input streams
- * may be created and released multiple times.
- *
- * @param manager [in] Pointer to the audio accessory manager.
- * @param info [in] Pointer to the accessory basic information. Must not be null.
- * @param capabilities [in] Pointer to the accessory capabilities. Must not be null.
- * @param openInputStream [in] Callback invoked when the framework opens an input stream.
- *     Must not be null. The callback is invoked only when the framework creates
- *     a stream for this accessory, not when this function is called.
- * @param outOwnedAccessory [out] Returns the created accessory handle.
- * @release Call {@link OH_AudioAccessoryManager_Disconnected} to disconnect
- *     the accessory first if it has been connected, and then call
- *     {@link OH_AudioAccessoryManager_Destroy} to destroy the accessory handle.
- *     After a successful destroy, the accessory handle becomes invalid and must
- *     not be used again.
+ * @param manager [in] Pointer to the audio accessory manager instance obtained by calling
+ *     {@link OH_AudioManager_GetAccessoryManager}.
+ * @param info [in] Pointer to the basic accessory information. This parameter cannot be null.
+ * @param capabilities [in] Pointer to the accessory capabilities. This parameter cannot be null.
+ * @param openInputStream [in] Callback used to return the result of opening the input stream of the audio
+ *     accessory. This parameter cannot be null.
+ *     This callback is called only when the app requests to collect audio from the audio accessory, not when this
+ *     function is called.
+ * @param outOwnedAccessory [out] Pointer to the address of the **OH_AudioAccessory** pointer, which is used to
+ *     receive the created audio accessory instance.
  * @return <ul>
- *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if any parameter is null.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the manager is not initialized.</li>
- *         </ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if any parameter is invalid. For example, **info**,
+ *     **capabilities**
+ *     **openInputStream**, or **outOwnedAccessory** is **NULL**; **info** or
+ *     **capabilities** is not complete; or **outOwnedAccessory**
+ *     is created by calling {@link OH_AudioAccessoryManager_CreateInput}. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the **manager** parameter is not
+ *     initialized using {@link OH_AudioManager_GetAccessoryManager}. </li>
+ *     </ul>
+ * @release OH_AudioAccessoryManager_Destroy {outOwnedAccessory}
  * @since 26.0.0
  */
 OH_AudioCommon_Result OH_AudioAccessoryManager_CreateInput(
