@@ -71,8 +71,7 @@ int32_t OH_UsbSerial_Release(void);
 
 /**
  * @brief 通过deviceId和interfaceIndex打开USB串口设备。该接口会建立与指定USB串口设备的连接，并返回设备句柄用于后续操作。
- * 使用完毕后或接口调用失败且dev输出参数已被赋值时，请调用{@link OH_UsbSerial_Close}关闭设备，
- * 否则可能导致设备资源无法正确释放。
+ * 使用完毕后或接口调用失败且dev输出参数已被赋值时，请调用{@link OH_UsbSerial_Close}关闭设备，否则可能导致设备资源无法正确释放。
  *
  * @permission ohos.permission.ACCESS_DDK_USB_SERIAL
  * @param deviceId 设备ID，代表要操作的设备，可通过{@link OH_Usb_GetDevices}查询获取。
