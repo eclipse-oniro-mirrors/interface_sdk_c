@@ -105,7 +105,7 @@ typedef enum {
 /**
  * @brief Obtains the current battery capacity in percent.
  *
- * @return A number in the range from 0 to 100.d.
+ * @return A number in the range from 0 to 100.
  * @since 13
  */
 int32_t OH_BatteryInfo_GetCapacity();
