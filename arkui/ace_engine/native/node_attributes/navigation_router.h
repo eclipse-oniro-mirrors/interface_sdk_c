@@ -98,6 +98,16 @@ typedef enum {
      */
     ARKUI_NAV_DESTINATION_STATE_ON_INACTIVE = 9,
     /**
+     * The **NavDestination** component is about to appear.
+     * @since 26.1.0
+     */
+    ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_APPEAR = 10,
+    /**
+     * The **NavDestination** component is about to disappear.
+     * @since 26.1.0
+     */
+    ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_DISAPPEAR = 11,
+    /**
      * The NavDestination returns from the component.
      * @since 12
      */
