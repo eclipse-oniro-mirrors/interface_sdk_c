@@ -88,7 +88,7 @@ typedef enum {
      */
     ARKUI_ERROR_CODE_XCOMPONENT_STATE_INVALID = 103501,
     /**
-     * @brief The **XComponent** does not support the requested operation. For details about the error code, see
+     * @brief The requested operation is not supported by the current XComponent. For details about error codes, see
      * {@link XComponent Error Codes}.
      *
      * @since 26.1.0
