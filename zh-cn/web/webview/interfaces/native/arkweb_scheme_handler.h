@@ -24,8 +24,8 @@
  * @file arkweb_scheme_handler.h
  *
  * @brief arkweb_scheme_handler.h是ArkWeb中用于拦截和自定义网络请求的完整C API头文件。该模块定义了注册自定义Scheme拦截器的ArkWeb_SchemeHandler、
- * 发送自定义响应的ArkWeb_ResourceHandler、构建HTTP响应的ArkWeb_Response、检查请求详情的ArkWeb_ResourceRequest，
- * 以及用于读取上传数据的ArkWeb_HttpBodyStream和访问请求头的ArkWeb_RequestHeaderList。该API配合ArkWeb_NativeAPIVariantKind系统使用，
+ * 发送自定义响应的ArkWeb_ResourceHandler、构建HTTP响应的ArkWeb_Response、检查请求详情的ArkWeb_ResourceRequest，用于读取上传数据的ArkWeb_HttpBodyStream，
+ * 访问请求头的ArkWeb_RequestHeaderList，以及设置响应错误详情的ArkWeb_ErrorInfo。该API配合ArkWeb_NativeAPIVariantKind系统使用，
  * 通过OH_ArkWeb_SetSchemeHandler或OH_ArkWebServiceWorker_SetSchemeHandler注册。开发者可以实现自定义协议的资源加载和响应，适用于本地资源替换、数据加密传输、离线缓存等场景，
  * 通过拦截和自定义网络请求，帮助开发者解决标准协议无法满足的特殊业务需求，提升应用的安全性和数据控制能力，优化网络资源加载效率。
  *
@@ -524,7 +524,7 @@ int32_t OH_ArkWebHttpBodyStream_Init(ArkWeb_HttpBodyStream* httpBodyStream,
  * 我们将从工作线程读取数据到buffer，因此在回调函数返回之前，不应在其他线程中使用buffer，以避免并发问题。读取操作完成后，将通过之前设置的回调函数通知调用者，并返回实际读取的字节数。
  *
  * @param httpBodyStream ArkWeb_HttpBodyStream。
- * @param buffer 接收数据的buffer。buffer的大小必须大于bufLen。
+ * @param buffer 接收数据的buffer。buffer的大小必须大于或等于bufLen。
  * @param bufLen 要读取的字节数。取值范围必须为正整数，传入负数时行为未定义。
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
@@ -532,10 +532,10 @@ int32_t OH_ArkWebHttpBodyStream_Init(ArkWeb_HttpBodyStream* httpBodyStream,
 void OH_ArkWebHttpBodyStream_Read(const ArkWeb_HttpBodyStream* httpBodyStream, uint8_t* buffer, int bufLen);
 
 /**
- * @brief 将请求的上传数据读取至buffer，buffer的大小必须超过bufLen。数据将由工作线程读取至buffer，因此在回调函数返回前，不应在其他线程中使用缓冲区，以避免并发问题。
+ * @brief 将请求的上传数据读取至buffer，buffer的大小必须大于或等于bufLen。数据将由工作线程读取至buffer，因此在回调函数返回前，不应在其他线程中使用缓冲区，以避免并发问题。
  *
  * @param httpBodyStream ArkWeb_HttpBodyStream。
- * @param buffer 接收数据的缓冲区。
+ * @param buffer 接收数据的缓冲区。buffer的大小必须大于或等于bufLen。
  * @param bufLen 要读取的字节数。
  * @since 20
  */
