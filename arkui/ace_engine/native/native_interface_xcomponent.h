@@ -1378,16 +1378,18 @@ int32_t OH_ArkUI_XComponent_EnableSurfaceVisibilityLifecycle(
     OH_NativeXComponent *component, bool isVisibilityLifecycle);
 
 /**
- * @brief report the path information of the XComponent component node.
+ * @brief This interface is used to report the node path information of the XComponent component.
  *
- * @param component [in] a pointer to {@link OH_NativeXComponent} instance, which cannot be NULL.
- * @param path [in] component node path string, which cannot be NULL or empty.
- * @return Result code
- *         <ul>
- *         <li>{@link ARKUI_ERROR_CODE_NO_ERROR} - success</li>
- *         <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} - param invalid, component is null or path is null\empty</li>
- *         <li>{@link ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED} - XComponent not support to report the node path</li>
- *         </ul>
+ * @param component [in] indicates the pointer to be the {@link OH_NativeXComponent} instance. The value cannot be NULL.
+ * @param path [in] indicates the component node path, which cannot be null or empty.
+ * @return The execution result is returned.
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} - Execution succeeded.</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} - Input parameter. The component is a null pointer, or the
+ *     the path is a null pointer or a null string.</li>
+ *     <li>{@link ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED} - The cuttent XComponent does not support node path
+ *     reporting.</li>
+ *     </ul>
  * @since 26.1.0
  */
 int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent *component, const char *path);
