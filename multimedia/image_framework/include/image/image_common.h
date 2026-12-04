@@ -253,6 +253,21 @@ typedef enum {
      */
     IMAGE_DATA_CONVERSION_FAILED = 7600306,
     /**
+     * @brief Pin operation failed on PixelMap's recyclable memory.
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_PIN_FAILED = 7600307,
+    /**
+     * @brief Unpin operation failed on PixelMap's reclaimable memory.
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_UNPIN_FAILED = 7600308,
+    /**
+     * @brief Failed to query the recoverable memory association status of the PixelMap.
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_QUERY_FAILED = 7600309,
+    /**
      * @error unsupported allocator mode, e.g., use share memory to create a HDR image as only
      * DMA supported hdr metadata.
      * @since 20

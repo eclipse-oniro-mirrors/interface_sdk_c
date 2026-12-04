@@ -151,6 +151,27 @@ typedef enum {
 } OH_ImageSource_SVGResourceLimitLevel;
 
 /**
+ * @brief 解码创建PixelMap对象时请求的可回收内存模式。
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * 不请求关联可回收内存。
+     *
+     * @since 26.1.0
+     */
+    OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0,
+    /**
+     * 请求关联可回收内存，内存回收后可重建。关联失败不影响解码成功，仍返回普通PixelMap对象。
+     * 成功关联时为调用方提供一次内存驻留计数。
+     *
+     * @since 26.1.0
+     */
+    OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1,
+} OH_ImageSource_PurgeableMode;
+
+/**
  * @brief 用于分配PixelMap内存的分配器类型。
  *
  * @since 15
@@ -465,6 +486,32 @@ Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *o
  * @since 20
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *options, int32_t colorSpace);
+
+/**
+ * @brief 获取解码创建PixelMap时请求的可回收内存模式。
+ *
+ * @param options 解码参数。
+ * @param mode 解码参数中设置的可回收内存模式。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS}:操作成功。</li>
+ *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}: 参数错误，options或mode为空。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode *mode);
+
+/**
+ * @brief 设置解码创建PixelMap时请求的可回收内存模式。
+ *
+ * @param options 解码参数。
+ * @param mode 期望的可回收内存模式。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS}:操作成功。</li>
+ *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}:参数错误。options为空，或者传入了不支持的mode。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode mode);
 
 /**
  * @brief 获取解码参数中设置的色彩空间。

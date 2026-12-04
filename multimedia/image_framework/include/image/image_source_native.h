@@ -158,6 +158,28 @@ typedef enum {
 } OH_ImageSource_SVGResourceLimitLevel;
 
 /**
+ * @brief Decode the recyclable memory mode requested when creating a PixelMap object.
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * Associated recyclable memory is not requested.
+     *
+     * @since 26.1.0
+     */
+    OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0,
+    /**
+     * Recyclable memory is associated with the request. The memory can be rebuilt after being reclaimed. The association
+     * failure does not affect the decoding success. The common PixelMap object is still returned. Provides a
+     * memory-resident count for the caller once on a successful association.
+     *
+     * @since 26.1.0
+     */
+    OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1,
+} OH_ImageSource_PurgeableMode;
+
+/**
  * @brief Enumerates the cropping and scaling strategies when **desiredSize** and **desiredRegion** are both specified.
  *
  * If the **ImageCropAndScaleStrategy** parameter is not specified in {@link OH_DecodingOptions} and both
@@ -470,6 +492,33 @@ Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *o
  * @since 20
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *options, int32_t colorSpace);
+
+/**
+ * @brief Gets the recyclable memory mode requested when the PixelMap is created during decoding.
+ *
+ * @param options Decoding parameters.
+ * @param mode Recyclable memory mode set in decoding parameters.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS}: Operation succeeded. </li>
+ *     <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}: The parameter is incorrect. Options or mode is empty. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode *mode);
+
+/**
+ * @brief Sets the recyclable memory mode requested when a PixelMap is created during decoding.
+ *
+ * @param options Decoding parameters.
+ * @param mode The desired recyclable memory mode.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS}: Operation succeeded. </li>
+ *     <li>{@link IMAGE_SOURCE_INVALID_PARAMETER}: The parameter is incorrect. Options is empty, or an unsupported mode
+ *     is transferred. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode mode);
 
 /**
  * @brief Obtains the color space set in the decoding options.
