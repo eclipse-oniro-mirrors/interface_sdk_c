@@ -49,7 +49,7 @@ extern "C" {
 /**
  * @brief 表示OH_CloudDisk_SyncFolderEx的版本1。读取方应先校验version字段再访问对应字段，避免访问未定义内存。
  * 当结构体被扩展时，将定义新的版本宏。
- * 运行库使用版本字段确定哪些字段有效。
+ * 运行时使用版本字段确定哪些字段有效。
  *
  * @since 26.0.1
  */
@@ -472,7 +472,7 @@ typedef struct CloudDisk_SyncFolder {
      */
     CloudDisk_SyncFolderState state;
     /**
-     * @brief 同步根路径显示名称信息。
+     * @brief 同步根路径别名信息，用于设置同步根路径的显示名称。
      *
      * @since 21
      */
@@ -500,13 +500,13 @@ typedef struct OH_CloudDisk_SyncFolderEx {
      */
     CloudDisk_SyncFolderPath path;
     /**
-     * @brief 指示同步根的状态。
+     * @brief 同步根路径状态。
      *
      * @since 26.0.1
      */
     CloudDisk_SyncFolderState state;
     /**
-     * @brief 同步根的显示名称信息。
+     * @brief 同步根路径别名信息，用于设置同步根路径的显示名称。
      *
      * @since 26.0.1
      */
@@ -1130,7 +1130,7 @@ CloudDisk_ErrorCode OH_CloudDisk_UnregisterCallbackTable(const CloudDisk_SyncFol
  *
  * @param reqHead [in] 回调请求头。
  * @param reqContext [in] 回调请求上下文。
- * @param rsp [in] 回调响应。
+ * @param rsp [in] 应用回传的数据块（取数响应）。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
