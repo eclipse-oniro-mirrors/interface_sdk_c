@@ -945,7 +945,7 @@ typedef void (*Print_PrinterChangeCallback)(Print_PrinterEvent event, const Prin
  *     <br>{@link PRINT_ERROR_SERVER_FAILURE}: The CUPS service fails to be started.
  * @since 12
  */
-Print_ErrorCode OH_Print_Init();
+Print_ErrorCode OH_Print_Init(void);
 
 /**
  * @brief Disconnects from the print service, unregister all registered callbacks, and releases the print client
@@ -955,7 +955,7 @@ Print_ErrorCode OH_Print_Init();
  *     <br>Currently, no other error codes will be returned.
  * @since 12
  */
-Print_ErrorCode OH_Print_Release();
+Print_ErrorCode OH_Print_Release(void);
 
 /**
  * @brief Starts printer discovery. During the discovery process, you can use **Print_PrinterDiscoveryCallback** to
@@ -983,7 +983,7 @@ Print_ErrorCode OH_Print_StartPrinterDiscovery(Print_PrinterDiscoveryCallback ca
  *     <br>{@link PRINT_ERROR_RPC_FAILURE}: The print service fails to be connected.
  * @since 12
  */
-Print_ErrorCode OH_Print_StopPrinterDiscovery();
+Print_ErrorCode OH_Print_StopPrinterDiscovery(void);
 
 /**
  * @brief Connects to a printer by the printer ID.
@@ -1038,7 +1038,7 @@ Print_ErrorCode OH_Print_RegisterPrinterChangeListener(Print_PrinterChangeCallba
  * @permission {@code ohos.permission.PRINT}
  * @since 12
  */
-void OH_Print_UnregisterPrinterChangeListener();
+void OH_Print_UnregisterPrinterChangeListener(void);
 
 /**
  * @brief Queries the list of added printers. After using this API, call **OH_Print_ReleasePrinterList()** to release
@@ -1098,7 +1098,7 @@ void OH_Print_ReleasePrinterInfo(Print_PrinterInfo *printerInfo);
  *     <br>{@link PRINT_ERROR_GENERIC_FAILURE}: Failed to start the printer management window.
  * @since 12
  */
-Print_ErrorCode OH_Print_LaunchPrinterManager();
+Print_ErrorCode OH_Print_LaunchPrinterManager(void);
 
 /**
  * @brief Queries the printer properties based on the list of property keys. After using this API, call
