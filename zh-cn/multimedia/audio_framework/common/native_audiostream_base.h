@@ -591,7 +591,19 @@ typedef enum {
      * permission.CAPTURE_PLAYBACK_DOWNLINK权限，否则函数将返回错误。
      * @since 26.0.0
      */
-    AUDIOSTREAM_SOURCE_TYPE_VOICE_DOWNLINK = 22
+    AUDIOSTREAM_SOURCE_TYPE_VOICE_DOWNLINK = 22,
+
+    /**
+     * AI对话。
+     *
+     * 同为语音类型的{@link AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION}，录音策略优先考虑时延。
+     * 在使用无线耳机的情况，系统优先选择本机麦克风作为录音设备，
+     * 推荐用于语音输入法、语音翻译等单次语音识别的半双工（Half Duplex）场景。
+     * 而本AI对话类型的录音策略优先考虑语音对话交互体验，录音设备选择优先跟随输出设备，以保障回声消除的效果，
+     * 推荐用于AI语音助手等AI连续对话的全双工（Full Duplex）场景。
+     * @since 26.1.0
+     */
+    AUDIOSTREAM_SOURCE_TYPE_AI_CONVERSATION = 23
 } OH_AudioStream_SourceType;
 
 /**
