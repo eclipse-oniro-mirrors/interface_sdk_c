@@ -71,7 +71,8 @@ int32_t OH_ScsiPeripheral_Release(void);
 
 /**
  * @brief 打开deviceId和interfaceIndex指定的SCSI设备。其中，deviceId可以通过USB设备的总线编号左移32位后，同其设备地址进行或运算得到，
- * interfaceIndex为需要打开的USB接口的索引值。在使用完设备后，须调用OH_ScsiPeripheral_Close关闭设备并释放资源，否则会导致资源泄漏。
+ * interfaceIndex为需要打开的USB接口的索引值。在使用完设备后或接口调用失败且dev输出参数已被赋值时，须调用
+ * OH_ScsiPeripheral_Close关闭设备并释放资源，否则会导致资源泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
  * @param deviceId 设备ID，代表要操作的设备，可通过{@link OH_Usb_GetDevices}查询获取。
