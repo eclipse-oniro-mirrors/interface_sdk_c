@@ -96,15 +96,14 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
     /**
      * @brief 音频声道布局。
      * 取值范围如下：
-     * 1声道：CH_LAYOUT_MONO
-     * 2声道：CH_LAYOUT_STEREO、CH_LAYOUT_STEREO_DOWNMIX
-     * 3声道：CH_LAYOUT_2POINT1、CH_LAYOUT_3POINT0、CH_LAYOUT_SURROUND
-     * 4声道：CH_LAYOUT_3POINT1、CH_LAYOUT_4POINT0、CH_LAYOUT_QUAD、CH_LAYOUT_QUAD_SIDE、CH_LAYOUT_2POINT0POINT2
-     * 5声道：CH_LAYOUT_4POINT1、CH_LAYOUT_5POINT0、CH_LAYOUT_5POINT0_BACK、CH_LAYOUT_2POINT1POINT2、CH_LAYOUT_3POINT0POINT2
-     * 6声道：CH_LAYOUT_5POINT1、CH_LAYOUT_5POINT1_BACK、CH_LAYOUT_6POINT0、CH_LAYOUT_3POINT1POINT2、CH_LAYOUT_6POINT0_FRONT、CH_LAYOUT_HEXAGONAL
-     * 7声道：CH_LAYOUT_6POINT1、CH_LAYOUT_6POINT1_BACK、CH_LAYOUT_6POINT1_FRONT、CH_LAYOUT_7POINT0、CH_LAYOUT_7POINT0_FRONT
-     * 8声道：CH_LAYOUT_7POINT1、CH_LAYOUT_OCTAGONAL、CH_LAYOUT_5POINT1POINT2、CH_LAYOUT_7POINT1_WIDE、CH_LAYOUT_7POINT1_WIDE_BACK
-     *
+     * 1声道：{@link OH_AudioChannelLayout.CH_LAYOUT_MONO}
+     * 2声道：{@link OH_AudioChannelLayout.CH_LAYOUT_STEREO}、{@link OH_AudioChannelLayout.CH_LAYOUT_STEREO_DOWNMIX}
+     * 3声道：{@link OH_AudioChannelLayout.CH_LAYOUT_2POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_3POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_SURROUND}
+     * 4声道：{@link OH_AudioChannelLayout.CH_LAYOUT_3POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_4POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_QUAD}、{@link OH_AudioChannelLayout.CH_LAYOUT_QUAD_SIDE}、{@link OH_AudioChannelLayout.CH_LAYOUT_2POINT0POINT2}
+     * 5声道：{@link OH_AudioChannelLayout.CH_LAYOUT_4POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT0_BACK}、{@link OH_AudioChannelLayout.CH_LAYOUT_2POINT1POINT2}、{@link OH_AudioChannelLayout.CH_LAYOUT_3POINT0POINT2}
+     * 6声道：{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT1_BACK}、{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_3POINT1POINT2}、{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT0_FRONT}、{@link OH_AudioChannelLayout.CH_LAYOUT_HEXAGONAL}
+     * 7声道：{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT1_BACK}、{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT1_FRONT}、{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT0_FRONT}
+     * 8声道：{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_OCTAGONAL}、{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT1POINT2}、{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT1_WIDE}、{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT1_WIDE_BACK}
      * @since 26.1.0
      */
     OH_AudioChannelLayout channelLayout;
@@ -381,9 +380,9 @@ OH_AudioConverter_Result OH_AudioConverter_Process(
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
- *     <br>inputFormat为NULL。
- *     <br>outputFormat为NULL。
- *     <br>outOwnedConverter为NULL。</li>
+ *     <br>1. inputFormat为NULL。
+ *     <br>2. outputFormat为NULL。
+ *     <br>3. outOwnedConverter为NULL。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} inputFormat/outputFormat中的音频格式不支持。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} 内存分配失败。</li>
  *     </ul>
@@ -408,9 +407,9 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
- *     <br>converter为NULL。
- *     <br>inputMinSize为NULL。
- *     <br>outputMinSize为NULL。</li>
+ *     <br>1. converter为NULL。
+ *     <br>2. inputMinSize为NULL。
+ *     <br>3. outputMinSize为NULL。</li>
  *     </ul>
  * @since 26.1.0
  */
@@ -440,14 +439,14 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
- *     <br>converter为NULL。
- *     <br>inData为NULL。
- *     <br>**inData->data**为NULL。
- *     <br>**inData->size**为0。
- *     <br>**inData->size**不是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
- *     <br>**inData->size**对应的音频时长超过1000毫秒。
- *     <br>outData为NULL。
- *     <br>**outData->data**为NULL。</li>
+ *     <br>1. converter为NULL。
+ *     <br>2. inData为NULL。
+ *     <br>3. **inData->data**为NULL。
+ *     <br>4. **inData->size**为0。
+ *     <br>5. **inData->size**不是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
+ *     <br>6. **inData->size**对应的音频时长超过1000毫秒。
+ *     <br>7. . outData为NULL。
+ *     <br>8. **outData->data**为NULL。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION} 已通过{@link OH_AudioConverter_SetInputCallback}设置回调。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL} 输出缓冲区不足。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} 系统内部错误。</li>
@@ -474,8 +473,8 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
- *     <br>converter为NULL。
- *     <br>delaySize为NULL。</li>
+ *     <br>1. converter为NULL。
+ *     <br>2. delaySize为NULL。</li>
  *     </ul>
  * @since 26.1.0
  */
