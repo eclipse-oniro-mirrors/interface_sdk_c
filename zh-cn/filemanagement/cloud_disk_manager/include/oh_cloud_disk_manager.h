@@ -530,7 +530,7 @@ typedef struct OH_CloudDisk_PlaceholderInfo {
      */
     uint64_t logicalSize;
     /**
-     * @brief 占位符文件的访问时间，对应文件在云侧的实际访问时间。
+     * @brief 占位符文件的创建时间，对应文件在云侧的实际创建时间。
      * @since 26.0.1
      */
     uint64_t atimeMs;
