@@ -843,7 +843,7 @@ typedef void (*Print_PrinterChangeCallback)(Print_PrinterEvent event, const Prin
  *     <br>{@link PRINT_ERROR_SERVER_FAILURE} cups服务无法启动。
  * @since 12
  */
-Print_ErrorCode OH_Print_Init(void);
+Print_ErrorCode OH_Print_Init();
 
 /**
  * @brief 此API用于关闭与打印服务的连接，注销所有已注册的回调，并释放打印客户端资源。
@@ -852,7 +852,7 @@ Print_ErrorCode OH_Print_Init(void);
  *     <br>当前不会返回其他错误码。
  * @since 12
  */
-Print_ErrorCode OH_Print_Release(void);
+Print_ErrorCode OH_Print_Release();
 
 /**
  * @brief 此API用于开始发现打印机。发现过程中，可通过传入的Print_PrinterDiscoveryCallback回调通知打印机发现事件和获取Print_PrinterInfo打印机信息。
@@ -878,7 +878,7 @@ Print_ErrorCode OH_Print_StartPrinterDiscovery(Print_PrinterDiscoveryCallback ca
  *     <br>{@link PRINT_ERROR_RPC_FAILURE} 无法连接到打印服务。
  * @since 12
  */
-Print_ErrorCode OH_Print_StopPrinterDiscovery(void);
+Print_ErrorCode OH_Print_StopPrinterDiscovery();
 
 /**
  * @brief 此API用于使用打印机ID连接打印机。
@@ -928,7 +928,7 @@ Print_ErrorCode OH_Print_RegisterPrinterChangeListener(Print_PrinterChangeCallba
  * @permission {@code ohos.permission.PRINT}
  * @since 12
  */
-void OH_Print_UnregisterPrinterChangeListener(void);
+void OH_Print_UnregisterPrinterChangeListener();
 
 /**
  * @brief 此API用于查询已添加的打印机列表。在使用完毕后，需调用OH_Print_ReleasePrinterList()释放查询结果所占内存，否则可能导致内存泄漏。
@@ -982,7 +982,7 @@ void OH_Print_ReleasePrinterInfo(Print_PrinterInfo *printerInfo);
  *     <br>{@link PRINT_ERROR_GENERIC_FAILURE} 无法启动打印机管理窗口。
  * @since 12
  */
-Print_ErrorCode OH_Print_LaunchPrinterManager(void);
+Print_ErrorCode OH_Print_LaunchPrinterManager();
 
 /**
  * @brief 此API用于根据属性关键字列表查询对应的打印机属性值。在使用完毕后，需调用OH_Print_ReleasePrinterProperties()释放查询结果所占内存，否则可能会导致内存泄漏。
