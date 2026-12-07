@@ -562,8 +562,12 @@ typedef enum {
      */
     AUDIOSTREAM_SOURCE_TYPE_MIC = 0,
     /**
-     * Voice recognition source type.
-     *
+     * Voice recognition. This type of recording policy takes precedence over delay. When a wireless headset is used,
+     * the system preferentially selects the local microphone as the recording device. It is recommended that the
+     * microphone be used in half duplex scenarios for single speech recognition, such as voice input and voice
+     * translation. From API version 26.1.0, {@link AUDIOSTREAM_SOURCE_TYPE_AI_CONVERSATION} is recommended in full
+     * duplex scenarios where AI continuous voice conversations are used, such as the AI voice assistant. The recording
+     * device selection policy is preferentially based on the output device to achieve better echo cancellation effect.
      * @since 10
      */
     AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION = 1,
