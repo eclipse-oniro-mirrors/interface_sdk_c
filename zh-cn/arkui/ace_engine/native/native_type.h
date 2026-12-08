@@ -4519,6 +4519,301 @@ typedef enum {
      */
     OH_ARKUI_NODE_MOUNT_POLICY_MIXED = 1,
 } OH_ArkUI_NodeMountPolicy;
+
+/**
+ * @brief 定义色彩空间枚举。
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief 未知的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_UNKNOWN = 0,
+    /**
+     * @brief 基于Adobe RGB的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_ADOBE_RGB = 1,
+    /**
+     * @brief 基于SMPTE RP 431-2-2007和IEC 61966-2.1:1999的颜色空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_DCI_P3 = 2,
+    /**
+     * @brief 基于SMPTE RP 431-2-2007和IEC 61966-2.1:1999的颜色空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_DISPLAY_P3 = 3,
+    /**
+     * @brief 基于IEC 61966-2.1:1999的标准红绿蓝（SRGB）颜色空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_SRGB = 4,
+    /**
+     * @brief 开发者自定义的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_CUSTOM = 5,
+    /**
+     * @brief 颜色空间基于ITU-R BT.709。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT709 = 6,
+    /**
+     * @brief 颜色空间基于ITU-R BT.601。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT601_EBU = 7,
+    /**
+     * @brief 颜色空间基于ITU-R BT.601。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C = 8,
+    /**
+     * @brief 颜色空间基于ITU-R BT.2020。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_HLG = 9,
+    /**
+     * @brief 颜色空间基于ITU-R BT.2020。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_PQ = 10,
+    /**
+     * @brief 色彩原色为P3_D65、传递特性为HLG、色彩范围为Full的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_P3_HLG = 11,
+    /**
+     * @brief 色彩原色为P3_D65、传递特性为PQ、色彩范围为Full的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_P3_PQ = 12,
+    /**
+     * @brief 色彩原色为ADOBE_RGB、传递特性为ADOBE_RGB、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_ADOBE_RGB_LIMIT = 13,
+    /**
+     * @brief 色彩原色为P3_D65、传递特性为SRGB、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_DISPLAY_P3_LIMIT = 14,
+    /**
+     * @brief 色彩原色为SRGB、传递特性为SRGB、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_SRGB_LIMIT = 15,
+    /**
+     * @brief 色彩原色为BT.709、传递特性为BT.709、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT709_LIMIT = 16,
+    /**
+     * @brief 色彩原色为BT.601_P、传递特性为BT.709、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT601_EBU_LIMIT = 17,
+    /**
+     * @brief 色彩原色为BT.601_N、传递特性为BT.709、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C_LIMIT = 18,
+    /**
+     * @brief 色彩原色为BT.2020、传递特性为HLG、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_HLG_LIMIT = 19,
+    /**
+     * @brief 色彩原色为BT.2020、传递特性为PQ、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_PQ_LIMIT = 20,
+    /**
+     * @brief 色彩原色为P3_D65、传递特性为HLG、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_P3_HLG_LIMIT = 21,
+    /**
+     * @brief 色彩原色为P3_D65、传递特性为PQ、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_P3_PQ_LIMIT = 22,
+    /**
+     * @brief 色彩原色为P3_D65、传递特性为LINEAR的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_LINEAR_P3 = 23,
+    /**
+     * @brief 色彩原色为SRGB、传递特性为LINEAR的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_LINEAR_SRGB = 24,
+    /**
+     * @brief 色彩原色为BT.2020、传递特性为LINEAR的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_LINEAR_BT2020 = 25,
+    /**
+     * @brief 色彩原色为BT2020、传递特性为PRIV_LOG、色彩范围为Full的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_LOG_FULL = 27,
+    /**
+     * @brief 色彩原色为BT2020、传递特性为PRIV_LOG、色彩范围为LIMIT的色彩空间。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_LOG_LIMIT = 28
+} OH_ArkUI_ColorSpace;
+
+/**
+ * @brief 定义取色结果。
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_ArkUI_PickedColorInfo OH_ArkUI_PickedColorInfo;
+
+/**
+ * @brief 获取取色结果的透明度。
+ *
+ * @param info [in] 指向取色结果的指针。
+ * @return <ul>
+ *         <li>透明度，取值范围为0到255的整数。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+uint32_t OH_ArkUI_PickedColorInfo_GetAlpha(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief 获取取色结果的红色域。
+ *
+ * @param info [in] 指向取色结果的指针。
+ * @return <ul>
+ *         <li>红色域，取值范围为0到255的整数。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+uint32_t OH_ArkUI_PickedColorInfo_GetRed(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief 获取取色结果的绿色域。
+ *
+ * @param info [in] 指向取色结果的指针。
+ * @return <ul>
+ *         <li>绿色域，取值范围为0到255的整数。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+uint32_t OH_ArkUI_PickedColorInfo_GetGreen(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief 获取取色结果的蓝色域。
+ *
+ * @param info [in] 指向取色结果的指针。
+ * @return <ul>
+ *         <li>蓝色域，取值范围为0到255的整数。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+uint32_t OH_ArkUI_PickedColorInfo_GetBlue(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief 获取取色结果的色彩空间。
+ *
+ * @param info [in] 指向取色结果的指针。
+ * @return <ul>
+ *         <li>色彩空间，详见{@link OH_ArkUI_ColorSpace}。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_ArkUI_ColorSpace OH_ArkUI_PickedColorInfo_GetColorSpace(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief 获取取色结果的时间戳。
+ *
+ * @param info [in] 指向取色结果的指针。
+ * @return <ul>
+ *         <li>时间戳，自系统启动以来经过的时间，单位：ms。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+uint64_t OH_ArkUI_PickedColorInfo_GetTimestamp(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief 获取取色结果的颜色亮度。
+ * 当取色像素为SDR内容时该值为0，当取色像素为HDR内容时返回颜色亮度。
+ *
+ * @param info [in] 指向取色结果的指针。
+ * @return <ul>
+ *         <li>颜色亮度，单位：nit。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+float OH_ArkUI_PickedColorInfo_GetBrightness(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief 定义取色结果回调。
+ * 该回调在主线程调用。成功时恰好回调一次，返回取色结果；失败时回调一次，result为空指针。
+ *
+ * @param errCode [in] 错误码，取值同ArkUI_ErrorCode枚举。{@link ARKUI_ERROR_CODE_NO_ERROR}表示成功；其他值表示失败。
+ * @param result [in] 指向取色结果的指针。仅在回调执行期间有效，回调返回后不可保留。
+ *     当errCode不为{@link ARKUI_ERROR_CODE_NO_ERROR}时，该参数为空指针。
+ *     请通过{@link OH_ArkUI_PickedColorInfo}的getter函数获取颜色分量，如{@link OH_ArkUI_PickedColorInfo_GetAlpha}。
+ * @since 26.1.0
+ */
+typedef void (*OH_ArkUI_PickForResultCallback)(
+    int32_t errCode, const OH_ArkUI_PickedColorInfo *result);
+
+/**
+ * @brief 进行全局取色，支持SDR和HDR格式。
+ * 调用接口后，屏幕上指定的初始位置会出现取色环，并跟随用户手指或手写笔移动。
+ * 当用户抬起手指或手写笔时，通过回调返回最后一次指向位置的颜色值。
+ *
+ * @param x [in] 取色器初始位置的x轴坐标。
+ *     取值范围：[0, 屏幕的实际宽度]。单位：px。默认值：1/2屏幕宽度。
+ * @param y [in] 取色器初始位置的y轴坐标。
+ *     取值范围：[0, 屏幕的实际高度]。单位：px。默认值：1/2屏幕高度。
+ * @param showValue [in] 是否实时显示RGB值。true：显示；false：不显示。
+ * @param callback [in] 接收取色结果的回调。
+ * @return <ul>
+ *         <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
+ *         <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 参数错误。callback为空指针，或x、y超出屏幕范围时返回。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_ColorPickerController_PickForResult(
+    int32_t x, int32_t y, bool showValue, OH_ArkUI_PickForResultCallback callback);
+
 #ifdef __cplusplus
 };
 #endif

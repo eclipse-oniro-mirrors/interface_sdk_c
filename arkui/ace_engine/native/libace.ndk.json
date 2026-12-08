@@ -7777,5 +7777,37 @@
     {
         "first_introduced": "26.1.0",
         "name": "OH_ArkUI_NodeKeyboardShortcut_Unregister"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_ArkUI_ColorPickerController_PickForResult"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_ArkUI_PickedColorInfo_GetAlpha"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_ArkUI_PickedColorInfo_GetRed"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_ArkUI_PickedColorInfo_GetGreen"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_ArkUI_PickedColorInfo_GetBlue"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_ArkUI_PickedColorInfo_GetColorSpace"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_ArkUI_PickedColorInfo_GetTimestamp"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_ArkUI_PickedColorInfo_GetBrightness"
     }
 ]
