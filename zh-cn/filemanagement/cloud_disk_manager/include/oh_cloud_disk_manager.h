@@ -814,7 +814,9 @@ typedef union OH_CloudDisk_CallbackResponse {
  * @brief 应用注册一个回调函数，用于获取同步根路径下文件的变更。
  *
  * @param syncFolderPath 表示同步根路径，参考：{@link CloudDisk_PathInfo}。
- * @param callback 注册的回调函数。当同步根路径下文件发生变更时触发。回调数据（syncFolderPath.value、changeDatas数组及其内部字符串）由系统内部分配且回调返回后不再回收，需在回调函数内使用完毕后自行释放（字符串与数组使用delete[]）。
+ * @param callback 注册的回调函数。当同步根路径下文件发生变更时触发。回调数据（syncFolderPath.value、
+ *     <br> changeDatas数组及其内部字符串）由系统内部分配且回调返回后不再回收，需在回调函数内使用完毕后
+ *     <br> 自行释放（字符串与数组使用delete[]）。
  * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
@@ -838,7 +840,9 @@ CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolderChanges(const CloudDisk_Syn
  * @param syncFolderPath 查询的同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @param startUsn 查询起始的变更序列，范围：[0, 2^64 - 1]。
  * @param count 查询文件变更的数量，范围：[1, 100]。
- * @param changesResult 表示查询文件变更的结果。详情请参阅{@link CloudDisk_ChangesResult}。该结构体由系统内部分配，使用完毕后需自行释放：先逐条delete[]释放changeDatas[i]中的fileId.value、parentFileId.value、relativePathInfo.value，再free()释放changesResult本体。
+ * @param changesResult 表示查询文件变更的结果。详情请参阅{@link CloudDisk_ChangesResult}。该结构体由系统内部分配，
+ *     <br> 使用完毕后需自行释放：先逐条delete[]释放changeDatas[i]中的fileId.value、parentFileId.value、
+ *     <br> relativePathInfo.value，再free()释放changesResult本体。
  * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
  */
@@ -852,7 +856,8 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChanges(const CloudDisk_SyncFolder
  *
  * @param syncFolderPath [in] 表示同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @param operationTypes [in] 表示用于筛选文件变更的数组，参考：{@link OH_CloudDisk_OperationTypeArray}。
- * @param callback [in] 注册的回调函数。回调数据（syncFolderPath.value、changeDatas数组及其内部字符串）由系统内部分配且回调返回后不再回收，需在回调函数内使用完毕后自行释放（字符串与数组使用delete[]）。
+ * @param callback [in] 注册的回调函数。回调数据（syncFolderPath.value、changeDatas数组及其内部字符串）由系统内部分配且回调返回后
+ *     <br> 不再回收，需在回调函数内使用完毕后自行释放（字符串与数组使用delete[]）。
  * @return 如果回调函数注册成功，则返回{@link CLOUD_DISK_OK}；
  *     <br> 否则返回{@link cloud_disk_error_code.h}中定义的错误码。
  * @since 26.1.0
@@ -871,7 +876,9 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChangesWithEvents(
  * @param startUsn [in] 表示起始更新序列号。
  * @param count [in] 表示文件数量，范围：[1, 100]。
  * @param operationTypes [in] 表示用于筛选文件变更的数组，参考：{@link OH_CloudDisk_OperationTypeArray}。
- * @param changesResult [in] 表示文件变更的查询结果，参考：{@link CloudDisk_ChangesResult}。该结构体由系统内部分配，使用完毕后需自行释放：先逐条delete[]释放changeDatas[i]中的fileId.value、parentFileId.value、relativePathInfo.value，再free()释放changesResult本体。
+ * @param changesResult [in] 表示文件变更的查询结果，参考：{@link CloudDisk_ChangesResult}。该结构体由系统内部分配，
+ *     <br> 使用完毕后需自行释放：先逐条delete[]释放changeDatas[i]中的fileId.value、parentFileId.value、
+ *     <br> relativePathInfo.value，再free()释放changesResult本体。
  * @return 如果函数执行成功，则返回{@link CLOUD_DISK_OK}；
  *     <br> 否则返回{@link cloud_disk_error_code.h}中定义的错误码。
  * @since 26.1.0
@@ -888,7 +895,9 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChangesWithEvents(const CloudDisk_
  * @param syncFolderPath 待设置的同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @param fileSyncStates 指定文件路径及其目标同步状态的{@link CloudDisk_FileSyncState}数组。
  * @param bufferLength 待设置同步状态数组的长度，范围：[1, 100]。
- * @param failedLists 输出参数。返回一个指向{@link CloudDisk_FailedList}数组的指针，该数组包含设置失败的文件。设置失败数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，再delete[]释放数组本身；失败数量为0时返回nullptr。
+ * @param failedLists 输出参数。返回一个指向{@link CloudDisk_FailedList}数组的指针，该数组包含设置失败的文件。
+ *     <br> 设置失败数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，
+ *     <br> 再delete[]释放数组本身；失败数量为0时返回nullptr。
  * @param failedCount 输出参数。设置同步状态失败的文件列表数组长度。
  * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
@@ -905,7 +914,9 @@ CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPat
  * @param syncFolderPath 待查询的同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @param paths 待查询的文件路径数组。
  * @param bufferLength 待查询同步状态的数组的长度，范围：[1, 100]。
- * @param resultLists 输出参数。返回一个查询到的文件同步操作结果，详情可参考：{@link CloudDisk_ResultList}。查询结果数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，再delete[]释放数组本身；结果数量为0时返回nullptr。
+ * @param resultLists 输出参数。返回一个查询到的文件同步操作结果，详情可参考：{@link CloudDisk_ResultList}。
+ *     <br> 查询结果数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，
+ *     <br> 再delete[]释放数组本身；结果数量为0时返回nullptr。
  * @param resultCount 输出参数。返回查询结果的数量。
  * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
@@ -926,7 +937,8 @@ CloudDisk_ErrorCode OH_CloudDisk_GetFileSyncStates(const CloudDisk_SyncFolderPat
 CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolder(const CloudDisk_SyncFolder *syncFolder);
 
 /**
- * @brief 应用取消注册同步根。取消注册时自动批量清理同步根下的占位符文件：未水合/部分水合的占位符被删除，完全水合的文件保留（移除占位符标记）。若同步根路径来自OH_CloudDisk_GetSyncFolders()的输出，取消注册完成后仍需释放该查询结果。
+ * @brief 应用取消注册同步根。取消注册时自动批量清理同步根下的占位符文件：未水合/部分水合的占位符被删除，完全水合的文件保留（移除占位符标记）。
+ *     <br> 若同步根路径来自OH_CloudDisk_GetSyncFolders()的输出，取消注册完成后仍需释放该查询结果。
  *
  * @param syncFolderPath 需要取消注册的同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
@@ -955,7 +967,8 @@ CloudDisk_ErrorCode OH_CloudDisk_DeactiveSyncFolder(const CloudDisk_SyncFolderPa
 /**
  * @brief 应用获取所有同步根。
  *
- * @param syncFolders 输出参数。返回同步根路径数组{@link CloudDisk_SyncFolder}。该数组及其内部字符串由系统内部分配，使用完毕后需自行释放：先逐元素delete[]释放path.value与displayNameInfo.customAlias，再delete[]释放数组本身。
+ * @param syncFolders 输出参数。返回同步根路径数组{@link CloudDisk_SyncFolder}。该数组及其内部字符串由系统内部分配，
+ *     <br> 使用完毕后需自行释放：先逐元素delete[]释放path.value与displayNameInfo.customAlias，再delete[]释放数组本身。
  * @param count 输出参数。当前应用注册的所有同步根的数量。当没有同步根时为0，此时返回的数组指针仍需释放。
  * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
  * @since 21
@@ -1184,7 +1197,8 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderEx(const OH_CloudDisk_SyncFol
  * @brief 获取具有占位符支持信息的同步根。
  *
  * @param syncFolders 输出参数。
- *     <br> 返回{@link OH_CloudDisk_SyncFolderEx}的数组，用于存储同步根。该数组及其内部字符串由系统内部分配，使用完毕后需自行释放：先逐元素delete[]释放path.value与displayNameInfo.customAlias，再delete[]释放数组本身。
+ *     <br> 返回{@link OH_CloudDisk_SyncFolderEx}的数组，用于存储同步根。该数组及其内部字符串由系统内部分配，
+ *     <br> 使用完毕后需自行释放：先逐元素delete[]释放path.value与displayNameInfo.customAlias，再delete[]释放数组本身。
  * @param count 输出参数。返回同步根的数量。当没有同步根时为0，此时返回的数组指针仍需释放。
  * @return 如果操作成功，则返回{@link CLOUD_DISK_OK}；
  *     <br> 否则返回{@link CloudDisk_ErrorCode}中定义的错误代码。
