@@ -443,19 +443,19 @@ extern const char *OH_AVCODEC_MIMETYPE_IMAGE_BMP;
 
 /* 枚举音频编解码器的MIME类型。 */
 /**
- * @brief Audio Vivid音频解码器的MIME类型。
+ * @brief Audio Vivid音频编解码器的MIME类型。
  *
  * @since 11
  */
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VIVID;
 /**
- * @brief AMR_NB音频解码器的MIME类型。
+ * @brief AMR_NB音频编解码器的MIME类型。
  *
  * @since 11
  */
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB;
 /**
- * @brief AMR_WB音频解码器的MIME类型。
+ * @brief AMR_WB音频<!--RP4--><!--RP4End-->解码器的MIME类型。
  *
  * @since 11
  */

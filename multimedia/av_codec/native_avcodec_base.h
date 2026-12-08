@@ -336,7 +336,7 @@ extern const char *OH_AVCODEC_MIMETYPE_IMAGE_BMP;
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VIVID;
 
 /**
- * @brief Pointer to the key that describes the MIME type of the AMR-NB audio <!--RP4--><!--RP4End--> decoder.
+ * @brief Pointer to the key that describes the MIME type of the AMR-NB audio codec.
  *
  * @since 11
  */
