@@ -626,7 +626,7 @@ typedef enum {
      * recording policy takes precedence over the delay. When a wireless headset is used, the system preferentially
      * selects the local microphone as the recording device. It is recommended that the microphone be used in half
      * duplex scenarios for single speech recognition, such as voice input and voice translation. The recording policy
-     * of this AI dialog type preferentially considers the voice conversation interaction experience, and the
+     * of this voice conversation type preferentially considers the voice conversation interaction experience, and the
      * recording device is preferentially selected to follow the output device to ensure the echo cancellation effect.
      * It is recommended that the recording policy be used in full duplex scenarios of continuous AI conversations, such
      * as the AI voice assistant.
