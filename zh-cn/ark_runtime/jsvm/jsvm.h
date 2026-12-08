@@ -2639,6 +2639,24 @@ JSVM_EXTERN JSVM_Status OH_JSVM_TakeRawHeapSnapshot(JSVM_VM vm,
                                                     void *streamData);
 
 /**
+ * @brief 按本次调用指定的格式获取当前堆快照并以原始堆格式（二进制格式）输出到流。
+ * 流回调和虚拟机访问要求与{@link OH_JSVM_TakeRawHeapSnapshot}一致，后者默认输出v4。使用该接口可显式选择输出v3或v4。
+ *
+ * @param vm [in] 将被获取堆快照的虚拟机。
+ * @param stream [in] 接收二进制数据的输出流回调。
+ * @param streamData [in] 传递给输出流回调的可选数据。
+ * @param format [in] 输出格式：JSVM_RAW_HEAP_V3或JSVM_RAW_HEAP_V4。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_INVALID_ARG } 表示vm或stream为NULL，或format不支持。
+ *         {@link JSVM_OK } 表示其他所有情况。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_TakeRawHeapSnapshotWithFormat(JSVM_VM vm,
+                                                              JSVM_OutputStream stream,
+                                                              void *streamData,
+                                                              JSVM_RawHeapSnapshotFormat format);
+
+/**
  * @brief 为VM设置堆阈值回调，VM只能有一个堆阈值回调。当不再需要时，应通过OH_JSVM_ClearHeapThresholdCallback清除已注册的回调。
  * 此API不是线程安全的，必须在VM运行的线程上调用。在GC前后检查阈值，当观察到的堆使用量大于或等于阈值时调用回调。
  * 回调在同一线程上同步调用，回调运行期间跳过阈值检查。回调返回后，如果堆使用量仍大于或等于阈值，将在下一次GC前后再次调用回调。

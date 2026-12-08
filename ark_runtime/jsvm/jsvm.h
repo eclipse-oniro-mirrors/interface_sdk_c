@@ -2541,6 +2541,25 @@ JSVM_EXTERN JSVM_Status OH_JSVM_TakeRawHeapSnapshot(JSVM_VM vm,
     void *streamData);
 
 /**
+ * @brief Takes a raw heap snapshot using the format selected for this call.
+ * The stream callback and VM access requirements are the same as for
+ * OH_JSVM_TakeRawHeapSnapshot, which outputs v4. Use this API to explicitly
+ * select v3 or v4.
+ *
+ * @param vm [in] The VM whose heap snapshot is taken.
+ * @param stream [in] The output stream callback for receiving the binary data.
+ * @param streamData [in] Optional data to be passed to the stream callback.
+ * @param format [in] Output format: JSVM_RAW_HEAP_V3 or JSVM_RAW_HEAP_V4.
+ * @return Returns JSVM_INVALID_ARG if vm or stream is NULL, or the format is unsupported. <br>
+ *         Returns JSVM_OK in all other cases.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_TakeRawHeapSnapshotWithFormat(JSVM_VM vm,
+    JSVM_OutputStream stream,
+    void *streamData,
+    JSVM_RawHeapSnapshotFormat format);
+
+/**
  * @brief Set a heap threshold callback for vm and the vm can only have one heap
  * threshold callback. The registered callback should be cleared by
  * OH_JSVM_ClearHeapThresholdCallback when it is no longer needed.
