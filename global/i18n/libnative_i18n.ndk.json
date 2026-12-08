@@ -42,5 +42,109 @@
     {
         "first_introduced": "22",
         "name": "OH_i18n_GetStartInYear"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_StringArray_GetCount"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_StringArray_Get"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_StringArray_Destroy"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZoneArray_GetCount"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZoneArray_Get"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZoneArray_Destroy"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_CreateTimeZoneFromID"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_CreateTimeZoneFromCity"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZoneArray_CreateTimeZoneArrayByLocation"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_DestroyTimeZone"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_GetID"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_GetDisplayName"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_GetRawOffset"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_GetOffset"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_GetAvailableIDs"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_GetAvailableZoneCityIDs"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_GetCityDisplayName"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_SetAppDefaultTimeZoneById"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_TimeZone_GetAppDefaultTimeZone"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_ZoneRules_CreateZoneRules"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_ZoneRules_DestroyZoneRules"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_ZoneRules_CreateNextTransition"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_ZoneOffsetTransition_DestroyTransition"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_ZoneOffsetTransition_GetMilliseconds"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_ZoneOffsetTransition_GetOffsetBefore"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_i18n_ZoneOffsetTransition_GetOffsetAfter"
     }
 ]
