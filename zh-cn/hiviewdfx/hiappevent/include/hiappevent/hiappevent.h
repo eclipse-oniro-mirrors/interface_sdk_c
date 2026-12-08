@@ -31,6 +31,9 @@
  * @brief HiAppEvent模块为应用开发者提供的事件订阅和事件打点函数定义。在执行应用事件打点之前，开发者必须先构造一个参数列表对象来存储输入的事件参数，并指定事件领域、事件名称和事件类型。<p>事件领域：
  * 用于标识事件打点的领域的字符串。<p>事件名称：用于标识事件打点的名称的字符串。<p>事件类型：故障、统计、安全、行为。<p>参数列表：用于存储事件参数的链表，每个参数由参数名和参数值组成。
  *
+ * > **注意：**
+ * > 本模块的部分接口涉及I/O操作，调用耗时与设备I/O性能相关，在部分设备上可能耗时较长。为避免阻塞主线程、造成应用卡顿，建议在子线程中调用相关接口。
+ *
  * @syscap SystemCapability.HiviewDFX.HiAppEvent
  * @include <hiappevent/hiappevent.h>
  * @library libhiappevent_ndk.z.so
@@ -512,6 +515,9 @@ HiAppEvent_Watcher *OH_HiAppEvent_CreateWatcher(const char *name);
 /**
  * @brief 销毁已创建的事件观察者。注意：已创建的事件观察者不再使用后，需要将其销毁，释放内存，防止内存泄漏，销毁后需将对应指针置空。
  *
+ * > **注意：**
+ * > 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
+ *
  * @param watcher [in] 指向事件观察者的指针（即{@link OH_HiAppEvent_CreateWatcher}接口返回的指针}）。
  * @since 12
  */
@@ -576,6 +582,9 @@ int OH_HiAppEvent_SetWatcherOnReceive(HiAppEvent_Watcher *watcher, OH_HiAppEvent
 /**
  * @brief 用于获取事件观察者收到后保存的事件。
  *
+ * > **注意：**
+ * > 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
+ *
  * @param watcher [in] 指向事件观察者的指针（即{@link OH_HiAppEvent_CreateWatcher}接口返回的指针）。
  * @param eventNum [in] 当输入值小于等于0时，取全部已保存事件；当输入值大于0时，按照事件发生时间倒序排列，取指定数量的已保存事件。
  * @param onTake [in] 回调函数指针，事件通过调用该函数返回事件信息。
@@ -588,7 +597,7 @@ int OH_HiAppEvent_TakeWatcherData(HiAppEvent_Watcher *watcher, uint32_t eventNum
  * @brief 添加事件观察者的接口，事件观察者开始监听系统消息。
  *
  * > **注意：**
- * > {@link OH_HiAppEvent_AddWatcher}接口涉及I/O操作。在对性能敏感的业务场景中，开发者应根据实际需要确定该接口是在主线程还是在子线程中调用。
+ * > {@link OH_HiAppEvent_AddWatcher}接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
  * > 订阅接口{@link OH_HiAppEvent_AddWatcher}传入的名称name是唯一的，相同的name，后一次调用会覆盖前一次的订阅。
  *
  * @param watcher [in] 指向事件观察者的指针（即{@link OH_HiAppEvent_CreateWatcher}接口返回的指针）。
@@ -601,6 +610,9 @@ int OH_HiAppEvent_AddWatcher(HiAppEvent_Watcher *watcher);
  * @brief 移除事件观察者的接口，事件观察者停止监听系统消息。注意：该接口仅仅使事件观察者停止监听系统消息，并未销毁该事件观察者，该事件观察者依然常驻内存，直至调用
  * {@link OH_HiAppEvent_DestroyWatcher}接口，内存才会释放。
  *
+ * > **注意：**
+ * > 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
+ *
  * @param watcher [in] 指向事件观察者的指针（即{@link OH_HiAppEvent_CreateWatcher}接口返回的指针）。
  * @return 0：接口调用成功；-5：watcher入参空指针；-6：还未调用{@link OH_HiAppEvent_AddWatcher}，操作顺序有误。
  * @since 12
@@ -609,6 +621,9 @@ int OH_HiAppEvent_RemoveWatcher(HiAppEvent_Watcher *watcher);
 
 /**
  * @brief 清除所有事件观察者保存的所有事件。
+ *
+ * > **注意：**
+ * > 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
  *
  * @since 12
  */
@@ -773,6 +788,9 @@ int OH_HiAppEvent_SetReportUserProperty(HiAppEvent_Processor *processor, const c
  * @brief 添加数据处理者的接口。开发者可添加数据处理者，用于提供事件上云功能。数据处理者的实现可预置在设备中，开发者可根据数据处理者的约束设置属性。注意：Processor的配置信息需要由数据处理者提供，
  * 目前设备内暂未预置可供交互的数据处理者，因此当前事件上云功能不可用。
  *
+ * > **注意：**
+ * > 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
+ *
  * @param processor [in] 指向处理者的指针（即{@link OH_HiAppEvent_CreateProcessor}接口返回的指针）。
  * @return <ul>
  *         <li>调用成功时返回处理者唯一ID，大于0；</li>
@@ -797,6 +815,9 @@ void OH_HiAppEvent_DestroyProcessor(HiAppEvent_Processor *processor);
 /**
  * @brief 移除数据处理者的接口，处理者停止上报事件。注意：该接口仅仅使处理者停止上报事件，并未销毁该处理者，该处理者依然常驻内存，直至调用{@link OH_HiAppEvent_DestroyProcessor}接口，
  * 内存才会释放。
+ *
+ * > **注意：**
+ * > 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
  *
  * @param processorId [in] 处理者唯一ID。
  * @return <ul>
@@ -849,6 +870,9 @@ int OH_HiAppEvent_SetConfigItem(HiAppEvent_Config *config, const char *itemName,
  * **MAIN_THREAD_JANK**。
  * **MAIN_THREAD_JANK_V2**。
  * **EVENT_APP_CRASH**，从API version 24开始支持该事件。
+ *
+ * > **注意：**
+ * > 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
  *
  * @param name [in] 系统事件的名称。
  * @param config [in] 指向配置对象的指针（即{@link OH_HiAppEvent_CreateConfig}接口返回的指针）。
@@ -1001,6 +1025,9 @@ typedef enum OH_HiAppEvent_FrameworkType {
  * <br>当应用检测到应用框架内存占用异常，并且调用该接口返回操作成功时：
  * <br>1. 若开发者已经订阅了事件领域domain为“HIVIEWDFX”，且事件名称names为“FW_MEM_ANOMALY”的应用事件，则应用中将会收到应用框架内存占用异常信息的回调。
  * <br>2. 若开发者未订阅该应用事件，则应用中将不会收到应用框架内存占用异常信息的回调。
+ *
+ * > **注意：**
+ * > 该接口涉及I/O操作，耗时可能较长。为避免阻塞主线程、造成应用卡顿，建议不要在主线程中调用该接口。
  *
  * @param frameworkType [in] 应用框架类型。
  * @param frameworkVersion [in] 应用框架版本。

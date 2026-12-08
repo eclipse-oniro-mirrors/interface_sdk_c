@@ -36,6 +36,12 @@
  * Parameter list: a linked list used to store event parameters. Each parameter consists of a parameter name and a
  * parameter value.
  *
+ * > **NOTE**
+ * >
+ * > Some APIs of this module involve I/O operations, and the call duration depends on the device I/O performance.
+ * > On some devices, the call may take a long time. To prevent the main thread from being blocked and causing
+ * > application jank, you are advised to call related APIs in a child thread.
+ *
  * @syscap SystemCapability.HiviewDFX.HiAppEvent
  * @include <hiappevent/hiappevent.h>
  * @library libhiappevent_ndk.z.so
@@ -535,6 +541,11 @@ HiAppEvent_Watcher *OH_HiAppEvent_CreateWatcher(const char *name);
  * @brief Destroys a created watcher. Note: If a created watcher is no longer used, destroy it to release memory to
  * prevent memory leaks. After the watcher is destroyed, set its pointer to null.
  *
+ * > **NOTE**
+ * >
+ * > This API involves I/O operations and may take a long time to execute. To prevent the main thread from being
+ * > blocked and causing application jank, you are advised not to call this API in the main thread.
+ *
  * @param watcher [in] Pointer to the watcher (that is, the pointer returned by {@link OH_HiAppEvent_CreateWatcher}).
  * @since 12
  */
@@ -616,6 +627,11 @@ int OH_HiAppEvent_SetWatcherOnReceive(HiAppEvent_Watcher *watcher, OH_HiAppEvent
 /**
  * @brief Obtains the event saved by the watcher.
  *
+ * > **NOTE**
+ * >
+ * > This API involves I/O operations and may take a long time to execute. To prevent the main thread from being
+ * > blocked and causing application jank, you are advised not to call this API in the main thread.
+ *
  * @param watcher [in] Pointer to the watcher (that is, the pointer returned by {@link OH_HiAppEvent_CreateWatcher}).
  * @param eventNum [in] If the input value is less than or equal to **0**, all saved events are obtained. If the input
  *     value is greater than **0**, events are sorted by time in descending order and a specified number of saved events
@@ -632,9 +648,9 @@ int OH_HiAppEvent_TakeWatcherData(HiAppEvent_Watcher *watcher, uint32_t eventNum
  *
  * > **NOTE**
  * >
- * > The {@link OH_HiAppEvent_AddWatcher} API involves I/O operations. In performance-sensitive service scenarios,
- * > you need to determine whether to call this API in the main thread or a child thread based on the actual service
- * > requirements.
+ * > The {@link OH_HiAppEvent_AddWatcher} API involves I/O operations and may take a long time to execute. To prevent
+ * > the main thread from being blocked and causing application jank, you are advised not to call this API in the
+ * > main thread.
  * > The name passed to the {@link OH_HiAppEvent_AddWatcher} API should be unique. If the same name is passed, the
  * > previous subscription will be overwritten.
  *
@@ -649,6 +665,11 @@ int OH_HiAppEvent_AddWatcher(HiAppEvent_Watcher *watcher);
  * enables the watcher to stop listening for system messages. It does not destroy the watcher. The watcher still
  * resides in the memory until the {@link OH_HiAppEvent_DestroyWatcher} API is called.
  *
+ * > **NOTE**
+ * >
+ * > This API involves I/O operations and may take a long time to execute. To prevent the main thread from being
+ * > blocked and causing application jank, you are advised not to call this API in the main thread.
+ *
  * @param watcher [in] Pointer to the watcher (that is, the pointer returned by {@link OH_HiAppEvent_CreateWatcher}).
  * @return **0** if the API is called successfully; **-5** if the pointer to an input parameter is null; **-6** if
  *     {@link OH_HiAppEvent_AddWatcher} has not been called to add a watcher.
@@ -658,6 +679,11 @@ int OH_HiAppEvent_RemoveWatcher(HiAppEvent_Watcher *watcher);
 
 /**
  * @brief Clears the events saved by all watchers.
+ *
+ * > **NOTE**
+ * >
+ * > This API involves I/O operations and may take a long time to execute. To prevent the main thread from being
+ * > blocked and causing application jank, you are advised not to call this API in the main thread.
  *
  * @since 12
  */
@@ -840,6 +866,11 @@ int OH_HiAppEvent_SetReportUserProperty(HiAppEvent_Processor *processor, const c
  * configuration information of **Processor** must be provided by the data processor. Yet, as no data processor is
  * preset in the device for interaction for the moment, migrating events to the cloud is unavailable.
  *
+ * > **NOTE**
+ * >
+ * > This API involves I/O operations and may take a long time to execute. To prevent the main thread from being
+ * > blocked and causing application jank, you are advised not to call this API in the main thread.
+ *
  * @param processor [in] Pointer to the processor, that is, the pointer returned by
  *     {@link OH_HiAppEvent_CreateProcessor}.
  * @return <ul>
@@ -868,6 +899,11 @@ void OH_HiAppEvent_DestroyProcessor(HiAppEvent_Processor *processor);
  * @brief Removes a processor. Once a processor is removed, it stops reporting events. Note: This API only stops the
  * processor reporting events but does not destroy the processor. You can call {@link OH_HiAppEvent_DestroyProcessor} to
  * destroy the processor and release the memory.
+ *
+ * > **NOTE**
+ * >
+ * > This API involves I/O operations and may take a long time to execute. To prevent the main thread from being
+ * > blocked and causing application jank, you are advised not to call this API in the main thread.
  *
  * @param processorId [in] Unique ID of a processor.
  * @return <ul>
@@ -925,6 +961,11 @@ int OH_HiAppEvent_SetConfigItem(HiAppEvent_Config *config, const char *itemName,
  * **MAIN_THREAD_JANK**.
  * **MAIN_THREAD_JANK_V2**.
  * **EVENT_APP_CRASH** This event is supported in API version 24 and later versions.
+ *
+ * > **NOTE**
+ * >
+ * > This API involves I/O operations and may take a long time to execute. To prevent the main thread from being
+ * > blocked and causing application jank, you are advised not to call this API in the main thread.
  *
  * @param name [in] Name of the system event.
  * @param config [in] Pointer to the configuration object, that is, the pointer returned by
@@ -1075,6 +1116,11 @@ typedef enum OH_HiAppEvent_FrameworkType {
  * application framework.
  * <br>2. If you have not subscribed to this application event, the application will not receive the callback
  * containing the information about the abnormal memory usage of the application framework.
+ *
+ * > **NOTE**
+ * >
+ * > This API involves I/O operations and may take a long time to execute. To prevent the main thread from being
+ * > blocked and causing application jank, you are advised not to call this API in the main thread.
  *
  * @param frameworkType [in] Application framework type.
  * @param frameworkVersion [in] Pointer to the application framework version.
