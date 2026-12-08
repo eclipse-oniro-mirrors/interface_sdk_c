@@ -938,7 +938,7 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolder(const CloudDisk_SyncFolder *
 
 /**
  * @brief 应用取消注册同步根。取消注册时自动批量清理同步根下的占位符文件：未水合/部分水合的占位符被删除，完全水合的文件保留（移除占位符标记）。
- *     <br> 若同步根路径来自OH_CloudDisk_GetSyncFolders()的输出，取消注册完成后仍需释放该查询结果。
+ * 若同步根路径来自OH_CloudDisk_GetSyncFolders()的输出，取消注册完成后仍需释放该查询结果。
  *
  * @param syncFolderPath 需要取消注册的同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
