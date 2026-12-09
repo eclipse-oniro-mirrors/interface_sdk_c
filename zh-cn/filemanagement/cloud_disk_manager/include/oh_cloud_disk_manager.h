@@ -525,17 +525,17 @@ typedef struct OH_CloudDisk_SyncFolderEx {
  */
 typedef struct OH_CloudDisk_PlaceholderInfo {
     /**
-     * @brief 占位符文件的逻辑大小，以字节为单位，反映云文件的实际大小。
+     * @brief 占位符文件的逻辑大小，以字节为单位，反映云侧文件的实际大小。
      * @since 26.0.1
      */
     uint64_t logicalSize;
     /**
-     * @brief 占位符文件的创建时间，对应文件在云侧的实际创建时间。
+     * @brief 占位符文件的创建时间，以毫秒为单位，对应云侧文件的创建时间。
      * @since 26.0.1
      */
     uint64_t atimeMs;
     /**
-     * @brief 占位符文件的修改时间，反映云侧文件的实际修改时间。
+     * @brief 占位符文件的最后修改时间，以毫秒为单位，对应云侧文件的最后修改时间。
      * @since 26.0.1
      */
     uint64_t mtimeMs;
@@ -554,7 +554,7 @@ typedef struct OH_CloudDisk_PlaceholderCustomInfo {
      */
     size_t dataLength;
     /**
-     * @brief 自定义信息的指针。
+     * @brief 指向自定义信息的指针。
      *
      * @since 26.0.1
      */
@@ -684,7 +684,7 @@ typedef struct OH_CloudDisk_CallbackReqHead {
      */
     OH_CloudDisk_CallbackType callbackType;
     /**
-     * @brief 不透明请求标识。
+     * @brief 回调请求标识。
      *
      * @since 26.0.1
      */
@@ -1099,6 +1099,7 @@ CloudDisk_ErrorCode OH_CloudDisk_UpdatePlaceholder(const CloudDisk_SyncFolderPat
  * @param dataBuf [out] 调用方分配的输出缓冲区。
  * @param inOutDataLength [out] 输入为预分配的缓冲区容量，输出为实际数据长度。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
+ * <br>如果占位符没有自定义信息，则返回{@link OH_CLOUD_DISK_PLACEHOLDER_CUSTOM_INFO_NOT_FOUND}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
@@ -1116,9 +1117,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderCustomInfo(const CloudDisk_SyncFo
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param callback [in] 注册的回调函数。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果占位符没有自定义信息，则返回{@link OH_CLOUD_DISK_PLACEHOLDER_CUSTOM_INFO_NOT_FOUND}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；否则返回{@link CloudDisk_ErrorCode}。
  * @see OH_CloudDisk_UnregisterCallbackTable
  * @since 26.0.1
  */
@@ -1160,8 +1159,7 @@ CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqH
  * @param filePath [in] 同步根内相对路径。
  * @param type [in] 水合或取消水合的回调类型。
  * @param priority [in] 水合优先级。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return 如果任务已排队或取消，则返回{@link CLOUD_DISK_OK}；否则返回{@link CloudDisk_ErrorCode}。
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPath *syncFolderPath,
