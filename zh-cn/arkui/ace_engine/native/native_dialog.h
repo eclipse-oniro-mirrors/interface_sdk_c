@@ -1121,7 +1121,7 @@ int32_t OH_ArkUI_CustomDialog_SetModalMode(ArkUI_CustomDialogOptions* options, b
 int32_t OH_ArkUI_CustomDialog_SetAutoCancel(ArkUI_CustomDialogOptions* options, bool autoCancel);
 
 /**
- * @brief 设置弹窗是否在子窗口显示此弹窗。
+ * @brief 设置弹窗是否在子窗口显示。
  *
  * @param options 弹窗参数。
  * @param showInSubwindow 设置弹窗需要显示在主窗口之外时，是否在子窗口显示此弹窗。值为true：弹窗可以显示在主窗口外，独立子窗口。值为false：弹窗显示在应用内，非独立子窗口。
