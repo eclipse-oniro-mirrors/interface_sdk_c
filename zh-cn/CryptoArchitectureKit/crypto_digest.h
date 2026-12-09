@@ -99,7 +99,7 @@ OH_Crypto_ErrCode OH_CryptoDigest_Final(OH_CryptoDigest *ctx, Crypto_DataBlob *o
 /**
  * @brief 获取摘要结果的长度。
  * @param ctx [in] 摘要上下文。不能为NULL。
- * @return 返回摘要结果的字节长度。 特殊说明：如果输入参数ctx为NULL，返回401；其他失败场景返回0。
+ * @return 返回摘要结果的字节长度。输入参数ctx为NULL时返回401；其他失败场景返回0。
  * @since 12
  */
 uint32_t OH_CryptoDigest_GetLength(OH_CryptoDigest *ctx);

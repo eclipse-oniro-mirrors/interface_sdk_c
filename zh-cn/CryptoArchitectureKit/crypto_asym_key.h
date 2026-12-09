@@ -507,7 +507,7 @@ OH_Crypto_ErrCode OH_CryptoPrivKey_Encode(OH_CryptoPrivKey *key, Crypto_Encoding
  * @brief 获取私钥的指定参数。
  * @param key [in] 私钥。不能为NULL。
  * @param item [in] 非对称密钥参数类型。
- * @param value [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将value初始化为{0}，不要预分配
+ * @param value [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将value初始化为{0}，不要预分配
  *     value->data内存。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
@@ -786,7 +786,7 @@ OH_Crypto_ErrCode OH_CryptoEcPoint_SetCoordinate(OH_CryptoEcPoint *point, Crypto
  * @brief 将椭圆曲线点编码为指定格式。
  * @param point [in] 椭圆曲线点。不能为NULL。
  * @param format [in] 编码格式，不能为NULL。支持"UNCOMPRESSED"和"COMPRESSED"。
- * @param out [out] 指向用于存储编码后椭圆曲线点数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将out初始化为{0}，不要预分配
+ * @param out [out] 指向用于存储编码后椭圆曲线点数据的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配
  *     out->data内存。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>

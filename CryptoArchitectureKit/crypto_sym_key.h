@@ -88,7 +88,8 @@ OH_Crypto_ErrCode OH_CryptoSymKeyGenerator_Create(const char *algoName, OH_Crypt
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_CALL} if the function call is invalid. Possible causes:
  *     the algorithm does not support random key generation (e.g. RC2, RC4, Blowfish, CAST),
- *     use OH_CryptoSymKeyGenerator_Convert interface instead. [since 26.0.0]</li>
+ *     use OH_CryptoSymKeyGenerator_Convert interface instead.
+ *     (new in API version 26.0.0)</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
  *     </ul>
  * @release CryptoArchitectureKit/crypto_sym_key.h/OH_CryptoSymKey_Destroy {keyCtx}

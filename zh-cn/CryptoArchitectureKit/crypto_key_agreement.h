@@ -49,7 +49,7 @@ typedef struct OH_CryptoKeyAgreement OH_CryptoKeyAgreement;
 /**
  * @brief 根据给定的算法名称创建密钥协商上下文。
  * @param algoName [in] 密钥协商算法名称，不能为NULL。取值如下：
- *     - 从API版本20开始支持ECDH系列："ECC224"、"ECC256"、"ECC384"、"ECC521"。
+ *     - 从API版本20开始支持ECDH ECC系列："ECC224"、"ECC256"、"ECC384"、"ECC521"。
  *     - 从API版本20开始支持ECDH BrainPool系列："ECC_BrainPoolP160r1"、"ECC_BrainPoolP160t1"、
  *     "ECC_BrainPoolP192r1"、"ECC_BrainPoolP192t1"、"ECC_BrainPoolP224r1"、"ECC_BrainPoolP224t1"、
  *     "ECC_BrainPoolP256r1"、"ECC_BrainPoolP256t1"、"ECC_BrainPoolP320r1"、"ECC_BrainPoolP320t1"、

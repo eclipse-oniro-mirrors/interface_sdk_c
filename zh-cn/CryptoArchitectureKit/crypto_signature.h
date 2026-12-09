@@ -147,7 +147,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx, OH_CryptoPubKey *pu
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} ctx或in为NULL。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 不支持的操作或算法。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存操作失败。</li>
- *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_CALL} 无效的函数调用。 [since 26.0.0]</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_CALL} 无效的函数调用。（API版本26.0.0新增）</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 验签更新失败。</li>
  *     </ul>
  * @see OH_CryptoVerify_Final
@@ -170,14 +170,14 @@ bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_Dat
  * @brief 恢复签名数据，仅支持RSA算法。
  * @param ctx [in] 验签上下文。不能为NULL。
  * @param signData [in] 签名数据。不能为NULL。
- * @param rawSignData [out] 指向用于存储原始签名数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将rawSignData初始化为{0}，
+ * @param rawSignData [out] 指向用于存储原始签名数据的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将rawSignData初始化为{0}，
  *     不要预分配rawSignData->data内存。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_PARAMS} ctx、signData或rawSignData为NULL。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 不支持的操作或算法。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存操作失败。</li>
- *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_CALL} 无效的函数调用。 [since 26.0.0]</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_CALL} 无效的函数调用。（API版本26.0.0新增）</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 恢复失败。可能的原因：签名数据长度与RSA密钥模数大小不匹配。</li>
  *     </ul>
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {rawSignData}
@@ -216,7 +216,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature
  * @brief 获取验签上下文的指定参数。
  * @param ctx [in] 验签上下文。不能为NULL。
  * @param type [in] 签名参数类型。
- * @param value [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将value初始化为{0}，不要预分配
+ * @param value [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将value初始化为{0}，不要预分配
  *     value->data内存。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
@@ -294,7 +294,7 @@ OH_Crypto_ErrCode OH_CryptoSign_Init(OH_CryptoSign *ctx, OH_CryptoPrivKey *privK
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} ctx或in为NULL。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} 不支持的操作或算法。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存操作失败。</li>
- *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_CALL} 无效的函数调用。 [since 26.0.0]</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_INVALID_CALL} 无效的函数调用。 （API版本26.0.0新增）</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 签名更新失败。</li>
  *     </ul>
  * @see OH_CryptoSign_Final
@@ -348,7 +348,7 @@ OH_Crypto_ErrCode OH_CryptoSign_SetParam(OH_CryptoSign *ctx, CryptoSignature_Par
  * @brief 获取签名上下文的指定参数。
  * @param ctx [in] 签名上下文。不能为NULL。
  * @param type [in] 签名参数类型。
- * @param value [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将value初始化为{0}，不要预分配
+ * @param value [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将value初始化为{0}，不要预分配
  *     value->data内存。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
@@ -435,7 +435,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_SetRAndS(OH_CryptoEccSignatureSpec *
 /**
  * @brief 将ECC签名规格编码为DER格式的签名数据。
  * @param spec [in] ECC签名规格。不能为NULL。
- * @param out [out] 指向用于存储编码签名数据的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将out初始化为{0}，不要预分配
+ * @param out [out] 指向用于存储编码签名数据的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配
  *     out->data内存。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>

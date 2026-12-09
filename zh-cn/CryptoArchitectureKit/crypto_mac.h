@@ -69,7 +69,7 @@ typedef enum {
 
 /**
  * @brief 根据给定的算法名称创建MAC上下文。
- * @param algoName [in] MAC算法名称，不能为NULL。支持“HMAC”和“CMAC”。
+ * @param algoName [in] MAC算法名称，不能为NULL。支持"HMAC"和"CMAC"。
  * @param ctx [out] 指向MAC上下文指针的指针。ctx不能为NULL，*ctx必须为NULL。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>

@@ -49,7 +49,7 @@ typedef struct OH_CryptoKeyAgreement OH_CryptoKeyAgreement;
 /**
  * @brief Creates a key agreement context based on the given algorithm name.
  * @param algoName [in] Key agreement algorithm name. Cannot be NULL. Values:
- *     - ECDH series since API version 20: "ECC224", "ECC256", "ECC384", "ECC521".
+ *     - ECDH ECC series since API version 20: "ECC224", "ECC256", "ECC384", "ECC521".
  *     - ECDH BrainPool series since API version 20: "ECC_BrainPoolP160r1", "ECC_BrainPoolP160t1",
  *     "ECC_BrainPoolP192r1", "ECC_BrainPoolP192t1", "ECC_BrainPoolP224r1", "ECC_BrainPoolP224t1",
  *     "ECC_BrainPoolP256r1", "ECC_BrainPoolP256t1", "ECC_BrainPoolP320r1", "ECC_BrainPoolP320t1",

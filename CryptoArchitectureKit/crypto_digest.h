@@ -102,8 +102,8 @@ OH_Crypto_ErrCode OH_CryptoDigest_Final(OH_CryptoDigest *ctx, Crypto_DataBlob *o
 /**
  * @brief Obtains the length of the digest result.
  * @param ctx [in] Digest context. Cannot be NULL.
- * @return Length of the digest result, in bytes. Note: If the input parameter **ctx** is NULL, **401** is
- *     returned. In other failure scenarios, **0** is returned.
+ * @return Length of the digest result, in bytes. Returns **401** if the input parameter **ctx** is NULL;
+ *     returns **0** in other failure scenarios.
  * @since 12
  */
 uint32_t OH_CryptoDigest_GetLength(OH_CryptoDigest *ctx);

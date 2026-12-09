@@ -183,7 +183,7 @@ OH_Crypto_ErrCode OH_CryptoKdf_Create(const char *algoName, OH_CryptoKdf **ctx);
  * @param ctx [in] KDF上下文。不能为NULL。
  * @param params [in] KDF参数。不能为NULL。
  * @param keyLen [in] 派生密钥的字节长度。
- * @param key [out] 指向用于存储派生密钥的Crypto_DataBlob结构体的指针。不能为NULL。 调用前需将key初始化为{0}，不要预分配
+ * @param key [out] 指向用于存储派生密钥的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将key初始化为{0}，不要预分配
  *     key->data内存。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
