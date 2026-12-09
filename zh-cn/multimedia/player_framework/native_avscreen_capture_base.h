@@ -53,18 +53,6 @@ extern "C" {
 #endif
 
 /**
- * @brief 提供录屏的视频原始数据缓冲区结构体。OH_NativeBuffer提供录屏的视频原始数据处理能力，支持对录屏过程中产生的视频原始数据
- * 进行封装、传输和管理。<br>
- * 
- * 用于在AVScreenCapture录屏场景中承载获取的视频帧原始数据。可用于录屏数据的二次处理场景，如视频编辑应用中对录屏帧数据
- * 进行像素级操作、直播推流场景中对原始码流进行编码推送等。
- * 
- *
- * @since 10
- */
-typedef struct OH_NativeBuffer OH_NativeBuffer;
-
-/**
  * @brief 通过OH_AVScreenCapture可以获取视频与音频的原始码流。<br>
  * 
  * 开发者需通过相关接口创建实例并配置采集参数后进行屏幕录制以获取码流数据。详细的模块设计逻辑与实现机制请参见AVScreenCapture。
@@ -778,6 +766,22 @@ typedef void (*OH_AVScreenCapture_OnCaptureContentChanged)(OH_AVScreenCapture* c
     OH_Rect* area, void *userData);
 
 /**
+ * @brief 枚举，表示屏幕录制高亮边框的模式。
+ *
+ * @since 22
+ */
+typedef enum OH_ScreenCaptureHighlightMode {
+    /**
+     * 默认模式，用方形全包边框高亮显示录制区域。
+     */
+    OH_HIGHLIGHT_MODE_CLOSED = 0,
+    /**
+     * 用四角包裹边框高亮显示录制区域。
+     */
+    OH_HIGHLIGHT_MODE_CORNER_WRAP = 1,
+} OH_ScreenCaptureHighlightMode;
+
+/**
  * @brief 表示高亮边框的样式，用于在录屏场景中标记被录制区域的边界，包括高亮边框的模式、边框宽度和边框颜色。
  * 通过配置高亮边框，可帮助用户清晰区分录屏区域与非录屏区域，提升录屏交互体验。
  * 该配置通常用于屏幕录制场景中高亮显示特定区域，例如：录制操作教程时高亮标注操作区域、
@@ -804,22 +808,6 @@ typedef struct OH_AVScreenCaptureHighlightConfig {
      */
     uint32_t lineColor;  
 } OH_AVScreenCaptureHighlightConfig;
-
-/**
- * @brief 枚举，表示屏幕录制高亮边框的模式。
- *
- * @since 22
- */
-typedef enum OH_ScreenCaptureHighlightMode {
-    /**
-     * 默认模式，用方形全包边框高亮显示录制区域。
-     */
-    OH_HIGHLIGHT_MODE_CLOSED = 0,
-    /**
-     * 用四角包裹边框高亮显示录制区域。
-     */
-    OH_HIGHLIGHT_MODE_CORNER_WRAP = 1,
-} OH_ScreenCaptureHighlightMode;
 
 /**
  * @brief 枚举，图像填充模式。<br>
@@ -963,16 +951,33 @@ typedef void (*OH_AVScreenCapture_OnPrivacyProtect)(OH_AVScreenCapture* capture,
     OH_PrivacyProtectInfo* privacyProtect, void *userData);
 
 /**
-* @brief 获取录屏图像帧中有效内容区域信息的key。<br>
-* 通过此key获取到的返回值是一个int32_t数组，单位为像素（px）。
-* 数组长度为4。数组元素定义为[top, left, width, height]，其中top表示矩形窗口左上角纵坐标，left表示矩形窗口左上角横坐标，
-* width表示矩形窗口的宽度，height表示矩形窗口的高度。数组元素可以从{@link OH_AVFormat_GetIntBuffer}中获取。
-* @since 26.0.0
-*/
+ * @brief 获取录屏图像帧中有效内容区域信息的键。<br>
+ * 通过此键获取到的返回值是一个int32_t数组， 数组长度为4，单位为像素（px）。
+ * 数组元素定义为[left, top, width, height]，其中left表示矩形窗口左上角横坐标，top表示矩形窗口左上角纵坐标，
+ * width表示矩形窗口的宽度，height表示矩形窗口的高度。数组元素可以从{@link OH_AVFormat_GetIntBuffer}中获取。
+ * @since 26.0.0
+ */
 extern const char *OH_SCREEN_CAPTURE_CONTENT_RECT;
 
 /**
- * @brief 屏幕录制自动暂停场景枚举。
+ * @brief 获取有效内容在原始屏幕中位置信息的键。<br>
+ * 通过此键获取到的返回值是一个int32_t数组， 数组长度为4，单位为像素（px）。
+ * 数组元素定义为[left, top, width, height]，其中left表示矩形窗口左上角横坐标，top表示矩形窗口左上角纵坐标，
+ * width表示矩形窗口的宽度，height表示矩形窗口的高度。数组元素可以从{@link OH_AVFormat_GetIntBuffer}中获取。
+ * @since 26.1.0
+ */
+extern const char *OH_SCREEN_CAPTURE_SCREEN_RECT;
+
+/**
+ * @brief 获取当前帧捕获时的设备方向。
+ * 取值类型为int32_t。取值范围：{0, 90, 180, 270}。
+ * 使用{@link OH_AVFormat_GetIntValue}与此键一起获取对应的值。
+ * @since 26.1.0
+ */
+extern const char *OH_SCREEN_CAPTURE_SCREEN_ORIENTATION;
+
+/**
+ * @brief 自动暂停屏幕捕获的场景枚举。
  * @since 26.1.0
  */
 typedef enum OH_AVScreenCapture_AutoPauseCaptureSceneEnum {
@@ -987,7 +992,7 @@ typedef enum OH_AVScreenCapture_AutoPauseCaptureSceneEnum {
      * @since 26.1.0
      */
     OH_CAPTURE_AUTO_PAUSE_SCENE_SCREEN_FOLD_STATE_CHANGE = 1 << 0,
-};
+} OH_AVScreenCapture_AutoPauseCaptureSceneEnum;
 
 /**
  * @brief 屏幕录制自动暂停场景条件集声明。
