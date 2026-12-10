@@ -445,7 +445,7 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
  *     <br>4. **inData->size**为0。
  *     <br>5. **inData->size**不是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
  *     <br>6. **inData->size**对应的音频时长超过1000毫秒。
- *     <br>7. . outData为NULL。
+ *     <br>7. outData为NULL。
  *     <br>8. **outData->data**为NULL。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION} 已通过{@link OH_AudioConverter_SetInputCallback}设置回调。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL} 输出缓冲区不足。</li>
