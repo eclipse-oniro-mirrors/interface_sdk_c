@@ -81,7 +81,7 @@ typedef struct OH_AudioConverter_Format {
  */
 typedef struct OH_AudioSuite_ConverterFormatEx {
     /**
-     * @brief 音频编码格式。取值为OH_Audio_EncodingType中的枚举值
+     * @brief 音频编码格式。取值为{@link OH_Audio_EncodingType}中的枚举值
      *
      * @since 26.1.0
      */
