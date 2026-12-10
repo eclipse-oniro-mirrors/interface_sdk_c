@@ -30,8 +30,6 @@
  *
  * @brief This file declares the functions for obtaining and using native display soloist.
  *
- * You must call {@link OH_DisplaySoloist_Create} and {@link OH_DisplaySoloist_Destroy} in pairs
- * to ensure that resources are properly released.
  * @syscap SystemCapability.Graphic.Graphic2D.HyperGraphicManager
  * @include <native_display_soloist/native_display_soloist.h>
  * @library libnative_display_soloist.so
@@ -49,7 +47,7 @@ extern "C" {
 #endif
 
 /**
- * @brief Declares the **OH_DisplaySoloist** struct, which is used for native-side services that need to implement
+ * @brief Declares the OH_DisplaySoloist struct, which is used for native-side services that need to implement
  * frame rate control on a dedicated thread.
  *
  * @since 12
@@ -57,7 +55,7 @@ extern "C" {
 typedef struct OH_DisplaySoloist OH_DisplaySoloist;
 
 /**
- * @brief Type of the **OH_DisplaySoloist** callback function. It is invoked by the system each time a VSync signal
+ * @brief Type of the OH_DisplaySoloist callback function. It is invoked by the system each time a VSync signal
  * arrives, to execute the custom service of each frame.
  *
  * @param timestamp [in] VSync timestamp of the current frame, in nanoseconds.
@@ -97,14 +95,14 @@ typedef struct {
 } DisplaySoloist_ExpectedRateRange;
 
 /**
- * @brief Creates an **OH_DisplaySoloist** instance. Each call creates a new instance. The useExclusiveThread
+ * @brief Creates an OH_DisplaySoloist instance. Each call creates a new instance. The useExclusiveThread
  * parameter determines the thread mode: in dedicated thread mode, the instance has an independent thread, which
  * delivers higher performance but consumes more resources; in shared thread mode, multiple instances share a
  * thread, which consumes fewer resources but may incur scheduling latency.
  *
  * @param useExclusiveThread [in] Indicates whether this OH_DisplaySoloist instance uses a dedicated thread. true
  *     indicates a dedicated thread, and false indicates a shared thread (sharing a thread with other instances).
- * @return Returns the pointer to the **OH_DisplaySoloist** instance created if the operation is successful; returns
+ * @return Returns the pointer to the OH_DisplaySoloist instance created if the operation is successful; returns
  *     a null pointer otherwise. The failure cause may be out of memory. The caller owns the created instance and
  *     must release it with OH_DisplaySoloist_Destroy.
  * @release native_display_soloist/native_display_soloist.h/OH_DisplaySoloist_Destroy {return}
@@ -113,7 +111,7 @@ typedef struct {
 OH_DisplaySoloist* OH_DisplaySoloist_Create(bool useExclusiveThread);
 
 /**
- * @brief Destroys the **OH_DisplaySoloist** instance and reclaims the memory occupied by the object. Before
+ * @brief Destroys the OH_DisplaySoloist instance and reclaims the memory occupied by the object. Before
  * destruction, call OH_DisplaySoloist_Stop to stop the callback. After destruction, do not access the instance
  * or rely on its callback.
  *

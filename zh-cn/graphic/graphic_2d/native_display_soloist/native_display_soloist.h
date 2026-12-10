@@ -28,8 +28,6 @@
  *
  * @brief 定义获取和使用NativeDisplaySoloist的相关函数。
  *
- * 必须成对调用{@link OH_DisplaySoloist_Create}和{@link OH_DisplaySoloist_Destroy}，确保资源正确释放。
- *
  * @syscap SystemCapability.Graphic.Graphic2D.HyperGraphicManager
  * @include <native_display_soloist/native_display_soloist.h>
  * @library libnative_display_soloist.so
