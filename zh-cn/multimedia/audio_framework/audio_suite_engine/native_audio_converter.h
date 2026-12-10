@@ -88,7 +88,7 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
     OH_Audio_EncodingType encodingType;
     /**
      * @brief 音频采样率，单位为赫兹（Hz）。
-     * 支持[8000Hz, 5644800Hz]范围内10Hz整数倍的采样率，以及11025Hz。
+     * 采样率须为10Hz的整数倍并且在[8000Hz, 5644800Hz]范围内；11025Hz不受10Hz整数倍的限制。
      *
      * @since 26.1.0
      */
