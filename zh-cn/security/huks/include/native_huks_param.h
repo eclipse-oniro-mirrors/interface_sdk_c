@@ -21,7 +21,6 @@
  * 还包括获取参数、复制参数集、查询参数集、检查有效性等函数。
  *
  * @since 9
- * @version 1.0
  */
 
 /**
@@ -29,13 +28,11 @@
  *
  * @brief 提供参数集构造、使用和销毁的API。
  *
- * @library libhuks_ndk.z.so
  * @syscap SystemCapability.Security.Huks.Core
- *
  * @include <huks/native_huks_param.h>
+ * @library libhuks_ndk.z.so
  * @kit UniversalKeystoreKit
  * @since 9
- * @version 1.0
  */
 
 #ifndef NATIVE_HUKS_PARAM_H
@@ -48,30 +45,30 @@ extern "C" {
 #endif
 
 /**
- * @brief 初始化参数集，无参数信息，分配参数集默认可用内存空间。初始化后的参数集需要通过{@link OH_Huks_FreeParamSet}释放。
- * 添加参数的参数集需要使用{@link OH_Huks_AddParams}并且必须使用{@link OH_Huks_BuildParamSet}构造参数集。
+ * @brief 初始化参数集，分配默认可用内存空间。初始化后的参数集需要通过{@link OH_Huks_FreeParamSet}释放。
+ * 添加参数的参数集需要使用{@link OH_Huks_AddParams}添加参数并且必须使用{@link OH_Huks_BuildParamSet}构造参数集。
  *
- * @param paramSet 指向要初始化的参数集的指针地址。
- * @return 可能的返回码（errorCode）：
- *     <br>OH_HUKS_SUCCESS = 0 ：初始化操作成功。
- *     <br>OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY = 12000014 ：内存不足。
- *     <br>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401：参数paramSet无效。
+ * @param paramSet [out] 指向要初始化的参数集的指针地址。不能为NULL。
+ * @return 可能的返回码（errorCode）：<ul>
+ *     <li>OH_HUKS_SUCCESS 0：初始化操作成功。</li>
+ *     <li>OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY 12000014：内存不足。</li>
+ *     <li>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT 401：参数paramSet无效。</li>
+ *     </ul>
  * @since 9
- * @version 1.0
  */
 struct OH_Huks_Result OH_Huks_InitParamSet(struct OH_Huks_ParamSet **paramSet);
 
 /**
- * @brief 添加参数到参数集里面。添加完成之后需要使用{@link OH_Huks_BuildParamSet}构造参数集。
+ * @brief 添加参数到参数集中。添加完成后需要使用{@link OH_Huks_BuildParamSet}构造参数集。
  *
- * @param paramSet 指向要被添加参数的参数集的指针，需要通过{@link OH_Huks_InitParamSet}初始化。
- * @param params 指向要添加的参数数组的指针。
- * @param paramCnt 待添加参数数组的参数个数。
- * @return 可能的返回码（errorCode）：
- *     <br>OH_HUKS_SUCCESS = 0 ：操作成功。
- *     <br>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401：params为null或者paramSet无效。
+ * @param paramSet [in,out] 指向要被添加参数的参数集的指针，需要通过{@link OH_Huks_InitParamSet}初始化。不能为NULL。
+ * @param params [in] 指向要添加的参数数组的指针。不能为NULL。
+ * @param paramCnt [in] 待添加参数数组的参数个数。
+ * @return 可能的返回码（errorCode）：<ul>
+ *     <li>OH_HUKS_SUCCESS 0：操作成功。</li>
+ *     <li>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT 401：params为null或者paramSet无效。</li>
+ *     </ul>
  * @since 9
- * @version 1.0
  */
 struct OH_Huks_Result OH_Huks_AddParams(struct OH_Huks_ParamSet *paramSet,
     const struct OH_Huks_Param *params, uint32_t paramCnt);
@@ -80,37 +77,36 @@ struct OH_Huks_Result OH_Huks_AddParams(struct OH_Huks_ParamSet *paramSet,
  * @brief 构造参数集，在调用{@link OH_Huks_InitParamSet}初始化参数集和{@link OH_Huks_AddParams}添加参数操作之后，序列化参数集，
  * 将blob类型的数据拷贝到paramSet结构尾部相邻内存区域。
  *
- * @param paramSet 指向要被正式构造的参数集的指针地址。
- * @return 可能的返回码（errorCode）：
- *     <br>OH_HUKS_SUCCESS = 0 ：操作成功。
- *     <br>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401：参数paramSet无效。
- *     <br>OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY = 12000014 ：内存不足。
+ * @param paramSet [in,out] 指向要被正式构造的参数集的指针地址。不能为NULL。
+ * @return 可能的返回码（errorCode）：<ul>
+ *     <li>OH_HUKS_SUCCESS 0：操作成功。</li>
+ *     <li>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT 401：参数paramSet无效。</li>
+ *     <li>OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY 12000014：内存不足。</li>
+ *     </ul>
  * @since 9
- * @version 1.0
  */
 struct OH_Huks_Result OH_Huks_BuildParamSet(struct OH_Huks_ParamSet **paramSet);
 
 /**
  * @brief 销毁参数集。销毁由{@link OH_Huks_InitParamSet}分配的内存空间。
  *
- * @param paramSet 指向要被销毁的参数集的指针地址。
+ * @param paramSet [in,out] 指向要被销毁的参数集的指针地址。如果该参数为NULL，则不执行任何操作。
  * @since 9
- * @version 1.0
  */
 void OH_Huks_FreeParamSet(struct OH_Huks_ParamSet **paramSet);
 
 /**
  * @brief 复制参数集（深拷贝）。
  *
- * @param fromParamSet 指向要被复制的参数集的指针。
- * @param fromParamSetSize 被复制的参数集占用内存的大小，单位：Byte。
- * @param paramSet 指向生成新的参数集的指针地址。
- * @return 可能的返回码（errorCode）：
- *     <br>OH_HUKS_SUCCESS = 0 ：操作成功。
- *     <br>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401：参数fromParamSet、fromParamSetSize、paramSet有一个无效。
- *     <br>OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY = 12000014 ：内存不足。
+ * @param fromParamSet [in] 指向要被复制的参数集的指针。不能为NULL。
+ * @param fromParamSetSize [in] 被复制的参数集占用内存的大小，单位：Byte。
+ * @param paramSet [out] 指向生成新的参数集的指针地址。不能为NULL。
+ * @return 可能的返回码（errorCode）：<ul>
+ *     <li>OH_HUKS_SUCCESS 0：操作成功。</li>
+ *     <li>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT 401：参数fromParamSet、fromParamSetSize、paramSet任一无效。</li>
+ *     <li>OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY 12000014：内存不足。</li>
+ *     </ul>
  * @since 9
- * @version 1.0
  */
 struct OH_Huks_Result OH_Huks_CopyParamSet(const struct OH_Huks_ParamSet *fromParamSet,
     uint32_t fromParamSetSize, struct OH_Huks_ParamSet **paramSet);
@@ -118,14 +114,14 @@ struct OH_Huks_Result OH_Huks_CopyParamSet(const struct OH_Huks_ParamSet *fromPa
 /**
  * @brief 从参数集中获取参数。
  *
- * @param paramSet 指向参数集的指针。
- * @param tag 要获取的对应参数的值。
- * @param param 指向获取到的参数的指针地址。
- * @return 可能的返回码（errorCode）：
- *     <br>OH_HUKS_SUCCESS = 0 ：操作成功。
- *     <br>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401：参数paramSet或者param无效，或者参数param不在paramSet里面。
+ * @param paramSet [in] 指向参数集的指针。不能为NULL。
+ * @param tag [in] 要获取的对应参数的标签值。
+ * @param param [out] 指向获取到的参数的指针地址。不能为NULL。
+ * @return 可能的返回码（errorCode）：<ul>
+ *     <li>OH_HUKS_SUCCESS 0：操作成功。</li>
+ *     <li>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT 401：参数paramSet或者param无效，或者参数param不在paramSet中。</li>
+ *     </ul>
  * @since 9
- * @version 1.0
  */
 struct OH_Huks_Result OH_Huks_GetParam(const struct OH_Huks_ParamSet *paramSet, uint32_t tag,
     struct OH_Huks_Param **param);
@@ -133,62 +129,60 @@ struct OH_Huks_Result OH_Huks_GetParam(const struct OH_Huks_ParamSet *paramSet, 
 /**
  * @brief 刷新参数集内{@link OH_Huks_Blob}类型的数据。
  *
- * @param paramSet 指向参数集的指针。
- * @param isCopy 如果为true，刷新{@link OH_Huks_Blob}类型数据的地址并复制到参数集。如果为false，只会刷新{@link OH_Huks_Blob}类型数据的地址。
- * @return 可能的返回码（errorCode）：
- *     <br>OH_HUKS_SUCCESS = 0 ：操作成功。
- *     <br>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401：参数paramSet无效。
- *     <br>OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY = 12000014 ：内存不足。
+ * @param paramSet [in,out] 指向参数集的指针。不能为NULL。
+ * @param isCopy [in] 如果为true，刷新{@link OH_Huks_Blob}类型数据的地址并复制到参数集。如果为false，只会刷新{@link OH_Huks_Blob}类型数据的地址。
+ * @return 可能的返回码（errorCode）：<ul>
+ *     <li>OH_HUKS_SUCCESS 0：操作成功。</li>
+ *     <li>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT 401：参数paramSet无效。</li>
+ *     <li>OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY 12000014：内存不足。</li>
+ *     </ul>
  * @since 9
- * @version 1.0
  */
 struct OH_Huks_Result OH_Huks_FreshParamSet(struct OH_Huks_ParamSet *paramSet, bool isCopy);
 
 /**
- * @brief 检查参数集中的参数是否有效、是否有重复。
+ * @brief 检查参数集中的标签是否有效、是否有重复。
  *
- * @param paramSet 指向参数集的指针。
- * @return 可能的返回码（errorCode）：
- *     <br>OH_HUKS_SUCCESS = 0 ：paramSet中的参数都有效。
- *     <br>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401：参数paramSet无效或者参数集中有无效、重复、不正确的标签。
+ * @param paramSet [in] 指向参数集的指针。不能为NULL。
+ * @return 可能的返回码（errorCode）：<ul>
+ *     <li>OH_HUKS_SUCCESS 0：paramSet中的参数都有效。</li>
+ *     <li>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT 401：参数paramSet无效或者参数集中有无效、重复、不正确的标签。</li>
+ *     </ul>
  * @since 9
- * @version 1.0
  */
 struct OH_Huks_Result OH_Huks_IsParamSetTagValid(const struct OH_Huks_ParamSet *paramSet);
 
 /**
  * @brief 检查参数集大小是否有效。
  *
- * @param paramSet 指向参数集的指针。
- * @param size 参数集占用的内存大小，单位：Byte。
- * @return 可能的返回码（errorCode）：
- *     <br>OH_HUKS_SUCCESS = 0 ：参数集大小合法。
- *     <br>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401：参数paramSet无效。
+ * @param paramSet [in] 指向参数集的指针。不能为NULL。
+ * @param size [in] 参数集占用的内存大小，单位：Byte。
+ * @return 可能的返回码（errorCode）：<ul>
+ *     <li>OH_HUKS_SUCCESS 0：参数集大小合法。</li>
+ *     <li>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT 401：参数paramSet无效。</li>
+ *     </ul>
  * @since 9
- * @version 1.0
  */
 struct OH_Huks_Result OH_Huks_IsParamSetValid(const struct OH_Huks_ParamSet *paramSet, uint32_t size);
 
 /**
  * @brief 比较两个参数是否相同。
  *
- * @param baseParam 指向被比较的参数的指针。
- * @param param 指向比较的参数的指针。
- * @return 可能的返回码（errorCode）：
- *     <br>OH_HUKS_SUCCESS = 0 ：比较的两个参数相同。
- *     <br>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401：其中一个参数集是无效的，或者参数不匹配，
- *     <br>或者内部有无效标签。
+ * @param baseParam [in] 指向被比较的参数的指针。不能为NULL。
+ * @param param [in] 指向比较的参数的指针。不能为NULL。
+ * @return 可能的返回码（errorCode）：<ul>
+ *     <li>OH_HUKS_SUCCESS 0：比较的两个参数相同。</li>
+ *     <li>OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT 401：其中一个参数是无效的，或者参数不匹配，或者内部有无效标签。</li>
+ *     </ul>
  * @since 9
- * @version 1.0
  */
 struct OH_Huks_Result OH_Huks_CheckParamMatch(const struct OH_Huks_Param *baseParam, const struct OH_Huks_Param *param);
 
 /**
- * @brief 销毁密钥别名的参数集。
+ * @brief 销毁密钥别名集。
  *
- * @param keyAliasSet 指向要被销毁的密钥别名的参数集的指针地址。
+ * @param keyAliasSet [in] 指向要被销毁的密钥别名集的指针地址。如果该参数为NULL，则不执行任何操作。
  * @since 20
- * @version 1.0
  */
 void OH_Huks_FreeKeyAliasSet(struct OH_Huks_KeyAliasSet *keyAliasSet);
 

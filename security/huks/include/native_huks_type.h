@@ -17,11 +17,9 @@
  * @addtogroup HuksTypeApi
  * @{
  *
- * @brief Defines the macros, enumerated values, data structures,
- *    and error codes used by OpenHarmony Universal KeyStore (HUKS) APIs.
+ * @brief 定义通用密钥库（HUKS）类型的头文件，声明各种宏、枚举、数据结构、错误码等。
  *
  * @since 9
- * @version 1.0
  */
 
 /**
@@ -29,13 +27,11 @@
  *
  * @brief Defines enums, structs, macros, and error codes in HUKS.
  *
- * @library libhuks_ndk.z.so
  * @syscap SystemCapability.Security.Huks.Core
- *
  * @include <huks/native_huks_type.h>
+ * @library libhuks_ndk.z.so
  * @kit UniversalKeystoreKit
  * @since 9
- * @version 1.0
  */
 
 #ifndef NATIVE_OH_HUKS_TYPE_H
@@ -53,7 +49,6 @@ extern "C" {
  * @brief Length of the AEAD authentication tag, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_AE_TAG_LEN 16
 
@@ -61,7 +56,6 @@ extern "C" {
  * @brief Number of bits in each byte.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_BITS_PER_BYTE 8
 
@@ -69,7 +63,6 @@ extern "C" {
  * @brief Maximum key size, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_MAX_KEY_SIZE 2048
 
@@ -77,7 +70,6 @@ extern "C" {
  * @brief Length of the AEAD one-time random number, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_AE_NONCE_LEN 12
 
@@ -85,7 +77,6 @@ extern "C" {
  * @brief Maximum length of a key alias, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_MAX_KEY_ALIAS_LEN 64
 
@@ -93,7 +84,6 @@ extern "C" {
  * @brief Maximum length of a process name, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_MAX_PROCESS_NAME_LEN 50
 
@@ -101,7 +91,6 @@ extern "C" {
  * @brief Maximum length of a random number, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_MAX_RANDOM_LEN 1024
 
@@ -109,7 +98,6 @@ extern "C" {
  * @brief Minimum length of the signature result, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_SIGNATURE_MIN_SIZE 64
 
@@ -117,7 +105,6 @@ extern "C" {
  * @brief Maximum size of the exported data, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_MAX_OUT_BLOB_SIZE (5 * 1024 * 1024)
 
@@ -125,7 +112,6 @@ extern "C" {
  * @brief Maximum size of the key to be imported, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_WRAPPED_FORMAT_MAX_SIZE (1024 * 1024)
 
@@ -133,7 +119,6 @@ extern "C" {
  * @brief Maximum number of data blocks of the key to be imported, in bytes.
  *
  * @since 9
- * @version 1.0
  */
 #define OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS 10
 
@@ -141,7 +126,6 @@ extern "C" {
  * @brief Byte length of the challenge value during access control.
  *
  * @since 9
- * @version 1.0
  */
 #define TOKEN_CHALLENGE_LEN 32
 
@@ -149,7 +133,6 @@ extern "C" {
  * @brief Byte length of the SHA-256 signature.
  *
  * @since 9
- * @version 1.0
  */
 #define SHA256_SIGN_LEN 32
 
@@ -157,7 +140,6 @@ extern "C" {
  * @brief Byte length of the challenge value during access control.
  *
  * @since 9
- * @version 1.0
  */
 #define TOKEN_SIZE 32
 
@@ -165,7 +147,6 @@ extern "C" {
  * @brief Maximum user authentication timeout interval, in seconds.
  *
  * @since 9
- * @version 1.0
  */
 #define MAX_AUTH_TIMEOUT_SECOND 60
 
@@ -173,51 +154,67 @@ extern "C" {
  * @brief Version of the secure signature data.
  *
  * @since 9
- * @version 1.0
  */
 #define SECURE_SIGN_VERSION 0x01000001
 
 /**
- * @brief Enumerates the key purposes. Multiple purposes can be combined using bitwise OR (\|).
+ * @brief Enumerates the key purposes. Multiple purposes can be combined using bitwise OR (|).
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_KeyPurpose {
     /**
-     * Used to encrypt the plaintext.
+     * @brief Used to encrypt the plaintext.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_PURPOSE_ENCRYPT = 1,
     /**
-     * Used to decrypt the cipher text.
+     * @brief Used to decrypt the cipher text.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_PURPOSE_DECRYPT = 2,
     /**
-     * Used for signing.
+     * @brief Used to sign data.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_PURPOSE_SIGN = 4,
     /**
-     * Used to verify the signature.
+     * @brief Used to verify the signature.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_PURPOSE_VERIFY = 8,
     /**
-     * Used to derive a key.
+     * @brief Used to derive a key.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_PURPOSE_DERIVE = 16,
     /**
-     * Used for exporting a key in ciphertext.
+     * @brief Used for exporting a key in ciphertext.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_PURPOSE_WRAP = 32,
     /**
-     * Used for importing a key in ciphertext.
+     * @brief Used for importing a key in ciphertext.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_PURPOSE_UNWRAP = 64,
     /**
-     * Used to generate a message authentication code (MAC).
+     * @brief Used to generate a message authentication code (MAC).
+     *
+     * @since 9
      */
     OH_HUKS_KEY_PURPOSE_MAC = 128,
     /**
-     * Used for key agreement.
+     * @brief Used for key agreement.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_PURPOSE_AGREE = 256,
 } OH_Huks_KeyPurpose;
@@ -226,39 +223,54 @@ typedef enum OH_Huks_KeyPurpose {
  * @brief Enumerates the digest algorithms.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_KeyDigest {
     /**
-     * No digest algorithm.
+     * @brief No digest algorithm.
+     *
+     * @since 9
      */
     OH_HUKS_DIGEST_NONE = 0,
     /**
-     * MD5.
+     * @brief MD5.
+     *
+     * @since 9
      */
     OH_HUKS_DIGEST_MD5 = 1,
     /**
-     * SM3.
+     * @brief SM3.
+     *
+     * @since 9
      */
     OH_HUKS_DIGEST_SM3 = 2,
     /**
-     * SHA-1.
+     * @brief SHA-1.
+     *
+     * @since 9
      */
     OH_HUKS_DIGEST_SHA1 = 10,
     /**
-     * SHA-224.
+     * @brief SHA-224.
+     *
+     * @since 9
      */
     OH_HUKS_DIGEST_SHA224 = 11,
     /**
-     * SHA-256.
+     * @brief SHA-256.
+     *
+     * @since 9
      */
     OH_HUKS_DIGEST_SHA256 = 12,
     /**
-     * SHA-384.
+     * @brief SHA-384.
+     *
+     * @since 9
      */
     OH_HUKS_DIGEST_SHA384 = 13,
     /**
-     * SHA-512.
+     * @brief SHA-512.
+     *
+     * @since 9
      */
     OH_HUKS_DIGEST_SHA512 = 14,
 } OH_Huks_KeyDigest;
@@ -267,31 +279,42 @@ typedef enum OH_Huks_KeyDigest {
  * @brief Enumerates the padding algorithm types.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_KeyPadding {
     /**
-     * No padding algorithm.
+     * @brief No padding algorithm.
+     *
+     * @since 9
      */
     OH_HUKS_PADDING_NONE = 0,
     /**
-     * OAEP.
+     * @brief OAEP.
+     *
+     * @since 9
      */
     OH_HUKS_PADDING_OAEP = 1,
     /**
-     * PSS.
+     * @brief PSS.
+     *
+     * @since 9
      */
     OH_HUKS_PADDING_PSS = 2,
     /**
-     * PKCS1_V1_5.
+     * @brief PKCS1_V1_5.
+     *
+     * @since 9
      */
     OH_HUKS_PADDING_PKCS1_V1_5 = 3,
     /**
-     * PKCS #5.
+     * @brief PKCS #5.
+     *
+     * @since 9
      */
     OH_HUKS_PADDING_PKCS5 = 4,
     /**
-     * PKCS #7.
+     * @brief PKCS #7.
+     *
+     * @since 9
      */
     OH_HUKS_PADDING_PKCS7 = 5,
     /**
@@ -309,26 +332,33 @@ typedef enum OH_Huks_KeyPadding {
 } OH_Huks_KeyPadding;
 
 /**
- * @brief Cipher mode.
+ * @brief Enumerates the cipher modes.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_CipherMode {
     /**
-     * ECB.
+     * @brief ECB.
+     *
+     * @since 9
      */
     OH_HUKS_MODE_ECB = 1,
     /**
-     * CBC.
+     * @brief CBC.
+     *
+     * @since 9
      */
     OH_HUKS_MODE_CBC = 2,
     /**
-     * CTR.
+     * @brief CTR.
+     *
+     * @since 9
      */
     OH_HUKS_MODE_CTR = 3,
     /**
-     * OFB.
+     * @brief OFB.
+     *
+     * @since 9
      */
     OH_HUKS_MODE_OFB = 4,
     /**
@@ -338,11 +368,15 @@ typedef enum OH_Huks_CipherMode {
      */
     OH_HUKS_MODE_CFB = 5,
     /**
-     * CCM.
+     * @brief CCM.
+     *
+     * @since 9
      */
     OH_HUKS_MODE_CCM = 31,
     /**
-     * GCM.
+     * @brief GCM.
+     *
+     * @since 9
      */
     OH_HUKS_MODE_GCM = 32,
 } OH_Huks_CipherMode;
@@ -351,92 +385,131 @@ typedef enum OH_Huks_CipherMode {
  * @brief Enumerates the key sizes of different algorithms.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_KeySize {
     /**
-     * RSA key of 512 bits.
+     * @brief RSA key of 512 bits.
+     *
+     * @since 9
      */
     OH_HUKS_RSA_KEY_SIZE_512 = 512,
     /**
-     * RSA key of 768 bits.
+     * @brief RSA key of 768 bits.
+     *
+     * @since 9
      */
     OH_HUKS_RSA_KEY_SIZE_768 = 768,
     /**
-     * RSA key of 1024 bits.
+     * @brief RSA key of 1024 bits.
+     *
+     * @since 9
      */
     OH_HUKS_RSA_KEY_SIZE_1024 = 1024,
     /**
-     * RSA key of 2048 bits.
+     * @brief RSA key of 2048 bits.
+     *
+     * @since 9
      */
     OH_HUKS_RSA_KEY_SIZE_2048 = 2048,
     /**
-     * RSA key of 3072 bits.
+     * @brief RSA key of 3072 bits.
+     *
+     * @since 9
      */
     OH_HUKS_RSA_KEY_SIZE_3072 = 3072,
     /**
-     * RSA key of 4096 bits.
+     * @brief RSA key of 4096 bits.
+     *
+     * @since 9
      */
     OH_HUKS_RSA_KEY_SIZE_4096 = 4096,
 
     /**
-     * ECC key of 224 bits.
+     * @brief ECC key of 224 bits.
+     *
+     * @since 9
      */
     OH_HUKS_ECC_KEY_SIZE_224 = 224,
     /**
-     * ECC key of 256 bits.
+     * @brief ECC key of 256 bits.
+     *
+     * @since 9
      */
     OH_HUKS_ECC_KEY_SIZE_256 = 256,
     /**
-     * ECC key of 384 bits.
+     * @brief ECC key of 384 bits.
+     *
+     * @since 9
      */
     OH_HUKS_ECC_KEY_SIZE_384 = 384,
     /**
-     * ECC key of 521 bits.
+     * @brief ECC key of 521 bits.
+     *
+     * @since 9
      */
     OH_HUKS_ECC_KEY_SIZE_521 = 521,
 
     /**
-     * AES key of 128 bits.
+     * @brief AES key of 128 bits.
+     *
+     * @since 9
      */
     OH_HUKS_AES_KEY_SIZE_128 = 128,
     /**
-     * AES key of 192 bits.
+     * @brief AES key of 192 bits.
+     *
+     * @since 9
      */
     OH_HUKS_AES_KEY_SIZE_192 = 192,
     /**
-     * AES key of 256 bits.
+     * @brief AES key of 256 bits.
+     *
+     * @since 9
      */
     OH_HUKS_AES_KEY_SIZE_256 = 256,
     /**
-     * AES key of 512 bits.
+     * @brief AES key of 512 bits.
+     *
+     * @since 9
      */
     OH_HUKS_AES_KEY_SIZE_512 = 512,
 
     /**
-     * Curve25519 key of 256 bits.
+     * @brief Curve25519 key of 256 bits.
+     *
+     * @since 9
      */
     OH_HUKS_CURVE25519_KEY_SIZE_256 = 256,
 
     /**
-     * DH key of 2048 bits.
+     * @brief DH key of 2048 bits.
+     *
+     * @since 9
      */
     OH_HUKS_DH_KEY_SIZE_2048 = 2048,
     /**
-     * DH key of 3072 bits.
+     * @brief DH key of 3072 bits.
+     *
+     * @since 9
      */
     OH_HUKS_DH_KEY_SIZE_3072 = 3072,
     /**
-     * DH key of 4096 bits.
+     * @brief DH key of 4096 bits.
+     *
+     * @since 9
      */
     OH_HUKS_DH_KEY_SIZE_4096 = 4096,
 
     /**
-     * SM2 key of 256 bits.
+     * @brief SM2 key of 256 bits.
+     *
+     * @since 9
      */
     OH_HUKS_SM2_KEY_SIZE_256 = 256,
     /**
-     * SM4 key of 128 bits.
+     * @brief SM4 key of 128 bits.
+     *
+     * @since 9
      */
     OH_HUKS_SM4_KEY_SIZE_128 = 128,
 
@@ -464,66 +537,93 @@ typedef enum OH_Huks_KeySize {
  * @brief Enumerates the algorithms for keys.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_KeyAlg {
     /**
-     * RSA.
+     * @brief RSA.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_RSA = 1,
     /**
-     * ECC.
+     * @brief ECC.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_ECC = 2,
     /**
-     * DSA.
+     * @brief DSA.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_DSA = 3,
 
     /**
-     * Advanced Encryption Standard (AES).
+     * @brief AES.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_AES = 20,
     /**
-     * HMAC algorithm.
+     * @brief HMAC.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_HMAC = 50,
     /**
-     * HKDF.
+     * @brief HKDF.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_HKDF = 51,
     /**
-     * PBKDF2.
+     * @brief PBKDF2.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_PBKDF2 = 52,
 
     /**
-     * ECDH.
+     * @brief ECDH.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_ECDH = 100,
     /**
-     * X25519.
+     * @brief X25519.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_X25519 = 101,
     /**
-     * Ed25519.
+     * @brief ED25519.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_ED25519 = 102,
     /**
-     * DH.
+     * @brief DH.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_DH = 103,
 
     /**
-     * ShangMi2 (SM2).
+     * @brief ShangMi2 (SM2).
+     *
+     * @since 9
      */
     OH_HUKS_ALG_SM2 = 150,
     /**
-     * SM3.
+     * @brief SM3.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_SM3 = 151,
     /**
-     * SM4.
+     * @brief SM4.
+     *
+     * @since 9
      */
     OH_HUKS_ALG_SM4 = 152,
 
@@ -549,36 +649,39 @@ typedef enum OH_Huks_KeyAlg {
 
 /**
  * @brief Enumerates the algorithm suites that can be used for importing of a key in ciphertext.
- * <br>Key material format for **OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING**:
+ * <br>Key material format for **OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING**.
  * <br>| x25519_plain_pubkey_length  (4 Byte) | x25519_plain_pubkey |  agreekey_aad_length (4 Byte) | agreekey_aad
  * <br>|   agreekey_nonce_length     (4 Byte) |   agreekey_nonce    | agreekey_aead_tag_len(4 Byte) | agreekey_aead_tag
  * <br>|    kek_enc_data_length      (4 Byte) |    kek_enc_data     |    kek_aad_length    (4 Byte) | kek_aad
  * <br>|      kek_nonce_length       (4 Byte) |      kek_nonce      |   kek_aead_tag_len   (4 Byte) | kek_aead_tag
  * <br>|   key_material_size_len     (4 Byte) |  key_material_size  |   key_mat_enc_length (4 Byte) | key_mat_enc_data
  *
- * <br>Key material format for **OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING**:
+ * <br>Key material format for **OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING**.
  * <br>|  ECC_plain_pubkey_length    (4 Byte) |  ECC_plain_pubkey   |  agreekey_aad_length (4 Byte) | agreekey_aad
  * <br>|   agreekey_nonce_length     (4 Byte) |   agreekey_nonce    | agreekey_aead_tag_len(4 Byte) | agreekey_aead_tag
  * <br>|    kek_enc_data_length      (4 Byte) |    kek_enc_data     |    kek_aad_length    (4 Byte) | kek_aad
  * <br>|      kek_nonce_length       (4 Byte) |      kek_nonce      |   kek_aead_tag_len   (4 Byte) | kek_aead_tag
  * <br>|   key_material_size_len     (4 Byte) |  key_material_size  |   key_mat_enc_length (4 Byte) | key_mat_enc_data
  *
- * <br>Key material format for **OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING**:
+ * <br>Key material format for **OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING**.
  * <br>|     kek_SM4_enc_length      (4 Byte) |      EN_SM4_key     | importkey_enc_length (4 Byte) | importkey_enc
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_AlgSuite {
     /**
-     * Key material in Length-Value format, using X25519 for key agreement and AES-256-GCM for encryption and
+     * @brief Key material in Length-Value format, using X25519 for key agreement and AES-256-GCM for encryption and
      * decryption. For details about the material format, see the preceding description.
+     *
+     * @since 9
      */
     OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING = 1,
 
     /**
-     * Key material in Length-Value format, using ECDH-p256 for key agreement and AES-256-GCM for encryption and
+     * @brief Key material in Length-Value format, using ECDH-p256 for key agreement and AES-256-GCM for encryption and
      * decryption. For details about the material format, see the preceding description.
+     *
+     * @since 9
      */
     OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING = 2,
     /**
@@ -595,19 +698,24 @@ typedef enum OH_Huks_AlgSuite {
  * @brief Enumerates the types of the key generated.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_KeyGenerateType {
     /**
-     * Key generated by default.
+     * @brief Key generated by default.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_GENERATE_TYPE_DEFAULT = 0,
     /**
-     * Derived key.
+     * @brief Derived key.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_GENERATE_TYPE_DERIVE = 1,
     /**
-     * Key generated by key agreement.
+     * @brief Key generated by key agreement.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_GENERATE_TYPE_AGREE = 2,
 } OH_Huks_KeyGenerateType;
@@ -616,23 +724,30 @@ typedef enum OH_Huks_KeyGenerateType {
  * @brief Enumerates the key generation types.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_KeyFlag {
     /**
-     * Import a public key using a function.
+     * @brief Import a public key using a function.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_FLAG_IMPORT_KEY = 1,
     /**
-     * Generate a key by using a function.
+     * @brief Generate a key by using a function.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_FLAG_GENERATE_KEY = 2,
     /**
-     * Generate a key by using a key agreement function.
+     * @brief Generate a key by using a key agreement function.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_FLAG_AGREE_KEY = 3,
     /**
-     * Derive a key by using a function.
+     * @brief Derive a key by using a function.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_FLAG_DERIVE_KEY = 4,
 } OH_Huks_KeyFlag;
@@ -641,23 +756,30 @@ typedef enum OH_Huks_KeyFlag {
  * @brief Enumerates the key storage types.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_KeyStorageType {
     /**
-     * Return the key to the service via the API.
+     * @brief Return the key to the service via the API.
+     *
+     * @since 9
      */
     OH_HUKS_STORAGE_TEMP = 0,
     /**
-     * Store the key in HUKS.
+     * @brief Store the key in HUKS.
+     *
+     * @since 9
      */
     OH_HUKS_STORAGE_PERSISTENT = 1,
     /**
-     * Store the key generated from key derivation or key agreement in HUKS.
+     * @brief Store the key generated from key derivation or key agreement in HUKS.
+     *
+     * @since 9
      */
     OH_HUKS_STORAGE_ONLY_USED_IN_HUKS = 2,
     /**
-     * Return the key generated from key derivation or key agreement to the service.
+     * @brief Return the key generated from key derivation or key agreement to the service.
+     *
+     * @since 9
      */
     OH_HUKS_STORAGE_KEY_EXPORT_ALLOWED = 3,
 } OH_Huks_KeyStorageType;
@@ -667,19 +789,24 @@ typedef enum OH_Huks_KeyStorageType {
  * when a symmetric key is imported.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_ImportKeyType {
     /**
-     * Public key.
+     * @brief Public key.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_TYPE_PUBLIC_KEY = 0,
     /**
-     * Private key.
+     * @brief Private key.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_TYPE_PRIVATE_KEY = 1,
     /**
-     * Public and private key pair.
+     * @brief Public and private key pair.
+     *
+     * @since 9
      */
     OH_HUKS_KEY_TYPE_KEY_PAIR = 2,
 } OH_Huks_ImportKeyType;
@@ -688,15 +815,18 @@ typedef enum OH_Huks_ImportKeyType {
  * @brief Enumerates the length types of the salt value in PSS padding mode of the RSA algorithm.
  *
  * @since 10
- * @version 1.0
  */
 typedef enum OH_Huks_RsaPssSaltLenType {
     /**
-     * The salt length is set to the digest length.
+     * @brief The salt length is set to the digest length.
+     *
+     * @since 10
      */
     OH_HUKS_RSA_PSS_SALT_LEN_DIGEST = 0,
     /**
-     * The salt length is set to the maximum length.
+     * @brief The salt length is set to the maximum length.
+     *
+     * @since 10
      */
     OH_HUKS_RSA_PSS_SALT_LEN_MAX = 1,
 } OH_Huks_RsaPssSaltLenType;
@@ -705,84 +835,121 @@ typedef enum OH_Huks_RsaPssSaltLenType {
  * @brief Enumerates error codes.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_ErrCode {
     /**
-     * Success.
+     * @brief Success.
+     *
+     * @since 9
      */
     OH_HUKS_SUCCESS = 0,
     /**
-     * Permission verification failed.
+     * @brief Permission verification failed.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_PERMISSION_FAIL = 201,
     /**
-     * Invalid parameter (universal).
+     * @brief Invalid parameter (universal).
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT = 401,
     /**
-     * The API is not supported.
+     * @brief This API is not supported.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_NOT_SUPPORTED_API = 801,
 
     /**
-     * The feature is not supported.
+     * @brief The feature is not supported.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED = 12000001,
     /**
-     * Key algorithm parameters are missing.
+     * @brief Key algorithm parameters are missing.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_MISSING_CRYPTO_ALG_ARGUMENT = 12000002,
     /**
-     * Invalid key algorithm parameter.
+     * @brief Invalid key algorithm parameter.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_INVALID_CRYPTO_ALG_ARGUMENT = 12000003,
     /**
-     * File operation failed.
+     * @brief File operation failed.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_FILE_OPERATION_FAIL = 12000004,
     /**
-     * The process communication failed.
+     * @brief The process communication failed.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_COMMUNICATION_FAIL = 12000005,
     /**
-     * Crypto operation failed.
+     * @brief Crypto operation failed.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_CRYPTO_FAIL = 12000006,
     /**
-     * Failed to access the key because the key has expired.
+     * @brief Failed to access the key because the authentication token has expired.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_KEY_AUTH_PERMANENTLY_INVALIDATED = 12000007,
     /**
-     * Failed to access the key because the authentication has failed.
+     * @brief Failed to access the key because the authentication token verification failed.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_KEY_AUTH_VERIFY_FAILED = 12000008,
     /**
-     * Key access timed out.
+     * @brief Failed to access the key because the authentication token timed out.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_KEY_AUTH_TIME_OUT = 12000009,
     /**
-     * The number of key operation sessions has reached the limit.
+     * @brief The number of key operation sessions has reached the limit.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_SESSION_LIMIT = 12000010,
     /**
-     * The entity does not exist.
+     * @brief The specified object does not exist.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_ITEM_NOT_EXIST = 12000011,
     /**
-     * Internal error.
+     * @brief Internal error.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_INTERNAL_ERROR = 12000012,
     /**
-     * The authentication credential does not exist.
+     * @brief The authentication credential does not exist.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_CREDENTIAL_NOT_EXIST = 12000013,
     /**
-     * Insufficient memory.
+     * @brief Insufficient memory.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY = 12000014,
     /**
-     * Failed to invoke the service.
+     * @brief Failed to invoke the service.
+     *
+     * @since 9
      */
     OH_HUKS_ERR_CODE_CALL_SERVICE_FAILED = 12000015,
     /**
@@ -805,7 +972,7 @@ typedef enum OH_Huks_ErrCode {
     OH_HUKS_ERR_CODE_INVALID_ARGUMENT = 12000018,
 
     /**
-     * @brief The entity already exists.
+     * @brief The specified object already exists.
      *
      * @since 22
      */
@@ -833,7 +1000,7 @@ typedef enum OH_Huks_ErrCode {
     OH_HUKS_ERR_CODE_PIN_INCORRECT = 12000022,
 
     /**
-     * @brief PIN authentication fails.
+     * @brief PIN authentication failed.
      *
      * @since 22
      */
@@ -861,36 +1028,47 @@ typedef enum OH_Huks_ErrCode {
 } OH_Huks_ErrCode;
 
 /**
- * @brief Enumerates parameter types.
+ * @brief Enumerates parameter types in a parameter set.
  *
  * @see OH_Huks_Param
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_TagType {
     /**
-     * Invalid tag type.
+     * @brief Invalid tag type.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_TYPE_INVALID = 0 << 28,
     /**
-     * int32_t.
+     * @brief int32_t.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_TYPE_INT = 1 << 28,
     /**
-     * uint32_t.
+     * @brief uint32_t.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_TYPE_UINT = 2 << 28,
     /**
-     * uint64_t.
+     * @brief uint64_t.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_TYPE_ULONG = 3 << 28,
     /**
-     * Boolean.
+     * @brief Boolean.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_TYPE_BOOL = 4 << 28,
     /**
-     * {@link OH_Huks_Blob}.
+     * @brief {@link OH_Huks_Blob}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_TYPE_BYTES = 5 << 28,
 } OH_Huks_TagType;
@@ -899,19 +1077,24 @@ typedef enum OH_Huks_TagType {
  * @brief Enumerates the user authentication types in key access control.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_UserAuthType {
     /**
-     * Fingerprint authentication.
+     * @brief Fingerprint authentication.
+     *
+     * @since 9
      */
     OH_HUKS_USER_AUTH_TYPE_FINGERPRINT = 1 << 0,
     /**
-     * Facial authentication.
+     * @brief Facial authentication.
+     *
+     * @since 9
      */
     OH_HUKS_USER_AUTH_TYPE_FACE = 1 << 1,
     /**
-     * PIN authentication.
+     * @brief PIN authentication.
+     *
+     * @since 9
      */
     OH_HUKS_USER_AUTH_TYPE_PIN = 1 << 2,
     /**
@@ -926,19 +1109,23 @@ typedef enum OH_Huks_UserAuthType {
  * @brief Enumerates the rules for invalidating a key.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_AuthAccessType {
     /**
-     * The key becomes invalid after the password is cleared.
+     * @brief The key becomes invalid after the password is cleared.
+     *
+     * @since 9
      */
     OH_HUKS_AUTH_ACCESS_INVALID_CLEAR_PASSWORD = 1 << 0,
     /**
-     * The key becomes invalid after a new biometric feature is enrolled.
+     * @brief The key becomes invalid after a new biometric feature is enrolled.
+     *
+     * @since 9
      */
     OH_HUKS_AUTH_ACCESS_INVALID_NEW_BIO_ENROLL = 1 << 1,
     /**
-     * The key is always valid.
+     * @brief The key is always valid.
+     *
      * @since 11
      */
     OH_HUKS_AUTH_ACCESS_ALWAYS_VALID = 1 << 2,
@@ -974,7 +1161,6 @@ typedef enum OH_Huks_AuthStorageLevel {
  * @brief Enumerates the user authentication modes in key access control.
  *
  * @since 12
- * @version 1.0
  */
 typedef enum OH_Huks_UserAuthMode {
     /**
@@ -997,45 +1183,58 @@ typedef enum OH_Huks_UserAuthMode {
  * @see OH_Huks_ChallengePosition
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_ChallengeType {
     /**
-     * Normal challenge, which is of 32 bytes by default.
+     * @brief Normal challenge, which is of 32 bytes by default.
+     *
+     * @since 9
      */
     OH_HUKS_CHALLENGE_TYPE_NORMAL = 0,
     /**
-     * Custom challenge, which supports one-time authentication for multiple keys. The valid value of a custom
+     * @brief Custom challenge, which supports only one authentication for multiple keys. The valid value of a custom
      * challenge is of 8 bytes.
+     *
+     * @since 9
      */
     OH_HUKS_CHALLENGE_TYPE_CUSTOM = 1,
     /**
-     * Challenge is not required.
+     * @brief Challenge is not required.
+     *
+     * @since 9
      */
     OH_HUKS_CHALLENGE_TYPE_NONE = 2,
 } OH_Huks_ChallengeType;
 
 /**
- * @brief Enumerates the positions of the 8-byte valid value in a custom challenge generated.
+ * @brief Enumerates the positions of the 8-byte valid value in a custom challenge generated. Only four positions are
+ * supported.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_ChallengePosition {
     /**
-     * Bytes 0 to 7.
+     * @brief Bytes 0 to 7.
+     *
+     * @since 9
      */
     OH_HUKS_CHALLENGE_POS_0 = 0,
     /**
-     * Bytes 8 to 15.
+     * @brief Bytes 8 to 15.
+     *
+     * @since 9
      */
     OH_HUKS_CHALLENGE_POS_1 = 1,
     /**
-     * Bytes 16 to 23.
+     * @brief Bytes 16 to 23.
+     *
+     * @since 9
      */
     OH_HUKS_CHALLENGE_POS_2 = 2,
     /**
-     * Bytes 24 to 31.
+     * @brief Bytes 24 to 31.
+     *
+     * @since 9
      */
     OH_HUKS_CHALLENGE_POS_3 = 3,
 } OH_Huks_ChallengePosition;
@@ -1044,14 +1243,16 @@ typedef enum OH_Huks_ChallengePosition {
  * @brief Enumerates the signature types of the key generated or imported.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_SecureSignType {
     /**
-     * The signature carries authentication information. This field is specified when a key is generated or imported.
-     * When the key is used for signing, the data will be added with the authentication information and then be signed.
+     * @brief The signature carries authentication information. This field is specified when a key is generated or
+     * imported. When the key is used for signing, the data will be added with the authentication information and then
+     * be signed.
      * Note: The carried authentication information includes identity information. You need to describe the purpose,
      * retention policy, and destruction method of the identity information in the privacy statement.
+     *
+     * @since 9
      */
     OH_HUKS_SECURE_SIGN_WITH_AUTHINFO = 1,
 } OH_Huks_SecureSignType;
@@ -1077,7 +1278,7 @@ typedef enum OH_Huks_KeyClassType {
 } OH_Huks_KeyClassType;
 
 /**
- * @brief Enumerates the wrap type of the key generated or imported.
+ * @brief Enumerates the wrap types of the key generated or imported.
  *
  * @since 20
  */
@@ -1101,150 +1302,223 @@ typedef enum OH_Huks_KeyWrapType {
  * <br>20001 to N: reserved tag values.
  *
  * @since 9
- * @version 1.0
  */
 typedef enum OH_Huks_Tag {
     /**
-     * Algorithm type. For details, see {@link OH_Huks_KeyAlg}.
+     * @brief Algorithm type. For details, see {@link OH_Huks_KeyAlg}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ALGORITHM = OH_HUKS_TAG_TYPE_UINT | 1,
     /**
-     * Key purpose. For details, see {@link OH_Huks_KeyPurpose}.
+     * @brief Key purpose. For details, see {@link OH_Huks_KeyPurpose}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_PURPOSE = OH_HUKS_TAG_TYPE_UINT | 2,
     /**
-     * Key length, in bits. For details, see {@link OH_Huks_KeySize}.
+     * @brief Key length, in bits. For details, see {@link OH_Huks_KeySize}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_SIZE = OH_HUKS_TAG_TYPE_UINT | 3,
     /**
-     * Digest algorithm. For details, see {@link OH_Huks_KeyDigest}.
+     * @brief Digest algorithm. For details, see {@link OH_Huks_KeyDigest}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_DIGEST = OH_HUKS_TAG_TYPE_UINT | 4,
     /**
-     * Padding algorithm. For details, see {@link OH_Huks_KeyPadding}.
+     * @brief Padding algorithm. For details, see {@link OH_Huks_KeyPadding}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_PADDING = OH_HUKS_TAG_TYPE_UINT | 5,
-    /** Encryption mode. For details, see {@link OH_Huks_CipherMode}. */
+    /**
+     * @brief Encryption mode. For details, see {@link OH_Huks_CipherMode}.
+     *
+     * @since 9
+     */
     OH_HUKS_TAG_BLOCK_MODE = OH_HUKS_TAG_TYPE_UINT | 6,
     /**
-     * Key type.
+     * @brief Enumerates key types.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_TYPE = OH_HUKS_TAG_TYPE_UINT | 7,
     /**
-     * Associated authentication data.
+     * @brief Associated authentication data.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ASSOCIATED_DATA = OH_HUKS_TAG_TYPE_BYTES | 8,
     /**
-     * **NONCE** field for key encryption and decryption.
+     * @brief      **NONCE** field for key encryption and decryption.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_NONCE = OH_HUKS_TAG_TYPE_BYTES | 9,
     /**
-     * Initialized vector (IV).
+     * @brief Initialized vector (IV).
+     *
+     * @since 9
      */
     OH_HUKS_TAG_IV = OH_HUKS_TAG_TYPE_BYTES | 10,
-
     /**
-     * Information generated during key derivation.
+     * @brief Information generated during key derivation.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_INFO = OH_HUKS_TAG_TYPE_BYTES | 11,
     /**
-     * Salt value used for key derivation.
+     * @brief Salt value used for key derivation.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_SALT = OH_HUKS_TAG_TYPE_BYTES | 12,
     /**
-     * Number of iterations for key derivation.
+     * @brief Number of iterations for key derivation.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ITERATION = OH_HUKS_TAG_TYPE_UINT | 14,
 
     /**
-     * Type of the generated key. For details, see {@link OH_Huks_KeyGenerateType}.
+     * @brief Type of the generated key. For details, see {@link OH_Huks_KeyGenerateType}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_GENERATE_TYPE = OH_HUKS_TAG_TYPE_UINT | 15,
     /**
-     * Algorithm used in key agreement.
+     * @brief Algorithm used in key agreement.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_AGREE_ALG = OH_HUKS_TAG_TYPE_UINT | 19,
     /**
-     * Alias of the public key used for key agreement.
+     * @brief Alias of the public key used for key agreement.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_AGREE_PUBLIC_KEY_IS_KEY_ALIAS = OH_HUKS_TAG_TYPE_BOOL | 20,
     /**
-     * Alias of the private key used for key agreement.
+     * @brief Alias of the private key used for key agreement.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_AGREE_PRIVATE_KEY_ALIAS = OH_HUKS_TAG_TYPE_BYTES | 21,
     /**
-     * Public key used for key agreement.
+     * @brief Public key used for key agreement.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_AGREE_PUBLIC_KEY = OH_HUKS_TAG_TYPE_BYTES | 22,
     /**
-     * Key alias.
+     * @brief Key alias.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_ALIAS = OH_HUKS_TAG_TYPE_BYTES | 23,
     /**
-     * Size of the derived key, in bytes.
+     * @brief Size of the derived key, in bytes.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_DERIVE_KEY_SIZE = OH_HUKS_TAG_TYPE_UINT | 24,
     /**
-     * Type of the imported key. For details, see {@link OH_Huks_ImportKeyType}.
+     * @brief Type of the imported key. For details, see {@link OH_Huks_ImportKeyType}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_IMPORT_KEY_TYPE = OH_HUKS_TAG_TYPE_UINT | 25,
     /**
-     * Suite of the imported encryption key. For details, see {@link OH_Huks_AlgSuite}.
+     * @brief Suite of the imported encryption key. For details, see {@link OH_Huks_AlgSuite}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_UNWRAP_ALGORITHM_SUITE = OH_HUKS_TAG_TYPE_UINT | 26,
     /**
-     * Storage type of the derived key or key produced after key agreement. For details, see
+     * @brief Storage type of the derived key or key produced after key agreement. For details, see
      * {@link OH_Huks_KeyStorageType}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_DERIVED_AGREED_KEY_STORAGE_FLAG = OH_HUKS_TAG_TYPE_UINT | 29,
     /**
-     * Salt length type when the padding mode of the RSA algorithm is PSS. For details, see
+     * @brief Salt length type when the padding mode of the RSA algorithm is PSS. For details, see
      * {@link OH_Huks_RsaPssSaltLenType}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_RSA_PSS_SALT_LEN_TYPE = OH_HUKS_TAG_TYPE_UINT | 30,
 
     /**
-     * All users in the multi-user scenario.
+     * @brief All users in the multi-user scenario.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ALL_USERS = OH_HUKS_TAG_TYPE_BOOL | 301,
-    /** Multi-user ID. */
+    /**
+     * @brief Multi-user ID.
+     *
+     * @since 9
+     */
     OH_HUKS_TAG_USER_ID = OH_HUKS_TAG_TYPE_UINT | 302,
     /**
-     * Whether key access control is required.
+     * @brief Whether key access control is required.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_NO_AUTH_REQUIRED = OH_HUKS_TAG_TYPE_BOOL | 303,
     /**
-     * User authentication mode in key access control. For details, see {@link OH_Huks_UserAuthType}.
+     * @brief User authentication mode in key access control. For details, see {@link OH_Huks_UserAuthType}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_USER_AUTH_TYPE = OH_HUKS_TAG_TYPE_UINT | 304,
     /**
-     * Timeout duration for key access in key access control, in seconds.
+     * @brief Timeout duration for key access in key access control, in seconds.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_AUTH_TIMEOUT = OH_HUKS_TAG_TYPE_UINT | 305,
     /**
-     * Authentication token for the key.
+     * @brief Authentication token for the key.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_AUTH_TOKEN = OH_HUKS_TAG_TYPE_BYTES | 306,
     /**
-     * Key access control type, which must be set together with the user authentication type. For details, see
+     * @brief Key access control type, which must be set together with the user authentication type. For details, see
      * {@link OH_Huks_AuthAccessType}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_AUTH_ACCESS_TYPE = OH_HUKS_TAG_TYPE_UINT | 307,
     /**
-     * Signature type of the key generated or imported.
+     * @brief Signature type for the key to be generated or imported.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_SECURE_SIGN_TYPE = OH_HUKS_TAG_TYPE_UINT | 308,
     /**
-     * Challenge type. For details, see {@link OH_Huks_ChallengeType}.
+     * @brief Challenge type. For details, see {@link OH_Huks_ChallengeType}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_CHALLENGE_TYPE = OH_HUKS_TAG_TYPE_UINT | 309,
     /**
-     * Position of the 8-byte valid value in a custom challenge. For details, see {@link OH_Huks_ChallengePosition}.
+     * @brief Position of the 8-byte valid value in a custom challenge. For details, see
+     * {@link OH_Huks_ChallengePosition}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_CHALLENGE_POS = OH_HUKS_TAG_TYPE_UINT | 310,
 
     /**
-     * Type of the key authentication purpose.
+     * @brief Type of the key authentication purpose.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_AUTH_PURPOSE = OH_HUKS_TAG_TYPE_UINT | 311,
 
@@ -1261,25 +1535,35 @@ typedef enum OH_Huks_Tag {
      * @since 12
      */
     OH_HUKS_TAG_USER_AUTH_MODE = OH_HUKS_TAG_TYPE_UINT | 319,
-
+    
     /**
-     * Challenge value used in the attestation.
+     * @brief Challenge value used in the attestation.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ATTESTATION_CHALLENGE = OH_HUKS_TAG_TYPE_BYTES | 501,
     /**
-     * ID of the application that has the key during key authentication.
+     * @brief ID of the application that has the key during key authentication.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ATTESTATION_APPLICATION_ID = OH_HUKS_TAG_TYPE_BYTES | 502,
     /**
-     * Key alias.
+     * @brief Key alias.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ATTESTATION_ID_ALIAS = OH_HUKS_TAG_TYPE_BYTES | 511,
     /**
-     * Security level used in key attestation.
+     * @brief Security level used in the attestation.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ATTESTATION_ID_SEC_LEVEL_INFO = OH_HUKS_TAG_TYPE_BYTES | 514,
     /**
-     * Version information used in key attestation.
+     * @brief Version information used in the attestation.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ATTESTATION_ID_VERSION_INFO = OH_HUKS_TAG_TYPE_BYTES | 515,
     /**
@@ -1289,7 +1573,7 @@ typedef enum OH_Huks_Tag {
      */
     OH_HUKS_TAG_KEY_OVERRIDE = OH_HUKS_TAG_TYPE_BOOL | 520,
     /**
-     * @brief Length of the specified AEAD in CCM mode.
+     * @brief Length of the specified AEAD in CCM mode, in bytes.
      *
      * @since 22
      */
@@ -1308,92 +1592,125 @@ typedef enum OH_Huks_Tag {
      */
     OH_HUKS_TAG_KEY_ACCESS_GROUP = OH_HUKS_TAG_TYPE_BYTES | 523,
     /**
-     * @brief Asynchronous timeout duration in seconds, customizable by business logic.
+     * @brief Asynchronous timeout interval, in seconds. The value can be customized based on the service logic.
      *
      * @since 26.0.1
      */
     OH_HUKS_TAG_TIMEOUT = OH_HUKS_TAG_TYPE_UINT | 529,
+
     /**
-     * Whether it is a key alias.
+     * @brief Whether it is a key alias.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_IS_KEY_ALIAS = OH_HUKS_TAG_TYPE_BOOL | 1001,
     /**
-     * Key storage mode. For details, see {@link OH_Huks_KeyStorageType}.
+     * @brief Key storage type. For details, see {@link OH_Huks_KeyStorageType}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_STORAGE_FLAG = OH_HUKS_TAG_TYPE_UINT | 1002,
     /**
-     * Whether to allow the key to be wrapped.
+     * @brief Whether to allow the key to be wrapped.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_IS_ALLOWED_WRAP = OH_HUKS_TAG_TYPE_BOOL | 1003,
     /**
-     * Key wrap type.
+     * @brief Key wrap type.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_WRAP_TYPE = OH_HUKS_TAG_TYPE_UINT | 1004,
     /**
-     * Authentication ID.
+     * @brief Authentication ID.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_AUTH_ID = OH_HUKS_TAG_TYPE_BYTES | 1005,
     /**
-     * Role of the key.
+     * @brief Key role.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_ROLE = OH_HUKS_TAG_TYPE_UINT | 1006,
     /**
-     * Key flag. For details, see {@link OH_Huks_KeyFlag}.
+     * @brief Key flag. For details, see {@link OH_Huks_KeyFlag}.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_FLAG = OH_HUKS_TAG_TYPE_UINT | 1007,
     /**
-     * Whether the invocation is asynchronous.
+     * @brief Whether the invocation is asynchronous.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_IS_ASYNCHRONIZED = OH_HUKS_TAG_TYPE_UINT | 1008,
     /**
-     * Key domain.
+     * @brief Key domain.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_KEY_DOMAIN = OH_HUKS_TAG_TYPE_UINT | 1011,
     /**
-     * @brief Whether the key is accessible only when the user sets a lock screen password.<br> **true** indicates that
-     * the key can be generated and used only when a password is set. **false** indicates that the key can be generated
-     * and used without setting a password.
+     * @brief Whether the key is accessible only when the user sets a lock screen password.
+     * <br> **true** indicates that the key can be generated and used only when a password is set. **false** indicates
+     * that the key can be generated and used without setting a password.
      *
      * @since 11
      */
     OH_HUKS_TAG_IS_DEVICE_PASSWORD_SET = OH_HUKS_TAG_TYPE_BOOL | 1012,
 
     /**
-     * AEAD in GCM mode.
+     * @brief AEAD in GCM mode.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_AE_TAG = OH_HUKS_TAG_TYPE_BYTES | 10009,
 
+
     /**
-     * Symmetric key data.
+     * @brief Symmetric key data.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_SYMMETRIC_KEY_DATA = OH_HUKS_TAG_TYPE_BYTES | 20001,
     /**
-     * Public key data of the asymmetric key pair.
+     * @brief Public key data of the asymmetric key pair.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ASYMMETRIC_PUBLIC_KEY_DATA = OH_HUKS_TAG_TYPE_BYTES | 20002,
     /**
-     * Private key data of the asymmetric key pair.
+     * @brief Private key data of the asymmetric key pair.
+     *
+     * @since 9
      */
     OH_HUKS_TAG_ASYMMETRIC_PRIVATE_KEY_DATA = OH_HUKS_TAG_TYPE_BYTES | 20003,
 } OH_Huks_Tag;
 
 /**
- * @brief Defines the returned data, including a status code and related description.
+ * @brief Defines the return data, including the result code and message.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_Result {
     /**
-     * Status code. For details, see {@link OH_Huks_ErrCode}.
+     * @brief Status code. For details, see {@link OH_Huks_ErrCode}.
+     *
+     * @since 9
      */
     int32_t errorCode;
     /**
-     * Description of the status code.
+     * @brief Description of the result code.
+     *
+     * @since 9
      */
     const char *errorMsg;
     /**
-     * Other data.
+     * @brief Other data.
+     *
+     * @since 9
      */
     uint8_t *data;
 } OH_Huks_Result;
@@ -1402,13 +1719,18 @@ typedef struct OH_Huks_Result {
  * @brief Defines the struct of a binary large object (BLOB).
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_Blob {
-    /** Data size in bytes. */
+    /**
+     * @brief Data size, in bytes.
+     *
+     * @since 9
+     */
     uint32_t size;
     /**
-     * Pointer to the data.
+     * @brief Pointer to the data.
+     *
+     * @since 9
      */
     uint8_t *data;
 } OH_Huks_Blob;
@@ -1417,44 +1739,89 @@ typedef struct OH_Huks_Blob {
  * @brief Defines the types of the parameters in a parameter set.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_Param {
     /**
-     * Tag value.
+     * @brief Tag value.
+     *
+     * @since 9
      */
     uint32_t tag;
 
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wc11-extensions"
+#elif defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
+#endif
+    /**
+     * @brief Tag content.
+     *
+     * @since 9
+     */
     union {
-        /** Parameter of the Boolean type. */
+        /**
+         * @brief Parameter of the Boolean type.
+         *
+         * @since 9
+         */
         bool boolParam;
-        /** Parameter of the int32_t type. */
+        /**
+         * @brief Parameter of the int32_t type.
+         *
+         * @since 9
+         */
         int32_t int32Param;
-        /** Parameter of the uint32_t type. */
+        /**
+         * @brief Parameter of the uint32_t type.
+         *
+         * @since 9
+         */
         uint32_t uint32Param;
-        /** Parameter of the uint64_t type. */
+        /**
+         * @brief Parameter of the uint64_t type.
+         *
+         * @since 9
+         */
         uint64_t uint64Param;
-        /** Parameter of the struct OH_Huks_Blob type. */
+        /**
+         * @brief Parameter of the OH_Huks_Blob type.
+         *
+         * @since 9
+         */
         struct OH_Huks_Blob blob;
     };
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 } OH_Huks_Param;
 
 /**
  * @brief Defines the struct of a parameter set.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_ParamSet {
     /**
-     * Memory size of the parameter set.
+     * @brief Memory size of the parameter set, in bytes.
+     *
+     * @since 9
      */
     uint32_t paramSetSize;
     /**
-     * Number of parameters in the parameter set.
+     * @brief Number of parameters.
+     *
+     * @since 9
      */
     uint32_t paramsCnt;
-    /** Parameter array. */
+    /**
+     * @brief Parameter array.
+     *
+     * @since 9
+     */
     struct OH_Huks_Param params[];
 } OH_Huks_ParamSet;
 
@@ -1462,15 +1829,18 @@ typedef struct OH_Huks_ParamSet {
  * @brief Defines the struct of a certificate chain.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_CertChain {
     /**
-     * Pointer to the certificate data.
+     * @brief Pointer to the certificate data.
+     *
+     * @since 9
      */
     struct OH_Huks_Blob *certs;
     /**
-     * Number of certificates.
+     * @brief Number of certificates.
+     *
+     * @since 9
      */
     uint32_t certsCount;
 } OH_Huks_CertChain;
@@ -1479,15 +1849,18 @@ typedef struct OH_Huks_CertChain {
  * @brief Defines the struct of key information.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_KeyInfo {
     /**
-     * Key alias.
+     * @brief Key alias.
+     *
+     * @since 9
      */
     struct OH_Huks_Blob alias;
     /**
-     * Pointer to the key parameter set.
+     * @brief Pointer to the key parameter set.
+     *
+     * @since 9
      */
     struct OH_Huks_ParamSet *paramSet;
 } OH_Huks_KeyInfo;
@@ -1496,27 +1869,36 @@ typedef struct OH_Huks_KeyInfo {
  * @brief Defines the struct of a public key.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_PubKeyInfo {
     /**
-     * Algorithm of the public key.
+     * @brief Algorithm of the public key.
+     *
+     * @since 9
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * Length of the public key.
+     * @brief Length of the public key, in bits.
+     *
+     * @since 9
      */
     uint32_t keySize;
     /**
-     * Length of **n** or **X**.
+     * @brief Length of **n** or **X**, in bytes.
+     *
+     * @since 9
      */
     uint32_t nOrXSize;
     /**
-     * Length of **e** or **Y**.
+     * @brief Length of **e** or **Y**, in bytes.
+     *
+     * @since 9
      */
     uint32_t eOrYSize;
     /**
-     * Placeholder size, intended for memory alignment or reserving space for future algorithmic extensions.
+     * @brief Placeholder, intended for memory alignment or reserving space for future algorithmic extensions.
+     *
+     * @since 9
      */
     uint32_t placeHolder;
 } OH_Huks_PubKeyInfo;
@@ -1525,27 +1907,36 @@ typedef struct OH_Huks_PubKeyInfo {
  * @brief Defines the struct for an RSA key.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_KeyMaterialRsa {
     /**
-     * Algorithm of the key.
+     * @brief Algorithm of the key.
+     *
+     * @since 9
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * Length of the key.
+     * @brief Length of the key, in bits.
+     *
+     * @since 9
      */
     uint32_t keySize;
     /**
-     * Length of **n**.
+     * @brief Length of **n**, in bytes.
+     *
+     * @since 9
      */
     uint32_t nSize;
     /**
-     * Length of **e**.
+     * @brief Length of **e**, in bytes.
+     *
+     * @since 9
      */
     uint32_t eSize;
     /**
-     * Length of **d**.
+     * @brief Length of **d**, in bytes.
+     *
+     * @since 9
      */
     uint32_t dSize;
 } OH_Huks_KeyMaterialRsa;
@@ -1554,26 +1945,37 @@ typedef struct OH_Huks_KeyMaterialRsa {
  * @brief Defines the struct for an ECC key.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_KeyMaterialEcc {
     /**
-     * Algorithm of the key.
+     * @brief Algorithm of the key.
+     *
+     * @since 9
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * Length of the key.
+     * @brief Length of the key, in bits.
+     *
+     * @since 9
      */
     uint32_t keySize;
     /**
-     * Length of **x**.
+     * @brief Length of **x**, in bytes.
+     *
+     * @since 9
      */
     uint32_t xSize;
     /**
-     * Length of **y**.
+     * @brief Length of **y**, in bytes.
+     *
+     * @since 9
      */
     uint32_t ySize;
-    /** Length of **z**, which corresponds to the size of the private key d. */
+    /**
+     * @brief Length of **z**, in bytes. The value corresponds to the size of the private key d.
+     *
+     * @since 9
+     */
     uint32_t zSize;
 } OH_Huks_KeyMaterialEcc;
 
@@ -1581,35 +1983,48 @@ typedef struct OH_Huks_KeyMaterialEcc {
  * @brief Defines the struct for a DSA key.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_KeyMaterialDsa {
     /**
-     * Algorithm of the key.
+     * @brief Algorithm of the key.
+     *
+     * @since 9
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * Length of the key.
+     * @brief Length of the key, in bits.
+     *
+     * @since 9
      */
     uint32_t keySize;
     /**
-     * Length of **x**.
+     * @brief Length of **x**, in bytes.
+     *
+     * @since 9
      */
     uint32_t xSize;
     /**
-     * Length of **y**.
+     * @brief Length of **y**, in bytes.
+     *
+     * @since 9
      */
     uint32_t ySize;
     /**
-     * Length of **p**.
+     * @brief Length of **p**, in bytes.
+     *
+     * @since 9
      */
     uint32_t pSize;
     /**
-     * Length of **q**.
+     * @brief Length of **q**, in bytes.
+     *
+     * @since 9
      */
     uint32_t qSize;
     /**
-     * Length of **g**.
+     * @brief Length of **g**, in bytes.
+     *
+     * @since 9
      */
     uint32_t gSize;
 } OH_Huks_KeyMaterialDsa;
@@ -1618,56 +2033,74 @@ typedef struct OH_Huks_KeyMaterialDsa {
  * @brief Defines the struct for a DH key.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_KeyMaterialDh {
     /**
-     * Algorithm of the key.
+     * @brief Algorithm of the key.
+     *
+     * @since 9
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * Length of the DH key.
+     * @brief Length of the DH key, in bits.
+     *
+     * @since 9
      */
     uint32_t keySize;
     /**
-     * Length of the public key.
+     * @brief Length of the public key, in bytes.
+     *
+     * @since 9
      */
     uint32_t pubKeySize;
     /**
-     * Length of the private key.
+     * @brief Length of the private key, in bytes.
+     *
+     * @since 9
      */
     uint32_t priKeySize;
     /**
-     * Reserved field.
+     * @brief Reserved field.
+     *
+     * @since 9
      */
     uint32_t reserved;
 } OH_Huks_KeyMaterialDh;
 
 /**
- * @brief Defines a struct of a 25519 key.
+ * @brief Defines the struct of a 25519 key.
  *
  * @since 9
- * @version 1.0
  */
 typedef struct OH_Huks_KeyMaterial25519 {
     /**
-     * Algorithm of the key.
+     * @brief Algorithm of the key.
+     *
+     * @since 9
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * Length of the 25519 key.
+     * @brief Length of the 25519 key, in bits.
+     *
+     * @since 9
      */
     uint32_t keySize;
     /**
-     * Length of the public key.
+     * @brief Length of the public key, in bytes.
+     *
+     * @since 9
      */
     uint32_t pubKeySize;
     /**
-     * Length of the private key.
+     * @brief Length of the private key, in bytes.
+     *
+     * @since 9
      */
     uint32_t priKeySize;
     /**
-     * Reserved field.
+     * @brief Reserved field.
+     *
+     * @since 9
      */
     uint32_t reserved;
 } OH_Huks_KeyMaterial25519;
@@ -1676,15 +2109,18 @@ typedef struct OH_Huks_KeyMaterial25519 {
  * @brief Defines the struct of a key alias set.
  *
  * @since 20
- * @version 1.0
  */
 typedef struct OH_Huks_KeyAliasSet {
     /**
-     * Number of key aliases.
+     * @brief Number of key alias sets.
+     *
+     * @since 20
      */
     uint32_t aliasesCnt;
     /**
-     * Pointer to the key alias set.
+     * @brief Pointer to the key alias set data.
+     *
+     * @since 20
      */
     struct OH_Huks_Blob *aliases;
 } OH_Huks_KeyAliasSet;
