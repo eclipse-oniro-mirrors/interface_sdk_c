@@ -94,8 +94,6 @@ typedef struct {
  *
  * @param useExclusiveThread [入参] 表示此OH_DisplaySoloist实例是否独占线程。true表示独占线程，false表示共享线程（与其他实例共享线程）。
  * @return 返回一个指向OH_DisplaySoloist实例的指针，如果返回空表示执行失败，可能的原因是内存不足。
- *     创建的实例由调用方持有，必须通过OH_DisplaySoloist_Destroy释放。
- * @release native_display_soloist/native_display_soloist.h/OH_DisplaySoloist_Destroy {return}
  * @since 12
  */
 OH_DisplaySoloist* OH_DisplaySoloist_Create(bool useExclusiveThread);
