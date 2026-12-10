@@ -103,9 +103,7 @@ typedef struct {
  * @param useExclusiveThread [in] Indicates whether this OH_DisplaySoloist instance uses a dedicated thread. true
  *     indicates a dedicated thread, and false indicates a shared thread (sharing a thread with other instances).
  * @return Returns the pointer to the OH_DisplaySoloist instance created if the operation is successful; returns
- *     a null pointer otherwise. The failure cause may be out of memory. The caller owns the created instance and
- *     must release it with OH_DisplaySoloist_Destroy.
- * @release native_display_soloist/native_display_soloist.h/OH_DisplaySoloist_Destroy {return}
+ *     a null pointer otherwise. The failure cause may be out of memory.
  * @since 12
  */
 OH_DisplaySoloist* OH_DisplaySoloist_Create(bool useExclusiveThread);
