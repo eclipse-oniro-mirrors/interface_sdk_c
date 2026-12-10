@@ -120,7 +120,7 @@ OH_DisplaySoloist* OH_DisplaySoloist_Create(bool useExclusiveThread);
  * @param displaySoloist [in] Pointer to an OH_DisplaySoloist instance. Must not be null.
  * @return <ul>
  *         <li>0 indicates success.</li>
- *         <li>-1 indicates failure, possibly because an incorrect displaySoloist is passed in.</li>
+ *         <li>-1 indicates failure, The possible cause is that an incorrect displaySoloist is passed in.</li>
  *         </ul>
  * @since 12
  */
