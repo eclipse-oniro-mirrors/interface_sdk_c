@@ -17,11 +17,9 @@
  * @addtogroup HuksExternalCryptoTypeApi
  * @{
  *
- * @brief Defines the macros, enumerated values, data structures,
- *    used by OpenHarmony Universal KeyStore (HUKS) APIs.
+ * @brief 定义通用密钥库（HUKS）针对外部密钥管理扩展使用的宏、枚举值和数据结构。
  *
  * @since 22
- * @version 1.0
  */
 
 /**
@@ -29,13 +27,11 @@
  *
  * @brief Defines the structs, enums, and macros for external key management extensions.
  *
- * @library libhuks_external_crypto.z.so
  * @syscap SystemCapability.Security.Huks.CryptoExtension
- *
  * @include <huks/native_huks_external_crypto_type.h>
+ * @library libhuks_external_crypto.z.so
  * @kit UniversalKeystoreKit
  * @since 22
- * @version 1.0
  */
 
 #ifndef NATIVE_HUKS_EXTERNAL_CRYPTO_TYPE_H
@@ -73,6 +69,13 @@ typedef struct OH_Huks_ExternalCryptoParam {
      * @since 22
      */
     uint32_t tag;
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wc11-extensions"
+#elif defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
+#endif
     /**
      * @brief Tag Content.
      *
@@ -110,6 +113,11 @@ typedef struct OH_Huks_ExternalCryptoParam {
          */
         struct OH_Huks_Blob blob;
     };
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 } OH_Huks_ExternalCryptoParam;
 
 /**
@@ -119,7 +127,7 @@ typedef struct OH_Huks_ExternalCryptoParam {
  */
 typedef struct OH_Huks_ExternalCryptoParamSet {
     /**
-     * @brief Memory size of the parameter set.
+     * @brief Size of the parameter set, in bytes.
      *
      * @since 22
      */
@@ -131,7 +139,7 @@ typedef struct OH_Huks_ExternalCryptoParamSet {
      */
     uint32_t paramsCnt;
     /**
-     * @brief Parameter array.
+     * @brief Parameter array. The size is determined by **paramSetSize** and **paramsCnt**.
      *
      * @since 22
      */
