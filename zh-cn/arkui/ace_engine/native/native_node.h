@@ -4455,15 +4455,15 @@ typedef enum {
     NODE_IMAGE_MATCH_TEXT_DIRECTION = 4015,
 
     /**
-     * @brief 定义图片复制粘贴属性。支持属性设置，属性重置和属性获取接口。
+     * @brief 设置图片是否可复制。当该属性设置为非ARKUI_COPY_OPTIONS_NONE时，支持使用长按、鼠标右击、快捷组合键'CTRL+C'等方式进行复制。SVG图片不支持复制。当组件的参数类型为[AnimatedDrawableDescriptor()](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12)时设置该属性不生效。支持属性设置，属性重置和属性获取接口。
      *
      * 属性设置方法参数ArkUI_AttributeItem格式：
      *
-     * .value[0].i32：复制粘贴方式ArkUI_CopyOptions，默认值为ARKUI_COPY_OPTIONS_NONE；
+     * .value[0].i32：图片是否可复制，取值为ArkUI_CopyOptions枚举，默认值为ARKUI_COPY_OPTIONS_NONE。
      *
      * 属性获取方法返回值ArkUI_AttributeItem格式：
      *
-     * .value[0].i32：复制粘贴方式ArkUI_CopyOptions。
+     * .value[0].i32：图片是否可复制，对应含义请参考ArkUI_CopyOptions枚举。
      *
      * @ingroup Image [图片]
      * @since 21
