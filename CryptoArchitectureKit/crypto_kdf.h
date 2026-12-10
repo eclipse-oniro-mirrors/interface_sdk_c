@@ -16,13 +16,13 @@
 /**
  * @addtogroup CryptoKdfApi
  * @{
- * @brief Describes the key derivation function (KDF) interfaces provided by OpenHarmony for applications.
+ * @brief Describes the APIs provided by OpenHarmony for key derivation functions (KDFs).
  * @since 20
  */
 
 /**
  * @file crypto_kdf.h
- * @brief Defines the key derivation interfaces.
+ * @brief Defines key derivation function (KDF) APIs.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_kdf.h>
  * @library libohcrypto.so
@@ -40,66 +40,66 @@ extern "C" {
 #endif
 
 /**
- * @brief KDF structure, representing a KDF context.
+ * @brief Defines a KDF struct, which indicates the KDF context.
  * @since 20
  */
 typedef struct OH_CryptoKdf OH_CryptoKdf;
 
 /**
- * @brief KDF parameters structure, representing KDF parameters.
+ * @brief Defines a KDF parameter struct, which indicates the KDF parameters.
  * @since 20
  */
 typedef struct OH_CryptoKdfParams OH_CryptoKdfParams;
 
 /**
- * @brief Defines KDF parameter types.
+ * @brief Enumerates KDF parameter types.
  * @since 20
  */
 typedef enum {
     /**
-     * @brief Key or password for KDF.
+     * @brief Key or password of the KDF.
      * @since 20
      */
     CRYPTO_KDF_KEY_DATABLOB = 0,
 
     /**
-     * @brief Salt value for KDF.
+     * @brief Salt value of the KDF.
      * @since 20
      */
     CRYPTO_KDF_SALT_DATABLOB = 1,
 
     /**
-     * @brief Info for KDF.
+     * @brief Information of the KDF.
      * @since 20
      */
     CRYPTO_KDF_INFO_DATABLOB = 2,
 
     /**
-     * @brief Iteration count for PBKDF2.
+     * @brief Iteration count of PBKDF2.
      * @since 20
      */
     CRYPTO_KDF_ITER_COUNT_INT = 3,
 
     /**
-     * @brief n parameter for SCRYPT KDF.
+     * @brief Parameter **n** of the SCRYPT KDF.
      * @since 20
      */
     CRYPTO_KDF_SCRYPT_N_UINT64 = 4,
 
     /**
-     * @brief r parameter for SCRYPT KDF.
+     * @brief Parameter **r** of the SCRYPT KDF.
      * @since 20
      */
     CRYPTO_KDF_SCRYPT_R_UINT64 = 5,
 
     /**
-     * @brief p parameter for SCRYPT KDF.
+     * @brief Parameter **p** of the SCRYPT KDF.
      * @since 20
      */
     CRYPTO_KDF_SCRYPT_P_UINT64 = 6,
 
     /**
-     * @brief Maximum memory parameter for SCRYPT KDF.
+     * @brief Maximum memory parameter of the SCRYPT KDF.
      * @since 20
      */
     CRYPTO_KDF_SCRYPT_MAX_MEM_UINT64 = 7,
@@ -107,21 +107,21 @@ typedef enum {
 
 /**
  * @brief Creates KDF parameters.
- * @param algoName [in] KDF parameter algorithm name. Cannot be NULL. Values:
+ * @param algoName [in] The KDF algorithm name. Cannot be NULL. Values:
  *     - "HKDF", "PBKDF2", "SCRYPT" supported since API version 20.
  *     - "X963KDF" supported since API version 22.
- * @param params [out] Pointer to the KDF parameters pointer. params cannot be NULL, *params must be NULL.
+ * @param params [out] A pointer to the KDF parameter. params cannot be NULL, *params must be NULL.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if algoName or params is NULL,
- *             algoName is not a supported KDF type.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
- * @release crypto_kdf/OH_CryptoKdfParams_Destroy {params}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if algoName or params is NULL,
+ *     algoName is not a supported KDF type.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_kdf.h/OH_CryptoKdfParams_Destroy {params}
+ * @see OH_CryptoKdfParams_SetParam
  * @since 20
- * @see {@link OH_CryptoKdfParams_SetParam} Sets KDF parameters.
  */
 OH_Crypto_ErrCode OH_CryptoKdfParams_Create(const char *algoName, OH_CryptoKdfParams **params);
 
@@ -129,16 +129,16 @@ OH_Crypto_ErrCode OH_CryptoKdfParams_Create(const char *algoName, OH_CryptoKdfPa
  * @brief Sets KDF parameters.
  * @param params [in] KDF parameters. Cannot be NULL.
  * @param type [in] KDF parameter type.
- * @param value [in] KDF parameter value. This function performs a deep copy of the data in value.
- *     The caller can release value immediately after the function returns. Cannot be NULL.
+ * @param value [in] KDF parameter value. This API performs a deep copy of the data in **value**. The
+ *     caller can immediately release **value** after the API returns a result. Cannot be NULL.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if params or value is NULL,
- *            value->data is NULL, or type is not valid for the KDF algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation for param copy fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if params or value is NULL,
+ *     value->data is NULL, or type is not valid for the KDF algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if unsupported operation or algorithm.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation for param copy fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
  * @since 20
  */
 OH_Crypto_ErrCode OH_CryptoKdfParams_SetParam(OH_CryptoKdfParams *params, CryptoKdf_ParamType type,
@@ -167,15 +167,15 @@ void OH_CryptoKdfParams_Destroy(OH_CryptoKdfParams *params);
  *     "X963KDF|SHA3-256", "X963KDF|SHA3-384", "X963KDF|SHA3-512" supported since API version 26.0.0.
  * @param ctx [out] Pointer to the KDF context pointer. ctx cannot be NULL, *ctx must be NULL.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if algoName or ctx is NULL.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the algorithm is not supported.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
- *         </ul>
- * @release crypto_kdf/OH_CryptoKdf_Destroy {ctx}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if algoName or ctx is NULL.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the algorithm is not supported.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_kdf.h/OH_CryptoKdf_Destroy {ctx}
+ * @see OH_CryptoKdf_Derive
  * @since 20
- * @see {@link OH_CryptoKdf_Derive} Derives a key.
  */
 OH_Crypto_ErrCode OH_CryptoKdf_Create(const char *algoName, OH_CryptoKdf **ctx);
 
@@ -184,18 +184,19 @@ OH_Crypto_ErrCode OH_CryptoKdf_Create(const char *algoName, OH_CryptoKdf **ctx);
  * @param ctx [in] KDF context. Cannot be NULL.
  * @param params [in] KDF parameters. Cannot be NULL.
  * @param keyLen [in] Byte length of the derived key.
- * @param key [out] Pointer to the Crypto_DataBlob structure for storing the derived key. Cannot be NULL. Initialize key
- *     to {0} before calling. Do not pre-allocate key->data.
+ * @param key [out] A pointer to the **Crypto_DataBlob** struct used to store the derived key. The value
+ *     cannot be NULL. Before calling this method, initialize the structure pointed to by **key** to {0}.
+ *     Do not pre-allocate key->data.
  * @return <ul>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx, params, or key is NULL,
- *            or keyLen is less than or equal to 0, or required
- *            parameters are missing (e.g. HKDF key, Scrypt password or salt).</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the algorithm is not supported.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
- *         <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if the key derivation fails.</li>
- *         </ul>
- * @release crypto_common/OH_Crypto_FreeDataBlob {key}
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} if the operation succeeds.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} if ctx, params, or key is NULL,
+ *     or keyLen is less than or equal to 0, or required
+ *     parameters are missing (e.g. HKDF key, Scrypt password or salt).</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_NOT_SUPPORTED} if the algorithm is not supported.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
+ *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if the key derivation fails.</li>
+ *     </ul>
+ * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {key}
  * @since 20
  */
 OH_Crypto_ErrCode OH_CryptoKdf_Derive(OH_CryptoKdf *ctx, const OH_CryptoKdfParams *params, int keyLen,

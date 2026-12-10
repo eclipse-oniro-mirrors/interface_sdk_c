@@ -22,7 +22,7 @@
 
 /**
  * @file crypto_common.h
- * @brief Defines common data structures and error codes for crypto operations.
+ * @brief Defines the common data structures and error codes for crypto operations.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_common.h>
  * @library libohcrypto.so
@@ -41,7 +41,7 @@ extern "C" {
 #endif
 
 /**
- * @brief Crypto data structure.
+ * @brief Defines the crypto data structure.
  * @since 12
  */
 typedef struct Crypto_DataBlob {
@@ -63,37 +63,37 @@ typedef struct Crypto_DataBlob {
  */
 typedef enum {
     /**
-     * @brief Operation succeeded.
+     * @brief The operation is successful.
      * @since 12
      */
     CRYPTO_SUCCESS = 0,
     /**
-     * @brief Invalid input parameters.
+     * @brief The input parameter is invalid.
      * @since 12
      */
     CRYPTO_INVALID_PARAMS = 401,
     /**
-     * @brief Unsupported feature or algorithm.
+     * @brief The feature or algorithm is not supported.
      * @since 12
      */
     CRYPTO_NOT_SUPPORTED = 801,
     /**
-     * @brief Memory operation failed.
+     * @brief The memory operation fails.
      * @since 12
      */
     CRYPTO_MEMORY_ERROR = 17620001,
     /**
-     * @brief Parameter check failed.
+     * @brief The parameter verification fails.
      * @since 20
      */
     CRYPTO_PARAMETER_CHECK_FAILED = 17620003,
     /**
-     * @brief Invalid function call.
+     * @brief The function call is invalid.
      * @since 26.0.0
      */
     CRYPTO_INVALID_CALL = 17620004,
     /**
-     * @brief Crypto operation error.
+     * @brief The crypto operation fails.
      * @since 12
      */
     CRYPTO_OPERTION_ERROR = 17630001,
@@ -105,20 +105,20 @@ typedef enum {
  */
 typedef enum {
     /**
-     * @brief Encryption operation.
+     * @brief Encryption.
      * @since 12
      */
     CRYPTO_ENCRYPT_MODE = 0,
     /**
-     * @brief Decryption operation.
+     * @brief Decryption.
      * @since 12
      */
     CRYPTO_DECRYPT_MODE = 1,
 } Crypto_CipherMode;
 
 /**
- * @brief Frees the memory of a data blob.
- * @param dataBlob [in] Data blob to free.
+ * @brief Releases the memory of a data blob.
+ * @param dataBlob [in] A pointer to the data blob to be released.
  * @since 12
  */
 void OH_Crypto_FreeDataBlob(Crypto_DataBlob *dataBlob);
