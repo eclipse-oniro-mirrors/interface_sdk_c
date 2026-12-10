@@ -117,6 +117,50 @@ int32_t OH_TrafficFilter_AddRedirectRule(
 int32_t OH_TrafficFilter_ClearRedirectRule(OH_TrafficFilter_Redirector* redirector);
 
 /**
+ * @brief 添加一条UDP TPROXY重定向规则，将匹配的UDP报文透明重定向到
+ * 重定向实例的本地监听Socket。
+ * 规则添加成功后，可通过{@link OH_TrafficFilter_GetTproxyFd}获取透明监听Socket
+ * 的文件描述符并接收重定向报文。
+ * 删除规则请调用{@link OH_TrafficFilter_ClearRedirectRule}。
+ *
+ * @param redirector [in] OH_TrafficFilter_Redirector句柄。不能为NULL。
+ * @param rule [in] UDP TPROXY重定向规则，由{@link OH_TrafficFilter_UdpTproxyRule}描述。不能为NULL。
+ * @return {@link OH_TRAFFICFILTER_OK} - 成功。
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED} - 缺少权限。
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM} - redirector或rule为NULL，或规则参数不合法。
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES} - 规则数量超过上限。
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_TPROXY_ERROR} - TPROXY资源分配或规则下发失败，或服务不可用。
+ * @permission ohos.permission.kernel.TRAFFIC_FILTER
+ * @since 26.1.0
+ */
+int32_t OH_TrafficFilter_AddUdpTproxyRule(
+    OH_TrafficFilter_Redirector* redirector,
+    const OH_TrafficFilter_UdpTproxyRule* rule
+);
+
+/**
+ * @brief 获取重定向实例的UDP透明监听Socket文件描述符。
+ * 透明监听Socket在第一条UDP重定向规则添加成功后创建。
+ * 返回的fd是重定向实例透明Socket的副本，由调用方持有；
+ * 不再需要时，调用方必须调用close()关闭该fd。
+ * 销毁重定向实例时，仅关闭该实例持有的Socket，不会关闭本接口返回的fd副本。
+ * 返回的fd可通过recvmsg()接收重定向的UDP报文，报文原始目的地址通过IP_ORIGDSTADDR或
+ * IPV6_ORIGDSTADDR辅助控制消息获取。
+ *
+ * @param redirector [in] OH_TrafficFilter_Redirector句柄。不能为NULL。
+ * @param fd [out] 出参，成功时为UDP透明监听Socket文件描述符，失败时为-1。不能为NULL。
+ * @return {@link OH_TRAFFICFILTER_OK} - 成功。
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED} - 缺少权限，或重定向实例不属于调用方。
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM} - redirector或fd为NULL。
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_NOT_FOUND} - 未找到重定向实例句柄。
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_TPROXY_ERROR} - 未添加UDP重定向规则、
+ *     复制透明Socket文件描述符失败或服务不可用。
+ * @permission ohos.permission.kernel.TRAFFIC_FILTER
+ * @since 26.1.0
+ */
+int32_t OH_TrafficFilter_GetTproxyFd(OH_TrafficFilter_Redirector* redirector, int32_t* fd);
+
+/**
  * @brief 根据网络连接信息查询对应的进程信息。
  * 通过源IP、目的IP、源端口、目的端口和协议类型组成的五元组连接信息，查询发起该连接的进程信息。
  *

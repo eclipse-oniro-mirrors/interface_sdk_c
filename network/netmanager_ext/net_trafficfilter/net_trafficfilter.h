@@ -127,6 +127,54 @@ int32_t OH_TrafficFilter_AddRedirectRule(
 int32_t OH_TrafficFilter_ClearRedirectRule(OH_TrafficFilter_Redirector* redirector);
 
 /**
+ * @brief Add a UDP proxy redirection rule to transparently redirect matched UDP packets to the local listening socket
+ * of the redirection instance. After the rule is added successfully, {@link OH_TrafficFilter_GetTproxyFd} can be used
+ * to obtain the file descriptor of the transparent listening socket and receive redirection packets. To delete a rule,
+ * call {@link OH_TrafficFilter_ClearRedirectRule}.
+ *
+ * @param redirector [in] OH_TrafficFilter_Redirector handle. Cannot be null.
+ * @param rule [in] UDP TPROXY redirection rule, which is described by {@link OH_TrafficFilter_UdpTproxyRule}. The
+ * value cannot be NULL.
+ * @return {@link OH_TRAFFICFILTER_OK} - Success.
+ * <br>{@link OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED} - Missing permission.
+ * <br>{@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM} - The redirector or rule is NULL, or the rule parameter is
+ * invalid.
+ * <br>{@link OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES} - The number of rules exceeds the upper limit.
+ * <br>{@link OH_TRAFFICFILTER_ERROR_TPROXY_ERROR} - The TPROXY resource allocation or rule delivery fails, or the
+ * service is unavailable.
+ * @permission ohos.permission.kernel.TRAFFIC_FILTER
+ * @since 26.1.0
+ */
+int32_t OH_TrafficFilter_AddUdpTproxyRule(
+    OH_TrafficFilter_Redirector* redirector,
+    const OH_TrafficFilter_UdpTproxyRule* rule
+);
+
+/**
+ * @brief Obtains the UDP transparent listening socket file descriptor of the redirected instance. The transparent
+ * listening socket is created after the first UDP redirection rule is added. The returned fd is a copy of the
+ * transparent socket of the redirect instance and is held by the caller. The caller must call close() to close the fd
+ * when it is no longer needed. When a redirection instance is destroyed, only the socket held by the instance is
+ * closed, but the FD copy returned by this API is not closed. The returned fd can be used to receive the redirected UDP
+ * packet through recvmsg(). The original destination address of the packet is obtained from the IP_ORIGDSTADDR or
+ * IPV6_ORIGDSTADDR auxiliary control message.
+ *
+ * @param redirector [in] OH_TrafficFilter_Redirector handle. Cannot be null.
+ * @param fd [out] Output parameter. If the operation is successful, the UDP transparently listens to the socket
+ *     file descriptor. If the operation fails, the value is – 1. The value cannot be NULL.
+ * @return {@link OH_TRAFFICFILTER_OK} - Success.
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED} - The permission is missing, or the redirect instance does
+ *     not belong to the caller.
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM} - The redirector or fd is NULL.
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_NOT_FOUND} - No redirect instance handle found.
+ *     <br>{@link OH_TRAFFICFILTER_ERROR_TPROXY_ERROR} - No UDP redirection rule is added.
+ *     Failed to copy the transparent socket file descriptor or the service is unavailable.
+ * @permission ohos.permission.kernel.TRAFFIC_FILTER
+ * @since 26.1.0
+ */
+int32_t OH_TrafficFilter_GetTproxyFd(OH_TrafficFilter_Redirector* redirector, int32_t* fd);
+
+/**
  * @brief Queries the process information based on network connection. This function queries the process that starts
  * the connection using the five-tuple connection information, including the source IP address, destination IP address,
  * source port number, destination port number, and protocol type.
