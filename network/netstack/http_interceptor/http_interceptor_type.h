@@ -50,6 +50,125 @@ extern "C" {
 #endif
 
 /**
+ * @brief Defines the TLS version of the connection.
+ *
+ * @since 26.1.0
+ */
+typedef enum OH_Http_TlsVersion {
+    /**
+     * @brief Unknown TLS version: indicates that the TLS version has not been negotiated or cannot be determined. The
+     * default value is used. The TLS version of the plaintext HTTP connection is 0 by default.
+     *
+     * @since 26.1.0
+     */
+    OH_HTTP_TLS_VERSION_DEFAULT = 0,
+    /**
+     * @brief TLS 1.0.
+     *
+     * @since 26.1.0
+     */
+    OH_HTTP_TLS_VERSION_1_0 = 4,
+    /**
+     * @brief TLS 1.1.
+     *
+     * @since 26.1.0
+     */
+    OH_HTTP_TLS_VERSION_1_1 = 5,
+    /**
+     * @brief TLS 1.2.
+     *
+     * @since 26.1.0
+     */
+    OH_HTTP_TLS_VERSION_1_2 = 6,
+    /**
+     * @brief TLS 1.3.
+     *
+     * @since 26.1.0
+     */
+    OH_HTTP_TLS_VERSION_1_3 = 7,
+} OH_Http_TlsVersion;
+
+/**
+ * @brief Defines the performance time of each HTTP response phase, in milliseconds. You can use the
+ * {@link OH_Http_GetResponsePerformanceTimingInfo} interface to obtain the value from the interceptor processing
+ * function callback.
+ * <br>Value range: The type of all member variables is double. The time unit is ms. The value range is a real number
+ * greater than or equal to 0. The actual value depends on the request duration.
+ *
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_Http_PerformanceTimingInfo {
+    /**
+     * @brief Duration from the time when the request starts to the time when the DNS resolution is complete.
+     *
+     * @since 26.1.0
+     */
+    double dnsTiming;
+    /**
+     * @brief Duration from the start of a request to the completion of a TCP connection.
+     *
+     * @since 26.1.0
+     */
+    double tcpTiming;
+    /**
+     * @brief Duration from the time when a request is sent to the time when the TLS handshake is complete.
+     *
+     * @since 26.1.0
+     */
+    double tlsTiming;
+    /**
+     * @brief Duration from the time when a request is sent to the time when data is about to be transferred.
+     *
+     * @since 26.1.0
+     */
+    double firstSendTiming;
+    /**
+     * @brief Duration from the time when a request is sent to the time when the first byte is received.
+     *
+     * @since 26.1.0
+     */
+    double firstReceiveTiming;
+    /**
+     * @brief Duration from the time when the request starts to the time when the HTTP transmission is complete.
+
+     *
+     * @since 26.1.0
+     */
+    double totalFinishTiming;
+    /**
+     * @brief Duration from the time when a request is sent to the time when all redirection steps are completed.
+
+     * @since 26.1.0
+     */
+    double redirectTiming;
+    /**
+     * @brief The duration from the time when the request function starts to the time when the response header is
+     * received is timed by the Network Kit during callback. 0 if the response interceptor is not enabled at request
+     * initiation.
+     *
+     * @since 26.1.0
+     */
+    double responseHeaderTiming;
+    /**
+     * @brief The duration from the time when the request function starts to the time when the response body is received
+     * is counted by the network kit during callback. 0 if the response interceptor is not enabled at request
+     * initiation.
+     *
+     * @since 26.1.0
+     */
+    double responseBodyTiming;
+    /**
+     * @brief The duration from the time when the request function starts to the time when the interceptor obtains the
+     * response snapshot is counted by the Network Kit during callback. 0 if the response interceptor is not enabled at
+     * request initiation.
+     *
+     * @since 26.1.0
+     */
+    double totalTiming;
+} OH_Http_PerformanceTimingInfo;
+
+/**
  * @brief Defines a struct for the request/response header information of the interceptor.
  *
  * @since 24
@@ -132,6 +251,87 @@ typedef struct OH_Http_Interceptor_Response {
      */
     Http_PerformanceTiming performanceTiming;
 } OH_Http_Interceptor_Response;
+
+/**
+ * @brief Defines the extra connection information of an HTTP response, including the network protocol, TLS version,
+ * <br>cipher suite, IP address and port, connection reuse, proxy, and redirection.
+ * <br>It can be obtained through the {@link OH_Http_GetResponseConnectionExtraInfo} function in the interceptor
+ * <br>handler callback. When redirects occur, the connection information reflects the final hop.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_Http_ConnectionExtraInfo {
+    /**
+     * @brief Network protocol name, such as "HTTP/1.1", "HTTP/2", "HTTP/3", or "Unknown/Non-HTTP".
+     *
+     * @since 26.1.0
+     */
+    char networkProtocolName[32];
+    /**
+     * @brief TLS version. For details, see the {@link OH_Http_TlsVersion} enum. For plain HTTP connections,
+     * <br>this field is {@link OH_HTTP_TLS_VERSION_DEFAULT}.
+     *
+     * @since 26.1.0
+     */
+    int32_t tlsVersion;
+    /**
+     * @brief IANA standard name of the negotiated cipher suite, for example "TLS_AES_128_GCM_SHA256". 
+     * <br>Empty string for plain HTTP connections.
+     *
+     * @since 26.1.0
+     */
+    char cipherSuite[64];
+    /**
+     * @brief Local IP address. Empty string if no connection is available.
+     *
+     * @since 26.1.0
+     */
+    char localAddress[48];
+    /**
+     * @brief Remote IP address. Empty string if no connection is available. When a proxy is used, this field returns
+     * <br>the proxy server's IP address; check isProxyConnection to determine whether a proxy was used.
+     *
+     * @since 26.1.0
+     */
+    char remoteAddress[48];
+    /**
+     * @brief Local port, -1 if no connection is available.
+     *
+     * @since 26.1.0
+     */
+    int32_t localPort;
+    /**
+     * @brief Remote port, -1 if no connection is available.
+     *
+     * @since 26.1.0
+     */
+    int32_t remotePort;
+    /**
+     * @brief Whether the connection is reused. 1 indicates reused; 0 indicates not reused.
+     *
+     * @since 26.1.0
+     */
+    int32_t isReusedConnection;
+    /**
+     * @brief Whether a proxy is used for the connection. 1 indicates a proxy is used; 0 indicates no proxy.
+     *
+     * @since 26.1.0
+     */
+    int32_t isProxyConnection;
+    /**
+     * @brief Whether the response is hit from cache. 1 indicates a cache hit; 0 indicates a cache miss.
+     * <br>Because cache-hit responses are not intercepted, this field is always 0 currently.
+     *
+     * @since 26.1.0
+     */
+    int32_t isCacheHit;
+    /**
+     * @brief Number of redirects of the request.
+     *
+     * @since 26.1.0
+     */
+    int32_t redirectCount;
+} OH_Http_ConnectionExtraInfo;
 
 /**
  * @brief Defines an enum for the interceptor stages.
