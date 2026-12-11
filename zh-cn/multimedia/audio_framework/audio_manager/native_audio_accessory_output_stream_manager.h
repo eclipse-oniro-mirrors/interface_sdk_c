@@ -76,7 +76,7 @@ extern "C" {
  * @see OH_Audio_AccessoryOutputStreamManager_RegisterStartCallback
  * @since 26.1.0
  */
-typedef bool (*OH_Audio_Accessory_OpenOutputStreamCallback)(
+typedef bool (*OH_AudioAccessory_OpenOutputStreamCallback)(
     OH_AudioAccessory *accessory,
     OH_Audio_AccessoryOutputStream *stream,
     OH_AudioStreamInfo *streamInfo);
@@ -116,7 +116,7 @@ typedef enum {
  * 调用方才被允许调用{@link OH_AudioAccessoryManager_Connected}。
  * @since 26.1.0
  */
-typedef void (*OH_Audio_Accessory_OnOutputAuthorizationCallback)(
+typedef void (*OH_AudioAccessory_OnOutputAuthorizationCallback)(
     OH_AudioAccessory *accessory,
     void *userData,
     OH_Audio_AccessoryOutputAuthorizationState state);
@@ -221,7 +221,7 @@ typedef bool (*OH_Audio_AccessoryOutputStream_FlushCallback)(
  *
  * <b>关键约束：注册时机限制</b>
  *
- * 此函数必须在{@link OH_Audio_Accessory_OpenOutputStreamCallback}执行期间调用。
+ * 此函数必须在{@link OH_AudioAccessory_OpenOutputStreamCallback}执行期间调用。
  * 在其他任何时间调用此函数将返回{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}。
  *
  * <b>要求：</b>此回调必须注册。如果未注册，音频框架将拒绝流创建并触发清理。
@@ -231,7 +231,7 @@ typedef bool (*OH_Audio_AccessoryOutputStream_FlushCallback)(
  *          <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：函数执行成功。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数为空。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：在
- *              {@link OH_Audio_Accessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
+ *              {@link OH_AudioAccessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
  *          </ul>
  * @since 26.1.0
  */
@@ -244,7 +244,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterStartCallbac
  *
  * <b>关键约束：注册时机限制</b>
  *
- * 此函数必须在{@link OH_Audio_Accessory_OpenOutputStreamCallback}执行期间调用。
+ * 此函数必须在{@link OH_AudioAccessory_OpenOutputStreamCallback}执行期间调用。
  * 在其他任何时间调用此函数将返回{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}。
  *
  * <b>要求：</b>此回调必须注册。如果未注册，音频框架将拒绝流创建并触发清理。
@@ -254,7 +254,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterStartCallbac
  *          <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：函数执行成功。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数为空。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：在
- *              {@link OH_Audio_Accessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
+ *              {@link OH_AudioAccessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
  *          </ul>
  * @since 26.1.0
  */
@@ -267,7 +267,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterStopCallback
  *
  * <b>关键约束：注册时机限制</b>
  *
- * 此函数必须在{@link OH_Audio_Accessory_OpenOutputStreamCallback}执行期间调用。
+ * 此函数必须在{@link OH_AudioAccessory_OpenOutputStreamCallback}执行期间调用。
  * 在其他任何时间调用此函数将返回{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}。
  *
  * <b>要求：</b>此回调必须注册。如果未注册，音频框架将拒绝流创建并触发清理。
@@ -277,7 +277,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterStopCallback
  *          <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：函数执行成功。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数为空。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：在
- *              {@link OH_Audio_Accessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
+ *              {@link OH_AudioAccessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
  *          </ul>
  * @since 26.1.0
  */
@@ -290,7 +290,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterReleaseCallb
  *
  * <b>关键约束：注册时机限制</b>
  *
- * 此函数必须在{@link OH_Audio_Accessory_OpenOutputStreamCallback}执行期间调用。
+ * 此函数必须在{@link OH_AudioAccessory_OpenOutputStreamCallback}执行期间调用。
  * 在其他任何时间调用此函数将返回{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}。
  *
  * <b>要求：</b>此回调必须注册。如果未注册，音频框架将拒绝流创建并触发清理。
@@ -300,7 +300,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterReleaseCallb
  *          <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：函数执行成功。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数为空。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：在
- *              {@link OH_Audio_Accessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
+ *              {@link OH_AudioAccessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
  *          </ul>
  * @since 26.1.0
  */
@@ -313,7 +313,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterLatencyCallb
  *
  * <b>关键约束：注册时机限制</b>
  *
- * 此函数必须在{@link OH_Audio_Accessory_OpenOutputStreamCallback}执行期间调用。
+ * 此函数必须在{@link OH_AudioAccessory_OpenOutputStreamCallback}执行期间调用。
  * 在其他任何时间调用此函数将返回{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}。
  *
  * <b>要求：</b>此回调必须注册。如果未注册，音频框架将拒绝流创建并触发清理。
@@ -323,7 +323,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterLatencyCallb
  *          <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：函数执行成功。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数为空。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：在
- *              {@link OH_Audio_Accessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
+ *              {@link OH_AudioAccessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
  *          </ul>
  * @since 26.1.0
  */
@@ -336,7 +336,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterFramePositio
  *
  * <b>关键约束：注册时机限制</b>
  *
- * 此函数必须在{@link OH_Audio_Accessory_OpenOutputStreamCallback}执行期间调用。
+ * 此函数必须在{@link OH_AudioAccessory_OpenOutputStreamCallback}执行期间调用。
  * 在其他任何时间调用此函数将返回{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}。
  *
  * <b>要求：</b>此回调必须注册。如果未注册，音频框架将拒绝流创建并触发清理。
@@ -346,7 +346,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterFramePositio
  *          <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：函数执行成功。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数为空。</li>
  *          <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：在
- *              {@link OH_Audio_Accessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
+ *              {@link OH_AudioAccessory_OpenOutputStreamCallback}外部调用或流已释放。</li>
  *          </ul>
  * @since 26.1.0
  */

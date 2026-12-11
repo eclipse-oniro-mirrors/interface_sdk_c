@@ -37,7 +37,6 @@
 
 #include <stdbool.h>
 #include "native_audio_accessory_input_stream_manager.h"
-#include "native_audio_accessory_output_stream_manager.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -169,7 +168,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_CreateOutput(
     OH_AudioAccessoryManager *manager,
     const OH_AudioAccessoryInfo *info,
     const OH_AudioAccessoryCapabilities *capabilities,
-    OH_Audio_Accessory_OpenOutputStreamCallback openOutputStream,
+    OH_AudioAccessory_OpenOutputStreamCallback openOutputStream,
     OH_AudioAccessory **outOwnedAccessory);
 
 /**
@@ -300,7 +299,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_SetNoiseReductionMode(
  * For an output(virtual speaker) accessory created by calling {@link OH_AudioAccessoryManager_CreateOutput}, you must
  * have obtained user authorization by calling {@link OH_AudioAccessoryManager_RequestOutputAuthorization} before
  * calling this function.
- * ({@link OH_Audio_Accessory_OnOutputAuthorizationCallback} reports
+ * ({@link OH_AudioAccessory_OnOutputAuthorizationCallback} reports
  * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}).
  *
  * <b>Suggestion:</b> It is recommended that the audio accessory manager be connected to the AI Life app first to
@@ -371,7 +370,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Destroy(
  *
  * This function is non-blocking. After receiving the request, the system asynchronously processes the user
  * authorization. The final authorization result is returned through
- * {@link OH_Audio_Accessory_OnOutputAuthorizationCallback}. Only when the callback reports
+ * {@link OH_AudioAccessory_OnOutputAuthorizationCallback}. Only when the callback reports
  * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}, the caller can call
  * {@link OH_AudioAccessoryManager_Connected} to connect the virtual speaker. If **Connected** is called for an
  * unauthorized output accessory,
@@ -397,10 +396,10 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Destroy(
  * @since 26.1.0
  */	
 OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
-    OH_AudioAccessoryManager *manager,
-    OH_AudioAccessory *accessory,
-    OH_Audio_Accessory_OnOutputAuthorizationCallback callback,
-    void *userData);
+	OH_AudioAccessoryManager *manager,
+	OH_AudioAccessory *accessory,
+	OH_AudioAccessory_OnOutputAuthorizationCallback callback,
+	void *userData)
 #ifdef __cplusplus
 }
 #endif
