@@ -212,26 +212,30 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_SetAssociatedMacAddresses(
     uint32_t count);
 
 /**
- * @brief Set the distributed device type of the audio accessory. For details, see
- * {@link OH_Audio_AccessoryDmDeviceType}. This function can be called only when the type field in
- * {@link OH_AudioAccessoryInfo} of the audio accessory is {@link OH_AUDIO_ACCESSORY_TYPE_WLAN}. This function can be
- * invoked only before or after {@link OH_AudioAccessoryManager_Connected} is invoked to update the distributed device
- * type. Otherwise, this function fails to be invoked.
+ * @brief Sets the distributed device type of an audio accessory. For details, see
+ * {@link OH_Audio_AccessoryDmDeviceType}.
  *
- * @param manager [in] Point to the Audio Accessories Manager instance obtained via
+ * This function can be called only when **type** is set to {@link OH_AUDIO_ACCESSORY_TYPE_WLAN} in
+ * {@link OH_AudioAccessoryInfo} of the audio accessory.
+ * This function can be called to update the distributed device type only before
+ * {@link OH_AudioAccessoryManager_Connected} is called or after {@link OH_AudioAccessoryManager_Disconnected} is
+ * called.
+ * If it is called at other times, the update will fail.
+ *
+ * @param manager [in] Pointer to the audio accessory manager instance obtained by calling
  *     {@link OH_AudioManager_GetAccessoryManager}.
- * @param accessory [in] Pointer to the audio accessory handle.
- * @param dmDeviceType [in] Type of the distributed device to be set. Must be a valid type defined in
+ * @param accessory [in] Handle to the audio accessory.
+ * @param dmDeviceType [in] Distributed device type to set. The value must be a valid type defined in
  *     {@link OH_Audio_AccessoryDmDeviceType}.
  * @return <ul>
- *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: Invalid parameter, including NULL for manager,
- *     The manager is not initialized through {@link OH_AudioManager_GetAccessoryManager}.
- *     Accessory is NULL, or dmDeviceType is invalid. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: failed
- *     {@link OH_AudioAccessoryManager_CreateInput} or
- *     {@link OH_Audio_AccessoryManager_CreateOutput} Create an accessory. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_UNSUPPORTED}: The distributed device type is not supported. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if a parameter is invalid. For example, **manager** is null;
+ *     **manager** is not initialized using {@link OH_AudioManager_GetAccessoryManager};
+ *     **accessory** is null, or **dmDeviceType** is invalid. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the accessory instance is not created
+ *     using {@link OH_AudioAccessoryManager_CreateInput}
+ *     or {@link OH_Audio_AccessoryManager_CreateOutput}. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_UNSUPPORTED} if the distributed device type is not supported. </li>
  *     </ul>
  * @since 26.1.0
  */
