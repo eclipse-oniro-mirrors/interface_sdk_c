@@ -27,7 +27,7 @@
  * @include <arkui/oh_ui_list_ext.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_LIST_EXT_H
@@ -48,14 +48,23 @@ extern "C" {
  * per reach; END fires when the scroll comes to rest (after drag or
  * fling). Values are fixed and must not be reordered.
  *
- * @since 6.0
+ * @since 26.0.1
  */
 typedef enum {
-    /** @brief Scrolling reached the top (first item index 0 visible). */
+    /**
+     * @brief Scrolling reached the top (first item index 0 visible).
+     * @since 26.0.1
+     */
     OH_UI_LIST_SCROLL_TOP = 0,
-    /** @brief Scrolling reached the bottom (last item visible). */
+    /**
+     * @brief Scrolling reached the bottom (last item visible).
+     * @since 26.0.1
+     */
     OH_UI_LIST_SCROLL_BOTTOM = 1,
-    /** @brief Scrolling came to rest. */
+    /**
+     * @brief Scrolling came to rest.
+     * @since 26.0.1
+     */
     OH_UI_LIST_SCROLL_END = 2,
 } OH_UI_ListScrollEvent;
 
@@ -63,12 +72,12 @@ typedef enum {
  * @brief Callback for list scroll position events.
  *
  * @param list [in] Handle of the list view. Borrowed for the duration of the
- *             callback; do not delete or retain.
+ *     callback; do not delete or retain.
  * @param event [in] The scroll event ({@link OH_UI_ListScrollEvent}).
  * @param index [in] For TOP/BOTTOM: the index of the first/last visible item.
- *              For END: the index of the item at the select position
- *              (may be -1 if no position is preset).
- * @since 6.0
+ *     For END: the index of the item at the select position
+ *     (may be -1 if no position is preset).
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnListScrollCallback)(OH_UI_ViewHandle* list, OH_UI_ListScrollEvent event, int32 index);
 
@@ -86,7 +95,7 @@ typedef void (*OH_UI_OnListScrollCallback)(OH_UI_ViewHandle* list, OH_UI_ListScr
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list or listener state is
  *         invalid or allocation fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetOnScrollListener(OH_UI_ViewHandle* list, OH_UI_OnListScrollCallback cb);
 
@@ -123,7 +132,7 @@ OH_UI_ErrCode OH_UI_List_SetOnScrollListener(OH_UI_ViewHandle* list, OH_UI_OnLis
  * returns {@link OH_UI_ERR_INVALID_PARAM}); {@link OH_UI_List_AddItem}
  * is rejected while an adapter is bound.
  *
- * @since 6.0
+ * @since 26.0.1
  */
 typedef struct {
     /**
@@ -134,22 +143,24 @@ typedef struct {
      *
      * @param list [in] Handle of the list view. Borrowed for the call.
      * @return The number of items.
+     * @since 26.0.1
      */
     uint16 (*getCount)(OH_UI_ViewHandle* list);
 
     /**
      * @brief Creates (reusable == NULL) or refills
-     *        (reusable != NULL) the item view for index.
+     *     (reusable != NULL) the item view for index.
      *
      * See the ownership contract above.
      *
      * @param list [in] Handle of the list view. Borrowed for the call.
      * @param reusable [in,out] A previously-handed-out view to refill, or NULL to
-     *                 create a new one. When non-NULL, MUST be returned
-     *                 as-is (same handle).
+     *     create a new one. When non-NULL, MUST be returned
+     *     as-is (same handle).
      * @param index [in] The item index to bind the view to.
      * @return The item view handle, or NULL on failure (the list will
-     *         stop filling).
+     *     stop filling).
+     * @since 26.0.1
      */
     OH_UI_ViewHandle* (*getView)(OH_UI_ViewHandle* list, OH_UI_ViewHandle* reusable, int32 index);
 
@@ -161,6 +172,7 @@ typedef struct {
      *
      * @param list [in] Handle of the list view. Borrowed for the call.
      * @param view [in] Handle of the item view about to be destroyed.
+     * @since 26.0.1
      */
     void (*releaseView)(OH_UI_ViewHandle* list, OH_UI_ViewHandle* view);
 
@@ -172,6 +184,7 @@ typedef struct {
      * @param list [in] Handle of the list view. Borrowed for the call.
      * @param index [in] The item index.
      * @return The item height in pixels, or 0 to fall back to probing.
+     * @since 26.0.1
      */
     int32 (*getItemHeight)(OH_UI_ViewHandle* list, int32 index);
 
@@ -183,6 +196,7 @@ typedef struct {
      * @param list [in] Handle of the list view. Borrowed for the call.
      * @param index [in] The item index.
      * @return The item width in pixels, or 0 to fall back to probing.
+     * @since 26.0.1
      */
     int32 (*getItemWidth)(OH_UI_ViewHandle* list, int32 index);
 } OH_UI_ListAdapterV2;
@@ -196,13 +210,13 @@ typedef struct {
  *
  * @param list [in] Handle from {@link OH_UI_List_Create}.
  * @param adapter [in] Pointer to the adapter callback table. Must remain valid
- *                for the list's lifetime.
+ *     for the list's lifetime.
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the adapter is bound.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if list or adapter callbacks are
  *         invalid, an adapter is already bound, or adapter state cannot be allocated.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetAdapterV2(OH_UI_ViewHandle* list, const OH_UI_ListAdapterV2* adapter);
 
@@ -217,7 +231,7 @@ OH_UI_ErrCode OH_UI_List_SetAdapterV2(OH_UI_ViewHandle* list, const OH_UI_ListAd
  *         <li>{@link OH_UI_ERR_OK} if the side is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if list or side is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetScrollBarSide(OH_UI_ViewHandle* list, OH_UI_ScrollBarSide side);
 
@@ -235,7 +249,7 @@ OH_UI_ErrCode OH_UI_List_SetScrollBarSide(OH_UI_ViewHandle* list, OH_UI_ScrollBa
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if list is invalid or x/y is outside
  *         signed 16-bit range.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetScrollBarCenter(OH_UI_ViewHandle* list, int32 x, int32 y);
 
@@ -251,7 +265,7 @@ OH_UI_ErrCode OH_UI_List_SetScrollBarCenter(OH_UI_ViewHandle* list, int32 x, int
  *         <li>{@link OH_UI_ERR_OK} if the width is retrieved.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if list is not a list view or width is NULL.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_GetScrollBarWidth(OH_UI_ViewHandle* list, uint32* width);
 

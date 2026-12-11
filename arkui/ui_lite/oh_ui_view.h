@@ -27,7 +27,7 @@
  * @include <arkui/oh_ui_view.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_VIEW_H
@@ -44,13 +44,38 @@ extern "C" {
 
 /**
  * @brief Error codes for UI operations.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Operation succeeded.
+     * @since 26.0.1
+     */
     OH_UI_ERR_OK = OH_ERR_OK,
+    /**
+     * @brief Invalid parameter.
+     * @since 26.0.1
+     */
     OH_UI_ERR_INVALID_PARAM = OH_ERR_INVALID_PARAM,
+    /**
+     * @brief Operation is not supported.
+     * @since 26.0.1
+     */
     OH_UI_ERR_NOT_SUPPORTED = OH_ERR_NOT_SUPPORTED,
+    /**
+     * @brief Out of memory.
+     * @since 26.0.1
+     */
     OH_UI_ERR_NO_MEMORY = OH_ERR_NO_MEMORY,
+    /**
+     * @brief Not initialized.
+     * @since 26.0.1
+     */
     OH_UI_ERR_INIT = OH_ERR_INIT,
+    /**
+     * @brief Unknown error.
+     * @since 26.0.1
+     */
     OH_UI_ERR_UNKNOWN = OH_ERR_UNKNOWN,
 } OH_UI_ErrCode;
 
@@ -58,80 +83,235 @@ typedef enum {
 
 /**
  * @brief Layout direction for flex layout containers.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Main axis is horizontal; items are laid out left to right.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_DIRECTION_ROW = 0,
+    /**
+     * @brief Main axis is vertical; items are laid out top to bottom.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_DIRECTION_COLUMN = 1,
+    /**
+     * @brief Main axis is horizontal; items are laid out right to left.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_DIRECTION_ROW_REVERSE = 2,
+    /**
+     * @brief Main axis is vertical; items are laid out bottom to top.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_DIRECTION_COLUMN_REVERSE = 3,
 } OH_UI_FlexDirection;
 
 /**
  * @brief Alignment enumeration for layout containers.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Aligned to the top start of the container.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_TOP_START = 0,
+    /**
+     * @brief Aligned to the top center of the container.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_TOP_CENTER = 1,
+    /**
+     * @brief Aligned to the top end of the container.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_TOP_END = 2,
+    /**
+     * @brief Aligned to the center start of the container.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_CENTER_START = 3,
+    /**
+     * @brief Centered in the container.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_CENTER = 4,
+    /**
+     * @brief Aligned to the center end of the container.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_CENTER_END = 5,
+    /**
+     * @brief Aligned to the bottom start of the container.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_BOTTOM_START = 6,
+    /**
+     * @brief Aligned to the bottom center of the container.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_BOTTOM_CENTER = 7,
+    /**
+     * @brief Aligned to the bottom end of the container.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_BOTTOM_END = 8,
 } OH_UI_Align;
 
 /**
  * @brief Flex wrap mode.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Items are laid out in a single line, overflowing the container.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_WRAP_NO_WRAP = 0,
+    /**
+     * @brief Items wrap onto multiple lines when the container is full.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_WRAP_WRAP = 1,
+    /**
+     * @brief Items wrap onto multiple lines in reverse order.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_WRAP_WRAP_REVERSE = 2,
 } OH_UI_FlexWrap;
 
 /**
  * @brief Flex alignment on the major axis.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Items are packed toward the start of the main axis.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_ALIGN_START = 0,
+    /**
+     * @brief Items are packed toward the center of the main axis.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_ALIGN_CENTER = 1,
+    /**
+     * @brief Items are packed toward the end of the main axis.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_ALIGN_END = 2,
+    /**
+     * @brief Items are evenly distributed with no space at the ends.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_ALIGN_SPACE_BETWEEN = 3,
+    /**
+     * @brief Items are evenly distributed with equal space around them.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_ALIGN_SPACE_AROUND = 4,
+    /**
+     * @brief Items are evenly distributed with equal space between them and at the ends.
+     * @since 26.0.1
+     */
     OH_UI_FLEX_ALIGN_SPACE_EVENLY = 5,
 } OH_UI_FlexAlign;
 
 /**
  * @brief Text alignment enumeration.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Text is aligned to the left.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_ALIGN_LEFT = 0,
+    /**
+     * @brief Text is centered.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_ALIGN_CENTER = 1,
+    /**
+     * @brief Text is aligned to the right.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_ALIGN_RIGHT = 2,
+    /**
+     * @brief Text is aligned to the top.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_ALIGN_TOP = 3,
+    /**
+     * @brief Text is aligned to the bottom.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_ALIGN_BOTTOM = 4,
 } OH_UI_TextAlign;
 
 /**
  * @brief Text direction enumeration (LTR/RTL).
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Left-to-right text direction.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_DIRECT_LTR = 0,
+    /**
+     * @brief Right-to-left text direction.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_DIRECT_RTL = 1,
+    /**
+     * @brief Mixed text direction.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_DIRECT_MIXED = 2,
 } OH_UI_TextDirect;
 
 /**
  * @brief Line break mode for text widgets.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Clip the overflow text.
+     * @since 26.0.1
+     */
     OH_UI_LINE_BREAK_MODE_CLIP = 0,
+    /**
+     * @brief End the overflow text with an ellipsis.
+     * @since 26.0.1
+     */
     OH_UI_LINE_BREAK_MODE_ELLIPSIS = 1,
+    /**
+     * @brief Wrap the text at word boundaries.
+     * @since 26.0.1
+     */
     OH_UI_LINE_BREAK_MODE_WRAP = 2,
+    /**
+     * @brief Break the text at any character.
+     * @since 26.0.1
+     */
     OH_UI_LINE_BREAK_MODE_BREAK = 3,
+    /**
+     * @brief Adapt line breaks to the container.
+     * @since 26.0.1
+     */
     OH_UI_LINE_BREAK_MODE_ADAPT = 4,
+    /**
+     * @brief Stretch the last line of the text.
+     * @since 26.0.1
+     */
     OH_UI_LINE_BREAK_MODE_STRETCH = 5,
+    /**
+     * @brief Scroll the overflow text as a marquee.
+     * @since 26.0.1
+     */
     OH_UI_LINE_BREAK_MODE_MARQUEE = 6,
 } OH_UI_LineBreakMode;
 
@@ -141,72 +321,170 @@ typedef enum {
  * Values 0..3 are stable since 6.0 and MUST NOT be renumbered. The values
  * below (NONE / FILL / SCALE_DOWN) are appended additions; see the native
  * UIImageView::ImageResizeMode for the underlying mapping.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Scale the image to fit inside the view while keeping the aspect ratio.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_RESIZE_MODE_CONTAIN = 0,
+    /**
+     * @brief Scale the image to fill the view while keeping the aspect ratio.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_RESIZE_MODE_COVER = 1,
+    /**
+     * @brief Center the image at its original size without scaling.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_RESIZE_MODE_CENTER = 2,
+    /**
+     * @brief Stretch the image to fill the view, ignoring the aspect ratio.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_RESIZE_MODE_STRETCH = 3,
-    /* --- appended additions (@since 7.0); do not reorder 0..3 --- */
-    /** @brief No scaling: image drawn at 1:1 from the view origin. @since 7.0 */
+    /**
+     * @brief No scaling: image drawn at 1:1 from the view origin.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_RESIZE_MODE_NONE = 4,
-    /** @brief Scale to fill the view, ignoring aspect ratio. @since 7.0 */
+    /**
+     * @brief Scale to fill the view, ignoring aspect ratio.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_RESIZE_MODE_FILL = 5,
-    /** @brief Scale down to fit; never upscale. @since 7.0 */
+    /**
+     * @brief Scale down to fit; never upscale.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_RESIZE_MODE_SCALE_DOWN = 6,
 } OH_UI_ImageResizeMode;
 
 /**
  * @brief Text input type for edit text widgets.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Accepts any text input.
+     * @since 26.0.1
+     */
     OH_UI_INPUT_TYPE_NORMAL = 0,
+    /**
+     * @brief Accepts numeric input.
+     * @since 26.0.1
+     */
     OH_UI_INPUT_TYPE_NUMBER = 1,
+    /**
+     * @brief Accepts password input, displayed masked.
+     * @since 26.0.1
+     */
     OH_UI_INPUT_TYPE_PASSWORD = 2,
 } OH_UI_InputType;
 
 /**
  * @brief Paint style for canvas drawing.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Fill the shape.
+     * @since 26.0.1
+     */
     OH_UI_PAINT_STYLE_FILL = 0,
+    /**
+     * @brief Stroke the shape outline.
+     * @since 26.0.1
+     */
     OH_UI_PAINT_STYLE_STROKE = 1,
+    /**
+     * @brief Fill and stroke the shape.
+     * @since 26.0.1
+     */
     OH_UI_PAINT_STYLE_FILL_STROKE = 2,
 } OH_UI_PaintStyle;
 
 /**
  * @brief Line cap style for canvas drawing.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Flat line end.
+     * @since 26.0.1
+     */
     OH_UI_CAP_STYLE_BUTT = 0,
+    /**
+     * @brief Rounded line end.
+     * @since 26.0.1
+     */
     OH_UI_CAP_STYLE_ROUND = 1,
+    /**
+     * @brief Squared line end extending past the endpoint.
+     * @since 26.0.1
+     */
     OH_UI_CAP_STYLE_SQUARE = 2,
 } OH_UI_CapStyle;
 
 /**
  * @brief Line join style for canvas drawing.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Mitered line join.
+     * @since 26.0.1
+     */
     OH_UI_LINE_JOIN_MITER = 0,
+    /**
+     * @brief Rounded line join.
+     * @since 26.0.1
+     */
     OH_UI_LINE_JOIN_ROUND = 1,
+    /**
+     * @brief Bevelled line join.
+     * @since 26.0.1
+     */
     OH_UI_LINE_JOIN_BEVEL = 2,
 } OH_UI_LineJoin;
 
 /**
  * @brief Swipe direction for swipe view.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Horizontal swipe gesture.
+     * @since 26.0.1
+     */
     OH_UI_SWIPE_DIRECTION_HORIZONTAL = 0,
+    /**
+     * @brief Vertical swipe gesture.
+     * @since 26.0.1
+     */
     OH_UI_SWIPE_DIRECTION_VERTICAL = 1,
 } OH_UI_SwipeDirection;
 
 /**
  * @brief Swipe view page alignment mode.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Align the swipe action to the start.
+     * @since 26.0.1
+     */
     OH_UI_SWIPE_ALIGN_START = 0,
+    /**
+     * @brief Align the swipe action to the center.
+     * @since 26.0.1
+     */
     OH_UI_SWIPE_ALIGN_CENTER = 1,
+    /**
+     * @brief Align the swipe action to the end.
+     * @since 26.0.1
+     */
     OH_UI_SWIPE_ALIGN_END = 2,
 } OH_UI_SwipeAlignMode;
 
@@ -216,13 +494,38 @@ typedef enum {
  * The view is aligned to an edge/center of the referenced sibling. The offset
  * is added to the aligned axis (positive = right/down for left/top anchors,
  * right/down for right/bottom anchors per ui_lite semantics).
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Align the sibling to the left.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_ALIGN_LEFT = 0,
+    /**
+     * @brief Align the sibling to the right.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_ALIGN_RIGHT = 1,
+    /**
+     * @brief Align the sibling to the top.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_ALIGN_TOP = 2,
+    /**
+     * @brief Align the sibling to the bottom.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_ALIGN_BOTTOM = 3,
+    /**
+     * @brief Align the sibling horizontally centered.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_ALIGN_HOR_CENTER = 4,
+    /**
+     * @brief Align the sibling vertically centered.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_ALIGN_VER_CENTER = 5,
 } OH_UI_SiblingAlign;
 
@@ -230,11 +533,28 @@ typedef enum {
  * @brief Sibling layout relation for {@link OH_UI_View_LayoutToSibling}.
  *
  * The view is laid out on the named side of the referenced sibling.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Lay out the sibling to the left.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_LAYOUT_LEFT = 0,
+    /**
+     * @brief Lay out the sibling to the right.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_LAYOUT_RIGHT = 1,
+    /**
+     * @brief Lay out the sibling above.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_LAYOUT_TOP = 2,
+    /**
+     * @brief Lay out the sibling below.
+     * @since 26.0.1
+     */
     OH_UI_SIBLING_LAYOUT_BOTTOM = 3,
 } OH_UI_SiblingLayout;
 
@@ -243,34 +563,120 @@ typedef enum {
  *
  * Mirrors the ui_lite native style keys. Values are stable and match the
  * native enum order; do NOT renumber.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Background color style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_BACKGROUND_COLOR = 0,
+    /**
+     * @brief Background opacity style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_BACKGROUND_OPA = 2,
+    /**
+     * @brief Border radius style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_BORDER_RADIUS = 3,
+    /**
+     * @brief Border color style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_BORDER_COLOR = 4,
+    /**
+     * @brief Border opacity style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_BORDER_OPA = 5,
+    /**
+     * @brief Border width style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_BORDER_WIDTH = 6,
+    /**
+     * @brief Left padding style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_PADDING_LEFT = 7,
+    /**
+     * @brief Right padding style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_PADDING_RIGHT = 8,
+    /**
+     * @brief Top padding style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_PADDING_TOP = 9,
+    /**
+     * @brief Bottom padding style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_PADDING_BOTTOM = 10,
+    /**
+     * @brief Text color style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_TEXT_COLOR = 13,
+    /**
+     * @brief Text font style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_TEXT_FONT = 14,
+    /**
+     * @brief Line spacing style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_LINE_SPACE = 15,
+    /**
+     * @brief Letter spacing style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_LETTER_SPACE = 16,
+    /**
+     * @brief Line height style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_LINE_HEIGHT = 17,
+    /**
+     * @brief Line color style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_LINE_COLOR = 21,
+    /**
+     * @brief Line width style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_LINE_WIDTH = 22,
+    /**
+     * @brief Line opacity style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_LINE_OPA = 23,
+    /**
+     * @brief Line cap style.
+     * @since 26.0.1
+     */
     OH_UI_STYLE_LINE_CAP = 24,
 } OH_UI_StyleKey;
 
 /**
  * @brief Cap style for progress bar stroke ends (and paint lines).
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief No cap.
+     * @since 26.0.1
+     */
     OH_UI_CAP_NONE = 0,
+    /**
+     * @brief Round cap.
+     * @since 26.0.1
+     */
     OH_UI_CAP_ROUND = 1,
 } OH_UI_CapType;
 
@@ -278,9 +684,18 @@ typedef enum {
  * @brief Key event state delivered to {@link OH_UI_OnKeyEventListener}.
  *
  * Matches the ui_lite InputDevice state convention: 1 = press, 0 = release.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Key is released.
+     * @since 26.0.1
+     */
     OH_UI_KEY_STATE_RELEASE = 0,
+    /**
+     * @brief Key is pressed.
+     * @since 26.0.1
+     */
     OH_UI_KEY_STATE_PRESS = 1,
 } OH_UI_KeyState;
 
@@ -289,57 +704,212 @@ typedef enum {
  *
  * Covers the standard easing functions provided by the ui_lite engine.
  * The naming follows the CSS/standard convention.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Linear easing.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_LINEAR = 0,
+    /**
+     * @brief Ease-in curve with a slow start.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN = 1,
+    /**
+     * @brief Ease-out curve with a slow end.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT = 2,
+    /**
+     * @brief Ease-in-out curve with a slow start and end.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT = 3,
+    /**
+     * @brief Quadratic ease-in curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_QUAD = 4,
+    /**
+     * @brief Quadratic ease-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT_QUAD = 5,
+    /**
+     * @brief Quadratic ease-in-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT_QUAD = 6,
+    /**
+     * @brief Cubic ease-in curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_CUBIC = 7,
+    /**
+     * @brief Cubic ease-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT_CUBIC = 8,
+    /**
+     * @brief Cubic ease-in-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT_CUBIC = 9,
+    /**
+     * @brief Quartic ease-in curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_QUART = 10,
+    /**
+     * @brief Quartic ease-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT_QUART = 11,
+    /**
+     * @brief Quartic ease-in-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT_QUART = 12,
+    /**
+     * @brief Quintic ease-in curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_QUINT = 13,
+    /**
+     * @brief Quintic ease-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT_QUINT = 14,
+    /**
+     * @brief Quintic ease-in-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT_QUINT = 15,
+    /**
+     * @brief Sinusoidal ease-in curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_SINE = 16,
+    /**
+     * @brief Sinusoidal ease-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT_SINE = 17,
+    /**
+     * @brief Sinusoidal ease-in-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT_SINE = 18,
+    /**
+     * @brief Exponential ease-in curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_EXPO = 19,
+    /**
+     * @brief Exponential ease-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT_EXPO = 20,
+    /**
+     * @brief Exponential ease-in-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT_EXPO = 21,
+    /**
+     * @brief Bounce ease-in curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_BOUNCE = 22,
+    /**
+     * @brief Bounce ease-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT_BOUNCE = 23,
+    /**
+     * @brief Bounce ease-in-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT_BOUNCE = 24,
+    /**
+     * @brief Back ease-in curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_BACK = 25,
+    /**
+     * @brief Back ease-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT_BACK = 26,
+    /**
+     * @brief Back ease-in-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT_BACK = 27,
+    /**
+     * @brief Circular ease-in curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_CIRC = 28,
+    /**
+     * @brief Circular ease-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_OUT_CIRC = 29,
+    /**
+     * @brief Circular ease-in-out curve.
+     * @since 26.0.1
+     */
     OH_UI_EASING_CURVE_EASE_IN_OUT_CIRC = 30,
 } OH_UI_EasingCurve;
 
 /**
  * @brief Animation state.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Animation is idle.
+     * @since 26.0.1
+     */
     OH_UI_ANIMATION_STATE_IDLE = 0,
+    /**
+     * @brief Animation is running.
+     * @since 26.0.1
+     */
     OH_UI_ANIMATION_STATE_RUNNING = 1,
+    /**
+     * @brief Animation is paused.
+     * @since 26.0.1
+     */
     OH_UI_ANIMATION_STATE_PAUSED = 2,
+    /**
+     * @brief Animation is stopped.
+     * @since 26.0.1
+     */
     OH_UI_ANIMATION_STATE_STOPPED = 3,
 } OH_UI_AnimationState;
 
 /**
  * @brief Dialog button type.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Positive button.
+     * @since 26.0.1
+     */
     OH_UI_DIALOG_BUTTON_POSITIVE = 0,
+    /**
+     * @brief Negative button.
+     * @since 26.0.1
+     */
     OH_UI_DIALOG_BUTTON_NEGATIVE = 1,
+    /**
+     * @brief Neutral button.
+     * @since 26.0.1
+     */
     OH_UI_DIALOG_BUTTON_NEUTRAL = 2,
 } OH_UI_DialogButtonType;
 
@@ -347,16 +917,19 @@ typedef enum {
 
 /**
  * @brief Opaque handle for a UI view instance.
+ * @since 26.0.1
  */
 typedef struct OH_UI_ViewHandle OH_UI_ViewHandle;
 
 /**
  * @brief Opaque handle for a Paint object used by canvas drawing operations.
+ * @since 26.0.1
  */
 typedef struct OH_UI_Paint OH_UI_Paint;
 
 /**
  * @brief Opaque handle for an Animator instance.
+ * @since 26.0.1
  */
 typedef struct OH_UI_Animator OH_UI_Animator;
 
@@ -366,7 +939,7 @@ typedef struct OH_UI_Animator OH_UI_Animator;
  * @brief Callback for view click events.
  *
  * @param view [in] Handle of the view that was clicked.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnClickCallback)(OH_UI_ViewHandle* view);
 
@@ -374,7 +947,7 @@ typedef void (*OH_UI_OnClickCallback)(OH_UI_ViewHandle* view);
  * @brief Callback for value change events (slider, checkbox, toggle, edit text).
  *
  * @param view [in] Handle of the view whose value changed.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnChangeCallback)(OH_UI_ViewHandle* view);
 
@@ -383,7 +956,7 @@ typedef void (*OH_UI_OnChangeCallback)(OH_UI_ViewHandle* view);
  *
  * @param view [in] Handle of the picker view.
  * @param index [in] The newly selected item index.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnSelectedCallback)(OH_UI_ViewHandle* view, int32 index);
 
@@ -392,7 +965,7 @@ typedef void (*OH_UI_OnSelectedCallback)(OH_UI_ViewHandle* view, int32 index);
  *
  * @param view [in] Handle of the swipe view.
  * @param currentPage [in] The current page index after swiping.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnSwipeCallback)(OH_UI_ViewHandle* view, int32 currentPage);
 
@@ -401,7 +974,7 @@ typedef void (*OH_UI_OnSwipeCallback)(OH_UI_ViewHandle* view, int32 currentPage)
  *
  * @param view [in] Handle of the scrollable view.
  * @param state [in] 0=scroll idle, 1=scroll dragging, 2=scroll flinging.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnScrollCallback)(OH_UI_ViewHandle* view, int32 state);
 
@@ -410,7 +983,7 @@ typedef void (*OH_UI_OnScrollCallback)(OH_UI_ViewHandle* view, int32 state);
  *
  * @param view [in] Handle of the slider view.
  * @param value [in] The current slider value.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnSliderCallback)(OH_UI_ViewHandle* view, int32 value);
 
@@ -418,7 +991,7 @@ typedef void (*OH_UI_OnSliderCallback)(OH_UI_ViewHandle* view, int32 value);
  * @brief Callback invoked when an animator stops.
  *
  * @param animator [in] Handle of the animator that stopped.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_AnimatorStopCallback)(OH_UI_Animator* animator);
 
@@ -431,7 +1004,7 @@ typedef void (*OH_UI_AnimatorStopCallback)(OH_UI_Animator* animator);
  * @param animator [in] Handle of the animator.
  * @param view [in] Handle of the target view bound to the animator.
  * @param elapsedMs [in] Elapsed time since the animator started, in milliseconds.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_AnimatorFrameCallback)(OH_UI_Animator* animator, OH_UI_ViewHandle* view, uint32 elapsedMs);
 
@@ -441,7 +1014,7 @@ typedef void (*OH_UI_AnimatorFrameCallback)(OH_UI_Animator* animator, OH_UI_View
  * @param index [in] The item index.
  * @param userData [in] User data passed to OH_UI_List_SetAdapter.
  * @return Pointer to the view handle for the item, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef OH_UI_ViewHandle* (*OH_UI_AdapterGetItemCallback)(int32 index, void* userData);
 
@@ -450,7 +1023,7 @@ typedef OH_UI_ViewHandle* (*OH_UI_AdapterGetItemCallback)(int32 index, void* use
  *
  * @param userData [in] User data passed to OH_UI_List_SetAdapter.
  * @return Total number of items.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef int32 (*OH_UI_AdapterGetCountCallback)(void* userData);
 
@@ -459,7 +1032,7 @@ typedef int32 (*OH_UI_AdapterGetCountCallback)(void* userData);
  *
  * @param dialog [in] Handle of the dialog.
  * @param buttonType [in] The button type that was clicked.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_DialogButtonCallback)(OH_UI_ViewHandle* dialog, OH_UI_DialogButtonType buttonType);
 
@@ -467,12 +1040,12 @@ typedef void (*OH_UI_DialogButtonCallback)(OH_UI_ViewHandle* dialog, OH_UI_Dialo
  * @brief Callback for physical key events delivered to the root view.
  *
  * @param view [in] Handle of the focused view at dispatch time (may be the root).
- * @note The view handle is borrowed for this callback only. Do not retain it,
- *       delete it, or change its view id through this temporary handle.
+ *     The handle is borrowed for this callback only. Do not retain it, delete it,
+ *     or change its view id through this temporary handle.
  * @param keyId [in] Key identifier (Linux evdev KEY_* code, e.g. 28=Enter, 30=A).
  * @param state [in] Key state: 1 = press ({@link OH_UI_KEY_STATE_PRESS}),
- *             0 = release ({@link OH_UI_KEY_STATE_RELEASE}).
- * @since 6.0
+ *     0 = release ({@link OH_UI_KEY_STATE_RELEASE}).
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnKeyEventListener)(OH_UI_ViewHandle* view, uint16 keyId, uint16 state);
 
@@ -482,7 +1055,7 @@ typedef void (*OH_UI_OnKeyEventListener)(OH_UI_ViewHandle* view, uint16 keyId, u
  * @brief Creates a view instance.
  *
  * @return Pointer to the created view handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_View_Create(void);
 
@@ -494,7 +1067,7 @@ OH_UI_ViewHandle* OH_UI_View_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the view is destroyed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is NULL, temporary or already being deleted.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_Delete(OH_UI_ViewHandle* view);
 
@@ -508,7 +1081,7 @@ OH_UI_ErrCode OH_UI_View_Delete(OH_UI_ViewHandle* view);
  *         <li>{@link OH_UI_ERR_OK} if the position is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetPosition(OH_UI_ViewHandle* view, int32 x, int32 y);
 
@@ -522,7 +1095,7 @@ OH_UI_ErrCode OH_UI_View_SetPosition(OH_UI_ViewHandle* view, int32 x, int32 y);
  *         <li>{@link OH_UI_ERR_OK} if the size is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetSize(OH_UI_ViewHandle* view, int32 width, int32 height);
 
@@ -535,7 +1108,7 @@ OH_UI_ErrCode OH_UI_View_SetSize(OH_UI_ViewHandle* view, int32 width, int32 heig
  *         <li>{@link OH_UI_ERR_OK} if visibility is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetVisible(OH_UI_ViewHandle* view, boolean visible);
 
@@ -549,7 +1122,7 @@ OH_UI_ErrCode OH_UI_View_SetVisible(OH_UI_ViewHandle* view, boolean visible);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if a handle is invalid, the parent is not
  *         a view group, the child already has a parent, or adding it would create a cycle.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_AddChild(OH_UI_ViewHandle* parent, OH_UI_ViewHandle* child);
 
@@ -563,7 +1136,7 @@ OH_UI_ErrCode OH_UI_View_AddChild(OH_UI_ViewHandle* parent, OH_UI_ViewHandle* ch
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if a handle is invalid, the parent is not
  *         a view group, or the child does not belong to that parent.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_RemoveChild(OH_UI_ViewHandle* parent, OH_UI_ViewHandle* child);
 
@@ -577,7 +1150,7 @@ OH_UI_ErrCode OH_UI_View_RemoveChild(OH_UI_ViewHandle* parent, OH_UI_ViewHandle*
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if registering the callback fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetOnClick(OH_UI_ViewHandle* view, OH_UI_OnClickCallback callback);
 
@@ -590,7 +1163,7 @@ OH_UI_ErrCode OH_UI_View_SetOnClick(OH_UI_ViewHandle* view, OH_UI_OnClickCallbac
  *         <li>{@link OH_UI_ERR_OK} if the background color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetBackgroundColor(OH_UI_ViewHandle* view, uint32 color);
 
@@ -606,7 +1179,7 @@ OH_UI_ErrCode OH_UI_View_SetBackgroundColor(OH_UI_ViewHandle* view, uint32 color
  *         <li>{@link OH_UI_ERR_OK} if the padding is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetPadding(OH_UI_ViewHandle* view, int32 left, int32 top, int32 right, int32 bottom);
 
@@ -616,7 +1189,7 @@ OH_UI_ErrCode OH_UI_View_SetPadding(OH_UI_ViewHandle* view, int32 left, int32 to
  * @brief Gets the singleton root view instance.
  *
  * @return Pointer to the root view handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_RootView_GetInstance(void);
 
@@ -627,7 +1200,7 @@ OH_UI_ViewHandle* OH_UI_RootView_GetInstance(void);
  *         <li>{@link OH_UI_ERR_OK} if the root view is invalidated.</li>
  *         <li>{@link OH_UI_ERR_INIT} if the root view is unavailable.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_RootView_Invalidate(void);
 
@@ -637,7 +1210,7 @@ OH_UI_ErrCode OH_UI_RootView_Invalidate(void);
  * @brief Creates a label view.
  *
  * @return Pointer to the created label handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Label_Create(void);
 
@@ -650,7 +1223,7 @@ OH_UI_ViewHandle* OH_UI_Label_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the text is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label is invalid or text is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetText(OH_UI_ViewHandle* label, const char* text);
 
@@ -663,7 +1236,7 @@ OH_UI_ErrCode OH_UI_Label_SetText(OH_UI_ViewHandle* label, const char* text);
  *         <li>{@link OH_UI_ERR_OK} if the text color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetTextColor(OH_UI_ViewHandle* label, uint32 color);
 
@@ -677,7 +1250,7 @@ OH_UI_ErrCode OH_UI_Label_SetTextColor(OH_UI_ViewHandle* label, uint32 color);
  *         <li>{@link OH_UI_ERR_OK} if the font is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetFont(OH_UI_ViewHandle* label, const char* fontName, int32 fontSize);
 
@@ -690,7 +1263,7 @@ OH_UI_ErrCode OH_UI_Label_SetFont(OH_UI_ViewHandle* label, const char* fontName,
  *         <li>{@link OH_UI_ERR_OK} if the font size is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetFontSize(OH_UI_ViewHandle* label, int32 fontSize);
 
@@ -703,7 +1276,7 @@ OH_UI_ErrCode OH_UI_Label_SetFontSize(OH_UI_ViewHandle* label, int32 fontSize);
  *         <li>{@link OH_UI_ERR_OK} if the alignment is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetAlign(OH_UI_ViewHandle* label, OH_UI_TextAlign align);
 
@@ -716,7 +1289,7 @@ OH_UI_ErrCode OH_UI_Label_SetAlign(OH_UI_ViewHandle* label, OH_UI_TextAlign alig
  *         <li>{@link OH_UI_ERR_OK} if the line break mode is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetLineBreakMode(OH_UI_ViewHandle* label, OH_UI_LineBreakMode mode);
 
@@ -733,7 +1306,7 @@ OH_UI_ErrCode OH_UI_Label_SetLineBreakMode(OH_UI_ViewHandle* label, OH_UI_LineBr
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label or buffer is invalid,
  *         size is zero, or copying fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_GetText(OH_UI_ViewHandle* label, char* text, uint32 size);
 
@@ -746,7 +1319,7 @@ OH_UI_ErrCode OH_UI_Label_GetText(OH_UI_ViewHandle* label, char* text, uint32 si
  *         <li>{@link OH_UI_ERR_OK} if the width is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_GetTextWidth(OH_UI_ViewHandle* label, int32* width);
 
@@ -759,7 +1332,7 @@ OH_UI_ErrCode OH_UI_Label_GetTextWidth(OH_UI_ViewHandle* label, int32* width);
  *         <li>{@link OH_UI_ERR_OK} if the height is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_GetTextHeight(OH_UI_ViewHandle* label, int32* height);
 
@@ -772,7 +1345,7 @@ OH_UI_ErrCode OH_UI_Label_GetTextHeight(OH_UI_ViewHandle* label, int32* height);
  *         <li>{@link OH_UI_ERR_OK} if the vertical alignment is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetVerticalAlign(OH_UI_ViewHandle* label, OH_UI_TextAlign align);
 
@@ -785,7 +1358,7 @@ OH_UI_ErrCode OH_UI_Label_SetVerticalAlign(OH_UI_ViewHandle* label, OH_UI_TextAl
  *         <li>{@link OH_UI_ERR_OK} if the text direction is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label or direction is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetDirect(OH_UI_ViewHandle* label, OH_UI_TextDirect direct);
 
@@ -800,7 +1373,7 @@ OH_UI_ErrCode OH_UI_Label_SetDirect(OH_UI_ViewHandle* label, OH_UI_TextDirect di
  *         <li>{@link OH_UI_ERR_OK} if the speed is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetRollSpeed(OH_UI_ViewHandle* label, uint16 speed);
 
@@ -810,7 +1383,7 @@ OH_UI_ErrCode OH_UI_Label_SetRollSpeed(OH_UI_ViewHandle* label, uint16 speed);
  * @brief Creates a button view.
  *
  * @return Pointer to the created button handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Button_Create(void);
 
@@ -823,7 +1396,7 @@ OH_UI_ViewHandle* OH_UI_Button_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the text is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button is invalid or text is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Button_SetText(OH_UI_ViewHandle* button, const char* text);
 
@@ -835,7 +1408,7 @@ OH_UI_ErrCode OH_UI_Button_SetText(OH_UI_ViewHandle* button, const char* text);
  *         <li>{@link OH_UI_ERR_OK} if the button is disabled.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Button_Disable(OH_UI_ViewHandle* button);
 
@@ -847,7 +1420,7 @@ OH_UI_ErrCode OH_UI_Button_Disable(OH_UI_ViewHandle* button);
  *         <li>{@link OH_UI_ERR_OK} if the button is enabled.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Button_Enable(OH_UI_ViewHandle* button);
 
@@ -863,7 +1436,7 @@ OH_UI_ErrCode OH_UI_Button_Enable(OH_UI_ViewHandle* button);
  *         <li>{@link OH_UI_ERR_OK} if the image paths are set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Button_SetImageSrc(OH_UI_ViewHandle* button, const char* defaultPath, const char* triggeredPath);
 
@@ -873,7 +1446,7 @@ OH_UI_ErrCode OH_UI_Button_SetImageSrc(OH_UI_ViewHandle* button, const char* def
  * @brief Creates an image view.
  *
  * @return Pointer to the created image handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Image_Create(void);
 
@@ -886,7 +1459,7 @@ OH_UI_ViewHandle* OH_UI_Image_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the source is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the image is invalid or path is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Image_SetSource(OH_UI_ViewHandle* image, const char* path);
 
@@ -899,7 +1472,7 @@ OH_UI_ErrCode OH_UI_Image_SetSource(OH_UI_ViewHandle* image, const char* path);
  *         <li>{@link OH_UI_ERR_OK} if the resize mode is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the image is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Image_SetResizeMode(OH_UI_ViewHandle* image, OH_UI_ImageResizeMode mode);
 
@@ -914,7 +1487,7 @@ OH_UI_ErrCode OH_UI_Image_SetResizeMode(OH_UI_ViewHandle* image, OH_UI_ImageResi
  *         <li>{@link OH_UI_ERR_OK} if auto-sizing is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the image is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Image_SetAutoEnable(OH_UI_ViewHandle* image, boolean autoEnable);
 
@@ -928,7 +1501,7 @@ OH_UI_ErrCode OH_UI_Image_SetAutoEnable(OH_UI_ViewHandle* image, boolean autoEna
  * creation. The Create(void) signature is preserved for source compatibility.
  *
  * @return Pointer to the created texture mapper handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_TextureMapper_Create(void);
 
@@ -942,7 +1515,7 @@ OH_UI_ViewHandle* OH_UI_TextureMapper_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the end scale is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_SetScale(OH_UI_ViewHandle* mapper, float scaleX, float scaleY);
 
@@ -956,7 +1529,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_SetScale(OH_UI_ViewHandle* mapper, float scale
  *         <li>{@link OH_UI_ERR_OK} if the start scale is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_SetScaleStart(OH_UI_ViewHandle* mapper, float scaleX, float scaleY);
 
@@ -969,7 +1542,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_SetScaleStart(OH_UI_ViewHandle* mapper, float 
  *         <li>{@link OH_UI_ERR_OK} if the end angle is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_SetRotate(OH_UI_ViewHandle* mapper, float angle);
 
@@ -982,7 +1555,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_SetRotate(OH_UI_ViewHandle* mapper, float angl
  *         <li>{@link OH_UI_ERR_OK} if the start angle is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_SetRotateStart(OH_UI_ViewHandle* mapper, float angle);
 
@@ -995,7 +1568,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_SetRotateStart(OH_UI_ViewHandle* mapper, float
  *         <li>{@link OH_UI_ERR_OK} if the duration is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_SetDurationTime(OH_UI_ViewHandle* mapper, uint32 durationMs);
 
@@ -1008,7 +1581,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_SetDurationTime(OH_UI_ViewHandle* mapper, uint
  *         <li>{@link OH_UI_ERR_OK} if the delay is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_SetDelayTime(OH_UI_ViewHandle* mapper, uint32 delayMs);
 
@@ -1022,7 +1595,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_SetDelayTime(OH_UI_ViewHandle* mapper, uint32 
  *         <li>{@link OH_UI_ERR_OK} if the pivot is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_SetPivot(OH_UI_ViewHandle* mapper, float pivotX, float pivotY);
 
@@ -1035,7 +1608,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_SetPivot(OH_UI_ViewHandle* mapper, float pivot
  *         <li>{@link OH_UI_ERR_OK} if the easing curve is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_SetEasingCurve(OH_UI_ViewHandle* mapper, OH_UI_EasingCurve curve);
 
@@ -1047,7 +1620,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_SetEasingCurve(OH_UI_ViewHandle* mapper, OH_UI
  *         <li>{@link OH_UI_ERR_OK} if the animation is started.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_Start(OH_UI_ViewHandle* mapper);
 
@@ -1059,7 +1632,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_Start(OH_UI_ViewHandle* mapper);
  *         <li>{@link OH_UI_ERR_OK} if the animation is cancelled.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_Cancel(OH_UI_ViewHandle* mapper);
 
@@ -1071,7 +1644,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_Cancel(OH_UI_ViewHandle* mapper);
  *         <li>{@link OH_UI_ERR_OK} if the mapper is reset.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the mapper is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_Reset(OH_UI_ViewHandle* mapper);
 
@@ -1081,7 +1654,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_Reset(OH_UI_ViewHandle* mapper);
  * @brief Creates a list view.
  *
  * @return Pointer to the created list handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_List_Create(void);
 
@@ -1096,7 +1669,7 @@ OH_UI_ViewHandle* OH_UI_List_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the direction is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list or direction is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetDirection(OH_UI_ViewHandle* list, OH_UI_FlexDirection direction);
 
@@ -1109,7 +1682,7 @@ OH_UI_ErrCode OH_UI_List_SetDirection(OH_UI_ViewHandle* list, OH_UI_FlexDirectio
  *         <li>{@link OH_UI_ERR_OK} if the item is added.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if a handle is invalid or an adapter is bound.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_AddItem(OH_UI_ViewHandle* list, OH_UI_ViewHandle* item);
 
@@ -1128,7 +1701,7 @@ OH_UI_ErrCode OH_UI_List_AddItem(OH_UI_ViewHandle* list, OH_UI_ViewHandle* item)
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list or callbacks are invalid,
  *         an adapter is already bound, or adapter state cannot be allocated.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetAdapter(OH_UI_ViewHandle* list,
     OH_UI_AdapterGetItemCallback getItem, OH_UI_AdapterGetCountCallback getCount, void* userData);
@@ -1142,7 +1715,7 @@ OH_UI_ErrCode OH_UI_List_SetAdapter(OH_UI_ViewHandle* list,
  *         <li>{@link OH_UI_ERR_OK} if scrolling is requested.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid or index is outside 0..65535.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_ScrollTo(OH_UI_ViewHandle* list, int32 index);
 
@@ -1159,7 +1732,7 @@ OH_UI_ErrCode OH_UI_List_ScrollTo(OH_UI_ViewHandle* list, int32 index);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid or the selected
  *         offset is outside signed 16-bit range.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_ScrollBy(OH_UI_ViewHandle* list, int32 offsetX, int32 offsetY);
 
@@ -1172,7 +1745,7 @@ OH_UI_ErrCode OH_UI_List_ScrollBy(OH_UI_ViewHandle* list, int32 offsetX, int32 o
  *         <li>{@link OH_UI_ERR_OK} if looping is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetLoopState(OH_UI_ViewHandle* list, boolean loop);
 
@@ -1185,7 +1758,7 @@ OH_UI_ErrCode OH_UI_List_SetLoopState(OH_UI_ViewHandle* list, boolean loop);
  *         <li>{@link OH_UI_ERR_OK} if the selected position is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid or position is outside 0..65535.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetSelectPosition(OH_UI_ViewHandle* list, int32 position);
 
@@ -1199,7 +1772,7 @@ OH_UI_ErrCode OH_UI_List_SetSelectPosition(OH_UI_ViewHandle* list, int32 positio
  *         <li>{@link OH_UI_ERR_OK} if the items are removed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_RemoveAll(OH_UI_ViewHandle* list);
 
@@ -1213,7 +1786,7 @@ OH_UI_ErrCode OH_UI_List_RemoveAll(OH_UI_ViewHandle* list);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid or listener
  *         state cannot be allocated.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetScrollStateListener(OH_UI_ViewHandle* list, OH_UI_OnScrollCallback callback);
 
@@ -1225,7 +1798,7 @@ OH_UI_ErrCode OH_UI_List_SetScrollStateListener(OH_UI_ViewHandle* list, OH_UI_On
  *         <li>{@link OH_UI_ERR_OK} if the list is refreshed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_RefreshList(OH_UI_ViewHandle* list);
 
@@ -1238,7 +1811,7 @@ OH_UI_ErrCode OH_UI_List_RefreshList(OH_UI_ViewHandle* list);
  *         <li>{@link OH_UI_ERR_OK} if auto-alignment is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_EnableAutoAlign(OH_UI_ViewHandle* list, boolean enable);
 
@@ -1251,7 +1824,7 @@ OH_UI_ErrCode OH_UI_List_EnableAutoAlign(OH_UI_ViewHandle* list, boolean enable)
  *         <li>{@link OH_UI_ERR_OK} if the duration is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetAutoAlignTime(OH_UI_ViewHandle* list, uint16 timeMs);
 
@@ -1264,7 +1837,7 @@ OH_UI_ErrCode OH_UI_List_SetAutoAlignTime(OH_UI_ViewHandle* list, uint16 timeMs)
  *         <li>{@link OH_UI_ERR_OK} if horizontal scroll bar visibility is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetXScrollBarVisible(OH_UI_ViewHandle* list, boolean visible);
 
@@ -1277,7 +1850,7 @@ OH_UI_ErrCode OH_UI_List_SetXScrollBarVisible(OH_UI_ViewHandle* list, boolean vi
  *         <li>{@link OH_UI_ERR_OK} if vertical scroll bar visibility is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the list is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_List_SetYScrollBarVisible(OH_UI_ViewHandle* list, boolean visible);
 
@@ -1287,7 +1860,7 @@ OH_UI_ErrCode OH_UI_List_SetYScrollBarVisible(OH_UI_ViewHandle* list, boolean vi
  * @brief Creates a flex layout container.
  *
  * @return Pointer to the created flex layout handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_FlexLayout_Create(void);
 
@@ -1300,7 +1873,7 @@ OH_UI_ViewHandle* OH_UI_FlexLayout_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the direction is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the layout is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_FlexLayout_SetDirection(OH_UI_ViewHandle* layout, OH_UI_FlexDirection direction);
 
@@ -1313,7 +1886,7 @@ OH_UI_ErrCode OH_UI_FlexLayout_SetDirection(OH_UI_ViewHandle* layout, OH_UI_Flex
  *         <li>{@link OH_UI_ERR_OK} if alignment is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the layout or alignment is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_FlexLayout_SetAlign(OH_UI_ViewHandle* layout, OH_UI_Align align);
 
@@ -1326,7 +1899,7 @@ OH_UI_ErrCode OH_UI_FlexLayout_SetAlign(OH_UI_ViewHandle* layout, OH_UI_Align al
  *         <li>{@link OH_UI_ERR_OK} if main-axis alignment is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the layout is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_FlexLayout_SetMajorAxisAlign(OH_UI_ViewHandle* layout, OH_UI_FlexAlign align);
 
@@ -1339,7 +1912,7 @@ OH_UI_ErrCode OH_UI_FlexLayout_SetMajorAxisAlign(OH_UI_ViewHandle* layout, OH_UI
  *         <li>{@link OH_UI_ERR_OK} if cross-axis alignment is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the layout is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_FlexLayout_SetSecondaryAxisAlign(OH_UI_ViewHandle* layout, OH_UI_FlexAlign align);
 
@@ -1354,7 +1927,7 @@ OH_UI_ErrCode OH_UI_FlexLayout_SetSecondaryAxisAlign(OH_UI_ViewHandle* layout, O
  *         <li>{@link OH_UI_ERR_OK} if wrap mode is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the layout is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_FlexLayout_SetFlexWrap(OH_UI_ViewHandle* layout, OH_UI_FlexWrap wrap);
 
@@ -1364,7 +1937,7 @@ OH_UI_ErrCode OH_UI_FlexLayout_SetFlexWrap(OH_UI_ViewHandle* layout, OH_UI_FlexW
  * @brief Creates a grid layout container.
  *
  * @return Pointer to the created grid layout handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_GridLayout_Create(void);
 
@@ -1377,7 +1950,7 @@ OH_UI_ViewHandle* OH_UI_GridLayout_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the row count is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the layout is invalid or rows is outside 1..65535.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_GridLayout_SetRows(OH_UI_ViewHandle* layout, int32 rows);
 
@@ -1390,7 +1963,7 @@ OH_UI_ErrCode OH_UI_GridLayout_SetRows(OH_UI_ViewHandle* layout, int32 rows);
  *         <li>{@link OH_UI_ERR_OK} if the column count is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the layout is invalid or cols is outside 1..65535.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_GridLayout_SetCols(OH_UI_ViewHandle* layout, int32 cols);
 
@@ -1400,7 +1973,7 @@ OH_UI_ErrCode OH_UI_GridLayout_SetCols(OH_UI_ViewHandle* layout, int32 cols);
  * @brief Creates a canvas view for custom 2D drawing.
  *
  * @return Pointer to the created canvas handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Canvas_Create(void);
 
@@ -1410,7 +1983,7 @@ OH_UI_ViewHandle* OH_UI_Canvas_Create(void);
  * @brief Creates a Paint object for canvas drawing.
  *
  * @return Pointer to the created paint, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_Paint* OH_UI_Paint_Create(void);
 
@@ -1422,7 +1995,7 @@ OH_UI_Paint* OH_UI_Paint_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the paint is destroyed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if paint is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Paint_Delete(OH_UI_Paint* paint);
 
@@ -1435,7 +2008,7 @@ OH_UI_ErrCode OH_UI_Paint_Delete(OH_UI_Paint* paint);
  *         <li>{@link OH_UI_ERR_OK} if the stroke color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if paint is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Paint_SetColor(OH_UI_Paint* paint, uint32 color);
 
@@ -1448,7 +2021,7 @@ OH_UI_ErrCode OH_UI_Paint_SetColor(OH_UI_Paint* paint, uint32 color);
  *         <li>{@link OH_UI_ERR_OK} if the fill color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if paint is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Paint_SetFillColor(OH_UI_Paint* paint, uint32 color);
 
@@ -1461,7 +2034,7 @@ OH_UI_ErrCode OH_UI_Paint_SetFillColor(OH_UI_Paint* paint, uint32 color);
  *         <li>{@link OH_UI_ERR_OK} if the stroke width is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if paint is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Paint_SetStrokeWidth(OH_UI_Paint* paint, float width);
 
@@ -1474,7 +2047,7 @@ OH_UI_ErrCode OH_UI_Paint_SetStrokeWidth(OH_UI_Paint* paint, float width);
  *         <li>{@link OH_UI_ERR_OK} if the style is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if paint is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Paint_SetStyle(OH_UI_Paint* paint, OH_UI_PaintStyle style);
 
@@ -1489,7 +2062,7 @@ OH_UI_ErrCode OH_UI_Paint_SetStyle(OH_UI_Paint* paint, OH_UI_PaintStyle style);
  *         when the line-cap feature is enabled.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if line caps are disabled in the product.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Paint_SetCapStyle(OH_UI_Paint* paint, OH_UI_CapStyle cap);
 
@@ -1504,7 +2077,7 @@ OH_UI_ErrCode OH_UI_Paint_SetCapStyle(OH_UI_Paint* paint, OH_UI_CapStyle cap);
  *         when the line-join feature is enabled.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if line joins are disabled in the product.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Paint_SetLineJoin(OH_UI_Paint* paint, OH_UI_LineJoin lineJoin);
 
@@ -1517,7 +2090,7 @@ OH_UI_ErrCode OH_UI_Paint_SetLineJoin(OH_UI_Paint* paint, OH_UI_LineJoin lineJoi
  *         <li>{@link OH_UI_ERR_OK} if opacity is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if paint is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Paint_SetOpacity(OH_UI_Paint* paint, uint8 opacity);
 
@@ -1536,7 +2109,7 @@ OH_UI_ErrCode OH_UI_Paint_SetOpacity(OH_UI_Paint* paint, uint8 opacity);
  *         <li>{@link OH_UI_ERR_OK} if the line is drawn.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas or paint is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawLine(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     int32 x1, int32 y1, int32 x2, int32 y2);
@@ -1554,7 +2127,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawLine(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint
  *         <li>{@link OH_UI_ERR_OK} if the rectangle is drawn.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas or paint is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawRect(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     int32 x, int32 y, int32 width, int32 height);
@@ -1571,7 +2144,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawRect(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint
  *         <li>{@link OH_UI_ERR_OK} if the circle is drawn.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas or paint is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawCircle(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     int32 cx, int32 cy, int32 radius);
@@ -1590,7 +2163,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawCircle(OH_UI_ViewHandle* canvas, OH_UI_Paint* pai
  *         <li>{@link OH_UI_ERR_OK} if the arc is drawn.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas or paint is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawArc(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     int32 cx, int32 cy, int32 radius, float startAngle, float endAngle);
@@ -1609,7 +2182,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawArc(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
  *         <li>{@link OH_UI_ERR_OK} if the sector is drawn.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas or paint is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawSector(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     int32 cx, int32 cy, int32 radius, float startAngle, float endAngle);
@@ -1634,7 +2207,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawSector(OH_UI_ViewHandle* canvas, OH_UI_Paint* pai
  *         <li>{@link OH_UI_ERR_OK} if the curve is drawn.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas or paint is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawCurve(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     int32 x1, int32 y1, int32 x2, int32 y2, int32 x3, int32 y3, int32 x4, int32 y4);
@@ -1651,7 +2224,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawCurve(OH_UI_ViewHandle* canvas, OH_UI_Paint* pain
  *         <li>{@link OH_UI_ERR_OK} if the text is drawn.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas, paint or text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawLabel(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     const char* text, int32 x, int32 y);
@@ -1671,7 +2244,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawLabel(OH_UI_ViewHandle* canvas, OH_UI_Paint* pain
  *         <li>{@link OH_UI_ERR_OK} if the text is drawn.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas, paint or text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawLabelWithWidth(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     const char* text, int32 x, int32 y, int32 maxWidth);
@@ -1687,7 +2260,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawLabelWithWidth(OH_UI_ViewHandle* canvas, OH_UI_Pa
  * @param x [in] X coordinate of the image top-left corner.
  * @param y [in] Y coordinate of the image top-left corner.
  * @return {@link OH_UI_ERR_NOT_SUPPORTED} on this backend, regardless of arguments.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawImage(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     const char* path, int32 x, int32 y);
@@ -1702,7 +2275,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawImage(OH_UI_ViewHandle* canvas, OH_UI_Paint* pain
  *         <li>{@link OH_UI_ERR_OK} if a path is begun.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_BeginPath(OH_UI_ViewHandle* canvas);
 
@@ -1716,7 +2289,7 @@ OH_UI_ErrCode OH_UI_Canvas_BeginPath(OH_UI_ViewHandle* canvas);
  *         <li>{@link OH_UI_ERR_OK} if the path position is moved.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_MoveTo(OH_UI_ViewHandle* canvas, int32 x, int32 y);
 
@@ -1730,7 +2303,7 @@ OH_UI_ErrCode OH_UI_Canvas_MoveTo(OH_UI_ViewHandle* canvas, int32 x, int32 y);
  *         <li>{@link OH_UI_ERR_OK} if the segment is added.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_LineTo(OH_UI_ViewHandle* canvas, int32 x, int32 y);
 
@@ -1741,16 +2314,16 @@ OH_UI_ErrCode OH_UI_Canvas_LineTo(OH_UI_ViewHandle* canvas, int32 x, int32 y);
  * The native path adds a full circle with the given radius.
  *
  * @param canvas [in] Pointer to the canvas view handle.
- * @param x1 [in] X coordinate of the first tangent point.
- * @param y1 [in] Y coordinate of the first tangent point.
- * @param x2 [in] X coordinate of the second tangent point.
- * @param y2 [in] Y coordinate of the second tangent point.
+ * @param x1 [in] X coordinate of the arc center.
+ * @param y1 [in] Y coordinate of the arc center.
+ * @param x2 [in] Ignored on this backend; reserved for API compatibility.
+ * @param y2 [in] Ignored on this backend; reserved for API compatibility.
  * @param radius [in] Radius of the arc.
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the arc is added.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_ArcTo(OH_UI_ViewHandle* canvas, int32 x1, int32 y1, int32 x2, int32 y2, float radius);
 
@@ -1762,7 +2335,7 @@ OH_UI_ErrCode OH_UI_Canvas_ArcTo(OH_UI_ViewHandle* canvas, int32 x1, int32 y1, i
  *         <li>{@link OH_UI_ERR_OK} if the path is closed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_ClosePath(OH_UI_ViewHandle* canvas);
 
@@ -1775,7 +2348,7 @@ OH_UI_ErrCode OH_UI_Canvas_ClosePath(OH_UI_ViewHandle* canvas);
  *         <li>{@link OH_UI_ERR_OK} if the path is drawn.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas or paint is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_DrawPath(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint);
 
@@ -1789,7 +2362,7 @@ OH_UI_ErrCode OH_UI_Canvas_DrawPath(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint
  *         <li>{@link OH_UI_ERR_OK} if the canvas is cleared.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_Clear(OH_UI_ViewHandle* canvas);
 
@@ -1802,7 +2375,7 @@ OH_UI_ErrCode OH_UI_Canvas_Clear(OH_UI_ViewHandle* canvas);
  *         <li>{@link OH_UI_ERR_OK} if the path is filled.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas or paint is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_FillPath(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint);
 
@@ -1814,7 +2387,7 @@ OH_UI_ErrCode OH_UI_Canvas_FillPath(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint
  *         <li>{@link OH_UI_ERR_OK} if the canvas state is saved.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_Save(OH_UI_ViewHandle* canvas);
 
@@ -1826,22 +2399,26 @@ OH_UI_ErrCode OH_UI_Canvas_Save(OH_UI_ViewHandle* canvas);
  *         <li>{@link OH_UI_ERR_OK} if the canvas state is restored.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_Restore(OH_UI_ViewHandle* canvas);
 
 /**
  * @brief Measures the width of text as it would be drawn on the canvas.
  *
+ * Text is measured with the framework default font; the paint only provides
+ * style information and does not affect the measured width.
+ *
  * @param canvas [in] Pointer to the canvas view handle.
- * @param paint [in] Pointer to the paint for font/style information.
+ * @param paint [in] Pointer to the paint; validated but not used for the
+ *     measurement.
  * @param text [in] Null-terminated text string to measure.
  * @param width [out] Output pointer to receive the measured width in pixels.
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the width is measured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the canvas, paint, text or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Canvas_MeasureText(OH_UI_ViewHandle* canvas, OH_UI_Paint* paint,
     const char* text, float* width);
@@ -1852,7 +2429,7 @@ OH_UI_ErrCode OH_UI_Canvas_MeasureText(OH_UI_ViewHandle* canvas, OH_UI_Paint* pa
  * @brief Creates an animator instance.
  *
  * @return Pointer to the created animator, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_Animator* OH_UI_Animator_Create(void);
 
@@ -1864,7 +2441,7 @@ OH_UI_Animator* OH_UI_Animator_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the animator is destroyed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if animator is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_Delete(OH_UI_Animator* animator);
 
@@ -1878,7 +2455,7 @@ OH_UI_ErrCode OH_UI_Animator_Delete(OH_UI_Animator* animator);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator or view is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating the bound animator fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_SetTarget(OH_UI_Animator* animator, OH_UI_ViewHandle* view);
 
@@ -1890,7 +2467,7 @@ OH_UI_ErrCode OH_UI_Animator_SetTarget(OH_UI_Animator* animator, OH_UI_ViewHandl
  *         <li>{@link OH_UI_ERR_OK} if the animator is started.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_Start(OH_UI_Animator* animator);
 
@@ -1902,7 +2479,7 @@ OH_UI_ErrCode OH_UI_Animator_Start(OH_UI_Animator* animator);
  *         <li>{@link OH_UI_ERR_OK} if the animator is stopped.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_Stop(OH_UI_Animator* animator);
 
@@ -1914,7 +2491,7 @@ OH_UI_ErrCode OH_UI_Animator_Stop(OH_UI_Animator* animator);
  *         <li>{@link OH_UI_ERR_OK} if the animator is paused.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_Pause(OH_UI_Animator* animator);
 
@@ -1926,7 +2503,7 @@ OH_UI_ErrCode OH_UI_Animator_Pause(OH_UI_Animator* animator);
  *         <li>{@link OH_UI_ERR_OK} if the animator is resumed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_Resume(OH_UI_Animator* animator);
 
@@ -1939,7 +2516,7 @@ OH_UI_ErrCode OH_UI_Animator_Resume(OH_UI_Animator* animator);
  *         <li>{@link OH_UI_ERR_OK} if the duration is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_SetDuration(OH_UI_Animator* animator, uint32 durationMs);
 
@@ -1952,7 +2529,7 @@ OH_UI_ErrCode OH_UI_Animator_SetDuration(OH_UI_Animator* animator, uint32 durati
  *         <li>{@link OH_UI_ERR_OK} if the repeat mode is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_SetRepeat(OH_UI_Animator* animator, boolean repeat);
 
@@ -1965,7 +2542,7 @@ OH_UI_ErrCode OH_UI_Animator_SetRepeat(OH_UI_Animator* animator, boolean repeat)
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} for valid arguments; frame callbacks report elapsed time.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator or curve is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_SetEasingCurve(OH_UI_Animator* animator, OH_UI_EasingCurve curve);
 
@@ -1978,7 +2555,7 @@ OH_UI_ErrCode OH_UI_Animator_SetEasingCurve(OH_UI_Animator* animator, OH_UI_Easi
  *         <li>{@link OH_UI_ERR_OK} if the state is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_GetState(OH_UI_Animator* animator, OH_UI_AnimationState* state);
 
@@ -1991,7 +2568,7 @@ OH_UI_ErrCode OH_UI_Animator_GetState(OH_UI_Animator* animator, OH_UI_AnimationS
  *         <li>{@link OH_UI_ERR_OK} if the duration is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_GetTime(OH_UI_Animator* animator, uint32* timeMs);
 
@@ -2004,7 +2581,7 @@ OH_UI_ErrCode OH_UI_Animator_GetTime(OH_UI_Animator* animator, uint32* timeMs);
  *         <li>{@link OH_UI_ERR_OK} if the callback is set or removed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_SetStopCallback(OH_UI_Animator* animator, OH_UI_AnimatorStopCallback callback);
 
@@ -2021,7 +2598,7 @@ OH_UI_ErrCode OH_UI_Animator_SetStopCallback(OH_UI_Animator* animator, OH_UI_Ani
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the animator is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating callback or animator state fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_SetFrameCallback(OH_UI_Animator* animator, OH_UI_AnimatorFrameCallback callback);
 
@@ -2031,7 +2608,7 @@ OH_UI_ErrCode OH_UI_Animator_SetFrameCallback(OH_UI_Animator* animator, OH_UI_An
  * @brief Creates a picker view.
  *
  * @return Pointer to the created picker handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Picker_Create(void);
 
@@ -2046,7 +2623,7 @@ OH_UI_ViewHandle* OH_UI_Picker_Create(void);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker, items or count is invalid, or copying an item fails.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating the item array or a string fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetItems(OH_UI_ViewHandle* picker, const char* items[], uint32 count);
 
@@ -2060,7 +2637,7 @@ OH_UI_ErrCode OH_UI_Picker_SetItems(OH_UI_ViewHandle* picker, const char* items[
  *         <li>{@link OH_UI_ERR_OK} if the numeric range is passed to the picker.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetRange(OH_UI_ViewHandle* picker, int32 start, int32 end);
 
@@ -2073,7 +2650,7 @@ OH_UI_ErrCode OH_UI_Picker_SetRange(OH_UI_ViewHandle* picker, int32 start, int32
  *         <li>{@link OH_UI_ERR_OK} if the selection is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetSelected(OH_UI_ViewHandle* picker, int32 index);
 
@@ -2086,7 +2663,7 @@ OH_UI_ErrCode OH_UI_Picker_SetSelected(OH_UI_ViewHandle* picker, int32 index);
  *         <li>{@link OH_UI_ERR_OK} if the selection is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_GetSelected(OH_UI_ViewHandle* picker, int32* index);
 
@@ -2099,7 +2676,7 @@ OH_UI_ErrCode OH_UI_Picker_GetSelected(OH_UI_ViewHandle* picker, int32* index);
  *         <li>{@link OH_UI_ERR_OK} if the selected-item color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetTextColor(OH_UI_ViewHandle* picker, uint32 color);
 
@@ -2112,7 +2689,7 @@ OH_UI_ErrCode OH_UI_Picker_SetTextColor(OH_UI_ViewHandle* picker, uint32 color);
  *         <li>{@link OH_UI_ERR_OK} if the background text color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetBackgroundColor(OH_UI_ViewHandle* picker, uint32 color);
 
@@ -2126,7 +2703,7 @@ OH_UI_ErrCode OH_UI_Picker_SetBackgroundColor(OH_UI_ViewHandle* picker, uint32 c
  *         <li>{@link OH_UI_ERR_OK} if the highlight font is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetHighlightFont(OH_UI_ViewHandle* picker, const char* fontName, int32 fontSize);
 
@@ -2140,7 +2717,7 @@ OH_UI_ErrCode OH_UI_Picker_SetHighlightFont(OH_UI_ViewHandle* picker, const char
  *         <li>{@link OH_UI_ERR_OK} if the background font is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetBackgroundFont(OH_UI_ViewHandle* picker, const char* fontName, int32 fontSize);
 
@@ -2154,7 +2731,7 @@ OH_UI_ErrCode OH_UI_Picker_SetBackgroundFont(OH_UI_ViewHandle* picker, const cha
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker or listener state is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating listener state fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetOnSelectedListener(OH_UI_ViewHandle* picker, OH_UI_OnSelectedCallback callback);
 
@@ -2167,7 +2744,7 @@ OH_UI_ErrCode OH_UI_Picker_SetOnSelectedListener(OH_UI_ViewHandle* picker, OH_UI
  *         <li>{@link OH_UI_ERR_OK} if looping is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetLoopState(OH_UI_ViewHandle* picker, boolean loop);
 
@@ -2180,7 +2757,7 @@ OH_UI_ErrCode OH_UI_Picker_SetLoopState(OH_UI_ViewHandle* picker, boolean loop);
  *         <li>{@link OH_UI_ERR_OK} if the item height is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid or height is outside 1..32767.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetItemHeight(OH_UI_ViewHandle* picker, int32 height);
 
@@ -2193,7 +2770,7 @@ OH_UI_ErrCode OH_UI_Picker_SetItemHeight(OH_UI_ViewHandle* picker, int32 height)
  *         <li>{@link OH_UI_ERR_OK} if the drag acceleration is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetDragACCLevel(OH_UI_ViewHandle* picker, uint16 level);
 
@@ -2206,7 +2783,7 @@ OH_UI_ErrCode OH_UI_Picker_SetDragACCLevel(OH_UI_ViewHandle* picker, uint16 leve
  *         <li>{@link OH_UI_ERR_OK} if the swipe acceleration is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetSwipeACCLevel(OH_UI_ViewHandle* picker, uint16 level);
 
@@ -2219,7 +2796,7 @@ OH_UI_ErrCode OH_UI_Picker_SetSwipeACCLevel(OH_UI_ViewHandle* picker, uint16 lev
  *         <li>{@link OH_UI_ERR_OK} if the rebound size is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetReboundSize(OH_UI_ViewHandle* picker, uint16 size);
 
@@ -2232,7 +2809,7 @@ OH_UI_ErrCode OH_UI_Picker_SetReboundSize(OH_UI_ViewHandle* picker, uint16 size)
  *         <li>{@link OH_UI_ERR_OK} if the auto-align duration is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetAutoAlignTime(OH_UI_ViewHandle* picker, uint16 timeMs);
 
@@ -2245,7 +2822,7 @@ OH_UI_ErrCode OH_UI_Picker_SetAutoAlignTime(OH_UI_ViewHandle* picker, uint16 tim
  *         <li>{@link OH_UI_ERR_OK} if the blank size is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_SetScrollBlankSize(OH_UI_ViewHandle* picker, uint16 size);
 
@@ -2257,7 +2834,7 @@ OH_UI_ErrCode OH_UI_Picker_SetScrollBlankSize(OH_UI_ViewHandle* picker, uint16 s
  *         <li>{@link OH_UI_ERR_OK} if the values are cleared.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Picker_ClearValues(OH_UI_ViewHandle* picker);
 
@@ -2267,7 +2844,7 @@ OH_UI_ErrCode OH_UI_Picker_ClearValues(OH_UI_ViewHandle* picker);
  * @brief Creates a slider view.
  *
  * @return Pointer to the created slider handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Slider_Create(void);
 
@@ -2281,7 +2858,7 @@ OH_UI_ViewHandle* OH_UI_Slider_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the range is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetRange(OH_UI_ViewHandle* slider, int32 min, int32 max);
 
@@ -2294,7 +2871,7 @@ OH_UI_ErrCode OH_UI_Slider_SetRange(OH_UI_ViewHandle* slider, int32 min, int32 m
  *         <li>{@link OH_UI_ERR_OK} if the value is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetValue(OH_UI_ViewHandle* slider, int32 value);
 
@@ -2307,7 +2884,7 @@ OH_UI_ErrCode OH_UI_Slider_SetValue(OH_UI_ViewHandle* slider, int32 value);
  *         <li>{@link OH_UI_ERR_OK} if the value is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_GetValue(OH_UI_ViewHandle* slider, int32* value);
 
@@ -2320,7 +2897,7 @@ OH_UI_ErrCode OH_UI_Slider_GetValue(OH_UI_ViewHandle* slider, int32* value);
  *         <li>{@link OH_UI_ERR_OK} if the knob color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetKnobColor(OH_UI_ViewHandle* slider, uint32 color);
 
@@ -2333,7 +2910,7 @@ OH_UI_ErrCode OH_UI_Slider_SetKnobColor(OH_UI_ViewHandle* slider, uint32 color);
  *         <li>{@link OH_UI_ERR_OK} if the slider color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetSliderColor(OH_UI_ViewHandle* slider, uint32 color);
 
@@ -2347,7 +2924,7 @@ OH_UI_ErrCode OH_UI_Slider_SetSliderColor(OH_UI_ViewHandle* slider, uint32 color
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating listener state fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetOnChangeListener(OH_UI_ViewHandle* slider, OH_UI_OnSliderCallback callback);
 
@@ -2360,7 +2937,7 @@ OH_UI_ErrCode OH_UI_Slider_SetOnChangeListener(OH_UI_ViewHandle* slider, OH_UI_O
  *         <li>{@link OH_UI_ERR_OK} if the knob width is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetKnobWidth(OH_UI_ViewHandle* slider, int32 width);
 
@@ -2373,7 +2950,7 @@ OH_UI_ErrCode OH_UI_Slider_SetKnobWidth(OH_UI_ViewHandle* slider, int32 width);
  *         <li>{@link OH_UI_ERR_OK} if the knob radius is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetKnobRadius(OH_UI_ViewHandle* slider, int32 radius);
 
@@ -2386,7 +2963,7 @@ OH_UI_ErrCode OH_UI_Slider_SetKnobRadius(OH_UI_ViewHandle* slider, int32 radius)
  *         <li>{@link OH_UI_ERR_OK} if the knob image is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid or path is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetKnobImage(OH_UI_ViewHandle* slider, const char* path);
 
@@ -2400,7 +2977,7 @@ OH_UI_ErrCode OH_UI_Slider_SetKnobImage(OH_UI_ViewHandle* slider, const char* pa
  *         <li>{@link OH_UI_ERR_OK} if the slider images are set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid or either path is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetSliderImage(OH_UI_ViewHandle* slider, const char* bgPath, const char* fgPath);
 
@@ -2414,7 +2991,7 @@ OH_UI_ErrCode OH_UI_Slider_SetSliderImage(OH_UI_ViewHandle* slider, const char* 
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the slider is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating listener state fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetOnReleaseCallback(OH_UI_ViewHandle* slider, OH_UI_OnSliderCallback callback);
 
@@ -2424,7 +3001,7 @@ OH_UI_ErrCode OH_UI_Slider_SetOnReleaseCallback(OH_UI_ViewHandle* slider, OH_UI_
  * @brief Creates an edit text view.
  *
  * @return Pointer to the created edit text handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_EditText_Create(void);
 
@@ -2437,7 +3014,7 @@ OH_UI_ViewHandle* OH_UI_EditText_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the text is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid or text is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetText(OH_UI_ViewHandle* editText, const char* text);
 
@@ -2450,7 +3027,7 @@ OH_UI_ErrCode OH_UI_EditText_SetText(OH_UI_ViewHandle* editText, const char* tex
  *         <li>{@link OH_UI_ERR_OK} if the hint is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid or hint is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetHint(OH_UI_ViewHandle* editText, const char* hint);
 
@@ -2464,7 +3041,7 @@ OH_UI_ErrCode OH_UI_EditText_SetHint(OH_UI_ViewHandle* editText, const char* hin
  *         <li>{@link OH_UI_ERR_OK} if the font is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetFont(OH_UI_ViewHandle* editText, const char* fontName, int32 fontSize);
 
@@ -2483,7 +3060,7 @@ OH_UI_ErrCode OH_UI_EditText_SetFont(OH_UI_ViewHandle* editText, const char* fon
  *         <li>{@link OH_UI_ERR_OK} if the input type is recorded.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetInputType(OH_UI_ViewHandle* editText, OH_UI_InputType inputType);
 
@@ -2496,7 +3073,7 @@ OH_UI_ErrCode OH_UI_EditText_SetInputType(OH_UI_ViewHandle* editText, OH_UI_Inpu
  *         <li>{@link OH_UI_ERR_OK} if the maximum length is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetMaxLength(OH_UI_ViewHandle* editText, int32 maxLength);
 
@@ -2509,7 +3086,7 @@ OH_UI_ErrCode OH_UI_EditText_SetMaxLength(OH_UI_ViewHandle* editText, int32 maxL
  *         <li>{@link OH_UI_ERR_OK} if the text color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetTextColor(OH_UI_ViewHandle* editText, uint32 color);
 
@@ -2522,7 +3099,7 @@ OH_UI_ErrCode OH_UI_EditText_SetTextColor(OH_UI_ViewHandle* editText, uint32 col
  *         <li>{@link OH_UI_ERR_OK} if the placeholder color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetPlaceholderColor(OH_UI_ViewHandle* editText, uint32 color);
 
@@ -2539,7 +3116,7 @@ OH_UI_ErrCode OH_UI_EditText_SetPlaceholderColor(OH_UI_ViewHandle* editText, uin
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text or output buffer
  *         is invalid, size is zero, or copying fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_GetText(OH_UI_ViewHandle* editText, char* text, uint32 size);
 
@@ -2553,7 +3130,7 @@ OH_UI_ErrCode OH_UI_EditText_GetText(OH_UI_ViewHandle* editText, char* text, uin
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text or listener state is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating listener state fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetOnChangeListener(OH_UI_ViewHandle* editText, OH_UI_OnChangeCallback callback);
 
@@ -2566,7 +3143,7 @@ OH_UI_ErrCode OH_UI_EditText_SetOnChangeListener(OH_UI_ViewHandle* editText, OH_
  *         <li>{@link OH_UI_ERR_OK} if the cursor color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetCursorColor(OH_UI_ViewHandle* editText, uint32 color);
 
@@ -2579,7 +3156,7 @@ OH_UI_ErrCode OH_UI_EditText_SetCursorColor(OH_UI_ViewHandle* editText, uint32 c
  *         <li>{@link OH_UI_ERR_OK} if the cursor index is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetCursorIndex(OH_UI_ViewHandle* editText, uint32 index);
 
@@ -2592,7 +3169,7 @@ OH_UI_ErrCode OH_UI_EditText_SetCursorIndex(OH_UI_ViewHandle* editText, uint32 i
  *         <li>{@link OH_UI_ERR_OK} if the cursor index is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_GetCursorIndex(OH_UI_ViewHandle* editText, uint32* index);
 
@@ -2605,7 +3182,7 @@ OH_UI_ErrCode OH_UI_EditText_GetCursorIndex(OH_UI_ViewHandle* editText, uint32* 
  *         <li>{@link OH_UI_ERR_OK} if the text is inserted.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid or text is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_InsertText(OH_UI_ViewHandle* editText, const char* text);
 
@@ -2618,7 +3195,7 @@ OH_UI_ErrCode OH_UI_EditText_InsertText(OH_UI_ViewHandle* editText, const char* 
  *         <li>{@link OH_UI_ERR_OK} if text is deleted.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_DeleteBackward(OH_UI_ViewHandle* editText, uint32 length);
 
@@ -2631,7 +3208,7 @@ OH_UI_ErrCode OH_UI_EditText_DeleteBackward(OH_UI_ViewHandle* editText, uint32 l
  *         <li>{@link OH_UI_ERR_OK} if the focus state is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_GetIsFocus(OH_UI_ViewHandle* editText, boolean* focus);
 
@@ -2641,7 +3218,7 @@ OH_UI_ErrCode OH_UI_EditText_GetIsFocus(OH_UI_ViewHandle* editText, boolean* foc
  * @brief Creates a dialog.
  *
  * @return Pointer to the created dialog handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Dialog_Create(void);
 
@@ -2655,7 +3232,7 @@ OH_UI_ViewHandle* OH_UI_Dialog_Create(void);
  *         <li>{@link OH_UI_ERR_UNKNOWN} if the native Show call did not create a visible window.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if window support is disabled.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Dialog_Show(OH_UI_ViewHandle* dialog);
 
@@ -2668,7 +3245,7 @@ OH_UI_ErrCode OH_UI_Dialog_Show(OH_UI_ViewHandle* dialog);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the dialog is invalid.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if window support is disabled.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Dialog_Dismiss(OH_UI_ViewHandle* dialog);
 
@@ -2682,7 +3259,7 @@ OH_UI_ErrCode OH_UI_Dialog_Dismiss(OH_UI_ViewHandle* dialog);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the dialog is invalid or title is NULL.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if window support is disabled.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Dialog_SetTitle(OH_UI_ViewHandle* dialog, const char* title);
 
@@ -2698,7 +3275,7 @@ OH_UI_ErrCode OH_UI_Dialog_SetTitle(OH_UI_ViewHandle* dialog, const char* title)
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the dialog is invalid or text is NULL.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if window support is disabled.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Dialog_SetText(OH_UI_ViewHandle* dialog, const char* text);
 
@@ -2708,7 +3285,7 @@ OH_UI_ErrCode OH_UI_Dialog_SetText(OH_UI_ViewHandle* dialog, const char* text);
  * @param dialog [in] Pointer to the dialog view handle.
  * @param content [in] Pointer to the content view handle.
  * @return {@link OH_UI_ERR_NOT_SUPPORTED}; custom content is not implemented.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Dialog_SetContent(OH_UI_ViewHandle* dialog, OH_UI_ViewHandle* content);
 
@@ -2725,7 +3302,7 @@ OH_UI_ErrCode OH_UI_Dialog_SetContent(OH_UI_ViewHandle* dialog, OH_UI_ViewHandle
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating its callback listener fails.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if window support is disabled.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Dialog_SetButton(OH_UI_ViewHandle* dialog, OH_UI_DialogButtonType buttonType,
     const char* text, OH_UI_DialogButtonCallback callback);
@@ -2740,7 +3317,7 @@ OH_UI_ErrCode OH_UI_Dialog_SetButton(OH_UI_ViewHandle* dialog, OH_UI_DialogButto
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the dialog is invalid.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if window support is disabled.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Dialog_EnableAutoCancel(OH_UI_ViewHandle* dialog, boolean autoCancel);
 
@@ -2755,7 +3332,7 @@ OH_UI_ErrCode OH_UI_Dialog_EnableAutoCancel(OH_UI_ViewHandle* dialog, boolean au
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the dialog or button type is invalid.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if window support is disabled.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Dialog_SetButtonColor(OH_UI_ViewHandle* dialog, OH_UI_DialogButtonType buttonType, uint32 color);
 
@@ -2770,7 +3347,7 @@ OH_UI_ErrCode OH_UI_Dialog_SetButtonColor(OH_UI_ViewHandle* dialog, OH_UI_Dialog
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating its callback listener fails.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if window support is disabled.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Dialog_SetOnCancelListener(OH_UI_ViewHandle* dialog, OH_UI_OnClickCallback callback);
 
@@ -2780,7 +3357,7 @@ OH_UI_ErrCode OH_UI_Dialog_SetOnCancelListener(OH_UI_ViewHandle* dialog, OH_UI_O
  * @brief Creates a checkbox view.
  *
  * @return Pointer to the created checkbox handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Checkbox_Create(void);
 
@@ -2793,7 +3370,7 @@ OH_UI_ViewHandle* OH_UI_Checkbox_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the checked state is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the checkbox is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Checkbox_SetChecked(OH_UI_ViewHandle* checkbox, boolean checked);
 
@@ -2806,7 +3383,7 @@ OH_UI_ErrCode OH_UI_Checkbox_SetChecked(OH_UI_ViewHandle* checkbox, boolean chec
  *         <li>{@link OH_UI_ERR_OK} if the checked state is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the checkbox or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Checkbox_IsChecked(OH_UI_ViewHandle* checkbox, boolean* checked);
 
@@ -2820,7 +3397,7 @@ OH_UI_ErrCode OH_UI_Checkbox_IsChecked(OH_UI_ViewHandle* checkbox, boolean* chec
  *         <li>{@link OH_UI_ERR_OK} if the image paths are set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the checkbox is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Checkbox_SetImages(OH_UI_ViewHandle* checkbox, const char* checkedPath, const char* uncheckedPath);
 
@@ -2834,7 +3411,7 @@ OH_UI_ErrCode OH_UI_Checkbox_SetImages(OH_UI_ViewHandle* checkbox, const char* c
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the checkbox or listener state is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating listener state fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Checkbox_SetOnChangeListener(OH_UI_ViewHandle* checkbox, OH_UI_OnChangeCallback callback);
 
@@ -2847,7 +3424,7 @@ OH_UI_ErrCode OH_UI_Checkbox_SetOnChangeListener(OH_UI_ViewHandle* checkbox, OH_
  *         <li>{@link OH_UI_ERR_OK} if the selected-state color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the checkbox is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Checkbox_SetSelectedStateColor(OH_UI_ViewHandle* checkbox, uint32 color);
 
@@ -2857,7 +3434,7 @@ OH_UI_ErrCode OH_UI_Checkbox_SetSelectedStateColor(OH_UI_ViewHandle* checkbox, u
  * @brief Creates a toggle button view.
  *
  * @return Pointer to the created toggle handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Toggle_Create(void);
 
@@ -2875,7 +3452,7 @@ OH_UI_ViewHandle* OH_UI_Toggle_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the state is set without notifying change listeners.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the toggle is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Toggle_SetState(OH_UI_ViewHandle* toggle, boolean state);
 
@@ -2888,7 +3465,7 @@ OH_UI_ErrCode OH_UI_Toggle_SetState(OH_UI_ViewHandle* toggle, boolean state);
  *         <li>{@link OH_UI_ERR_OK} if the state is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the toggle or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Toggle_GetState(OH_UI_ViewHandle* toggle, boolean* state);
 
@@ -2901,7 +3478,7 @@ OH_UI_ErrCode OH_UI_Toggle_GetState(OH_UI_ViewHandle* toggle, boolean* state);
  *         <li>{@link OH_UI_ERR_OK} if right-to-left rendering is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the toggle is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Toggle_EnableRtl(OH_UI_ViewHandle* toggle, boolean enable);
 
@@ -2911,7 +3488,7 @@ OH_UI_ErrCode OH_UI_Toggle_EnableRtl(OH_UI_ViewHandle* toggle, boolean enable);
  * @brief Creates a swipe view for page navigation.
  *
  * @return Pointer to the created swipe view handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_SwipeView_Create(void);
 
@@ -2924,7 +3501,7 @@ OH_UI_ViewHandle* OH_UI_SwipeView_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the direction is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the swipe view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_SetDirection(OH_UI_ViewHandle* swipeView, OH_UI_SwipeDirection direction);
 
@@ -2938,7 +3515,7 @@ OH_UI_ErrCode OH_UI_SwipeView_SetDirection(OH_UI_ViewHandle* swipeView, OH_UI_Sw
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if a handle is invalid, the page
  *         already has a parent, or adding it creates a cycle.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_AddPage(OH_UI_ViewHandle* swipeView, OH_UI_ViewHandle* page);
 
@@ -2951,7 +3528,7 @@ OH_UI_ErrCode OH_UI_SwipeView_AddPage(OH_UI_ViewHandle* swipeView, OH_UI_ViewHan
  *         <li>{@link OH_UI_ERR_OK} if the current page is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the swipe view is invalid or index is outside 0..65535.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_SetCurrentPage(OH_UI_ViewHandle* swipeView, int32 index);
 
@@ -2964,7 +3541,7 @@ OH_UI_ErrCode OH_UI_SwipeView_SetCurrentPage(OH_UI_ViewHandle* swipeView, int32 
  *         <li>{@link OH_UI_ERR_OK} if the current page is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the swipe view or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_GetCurrentPage(OH_UI_ViewHandle* swipeView, int32* index);
 
@@ -2977,7 +3554,7 @@ OH_UI_ErrCode OH_UI_SwipeView_GetCurrentPage(OH_UI_ViewHandle* swipeView, int32*
  *         <li>{@link OH_UI_ERR_OK} if looping is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the swipe view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_SetLoopState(OH_UI_ViewHandle* swipeView, boolean loop);
 
@@ -2991,7 +3568,7 @@ OH_UI_ErrCode OH_UI_SwipeView_SetLoopState(OH_UI_ViewHandle* swipeView, boolean 
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the swipe view or listener state is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating listener state fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_SetOnSwipeListener(OH_UI_ViewHandle* swipeView, OH_UI_OnSwipeCallback callback);
 
@@ -3004,7 +3581,7 @@ OH_UI_ErrCode OH_UI_SwipeView_SetOnSwipeListener(OH_UI_ViewHandle* swipeView, OH
  *         <li>{@link OH_UI_ERR_OK} if the blank size is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the swipe view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_SetBlankSize(OH_UI_ViewHandle* swipeView, uint16 size);
 
@@ -3017,7 +3594,7 @@ OH_UI_ErrCode OH_UI_SwipeView_SetBlankSize(OH_UI_ViewHandle* swipeView, uint16 s
  *         <li>{@link OH_UI_ERR_OK} if the animation duration is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the swipe view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_SetAnimatorTime(OH_UI_ViewHandle* swipeView, uint16 timeMs);
 
@@ -3032,7 +3609,7 @@ OH_UI_ErrCode OH_UI_SwipeView_SetAnimatorTime(OH_UI_ViewHandle* swipeView, uint1
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if a handle is invalid, newPage
  *         has a parent, afterPage is not this swipe view's child, or insertion creates a cycle.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_InsertPage(OH_UI_ViewHandle* swipeView, OH_UI_ViewHandle* afterPage,
     OH_UI_ViewHandle* newPage);
@@ -3046,7 +3623,7 @@ OH_UI_ErrCode OH_UI_SwipeView_InsertPage(OH_UI_ViewHandle* swipeView, OH_UI_View
  *         <li>{@link OH_UI_ERR_OK} if the page is removed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the swipe view or page is invalid or the page is not its child.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_RemovePage(OH_UI_ViewHandle* swipeView, OH_UI_ViewHandle* page);
 
@@ -3059,7 +3636,7 @@ OH_UI_ErrCode OH_UI_SwipeView_RemovePage(OH_UI_ViewHandle* swipeView, OH_UI_View
  *         <li>{@link OH_UI_ERR_OK} if the alignment mode is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the swipe view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_SwipeView_SetAlignMode(OH_UI_ViewHandle* swipeView, OH_UI_SwipeAlignMode mode);
 
@@ -3069,7 +3646,7 @@ OH_UI_ErrCode OH_UI_SwipeView_SetAlignMode(OH_UI_ViewHandle* swipeView, OH_UI_Sw
  * @brief Creates a scroll view.
  *
  * @return Pointer to the created scroll view handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_ScrollView_Create(void);
 
@@ -3083,7 +3660,7 @@ OH_UI_ViewHandle* OH_UI_ScrollView_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if scrolling is requested.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the scroll view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScrollView_ScrollBy(OH_UI_ViewHandle* scrollView, int32 offsetX, int32 offsetY);
 
@@ -3096,7 +3673,7 @@ OH_UI_ErrCode OH_UI_ScrollView_ScrollBy(OH_UI_ViewHandle* scrollView, int32 offs
  *         <li>{@link OH_UI_ERR_OK} if horizontal scrolling is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the scroll view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScrollView_SetHorizontalScrollEnabled(OH_UI_ViewHandle* scrollView, boolean enabled);
 
@@ -3109,7 +3686,7 @@ OH_UI_ErrCode OH_UI_ScrollView_SetHorizontalScrollEnabled(OH_UI_ViewHandle* scro
  *         <li>{@link OH_UI_ERR_OK} if vertical scrolling is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the scroll view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScrollView_SetVerticalScrollEnabled(OH_UI_ViewHandle* scrollView, boolean enabled);
 
@@ -3123,7 +3700,7 @@ OH_UI_ErrCode OH_UI_ScrollView_SetVerticalScrollEnabled(OH_UI_ViewHandle* scroll
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the scroll view or listener state is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating listener state fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScrollView_SetOnScrollListener(OH_UI_ViewHandle* scrollView, OH_UI_OnScrollCallback callback);
 
@@ -3136,7 +3713,7 @@ OH_UI_ErrCode OH_UI_ScrollView_SetOnScrollListener(OH_UI_ViewHandle* scrollView,
  *         <li>{@link OH_UI_ERR_OK} if the horizontal state is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the scroll view or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScrollView_GetHorizontalScrollState(OH_UI_ViewHandle* scrollView, boolean* enabled);
 
@@ -3149,20 +3726,28 @@ OH_UI_ErrCode OH_UI_ScrollView_GetHorizontalScrollState(OH_UI_ViewHandle* scroll
  *         <li>{@link OH_UI_ERR_OK} if the vertical state is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the scroll view or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScrollView_GetVerticalScrollState(OH_UI_ViewHandle* scrollView, boolean* enabled);
 
 /**
  * @brief Scroll bar side for {@link OH_UI_ScrollView_SetScrollBarSide} and
- *        {@link OH_UI_List_SetScrollBarSide}.
+ *     {@link OH_UI_List_SetScrollBarSide}.
  *
  * LEFT/RIGHT select which vertical edge the scroll bar is drawn on (rectangular
  * screens). Values are stable and must not be reordered.
- * @since 7.0
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Scroll bar is on the left side.
+     * @since 26.0.1
+     */
     OH_UI_SCROLL_BAR_SIDE_LEFT = 0,
+    /**
+     * @brief Scroll bar is on the right side.
+     * @since 26.0.1
+     */
     OH_UI_SCROLL_BAR_SIDE_RIGHT = 1,
 } OH_UI_ScrollBarSide;
 
@@ -3175,7 +3760,7 @@ typedef enum {
  *         <li>{@link OH_UI_ERR_OK} if the side is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if scrollView or side is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScrollView_SetScrollBarSide(OH_UI_ViewHandle* scrollView, OH_UI_ScrollBarSide side);
 
@@ -3193,7 +3778,7 @@ OH_UI_ErrCode OH_UI_ScrollView_SetScrollBarSide(OH_UI_ViewHandle* scrollView, OH
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if scrollView is invalid or x/y is
  *         outside signed 16-bit range.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScrollView_SetScrollBarCenter(OH_UI_ViewHandle* scrollView, int32 x, int32 y);
 
@@ -3209,7 +3794,7 @@ OH_UI_ErrCode OH_UI_ScrollView_SetScrollBarCenter(OH_UI_ViewHandle* scrollView, 
  *         <li>{@link OH_UI_ERR_OK} if the width is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if scrollView is invalid or width is NULL.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScrollView_GetScrollBarWidth(OH_UI_ViewHandle* scrollView, uint32* width);
 
@@ -3219,7 +3804,7 @@ OH_UI_ErrCode OH_UI_ScrollView_GetScrollBarWidth(OH_UI_ViewHandle* scrollView, u
  * @brief Creates a surface view for custom rendering.
  *
  * @return Pointer to the created surface view handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_SurfaceView_Create(void);
 
@@ -3228,7 +3813,7 @@ OH_UI_ViewHandle* OH_UI_SurfaceView_Create(void);
  *
  * @param surfaceView [in] Pointer to the surface view handle.
  * @return Pointer to the native surface, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 void* OH_UI_SurfaceView_GetSurface(OH_UI_ViewHandle* surfaceView);
 
@@ -3249,7 +3834,7 @@ void* OH_UI_SurfaceView_GetSurface(OH_UI_ViewHandle* surfaceView);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid or copying the ID fails.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating the ID copy fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetViewId(OH_UI_ViewHandle* view, const char* id);
 
@@ -3264,8 +3849,8 @@ OH_UI_ErrCode OH_UI_View_SetViewId(OH_UI_ViewHandle* view, const char* id);
  * @param view [in] Pointer to the view handle to position.
  * @param align [in] Sibling alignment anchor.
  * @param siblingId [in] Id of the sibling to align to (must have been set via
- *                 {@link OH_UI_View_SetViewId} on a sibling that shares the
- *                 same parent).
+ *     {@link OH_UI_View_SetViewId} on a sibling that shares the
+ *     same parent).
  * @param offset [in] Extra offset applied on the aligned axis (signed).
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the view is aligned.</li>
@@ -3273,7 +3858,7 @@ OH_UI_ErrCode OH_UI_View_SetViewId(OH_UI_ViewHandle* view, const char* id);
  *         offset is outside signed 16-bit range, or a direct sibling is missing.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if storing a stable sibling ID fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_AlignToSibling(OH_UI_ViewHandle* view, OH_UI_SiblingAlign align,
                                         const char* siblingId, int32 offset);
@@ -3296,7 +3881,7 @@ OH_UI_ErrCode OH_UI_View_AlignToSibling(OH_UI_ViewHandle* view, OH_UI_SiblingAli
  *         offset is outside signed 16-bit range, or a direct sibling is missing.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if storing a stable sibling ID fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_LayoutToSibling(OH_UI_ViewHandle* view, OH_UI_SiblingLayout layout,
                                          const char* siblingId, int32 offset);
@@ -3311,7 +3896,7 @@ OH_UI_ErrCode OH_UI_View_LayoutToSibling(OH_UI_ViewHandle* view, OH_UI_SiblingLa
  *         <li>{@link OH_UI_ERR_OK} if the view is invalidated.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_Invalidate(OH_UI_ViewHandle* view);
 
@@ -3339,7 +3924,7 @@ OH_UI_ErrCode OH_UI_View_Invalidate(OH_UI_ViewHandle* view);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid or w/h is negative.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if the view or an ancestor is transformed.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_InvalidateRect(OH_UI_ViewHandle* view, int32 x, int32 y, int32 w, int32 h);
 
@@ -3360,7 +3945,7 @@ OH_UI_ErrCode OH_UI_View_InvalidateRect(OH_UI_ViewHandle* view, int32 x, int32 y
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view or style key is invalid.</li>
  *         </ul>
  * @see OH_UI_StyleKey
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetStyleEx(OH_UI_ViewHandle* view, OH_UI_StyleKey key, int64 value);
 
@@ -3375,7 +3960,7 @@ OH_UI_ErrCode OH_UI_View_SetStyleEx(OH_UI_ViewHandle* view, OH_UI_StyleKey key, 
  *         <li>{@link OH_UI_ERR_OK} if focusability is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetFocusable(OH_UI_ViewHandle* view, boolean focusable);
 
@@ -3388,7 +3973,7 @@ OH_UI_ErrCode OH_UI_View_SetFocusable(OH_UI_ViewHandle* view, boolean focusable)
  *         <li>{@link OH_UI_ERR_OK} if focusability is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_IsFocusable(OH_UI_ViewHandle* view, boolean* focusable);
 
@@ -3406,7 +3991,7 @@ OH_UI_ErrCode OH_UI_View_IsFocusable(OH_UI_ViewHandle* view, boolean* focusable)
  *         <li>{@link OH_UI_ERR_INIT} if the focus manager is unavailable.</li>
  *         <li>{@link OH_UI_ERR_UNKNOWN} if the focus manager rejects the request.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_RequestFocus(OH_UI_ViewHandle* view);
 
@@ -3427,7 +4012,7 @@ OH_UI_ErrCode OH_UI_View_RequestFocus(OH_UI_ViewHandle* view);
  *         <li>{@link OH_UI_ERR_OK} if the listener is set or cleared.</li>
  *         <li>{@link OH_UI_ERR_INIT} if the root view is unavailable.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_RootView_SetOnKeyEventListener(OH_UI_OnKeyEventListener callback);
 
@@ -3438,7 +4023,7 @@ OH_UI_ErrCode OH_UI_RootView_SetOnKeyEventListener(OH_UI_OnKeyEventListener call
  *         <li>{@link OH_UI_ERR_OK} if the listener is cleared.</li>
  *         <li>{@link OH_UI_ERR_INIT} if the root view is unavailable.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_RootView_ClearOnKeyEventListener(void);
 
@@ -3458,7 +4043,7 @@ OH_UI_ErrCode OH_UI_RootView_ClearOnKeyEventListener(void);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if path is NULL or empty, or the native call fails.</li>
  *         <li>{@link OH_UI_ERR_INIT} if the vector font backend is unavailable.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Font_SetFontPath(const char* path);
 
@@ -3477,7 +4062,7 @@ OH_UI_ErrCode OH_UI_Font_SetFontPath(const char* path);
  *         <li>{@link OH_UI_ERR_INIT} if the vector font backend is unavailable.</li>
  *         <li>{@link OH_UI_ERR_UNKNOWN} if registration cannot open the font.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Font_RegisterFont(const char* ttfName);
 
@@ -3495,7 +4080,7 @@ OH_UI_ErrCode OH_UI_Font_RegisterFont(const char* ttfName);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if ttfName is NULL or not registered.</li>
  *         <li>{@link OH_UI_ERR_INIT} if the vector font backend is unavailable.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Font_UnregisterFont(const char* ttfName);
 
@@ -3505,7 +4090,7 @@ OH_UI_ErrCode OH_UI_Font_UnregisterFont(const char* ttfName);
  * @brief Creates a linear (box) progress bar.
  *
  * @return Pointer to the created view handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_BoxProgress_Create(void);
 
@@ -3513,7 +4098,7 @@ OH_UI_ViewHandle* OH_UI_BoxProgress_Create(void);
  * @brief Creates a circular progress indicator.
  *
  * @return Pointer to the created view handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_CircleProgress_Create(void);
 
@@ -3527,13 +4112,13 @@ OH_UI_ViewHandle* OH_UI_CircleProgress_Create(void);
  * keeps its original 6.0 behavior unchanged.
  *
  * @param progress [in] Handle from {@link OH_UI_BoxProgress_Create} or
- *                 {@link OH_UI_CircleProgress_Create}.
+ *     {@link OH_UI_CircleProgress_Create}.
  * @param value [in] Current value, clamped to [rangeMin, rangeMax].
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the value is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetValue(OH_UI_ViewHandle* progress, int32 value);
 
@@ -3547,7 +4132,7 @@ OH_UI_ErrCode OH_UI_Progress_SetValue(OH_UI_ViewHandle* progress, int32 value);
  *         <li>{@link OH_UI_ERR_OK} if the range is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetRange(OH_UI_ViewHandle* progress, int32 rangeMax, int32 rangeMin);
 
@@ -3560,7 +4145,7 @@ OH_UI_ErrCode OH_UI_Progress_SetRange(OH_UI_ViewHandle* progress, int32 rangeMax
  *         <li>{@link OH_UI_ERR_OK} if the value is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view or output pointer is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_GetValue(OH_UI_ViewHandle* progress, int32* value);
 
@@ -3574,7 +4159,7 @@ OH_UI_ErrCode OH_UI_Progress_GetValue(OH_UI_ViewHandle* progress, int32* value);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if progress is not circular or
  *         radius is outside 1..65535.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_CircleProgress_SetRadius(OH_UI_ViewHandle* progress, int32 radius);
 
@@ -3593,7 +4178,7 @@ OH_UI_ErrCode OH_UI_CircleProgress_SetRadius(OH_UI_ViewHandle* progress, int32 r
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if progress is not circular or
  *         x/y is outside signed 16-bit range.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_CircleProgress_SetCenterPosition(OH_UI_ViewHandle* progress, int32 x, int32 y);
 
@@ -3609,7 +4194,7 @@ OH_UI_ErrCode OH_UI_CircleProgress_SetCenterPosition(OH_UI_ViewHandle* progress,
  *         <li>{@link OH_UI_ERR_OK} if the foreground color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetColor(OH_UI_ViewHandle* progress, uint32 color);
 
@@ -3622,7 +4207,7 @@ OH_UI_ErrCode OH_UI_Progress_SetColor(OH_UI_ViewHandle* progress, uint32 color);
  *         <li>{@link OH_UI_ERR_OK} if the background color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetBackgroundColor(OH_UI_ViewHandle* progress, uint32 color);
 
@@ -3637,7 +4222,7 @@ OH_UI_ErrCode OH_UI_Progress_SetBackgroundColor(OH_UI_ViewHandle* progress, uint
  *         <li>{@link OH_UI_ERR_OK} if the cap type is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view or cap type is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetCapType(OH_UI_ViewHandle* progress, OH_UI_CapType cap);
 
@@ -3653,7 +4238,7 @@ OH_UI_ErrCode OH_UI_Progress_SetCapType(OH_UI_ViewHandle* progress, OH_UI_CapTyp
  *         <li>{@link OH_UI_ERR_OK} if the border radius is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view is invalid or radius is negative.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetBorderRadius(OH_UI_ViewHandle* progress, int32 radius);
 
@@ -3666,7 +4251,7 @@ OH_UI_ErrCode OH_UI_Progress_SetBorderRadius(OH_UI_ViewHandle* progress, int32 r
  *         <li>{@link OH_UI_ERR_OK} if the opacity is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetOpacity(OH_UI_ViewHandle* progress, uint8 opacity);
 
@@ -3680,7 +4265,7 @@ OH_UI_ErrCode OH_UI_Progress_SetOpacity(OH_UI_ViewHandle* progress, uint8 opacit
  *         <li>{@link OH_UI_ERR_OK} if the background style is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view or style key is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetBackgroundStyle(OH_UI_ViewHandle* progress, OH_UI_StyleKey key, int64 value);
 
@@ -3694,7 +4279,7 @@ OH_UI_ErrCode OH_UI_Progress_SetBackgroundStyle(OH_UI_ViewHandle* progress, OH_U
  *         <li>{@link OH_UI_ERR_OK} if the foreground style is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the progress view or style key is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetForegroundStyle(OH_UI_ViewHandle* progress, OH_UI_StyleKey key, int64 value);
 
@@ -3706,7 +4291,7 @@ OH_UI_ErrCode OH_UI_Progress_SetForegroundStyle(OH_UI_ViewHandle* progress, OH_U
  * Default item height is 50 px (non-zero) so the wheel is non-blank.
  *
  * @return Pointer to the created view handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_TimePicker_Create(void);
 
@@ -3720,7 +4305,7 @@ OH_UI_ViewHandle* OH_UI_TimePicker_Create(void);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the time picker or value is invalid,
  *         or the native picker rejects the value.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TimePicker_SetSelected(OH_UI_ViewHandle* timePicker, const char* value);
 
@@ -3737,7 +4322,7 @@ OH_UI_ErrCode OH_UI_TimePicker_SetSelected(OH_UI_ViewHandle* timePicker, const c
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the time picker is invalid or
  *         height is outside 1..32767.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TimePicker_SetItemHeight(OH_UI_ViewHandle* timePicker, int32 height);
 
@@ -3751,7 +4336,7 @@ OH_UI_ErrCode OH_UI_TimePicker_SetItemHeight(OH_UI_ViewHandle* timePicker, int32
  *         <li>{@link OH_UI_ERR_OK} if the text colors are set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the time picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TimePicker_SetTextColor(OH_UI_ViewHandle* timePicker, uint32 backgroundColor,
                                             uint32 highlightColor);
@@ -3766,7 +4351,7 @@ OH_UI_ErrCode OH_UI_TimePicker_SetTextColor(OH_UI_ViewHandle* timePicker, uint32
  *         <li>{@link OH_UI_ERR_OK} if the background font is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the time picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TimePicker_SetBackgroundFont(OH_UI_ViewHandle* timePicker, const char* fontName, int32 fontSize);
 
@@ -3780,7 +4365,7 @@ OH_UI_ErrCode OH_UI_TimePicker_SetBackgroundFont(OH_UI_ViewHandle* timePicker, c
  *         <li>{@link OH_UI_ERR_OK} if the highlight font is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the time picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TimePicker_SetHighlightFont(OH_UI_ViewHandle* timePicker, const char* fontName, int32 fontSize);
 
@@ -3793,7 +4378,7 @@ OH_UI_ErrCode OH_UI_TimePicker_SetHighlightFont(OH_UI_ViewHandle* timePicker, co
  *         <li>{@link OH_UI_ERR_OK} if seconds are configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the time picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TimePicker_EnableSecond(OH_UI_ViewHandle* timePicker, boolean enable);
 
@@ -3807,7 +4392,7 @@ OH_UI_ErrCode OH_UI_TimePicker_EnableSecond(OH_UI_ViewHandle* timePicker, boolea
  *         <li>{@link OH_UI_ERR_OK} if looping is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the time picker is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TimePicker_SetLoopState(OH_UI_ViewHandle* timePicker, uint8 pickerType, boolean loop);
 
@@ -3821,7 +4406,7 @@ OH_UI_ErrCode OH_UI_TimePicker_SetLoopState(OH_UI_ViewHandle* timePicker, uint8 
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the time picker or listener state is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating listener state fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TimePicker_SetOnSelectedListener(OH_UI_ViewHandle* timePicker, OH_UI_OnSelectedCallback callback);
 
@@ -3841,7 +4426,7 @@ OH_UI_ErrCode OH_UI_TimePicker_SetOnSelectedListener(OH_UI_ViewHandle* timePicke
  *         <li>{@link OH_UI_ERR_OK} if the style is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label or style key is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetStyle(OH_UI_ViewHandle* label, OH_UI_StyleKey key, int64 value);
 
@@ -3855,43 +4440,88 @@ OH_UI_ErrCode OH_UI_Label_SetStyle(OH_UI_ViewHandle* label, OH_UI_StyleKey key, 
  *         <li>{@link OH_UI_ERR_OK} if the style is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the edit text or style key is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_SetStyle(OH_UI_ViewHandle* editText, OH_UI_StyleKey key, int64 value);
 
-/** @brief Packed pixel layout. Rows are contiguous with no padding. */
+/**
+ * @brief Packed pixel layout. Rows are contiguous with no padding.
+ * @since 26.0.1
+ */
 typedef enum {
-    /** @brief 32-bit ARGB pixel format. */
+    /**
+     * @brief 32-bit ARGB pixel format.
+     * @since 26.0.1
+     */
     OH_UI_PIXEL_ARGB8888 = 0,
-    /** @brief 32-bit XRGB pixel format. */
+    /**
+     * @brief 32-bit XRGB pixel format.
+     * @since 26.0.1
+     */
     OH_UI_PIXEL_XRGB8888 = 1,
-    /** @brief 24-bit RGB pixel format. */
+    /**
+     * @brief 24-bit RGB pixel format.
+     * @since 26.0.1
+     */
     OH_UI_PIXEL_RGB888 = 2,
-    /** @brief 16-bit RGB565 pixel format. */
+    /**
+     * @brief 16-bit RGB565 pixel format.
+     * @since 26.0.1
+     */
     OH_UI_PIXEL_RGB565 = 3,
-    /** @brief 16-bit ARGB1555 pixel format. */
+    /**
+     * @brief 16-bit ARGB1555 pixel format.
+     * @since 26.0.1
+     */
     OH_UI_PIXEL_ARGB1555 = 4,
-    /** @brief 16-bit ARGB4444 pixel format. */
+    /**
+     * @brief 16-bit ARGB4444 pixel format.
+     * @since 26.0.1
+     */
     OH_UI_PIXEL_ARGB4444 = 5,
 } OH_UI_PixelFormat;
 
-/** @brief Source type of an image view. */
+/**
+ * @brief Source type of an image view.
+ * @since 26.0.1
+ */
 typedef enum {
-    /** @brief No image source is set. */
+    /**
+     * @brief No image source is set.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_SOURCE_UNKNOWN = 0,
-    /** @brief Image loaded from a file. */
+    /**
+     * @brief Image loaded from a file.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_SOURCE_FILE = 1,
-    /** @brief Image backed by bitmap data. */
+    /**
+     * @brief Image backed by bitmap data.
+     * @since 26.0.1
+     */
     OH_UI_IMAGE_SOURCE_BITMAP = 2,
 } OH_UI_ImageSourceType;
 
-/** @brief Dimensions and pixel format of an image. */
+/**
+ * @brief Dimensions and pixel format of an image.
+ * @since 26.0.1
+ */
 typedef struct {
-    /** @brief Image width in pixels. */
+    /**
+     * @brief Image width in pixels.
+     * @since 26.0.1
+     */
     uint16 width;
-    /** @brief Image height in pixels. */
+    /**
+     * @brief Image height in pixels.
+     * @since 26.0.1
+     */
     uint16 height;
-    /** @brief Packed pixel format. */
+    /**
+     * @brief Packed pixel format.
+     * @since 26.0.1
+     */
     OH_UI_PixelFormat format;
 } OH_UI_ImageHeader;
 
@@ -3906,6 +4536,7 @@ typedef struct {
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the handle, header, pixel data or byte count is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocation or image storage fails.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Image_SetBitmap(OH_UI_ViewHandle* image, const OH_UI_ImageHeader* header,
     const uint8* pixels, uint32 size);
@@ -3919,6 +4550,7 @@ OH_UI_ErrCode OH_UI_Image_SetBitmap(OH_UI_ViewHandle* image, const OH_UI_ImageHe
  *         <li>{@link OH_UI_ERR_UNKNOWN} if the image dimensions are zero.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if the decoded pixel format is unsupported.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Image_GetHeader(OH_UI_ViewHandle* image, OH_UI_ImageHeader* header);
 /**
@@ -3929,6 +4561,7 @@ OH_UI_ErrCode OH_UI_Image_GetHeader(OH_UI_ViewHandle* image, OH_UI_ImageHeader* 
  *         <li>{@link OH_UI_ERR_OK} if the source type is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if image or type is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Image_GetSourceType(OH_UI_ViewHandle* image, OH_UI_ImageSourceType* type);
 /**
@@ -3941,6 +4574,7 @@ OH_UI_ErrCode OH_UI_Image_GetSourceType(OH_UI_ViewHandle* image, OH_UI_ImageSour
  *         <li>{@link OH_UI_ERR_UNKNOWN} if decoding fails or the image dimensions are zero.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if the decoded pixel format is unsupported.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Image_PreParse(const char* path, OH_UI_ImageHeader* header);
 /**
@@ -3952,18 +4586,34 @@ OH_UI_ErrCode OH_UI_Image_PreParse(const char* path, OH_UI_ImageHeader* header);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if image is not an image view.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if PNG smoothing is disabled in the product.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Image_SetEdgeSmoothRadius(OH_UI_ViewHandle* image, uint16 radius);
 
-/** @brief Text measurement result; ellipsisOffset is a UTF-8 byte offset or UINT32_MAX if not truncated. */
+/**
+ * @brief Text measurement result; ellipsisOffset is a UTF-8 byte offset or UINT32_MAX if not truncated.
+ * @since 26.0.1
+ */
 typedef struct {
-    /** @brief Measured width in pixels. */
+    /**
+     * @brief Measured width in pixels.
+     * @since 26.0.1
+     */
     int16 width;
-    /** @brief Measured height in pixels. */
+    /**
+     * @brief Measured height in pixels.
+     * @since 26.0.1
+     */
     int16 height;
-    /** @brief Number of lines in the layout. */
+    /**
+     * @brief Number of lines in the layout.
+     * @since 26.0.1
+     */
     uint16 lineCount;
-    /** @brief UTF-8 byte offset of the ellipsis, or UINT32_MAX when not truncated. */
+    /**
+     * @brief UTF-8 byte offset of the ellipsis, or UINT32_MAX when not truncated.
+     * @since 26.0.1
+     */
     uint32 ellipsisOffset;
 } OH_UI_TextLayout;
 
@@ -3976,6 +4626,7 @@ typedef struct {
  *         <li>{@link OH_UI_ERR_OK} if expansion is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetExpand(OH_UI_ViewHandle* label, boolean expandWidth, boolean expandHeight);
 /**
@@ -3989,6 +4640,7 @@ OH_UI_ErrCode OH_UI_Label_SetExpand(OH_UI_ViewHandle* label, boolean expandWidth
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label or layout is invalid, or
  *         width or height is not positive.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_MeasureText(OH_UI_ViewHandle* label, int16 width, int16 height, OH_UI_TextLayout* layout);
 /**
@@ -4001,6 +4653,7 @@ OH_UI_ErrCode OH_UI_Label_MeasureText(OH_UI_ViewHandle* label, int16 width, int1
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} for an invalid label, x or index.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if the text direction is not left-to-right.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_GetLetterIndex(OH_UI_ViewHandle* label, int16 x, uint16* index);
 /**
@@ -4014,6 +4667,7 @@ OH_UI_ErrCode OH_UI_Label_GetLetterIndex(OH_UI_ViewHandle* label, int16 x, uint1
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label or x is invalid, or the
  *         character range exceeds the text length.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_GetPositionByLetterIndex(OH_UI_ViewHandle* label, uint16 start, uint16 count, uint16* x);
 /**
@@ -4024,6 +4678,7 @@ OH_UI_ErrCode OH_UI_Label_GetPositionByLetterIndex(OH_UI_ViewHandle* label, uint
  *         <li>{@link OH_UI_ERR_OK} if the font ID is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label or fontId is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetFontId(OH_UI_ViewHandle* label, uint16 fontId);
 /**
@@ -4034,6 +4689,7 @@ OH_UI_ErrCode OH_UI_Label_SetFontId(OH_UI_ViewHandle* label, uint16 fontId);
  *         <li>{@link OH_UI_ERR_OK} if the font ID is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label or fontId is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_GetFontId(OH_UI_ViewHandle* label, uint16* fontId);
 /**
@@ -4046,36 +4702,199 @@ OH_UI_ErrCode OH_UI_Label_GetFontId(OH_UI_ViewHandle* label, uint16* fontId);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if an argument is invalid.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if the named font is unavailable.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Font_GetId(const char* name, uint8 size, uint16* fontId);
+/**
+ * @brief Enables or disables baseline support for the label text.
+ * @param label [in] Label view handle.
+ * @param enabled [in] Whether baseline alignment is enabled.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the setting is applied.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_Label_SetSupportBaseline(OH_UI_ViewHandle* label, boolean enabled);
+/**
+ * @brief Enables or disables removal of trailing spaces in the label text.
+ * @param label [in] Label view handle.
+ * @param enabled [in] Whether trailing spaces are eliminated.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the setting is applied.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_Label_SetEliminateTrailingSpaces(OH_UI_ViewHandle* label, boolean enabled);
+/**
+ * @brief Reads the measured width of the label's meta text in pixels.
+ * @param label [in] Label view handle.
+ * @param width [out] Receives the measured text width in pixels.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the width is obtained.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label or width is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_Label_GetMetaTextWidth(OH_UI_ViewHandle* label, int16* width);
+/**
+ * @brief Scales the label font size by a positive ratio.
+ * @param label [in] Label view handle.
+ * @param ratio [in] Positive font scale factor.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the scale is applied.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid or ratio is not positive.</li>
+ *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if font scaling is not compiled in.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_Label_SetFontSizeScale(OH_UI_ViewHandle* label, float ratio);
 
-/** @brief Which side of the arc carries the text. */
+/**
+ * @brief Which side of the arc carries the text.
+ * @since 26.0.1
+ */
 typedef enum {
-    /** @brief Arc text follows the inner side of the arc. */
+    /**
+     * @brief Arc text follows the inner side of the arc.
+     * @since 26.0.1
+     */
     OH_UI_ARC_TEXT_INSIDE = 0,
-    /** @brief Arc text follows the outer side of the arc. */
+    /**
+     * @brief Arc text follows the outer side of the arc.
+     * @since 26.0.1
+     */
     OH_UI_ARC_TEXT_OUTSIDE = 1,
 } OH_UI_ArcTextOrientation;
 
 /**
  * @brief Creates an arc label; destroy it with OH_UI_View_Delete.
  * @return Pointer to the new arc label, or NULL if allocation or adoption fails.
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_ArcLabel_Create(void);
+/**
+ * @brief Sets the text displayed by the arc label.
+ * @param label [in] Arc label view handle.
+ * @param text [in] Non-null text string.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the text is set.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label or text is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_SetText(OH_UI_ViewHandle* label, const char* text);
+/**
+ * @brief Sets the arc label font by name and size.
+ * @param label [in] Arc label view handle.
+ * @param name [in] Non-null font name.
+ * @param size [in] Positive font size.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the font is set.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label or name is invalid, or size is zero.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_SetFont(OH_UI_ViewHandle* label, const char* name, uint8 size);
+/**
+ * @brief Selects a font for the arc label by renderer font ID.
+ * @param label [in] Arc label view handle.
+ * @param fontId [in] Valid font ID in the product's font table.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the font ID is set.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label or fontId is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_SetFontId(OH_UI_ViewHandle* label, uint16 fontId);
+/**
+ * @brief Sets the center point of the arc text.
+ * @param label [in] Arc label view handle.
+ * @param x [in] Horizontal center position in pixels.
+ * @param y [in] Vertical center position in pixels.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the center is set.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_SetCenter(OH_UI_ViewHandle* label, int16 x, int16 y);
+/**
+ * @brief Sets the radius of the arc that carries the text.
+ * @param label [in] Arc label view handle.
+ * @param radius [in] Positive arc radius in pixels.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the radius is set.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid or radius is zero.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_SetRadius(OH_UI_ViewHandle* label, uint16 radius);
+/**
+ * @brief Sets the start and end angles of the arc text.
+ * @param label [in] Arc label view handle.
+ * @param start [in] Start angle in degrees.
+ * @param end [in] End angle in degrees.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the angles are set.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_SetAngle(OH_UI_ViewHandle* label, int16 start, int16 end);
+/**
+ * @brief Sets which side of the arc carries the text.
+ * @param label [in] Arc label view handle.
+ * @param orientation [in] Arc text orientation.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the orientation is set.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label or orientation is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_SetOrientation(OH_UI_ViewHandle* label, OH_UI_ArcTextOrientation orientation);
+/**
+ * @brief Starts the arc label scroll animation.
+ * @param label [in] Arc label view handle.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the animation is started.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_Start(OH_UI_ViewHandle* label);
+/**
+ * @brief Stops the arc label scroll animation.
+ * @param label [in] Arc label view handle.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the animation is stopped.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_Stop(OH_UI_ViewHandle* label);
+/**
+ * @brief Sets the scroll speed of the arc label.
+ * @param label [in] Arc label view handle.
+ * @param speed [in] Positive scroll speed.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the speed is set.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid or speed is zero.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_SetRollSpeed(OH_UI_ViewHandle* label, uint16 speed);
+/**
+ * @brief Sets how many times the arc label text scrolls.
+ * @param label [in] Arc label view handle.
+ * @param count [in] Scroll repeat count.
+ * @return <ul>
+ *         <li>{@link OH_UI_ERR_OK} if the count is set.</li>
+ *         <li>{@link OH_UI_ERR_INVALID_PARAM} if label is invalid.</li>
+ *         </ul>
+ * @since 26.0.1
+ */
 OH_UI_ErrCode OH_UI_ArcLabel_SetRollCount(OH_UI_ViewHandle* label, uint16 count);
 
 /* ===== F component group: RepeatButton / LabelButton / ExtendImageView / Axis ===== */
@@ -4089,7 +4908,7 @@ OH_UI_ErrCode OH_UI_ArcLabel_SetRollCount(OH_UI_ViewHandle* label, uint16 count)
  * {@link OH_UI_Button_Enable}) applies to it.
  *
  * @return Pointer to the created handle, or NULL on failure.
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_RepeatButton_Create(void);
 
@@ -4102,7 +4921,7 @@ OH_UI_ViewHandle* OH_UI_RepeatButton_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the interval is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button is invalid or interval is zero.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_RepeatButton_SetInterval(OH_UI_ViewHandle* button, uint16 interval);
 
@@ -4115,7 +4934,7 @@ OH_UI_ErrCode OH_UI_RepeatButton_SetInterval(OH_UI_ViewHandle* button, uint16 in
  *         <li>{@link OH_UI_ERR_OK} if the interval is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button or output pointer is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_RepeatButton_GetInterval(OH_UI_ViewHandle* button, uint16* interval);
 
@@ -4125,7 +4944,7 @@ OH_UI_ErrCode OH_UI_RepeatButton_GetInterval(OH_UI_ViewHandle* button, uint16* i
  * Destroy it with {@link OH_UI_View_Delete}. The base button API applies to it.
  *
  * @return Pointer to the created handle, or NULL on failure.
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_LabelButton_Create(void);
 
@@ -4138,7 +4957,7 @@ OH_UI_ViewHandle* OH_UI_LabelButton_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the text is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button is invalid or text is NULL.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_LabelButton_SetText(OH_UI_ViewHandle* button, const char* text);
 
@@ -4153,7 +4972,7 @@ OH_UI_ErrCode OH_UI_LabelButton_SetText(OH_UI_ViewHandle* button, const char* te
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button or buffer is invalid,
  *         size is zero or too small, or copying fails.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_LabelButton_GetText(OH_UI_ViewHandle* button, char* text, uint32 size);
 
@@ -4167,7 +4986,7 @@ OH_UI_ErrCode OH_UI_LabelButton_GetText(OH_UI_ViewHandle* button, char* text, ui
  *         <li>{@link OH_UI_ERR_OK} if the label position is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_LabelButton_SetLabelPosition(OH_UI_ViewHandle* button, int16 x, int16 y);
 
@@ -4180,7 +4999,7 @@ OH_UI_ErrCode OH_UI_LabelButton_SetLabelPosition(OH_UI_ViewHandle* button, int16
  *         <li>{@link OH_UI_ERR_OK} if alignment is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button or alignment is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_LabelButton_SetAlign(OH_UI_ViewHandle* button, OH_UI_TextAlign align);
 
@@ -4193,7 +5012,7 @@ OH_UI_ErrCode OH_UI_LabelButton_SetAlign(OH_UI_ViewHandle* button, OH_UI_TextAli
  *         <li>{@link OH_UI_ERR_OK} if text direction is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button or direction is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_LabelButton_SetDirect(OH_UI_ViewHandle* button, OH_UI_TextDirect direct);
 
@@ -4210,7 +5029,7 @@ OH_UI_ErrCode OH_UI_LabelButton_SetDirect(OH_UI_ViewHandle* button, OH_UI_TextDi
  *         <li>{@link OH_UI_ERR_OK} if the label style is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button or style key is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_LabelButton_SetLabelStyle(OH_UI_ViewHandle* button, OH_UI_StyleKey key, int64 value);
 
@@ -4223,7 +5042,7 @@ OH_UI_ErrCode OH_UI_LabelButton_SetLabelStyle(OH_UI_ViewHandle* button, OH_UI_St
  *         <li>{@link OH_UI_ERR_OK} if the text color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_LabelButton_SetTextColor(OH_UI_ViewHandle* button, uint32 color);
 
@@ -4237,7 +5056,7 @@ OH_UI_ErrCode OH_UI_LabelButton_SetTextColor(OH_UI_ViewHandle* button, uint32 co
  *         <li>{@link OH_UI_ERR_OK} if the font is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the button or name is invalid or size is zero.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_LabelButton_SetFont(OH_UI_ViewHandle* button, const char* name, uint8 size);
 
@@ -4251,7 +5070,7 @@ OH_UI_ErrCode OH_UI_LabelButton_SetFont(OH_UI_ViewHandle* button, const char* na
  * ({@link OH_UI_Image_SetResizeMode}, {@link OH_UI_Image_SetAutoEnable}) applies.
  *
  * @return Pointer to the created handle, or NULL on failure.
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_ExtendImageView_Create(void);
 
@@ -4264,13 +5083,13 @@ OH_UI_ViewHandle* OH_UI_ExtendImageView_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the source is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the image is invalid or path is NULL.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ExtendImageView_SetSource(OH_UI_ViewHandle* image, const char* path);
 
 /**
  * @brief Replaces the image source of an extend image view with a copy of a
- *        packed bitmap.
+ *     packed bitmap.
  *
  * Ownership follows {@link OH_UI_Image_SetBitmap}: the pixel buffer is deep
  * copied and owned by the view for its lifetime.
@@ -4284,7 +5103,7 @@ OH_UI_ErrCode OH_UI_ExtendImageView_SetSource(OH_UI_ViewHandle* image, const cha
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the image, header or pixel data is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if copying or storing the bitmap runs out of memory.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ExtendImageView_SetBitmap(OH_UI_ViewHandle* image, const OH_UI_ImageHeader* header,
     const uint8* pixels, uint32 size);
@@ -4299,12 +5118,12 @@ OH_UI_ErrCode OH_UI_ExtendImageView_SetBitmap(OH_UI_ViewHandle* image, const OH_
  *
  * @param image [in] Handle from {@link OH_UI_ExtendImageView_Create}.
  * @param canvas [in] Canvas view handle to bind, or NULL to unbind a previously
- *               bound canvas.
+ *     bound canvas.
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the canvas is bound or unbound.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the image is invalid or the non-NULL canvas is not a canvas.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ExtendImageView_SetCanvas(OH_UI_ViewHandle* image, OH_UI_ViewHandle* canvas);
 
@@ -4317,7 +5136,7 @@ OH_UI_ErrCode OH_UI_ExtendImageView_SetCanvas(OH_UI_ViewHandle* image, OH_UI_Vie
  * {@link OH_UI_Axis_SetEnableReverse}) apply to both X and Y axes.
  *
  * @return Pointer to the created handle, or NULL on failure.
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_XAxis_Create(void);
 
@@ -4327,7 +5146,7 @@ OH_UI_ViewHandle* OH_UI_XAxis_Create(void);
  * Destroy it with {@link OH_UI_View_Delete}. The shared axis setters apply.
  *
  * @return Pointer to the created handle, or NULL on failure.
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_YAxis_Create(void);
 
@@ -4341,7 +5160,7 @@ OH_UI_ViewHandle* OH_UI_YAxis_Create(void);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the axis is invalid, count is zero
  *         or exceeds the axis screen dimension.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Axis_SetMarkNum(OH_UI_ViewHandle* axis, uint16 count);
 
@@ -4354,7 +5173,7 @@ OH_UI_ErrCode OH_UI_Axis_SetMarkNum(OH_UI_ViewHandle* axis, uint16 count);
  *         <li>{@link OH_UI_ERR_OK} if the interval is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the axis is invalid or interval is not finite and positive.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Axis_SetMarkInterval(OH_UI_ViewHandle* axis, float interval);
 
@@ -4367,7 +5186,7 @@ OH_UI_ErrCode OH_UI_Axis_SetMarkInterval(OH_UI_ViewHandle* axis, float interval)
  *         <li>{@link OH_UI_ERR_OK} if the line color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the axis is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Axis_SetLineColor(OH_UI_ViewHandle* axis, uint32 color);
 
@@ -4384,7 +5203,7 @@ OH_UI_ErrCode OH_UI_Axis_SetLineColor(OH_UI_ViewHandle* axis, uint32 color);
  *         <li>{@link OH_UI_ERR_OK} if the range is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the axis is invalid or native SetDataRange rejects the range.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Axis_SetDataRange(OH_UI_ViewHandle* axis, uint16 min, uint16 max);
 
@@ -4399,7 +5218,7 @@ OH_UI_ErrCode OH_UI_Axis_SetDataRange(OH_UI_ViewHandle* axis, uint16 min, uint16
  *         <li>{@link OH_UI_ERR_OK} if reverse mode is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the axis is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Axis_SetEnableReverse(OH_UI_ViewHandle* axis, boolean enable);
 

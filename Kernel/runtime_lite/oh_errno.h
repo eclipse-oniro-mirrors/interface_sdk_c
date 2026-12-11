@@ -17,7 +17,10 @@
  * @file oh_errno.h
  * @brief Defines unified error codes for OpenHarmony C APIs.
  * @syscap SystemCapability.Kernel.Core.Lite
- * @since 6.0
+ * @include <Kernel/runtime_lite/oh_errno.h>
+ * @library NA
+ * @kit KernelEnhanceKit
+ * @since 26.0.1
  */
 
 #ifndef OH_ERRNO_H
@@ -27,12 +30,40 @@
 extern "C" {
 #endif
 
+/**
+ * @brief Operation succeeded.
+ * @since 26.0.1
+ */
 #define OH_ERR_OK              0
+/**
+ * @brief Invalid parameter.
+ * @since 26.0.1
+ */
 #define OH_ERR_INVALID_PARAM   401
+/**
+ * @brief Operation is not supported.
+ * @since 26.0.1
+ */
 #define OH_ERR_NOT_SUPPORTED   801
+/**
+ * @brief Out of memory.
+ * @since 26.0.1
+ */
 #define OH_ERR_NO_MEMORY       802
+/**
+ * @brief Permission denied.
+ * @since 26.0.1
+ */
 #define OH_ERR_PERMISSION_DENIED 403
+/**
+ * @brief Not initialized.
+ * @since 26.0.1
+ */
 #define OH_ERR_INIT            1001
+/**
+ * @brief Unknown error.
+ * @since 26.0.1
+ */
 #define OH_ERR_UNKNOWN         9999
 
 #ifdef __cplusplus

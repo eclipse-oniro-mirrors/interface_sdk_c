@@ -25,7 +25,7 @@
  * @include <arkui/oh_ui_animator.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_ANIMATOR_H

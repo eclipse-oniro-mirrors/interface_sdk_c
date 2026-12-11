@@ -17,9 +17,14 @@
  * @file oh_types.h
  * @brief Defines platform type aliases for OpenHarmony C APIs.
  * @syscap SystemCapability.Kernel.Core.Lite
- * @since 6.0
- * @deprecated New code should use standard C99 types from <stdint.h> and <stdbool.h> directly
- *             (e.g., int32_t instead of int32, bool instead of boolean).
+ * @include <Kernel/runtime_lite/oh_types.h>
+ * @library NA
+ * @kit KernelEnhanceKit
+ * @since 26.0.1
+ *
+ * New code should use standard C99 types from <stdint.h> and <stdbool.h>
+ * directly (for example int32_t instead of int32, bool instead of boolean).
+ * Every alias declared below is deprecated for that reason.
  */
 
 #ifndef OH_TYPES_H
@@ -32,23 +37,59 @@
 extern "C" {
 #endif
 
-/** @deprecated Use int8_t from <stdint.h> */
+/**
+ * @brief Alias of the C99 type int8_t.
+ * @since 26.0.1
+ * @deprecated since 26.0.1. Use int8_t from <stdint.h> instead.
+ */
 typedef int8_t int8;
-/** @deprecated Use int16_t from <stdint.h> */
+/**
+ * @brief Alias of the C99 type int16_t.
+ * @since 26.0.1
+ * @deprecated since 26.0.1. Use int16_t from <stdint.h> instead.
+ */
 typedef int16_t int16;
-/** @deprecated Use int32_t from <stdint.h> */
+/**
+ * @brief Alias of the C99 type int32_t.
+ * @since 26.0.1
+ * @deprecated since 26.0.1. Use int32_t from <stdint.h> instead.
+ */
 typedef int32_t int32;
-/** @deprecated Use int64_t from <stdint.h> */
+/**
+ * @brief Alias of the C99 type int64_t.
+ * @since 26.0.1
+ * @deprecated since 26.0.1. Use int64_t from <stdint.h> instead.
+ */
 typedef int64_t int64;
-/** @deprecated Use uint8_t from <stdint.h> */
+/**
+ * @brief Alias of the C99 type uint8_t.
+ * @since 26.0.1
+ * @deprecated since 26.0.1. Use uint8_t from <stdint.h> instead.
+ */
 typedef uint8_t uint8;
-/** @deprecated Use uint16_t from <stdint.h> */
+/**
+ * @brief Alias of the C99 type uint16_t.
+ * @since 26.0.1
+ * @deprecated since 26.0.1. Use uint16_t from <stdint.h> instead.
+ */
 typedef uint16_t uint16;
-/** @deprecated Use uint32_t from <stdint.h> */
+/**
+ * @brief Alias of the C99 type uint32_t.
+ * @since 26.0.1
+ * @deprecated since 26.0.1. Use uint32_t from <stdint.h> instead.
+ */
 typedef uint32_t uint32;
-/** @deprecated Use uint64_t from <stdint.h> */
+/**
+ * @brief Alias of the C99 type uint64_t.
+ * @since 26.0.1
+ * @deprecated since 26.0.1. Use uint64_t from <stdint.h> instead.
+ */
 typedef uint64_t uint64;
-/** @deprecated Use bool from <stdbool.h> */
+/**
+ * @brief Alias of the C99 type bool.
+ * @since 26.0.1
+ * @deprecated since 26.0.1. Use bool from <stdbool.h> instead.
+ */
 typedef bool boolean;
 
 #ifdef __cplusplus

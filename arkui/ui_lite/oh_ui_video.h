@@ -43,7 +43,7 @@
  * @include <arkui/oh_ui_video.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_VIDEO_H
@@ -61,14 +61,23 @@ extern "C" {
  * Set the whole struct at once via {@link OH_UI_Video_SetEventListener}.
  * A NULL function pointer member disables that specific notification.
  * Passing a NULL listener struct pointer clears all callbacks.
+ * @since 26.0.1
  */
 typedef struct {
-    /** @brief Called when playback completes; view is the video handle. */
+    /**
+     * @brief Called when playback completes; view is the video handle.
+     * @param view [in] The video handle.
+     * @since 26.0.1
+     */
     void (*onComplete)(OH_UI_ViewHandle* view);
     /**
      * @brief Called on playback error: (view, errorType, errorCode).
-     * A synchronous source setup or preparation failure reports errorType 0
-     * and OH_UI_ERR_INVALID_PARAM as errorCode.
+     *     A synchronous source setup or preparation failure reports errorType 0
+     *     and OH_UI_ERR_INVALID_PARAM as errorCode.
+     * @param view [in] The video handle.
+     * @param errorType [in] The error type.
+     * @param errorCode [in] The error code.
+     * @since 26.0.1
      */
     void (*onError)(OH_UI_ViewHandle* view, int32 errorType, int32 errorCode);
 } OH_UI_VideoEventListener;
@@ -77,8 +86,8 @@ typedef struct {
  * @brief Creates a video view.
  *
  * @return Pointer to the created video view handle, or NULL when the video
- *         feature is not compiled in or on allocation failure.
- * @since 6.0
+ *     feature is not compiled in or on allocation failure.
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Video_Create(void);
 
@@ -94,10 +103,10 @@ OH_UI_ViewHandle* OH_UI_Video_Create(void);
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the source is prepared.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if an argument is invalid or preparation fails,
- *             including when video is disabled in the product.</li>
+ *         including when video is disabled in the product.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if copying the source path fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Video_SetSource(OH_UI_ViewHandle* video, const char* path);
 
@@ -109,7 +118,7 @@ OH_UI_ErrCode OH_UI_Video_SetSource(OH_UI_ViewHandle* video, const char* path);
  *         <li>{@link OH_UI_ERR_OK} if playback starts.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the handle is invalid or playback fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Video_Play(OH_UI_ViewHandle* video);
 
@@ -121,7 +130,7 @@ OH_UI_ErrCode OH_UI_Video_Play(OH_UI_ViewHandle* video);
  *         <li>{@link OH_UI_ERR_OK} if playback pauses.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the handle is invalid or pause fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Video_Pause(OH_UI_ViewHandle* video);
 
@@ -133,7 +142,7 @@ OH_UI_ErrCode OH_UI_Video_Pause(OH_UI_ViewHandle* video);
  *         <li>{@link OH_UI_ERR_OK} if playback stops.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the handle is invalid or stop fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Video_Stop(OH_UI_ViewHandle* video);
 
@@ -146,7 +155,7 @@ OH_UI_ErrCode OH_UI_Video_Stop(OH_UI_ViewHandle* video);
  *         <li>{@link OH_UI_ERR_OK} if the position is retrieved.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if an argument is invalid or the position cannot be read.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Video_GetCurrentTime(OH_UI_ViewHandle* video, int64* ms);
 
@@ -159,7 +168,7 @@ OH_UI_ErrCode OH_UI_Video_GetCurrentTime(OH_UI_ViewHandle* video, int64* ms);
  *         <li>{@link OH_UI_ERR_OK} if the duration is retrieved.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if an argument is invalid or the duration cannot be read.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Video_GetDuration(OH_UI_ViewHandle* video, int64* ms);
 
@@ -176,7 +185,7 @@ OH_UI_ErrCode OH_UI_Video_GetDuration(OH_UI_ViewHandle* video, int64* ms);
  *         <li>{@link OH_UI_ERR_OK} if the volume is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the handle is invalid or setting the volume fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Video_SetVolume(OH_UI_ViewHandle* video, float left, float right);
 
@@ -194,7 +203,7 @@ OH_UI_ErrCode OH_UI_Video_SetVolume(OH_UI_ViewHandle* video, float left, float r
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if video is not a video view.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if listener allocation fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Video_SetEventListener(OH_UI_ViewHandle* video, const OH_UI_VideoEventListener* listener);
 

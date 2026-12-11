@@ -25,7 +25,7 @@
  * @include <arkui/oh_ui_radio.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_RADIO_H
@@ -45,7 +45,7 @@ extern "C" {
  *
  * @param radio [in] Handle of the radio button whose state changed.
  * @param checked [in] True if the radio is now checked, false otherwise.
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnRadioChangeCallback)(OH_UI_ViewHandle* radio, boolean checked);
 
@@ -53,8 +53,8 @@ typedef void (*OH_UI_OnRadioChangeCallback)(OH_UI_ViewHandle* radio, boolean che
  * @brief Creates a radio button view.
  *
  * @return Pointer to the created handle, or NULL on failure.
- *         Free with {@link OH_UI_View_Delete}.
- * @since 6.0
+ *     Free with {@link OH_UI_View_Delete}.
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Radio_Create(void);
 
@@ -73,7 +73,7 @@ OH_UI_ViewHandle* OH_UI_Radio_Create(void);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if radio is not a radio button
  *         or groupName is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Radio_SetGroup(OH_UI_ViewHandle* radio, const char* groupName);
 
@@ -90,7 +90,7 @@ OH_UI_ErrCode OH_UI_Radio_SetGroup(OH_UI_ViewHandle* radio, const char* groupNam
  *         <li>{@link OH_UI_ERR_OK} if the state is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if radio is not a radio button.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Radio_SetChecked(OH_UI_ViewHandle* radio, boolean checked);
 
@@ -103,7 +103,7 @@ OH_UI_ErrCode OH_UI_Radio_SetChecked(OH_UI_ViewHandle* radio, boolean checked);
  *         <li>{@link OH_UI_ERR_OK} if the state is retrieved.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if radio is not a radio button or checked is NULL.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Radio_IsChecked(OH_UI_ViewHandle* radio, boolean* checked);
 
@@ -121,7 +121,7 @@ OH_UI_ErrCode OH_UI_Radio_IsChecked(OH_UI_ViewHandle* radio, boolean* checked);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if radio is not a radio button.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if listener allocation fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Radio_SetOnChangeListener(OH_UI_ViewHandle* radio, OH_UI_OnRadioChangeCallback cb);
 

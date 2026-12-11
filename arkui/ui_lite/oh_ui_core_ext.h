@@ -16,11 +16,11 @@
 /**
  * @file oh_ui_core_ext.h
  * @brief ArkUI Lite C API core extensions: view touch/long-press/drag events,
- *        global capabilities (screen size / point injection / FPS log),
- *        parent-container alignment, toggle change callback, progress
- *        step/direction, and single-point supplements (TimePicker read-back,
- *        EditText input-type getter, one-shot move/resize animation,
- *        TextureMapper source, view border convenience setters).
+ *     global capabilities (screen size / point injection / FPS log),
+ *     parent-container alignment, toggle change callback, progress
+ *     step/direction, and single-point supplements (TimePicker read-back,
+ *     EditText input-type getter, one-shot move/resize animation,
+ *     TextureMapper source, view border convenience setters).
  *
  * This header only declares symbols added on top of {@link oh_ui_view.h}.
  * It is a pure extension: applications that already include "oh_ui_view.h"
@@ -39,7 +39,7 @@
  * @include <arkui/oh_ui_core_ext.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 7.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_CORE_EXT_H
@@ -55,57 +55,97 @@ extern "C" {
  * @brief Touch phase delivered to {@link OH_UI_OnTouchCallback}.
  *
  * Values are stable and match the native press/release/cancel sequence.
- * @since 7.0
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Touch press phase.
+     * @since 26.0.1
+     */
     OH_UI_TOUCH_PHASE_PRESS = 0,
+    /**
+     * @brief Touch release phase.
+     * @since 26.0.1
+     */
     OH_UI_TOUCH_PHASE_RELEASE = 1,
+    /**
+     * @brief Touch cancel phase.
+     * @since 26.0.1
+     */
     OH_UI_TOUCH_PHASE_CANCEL = 2,
 } OH_UI_TouchPhase;
 
 /**
  * @brief Touch callback: coordinates are screen coordinates (same unit as
- *        {@link OH_UI_View_SetPosition}).
+ *     {@link OH_UI_View_SetPosition}).
  *
  * @param view [in] Borrowed handle of the view that received the touch. Do not
- *        delete it inside the callback.
+ *     delete it inside the callback.
  * @param phase [in] Press / release / cancel.
  * @param x [in] Screen x coordinate.
  * @param y [in] Screen y coordinate.
- * @since 7.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnTouchCallback)(OH_UI_ViewHandle* view, OH_UI_TouchPhase phase, int32 x, int32 y);
 
 /**
  * @brief Long-press callback: triggered once after the framework long-press
- *        threshold (~800ms) is reached. Coordinates are screen coordinates.
+ *     threshold (~800ms) is reached. Coordinates are screen coordinates.
  *
  * @param view [in] Borrowed handle of the view.
  * @param x [in] Screen x coordinate.
  * @param y [in] Screen y coordinate.
- * @since 7.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnLongPressCallback)(OH_UI_ViewHandle* view, int32 x, int32 y);
 
 /**
  * @brief Drag phase delivered to {@link OH_UI_OnDragCallback}.
- * @since 7.0
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Drag has started.
+     * @since 26.0.1
+     */
     OH_UI_DRAG_PHASE_START = 0,
+    /**
+     * @brief Drag is in progress.
+     * @since 26.0.1
+     */
     OH_UI_DRAG_PHASE_DRAG = 1,
+    /**
+     * @brief Drag has ended.
+     * @since 26.0.1
+     */
     OH_UI_DRAG_PHASE_END = 2,
 } OH_UI_DragPhase;
 
 /**
  * @brief Drag direction. Values match the native DragEvent direction codes
- *        (0=L->R, 1=R->L, 2=T->B, 3=B->T) so example code is inter-operable.
- * @since 7.0
+ *     (0=L->R, 1=R->L, 2=T->B, 3=B->T) so example code is inter-operable.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Drag from left to right.
+     * @since 26.0.1
+     */
     OH_UI_DRAG_DIR_LEFT_TO_RIGHT = 0,
+    /**
+     * @brief Drag from right to left.
+     * @since 26.0.1
+     */
     OH_UI_DRAG_DIR_RIGHT_TO_LEFT = 1,
+    /**
+     * @brief Drag from top to bottom.
+     * @since 26.0.1
+     */
     OH_UI_DRAG_DIR_TOP_TO_BOTTOM = 2,
+    /**
+     * @brief Drag from bottom to top.
+     * @since 26.0.1
+     */
     OH_UI_DRAG_DIR_BOTTOM_TO_TOP = 3,
 } OH_UI_DragDirection;
 
@@ -121,24 +161,75 @@ typedef enum {
  * @param direction [in] Dominant direction of the whole drag gesture.
  * @param dx [in] Incremental x delta of this step.
  * @param dy [in] Incremental y delta of this step.
- * @since 7.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnDragCallback)(OH_UI_ViewHandle* view, OH_UI_DragPhase phase,
                                      OH_UI_DragDirection direction, int32 dx, int32 dy);
 
-/** @brief Screen-space coordinates and step delta from one drag event, in pixels. */
+/**
+ * @brief Screen-space coordinates and step delta from one drag event, in pixels.
+ * @since 26.0.1
+ */
 typedef struct {
+    /**
+     * @brief Current drag phase.
+     * @since 26.0.1
+     */
     OH_UI_DragPhase phase;
+    /**
+     * @brief Current drag direction.
+     * @since 26.0.1
+     */
     OH_UI_DragDirection direction;
+    /**
+     * @brief Current pointer X coordinate.
+     * @since 26.0.1
+     */
     int32 currentX;
+    /**
+     * @brief Current pointer Y coordinate.
+     * @since 26.0.1
+     */
     int32 currentY;
+    /**
+     * @brief Drag start X coordinate.
+     * @since 26.0.1
+     */
     int32 startX;
+    /**
+     * @brief Drag start Y coordinate.
+     * @since 26.0.1
+     */
     int32 startY;
+    /**
+     * @brief Previous pointer X coordinate.
+     * @since 26.0.1
+     */
     int32 lastX;
+    /**
+     * @brief Previous pointer Y coordinate.
+     * @since 26.0.1
+     */
     int32 lastY;
+    /**
+     * @brief Pointer X coordinate from two samples ago.
+     * @since 26.0.1
+     */
     int32 preLastX;
+    /**
+     * @brief Pointer Y coordinate from two samples ago.
+     * @since 26.0.1
+     */
     int32 preLastY;
+    /**
+     * @brief Horizontal delta since the previous sample.
+     * @since 26.0.1
+     */
     int32 dx;
+    /**
+     * @brief Vertical delta since the previous sample.
+     * @since 26.0.1
+     */
     int32 dy;
 } OH_UI_DragEventInfo;
 
@@ -146,7 +237,7 @@ typedef struct {
  * @brief Receives the absolute coordinates of a drag step.
  * @param view [in] Borrowed view handle.
  * @param event [in] Borrowed drag data, valid during the callback. Copy it to retain the samples.
- * @since 7.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnDragCallbackEx)(OH_UI_ViewHandle* view, const OH_UI_DragEventInfo* event);
 
@@ -165,7 +256,7 @@ typedef void (*OH_UI_OnDragCallbackEx)(OH_UI_ViewHandle* view, const OH_UI_DragE
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if registering the callback fails.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetOnTouchListener(OH_UI_ViewHandle* view, OH_UI_OnTouchCallback cb);
 
@@ -182,7 +273,7 @@ OH_UI_ErrCode OH_UI_View_SetOnTouchListener(OH_UI_ViewHandle* view, OH_UI_OnTouc
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if registering the callback fails.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetOnLongPressListener(OH_UI_ViewHandle* view, OH_UI_OnLongPressCallback cb);
 
@@ -199,7 +290,7 @@ OH_UI_ErrCode OH_UI_View_SetOnLongPressListener(OH_UI_ViewHandle* view, OH_UI_On
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if registering the callback fails.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetOnDragListener(OH_UI_ViewHandle* view, OH_UI_OnDragCallback cb);
 
@@ -217,7 +308,7 @@ OH_UI_ErrCode OH_UI_View_SetOnDragListener(OH_UI_ViewHandle* view, OH_UI_OnDragC
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if registering the callback fails.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetOnDragListenerEx(OH_UI_ViewHandle* view, OH_UI_OnDragCallbackEx cb);
 
@@ -234,13 +325,13 @@ OH_UI_ErrCode OH_UI_View_SetOnDragListenerEx(OH_UI_ViewHandle* view, OH_UI_OnDra
  *         <li>{@link OH_UI_ERR_OK} if dragging is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetDraggable(OH_UI_ViewHandle* view, boolean draggable);
 
 /**
  * @brief When true, drag gestures on this view are forwarded to its parent
- *        instead of consumed here (framework UIView::SetDragParentInstead).
+ *     instead of consumed here (framework UIView::SetDragParentInstead).
  *
  * @param view [in] View handle.
  * @param dragParentInstead [in] True to forward drags to the parent.
@@ -248,13 +339,13 @@ OH_UI_ErrCode OH_UI_View_SetDraggable(OH_UI_ViewHandle* view, boolean draggable)
  *         <li>{@link OH_UI_ERR_OK} if drag forwarding is configured.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetDragParentInstead(OH_UI_ViewHandle* view, boolean dragParentInstead);
 
 /**
  * @brief Obtains the screen size in logical pixels (the same unit used by
- *        {@link OH_UI_View_SetPosition} / {@link OH_UI_View_SetSize}).
+ *     {@link OH_UI_View_SetPosition} / {@link OH_UI_View_SetSize}).
  *
  * @param width [out] Output pointer for screen width.
  * @param height [out] Output pointer for screen height.
@@ -262,7 +353,7 @@ OH_UI_ErrCode OH_UI_View_SetDragParentInstead(OH_UI_ViewHandle* view, boolean dr
  *         <li>{@link OH_UI_ERR_OK} if the screen size is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if either output pointer is NULL.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_GetScreenSize(int32* width, int32* height);
 
@@ -275,19 +366,30 @@ OH_UI_ErrCode OH_UI_GetScreenSize(int32* width, int32* height);
  * the measurement with the next successful submission.
  *
  * @param enable [in] True to enable, false to disable.
- * @since 7.0
+ * @since 26.0.1
  */
 void OH_UI_EnableFPSLog(boolean enable);
 
 /**
  * @brief One injected pointer sample.
- * @since 7.0
+ * @since 26.0.1
  */
 typedef struct {
-    int32 x;       /**< Screen x coordinate. */
-    int32 y;       /**< Screen y coordinate. */
-    int32 state;   /**< Raw input state: 1 = press, 0 = release (matches the
-                       native InputDevice state convention). */
+    /**
+     * @brief Screen x coordinate.
+     * @since 26.0.1
+     */
+    int32 x;
+    /**
+     * @brief Screen y coordinate.
+     * @since 26.0.1
+     */
+    int32 y;
+    /**
+     * @brief Raw input state: 1 = press, 0 = release.
+     * @since 26.0.1
+     */
+    int32 state;
 } OH_UI_PointData;
 
 /**
@@ -297,10 +399,10 @@ typedef struct {
  * On the window backend, the window bound to the application root view
  * receives the samples. Call on the UI thread.
  *
- * Injection requires both OH_UI_ENABLE_POINT_INJECTION and ENABLE_DEBUG.
+ * Injection requires a debug build (ENABLE_DEBUG).
  *
  * @param points [in] Array of samples copied during the call. Each coordinate
- *        must fit a signed 16-bit integer, and each state must be 0 or 1.
+ *     must fit a signed 16-bit integer, and each state must be 0 or 1.
  * @param count [in] Number of samples, greater than zero.
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if all samples are injected.</li>
@@ -309,7 +411,7 @@ typedef struct {
  *         application root view has no window on the window backend.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating the sample array fails.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_InjectPointEvent(const OH_UI_PointData* points, uint16 count);
 
@@ -318,17 +420,53 @@ OH_UI_ErrCode OH_UI_InjectPointEvent(const OH_UI_PointData* points, uint16 count
  *
  * Values are stable (0..8) and match the SRC enum order so example code is
  * inter-operable.
- * @since 7.0
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Aligned to the top start of the parent.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_IN_PARENT_TOP_START = 0,
+    /**
+     * @brief Aligned to the top center of the parent.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_IN_PARENT_TOP_CENTER = 1,
+    /**
+     * @brief Aligned to the top end of the parent.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_IN_PARENT_TOP_END = 2,
+    /**
+     * @brief Aligned to the center start of the parent.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_IN_PARENT_CENTER_START = 3,
+    /**
+     * @brief Centered in the parent.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_IN_PARENT_CENTER = 4,
+    /**
+     * @brief Aligned to the center end of the parent.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_IN_PARENT_CENTER_END = 5,
+    /**
+     * @brief Aligned to the bottom start of the parent.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_IN_PARENT_BOTTOM_START = 6,
+    /**
+     * @brief Aligned to the bottom center of the parent.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_IN_PARENT_BOTTOM_CENTER = 7,
+    /**
+     * @brief Aligned to the bottom end of the parent.
+     * @since 26.0.1
+     */
     OH_UI_ALIGN_IN_PARENT_BOTTOM_END = 8,
 } OH_UI_AlignInParent;
 
@@ -340,14 +478,14 @@ typedef enum {
  * changes do NOT re-flow the view. Call again to re-align.
  *
  * @param view [in] View handle. Must have a parent. The RootView itself is
- *             rejected (it has no parent).
+ *     rejected (it has no parent).
  * @param align [in] Nine-grid anchor.
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the view is aligned.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid, has no
  *         parent, is the root, or align is out of range.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetAlignInParent(OH_UI_ViewHandle* view, OH_UI_AlignInParent align);
 
@@ -360,7 +498,7 @@ OH_UI_ErrCode OH_UI_View_SetAlignInParent(OH_UI_ViewHandle* view, OH_UI_AlignInP
  *
  * @param view [in] Borrowed handle of the toggle.
  * @param state [in] New state (true = ON).
- * @since 7.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnToggleChangeCallback)(OH_UI_ViewHandle* view, boolean state);
 
@@ -376,18 +514,34 @@ typedef void (*OH_UI_OnToggleChangeCallback)(OH_UI_ViewHandle* view, boolean sta
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if toggle is not a toggle view.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if registering the callback fails.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Toggle_SetOnChangeListener(OH_UI_ViewHandle* toggle, OH_UI_OnToggleChangeCallback cb);
 
 /**
  * @brief Progress fill direction (BoxProgress only).
- * @since 7.0
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Progress grows from left to right.
+     * @since 26.0.1
+     */
     OH_UI_PROGRESS_DIR_LEFT_TO_RIGHT = 0,
+    /**
+     * @brief Progress grows from right to left.
+     * @since 26.0.1
+     */
     OH_UI_PROGRESS_DIR_RIGHT_TO_LEFT = 1,
+    /**
+     * @brief Progress grows from top to bottom.
+     * @since 26.0.1
+     */
     OH_UI_PROGRESS_DIR_TOP_TO_BOTTOM = 2,
+    /**
+     * @brief Progress grows from bottom to top.
+     * @since 26.0.1
+     */
     OH_UI_PROGRESS_DIR_BOTTOM_TO_TOP = 3,
 } OH_UI_ProgressDirection;
 
@@ -410,7 +564,7 @@ typedef enum {
  *         <li>{@link OH_UI_ERR_OK} if the step is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if progress is invalid or step is zero.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetStep(OH_UI_ViewHandle* progress, uint32 step);
 
@@ -424,7 +578,7 @@ OH_UI_ErrCode OH_UI_Progress_SetStep(OH_UI_ViewHandle* progress, uint32 step);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if progress is invalid or not a BoxProgress.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if progress is a CircleProgress.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Progress_SetDirection(OH_UI_ViewHandle* progress, OH_UI_ProgressDirection direction);
 
@@ -441,7 +595,7 @@ OH_UI_ErrCode OH_UI_Progress_SetDirection(OH_UI_ViewHandle* progress, OH_UI_Prog
  *         <li>{@link OH_UI_ERR_OK} if the fill direction is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if slider is not a slider view.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_SetDirection(OH_UI_ViewHandle* slider, OH_UI_ProgressDirection direction);
 
@@ -454,14 +608,14 @@ OH_UI_ErrCode OH_UI_Slider_SetDirection(OH_UI_ViewHandle* slider, OH_UI_Progress
  *         <li>{@link OH_UI_ERR_OK} if the fill direction is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if slider is invalid or direction is NULL.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Slider_GetDirection(OH_UI_ViewHandle* slider, OH_UI_ProgressDirection* direction);
 
 /**
  * @brief Reads back the currently selected time of a TimePicker as
- *        "hour:minute[:second]" (seconds present only when enabled via
- *        {@link OH_UI_TimePicker_EnableSecond}).
+ *     "hour:minute[:second]" (seconds present only when enabled via
+ *     {@link OH_UI_TimePicker_EnableSecond}).
  *
  * The reported length (outLen, when non-NULL) ALWAYS includes the
  * terminating NUL, so a buffer of exactly outLen bytes is sufficient.
@@ -471,19 +625,19 @@ OH_UI_ErrCode OH_UI_Slider_GetDirection(OH_UI_ViewHandle* slider, OH_UI_Progress
  * @param buf [out] Output buffer, or NULL to only query the required length.
  * @param bufLen [in] Capacity of buf in bytes (ignored when buf is NULL).
  * @param outLen [out] Required length INCLUDING the NUL terminator. May be
- *               NULL if only writing into buf.
+ *     NULL if only writing into buf.
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the value is copied or the length queried.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if timePicker is invalid, buf is
  *         too small, or copying fails; no partial value is written to buf.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TimePicker_GetSelected(OH_UI_ViewHandle* timePicker, char* buf, uint32 bufLen, uint32* outLen);
 
 /**
  * @brief Gets the input type previously set via
- *        {@link OH_UI_EditText_SetInputType}.
+ *     {@link OH_UI_EditText_SetInputType}.
  *
  * Because the native framework only models TEXT/PASSWORD, NUMBER is tracked
  * wrapper-side so that a value set as NUMBER reads back as NUMBER
@@ -496,13 +650,13 @@ OH_UI_ErrCode OH_UI_TimePicker_GetSelected(OH_UI_ViewHandle* timePicker, char* b
  *         <li>{@link OH_UI_ERR_OK} if the input type is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if editText is invalid or type is NULL.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_EditText_GetInputType(OH_UI_ViewHandle* editText, OH_UI_InputType* type);
 
 /**
  * @brief Runs a one-shot LINEAR position animation to (x, y) over ms
- *        milliseconds.
+ *     milliseconds.
  *
  * The animator is created internally and bound to view; it is cancelled
  * automatically if the view is deleted mid-animation, and is cleaned up on
@@ -520,7 +674,7 @@ OH_UI_ErrCode OH_UI_EditText_GetInputType(OH_UI_ViewHandle* editText, OH_UI_Inpu
  *         and the target position is outside signed 16-bit coordinates.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating animation state or the animator fails.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_MoveTo(OH_UI_ViewHandle* view, int32 x, int32 y, uint32 ms);
 
@@ -539,7 +693,7 @@ OH_UI_ErrCode OH_UI_Animator_MoveTo(OH_UI_ViewHandle* view, int32 x, int32 y, ui
  *         and a target dimension is outside 0..32767.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating animation state or the animator fails.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Animator_ResizeTo(OH_UI_ViewHandle* view, int32 w, int32 h, uint32 ms);
 
@@ -553,12 +707,12 @@ OH_UI_ErrCode OH_UI_Animator_ResizeTo(OH_UI_ViewHandle* view, int32 w, int32 h, 
  *
  * @param mapper [in] TextureMapper handle.
  * @param path [in] Null-terminated image file path (borrowed during the call; the
- *             native view copies/decodes it).
+ *     native view copies/decodes it).
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the source is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if mapper is invalid or path is NULL.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_TextureMapper_SetSource(OH_UI_ViewHandle* mapper, const char* path);
 
@@ -574,7 +728,7 @@ OH_UI_ErrCode OH_UI_TextureMapper_SetSource(OH_UI_ViewHandle* mapper, const char
  *         <li>{@link OH_UI_ERR_OK} if the radius is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid or radius is negative.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetBorderRadius(OH_UI_ViewHandle* view, int32 radius);
 
@@ -590,18 +744,31 @@ OH_UI_ErrCode OH_UI_View_SetBorderRadius(OH_UI_ViewHandle* view, int32 radius);
  *         <li>{@link OH_UI_ERR_OK} if the width is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid or width is negative.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetBorderWidth(OH_UI_ViewHandle* view, int32 width);
 
-/** @brief Screen shape reported by {@link OH_UI_Screen_GetShape}. */
+/**
+ * @brief Screen shape reported by {@link OH_UI_Screen_GetShape}.
+ * @since 26.0.1
+ */
 typedef enum {
+    /**
+     * @brief Rectangular screen.
+     * @since 26.0.1
+     */
     OH_UI_SCREEN_RECTANGLE = 0,
-    /** @brief Circular screen. */
+    /**
+     * @brief Circular screen.
+     * @since 26.0.1
+     */
     OH_UI_SCREEN_CIRCLE = 1,
 } OH_UI_ScreenShape;
 
-/** @brief Opaque owned screenshot. Release it with {@link OH_UI_Screen_FreeBitmap}. */
+/**
+ * @brief Opaque owned screenshot. Release it with {@link OH_UI_Screen_FreeBitmap}.
+ * @since 26.0.1
+ */
 typedef struct OH_UI_ScreenBitmap OH_UI_ScreenBitmap;
 
 /**
@@ -611,6 +778,7 @@ typedef struct OH_UI_ScreenBitmap OH_UI_ScreenBitmap;
  *         <li>{@link OH_UI_ERR_OK} if the shape is obtained.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if shape is NULL.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Screen_GetShape(OH_UI_ScreenShape* shape);
 
@@ -623,6 +791,7 @@ OH_UI_ErrCode OH_UI_Screen_GetShape(OH_UI_ScreenShape* shape);
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if the screenshot object cannot be allocated.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if capture fails or no pixel data is available.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Screen_Capture(OH_UI_ScreenBitmap** bitmap);
 
@@ -637,6 +806,7 @@ OH_UI_ErrCode OH_UI_Screen_Capture(OH_UI_ScreenBitmap** bitmap);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if any argument is NULL.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if the captured pixel format is unsupported.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ScreenBitmap_GetData(const OH_UI_ScreenBitmap* bitmap, OH_UI_ImageHeader* header,
     const uint8** pixels, uint32* size);
@@ -644,33 +814,40 @@ OH_UI_ErrCode OH_UI_ScreenBitmap_GetData(const OH_UI_ScreenBitmap* bitmap, OH_UI
 /**
  * @brief Frees a screenshot returned by {@link OH_UI_Screen_Capture}.
  * @param bitmap [in] Screenshot to free; NULL is accepted.
+ * @since 26.0.1
  */
 void OH_UI_Screen_FreeBitmap(OH_UI_ScreenBitmap* bitmap);
 
-/** @brief Opaque periodic timer. */
+/**
+ * @brief Opaque periodic timer.
+ * @since 26.0.1
+ */
 typedef struct OH_UI_Timer OH_UI_Timer;
 
 /**
  * @brief Callback invoked by a periodic timer.
  * @param timer [in] Timer that triggered the callback.
  * @param userData [in] Caller-provided data from OH_UI_Timer_Create.
+ * @since 26.0.1
  */
 typedef void (*OH_UI_TimerCallback)(OH_UI_Timer* timer, void* userData);
 
 /**
  * @brief Starts a periodic timer that runs on the graphics task loop, independent of animations.
- * Create and Delete must run on that same UI thread. Callbacks may delete timers.
- * periodMs must be positive. The first callback is eligible after one period.
+ *     Create and Delete must run on that same UI thread. Callbacks may delete timers.
+ *     periodMs must be positive. The first callback is eligible after one period.
  * @param periodMs [in] Positive timer period in milliseconds.
  * @param callback [in] Callback to invoke on each period; must not be NULL.
  * @param userData [in] Opaque caller data passed to the callback; may be NULL.
  * @return Pointer to the new timer, or NULL if arguments are invalid or allocation fails.
+ * @since 26.0.1
  */
 OH_UI_Timer* OH_UI_Timer_Create(uint32 periodMs, OH_UI_TimerCallback callback, void* userData);
 
 /**
  * @brief Deletes a timer on the UI thread.
  * @param timer [in] Timer to delete; NULL is accepted.
+ * @since 26.0.1
  */
 void OH_UI_Timer_Delete(OH_UI_Timer* timer);
 
@@ -684,7 +861,7 @@ void OH_UI_Timer_Delete(OH_UI_Timer* timer);
  *         <li>{@link OH_UI_ERR_OK} if the view is rotated.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view or pivot coordinates are invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_Rotate(OH_UI_ViewHandle* view, int16 angle, float pivotX, float pivotY);
 
@@ -699,7 +876,7 @@ OH_UI_ErrCode OH_UI_View_Rotate(OH_UI_ViewHandle* view, int16 angle, float pivot
  *         <li>{@link OH_UI_ERR_OK} if the view is scaled.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view, scale factors or pivot coordinates are invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_Scale(OH_UI_ViewHandle* view, float scaleX, float scaleY, float pivotX, float pivotY);
 
@@ -712,7 +889,7 @@ OH_UI_ErrCode OH_UI_View_Scale(OH_UI_ViewHandle* view, float scaleX, float scale
  *         <li>{@link OH_UI_ERR_OK} if the view is translated.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_Translate(OH_UI_ViewHandle* view, int16 x, int16 y);
 
@@ -723,7 +900,7 @@ OH_UI_ErrCode OH_UI_View_Translate(OH_UI_ViewHandle* view, int16 x, int16 y);
  *         <li>{@link OH_UI_ERR_OK} if the transform is reset.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_ResetTransform(OH_UI_ViewHandle* view);
 
@@ -735,7 +912,7 @@ OH_UI_ErrCode OH_UI_View_ResetTransform(OH_UI_ViewHandle* view);
  *         <li>{@link OH_UI_ERR_OK} if opacity is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetOpacity(OH_UI_ViewHandle* view, uint8 opacity);
 
@@ -747,7 +924,7 @@ OH_UI_ErrCode OH_UI_View_SetOpacity(OH_UI_ViewHandle* view, uint8 opacity);
  *         <li>{@link OH_UI_ERR_OK} if the z-index is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetZIndex(OH_UI_ViewHandle* view, int16 index);
 
@@ -759,7 +936,7 @@ OH_UI_ErrCode OH_UI_View_SetZIndex(OH_UI_ViewHandle* view, int16 index);
  *         <li>{@link OH_UI_ERR_OK} if the camera distance is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view is invalid or distance is not positive.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetCameraDistance(OH_UI_ViewHandle* view, int16 distance);
 
@@ -772,7 +949,7 @@ OH_UI_ErrCode OH_UI_View_SetCameraDistance(OH_UI_ViewHandle* view, int16 distanc
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view or ratio is invalid
  *         or the parent width is at most one pixel.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetWidthPercent(OH_UI_ViewHandle* view, float ratio);
 
@@ -785,7 +962,7 @@ OH_UI_ErrCode OH_UI_View_SetWidthPercent(OH_UI_ViewHandle* view, float ratio);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view or ratio is invalid
  *         or the parent height is at most one pixel.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetHeightPercent(OH_UI_ViewHandle* view, float ratio);
 
@@ -798,7 +975,7 @@ OH_UI_ErrCode OH_UI_View_SetHeightPercent(OH_UI_ViewHandle* view, float ratio);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view or ratio is invalid
  *         or the parent width is at most one pixel.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetXPercent(OH_UI_ViewHandle* view, float ratio);
 
@@ -811,7 +988,7 @@ OH_UI_ErrCode OH_UI_View_SetXPercent(OH_UI_ViewHandle* view, float ratio);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view or ratio is invalid
  *         or the parent height is at most one pixel.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetYPercent(OH_UI_ViewHandle* view, float ratio);
 
@@ -825,15 +1002,24 @@ OH_UI_ErrCode OH_UI_View_SetYPercent(OH_UI_ViewHandle* view, float ratio);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view or matrix is invalid,
  *         count is not 16, or a value is non-finite.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetTransformMatrix(OH_UI_ViewHandle* view, const float* matrix, uint32 count);
 
-/** @brief A linear gradient color stop. */
+/**
+ * @brief A linear gradient color stop.
+ * @since 26.0.1
+ */
 typedef struct {
-    /** @brief ARGB color in 0xAARRGGBB form. */
+    /**
+     * @brief ARGB color in 0xAARRGGBB form.
+     * @since 26.0.1
+     */
     uint32 color;
-    /** @brief Normalized offset from 0 to 1. */
+    /**
+     * @brief Normalized offset from 0 to 1.
+     * @since 26.0.1
+     */
     float offset;
 } OH_UI_GradientStop;
 
@@ -850,7 +1036,7 @@ typedef struct {
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if gradient allocation or color-stop storage fails.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if component gradients are disabled.</li>
  *         </ul>
- * @since 7.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_View_SetLinearGradient(OH_UI_ViewHandle* view, float angle,
     const OH_UI_GradientStop* stops, uint32 count);

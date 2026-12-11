@@ -25,7 +25,7 @@
  * @include <arkui/oh_ui_analog_clock.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_ANALOG_CLOCK_H
@@ -39,23 +39,40 @@ extern "C" {
 
 /**
  * @brief Clock hand type.
+ * @since 26.0.1
  */
 typedef enum {
-    /** @brief Hour hand. */
+    /**
+     * @brief Hour hand.
+     * @since 26.0.1
+     */
     OH_UI_CLOCK_HAND_HOUR = 0,
-    /** @brief Minute hand. */
+    /**
+     * @brief Minute hand.
+     * @since 26.0.1
+     */
     OH_UI_CLOCK_HAND_MINUTE = 1,
-    /** @brief Second hand. */
+    /**
+     * @brief Second hand.
+     * @since 26.0.1
+     */
     OH_UI_CLOCK_HAND_SECOND = 2,
 } OH_UI_ClockHandType;
 
 /**
  * @brief Clock working mode.
+ * @since 26.0.1
  */
 typedef enum {
-    /** @brief Always on: drawing not updated (power saving). */
+    /**
+     * @brief Always on: drawing not updated (power saving).
+     * @since 26.0.1
+     */
     OH_UI_CLOCK_MODE_ALWAYS_ON = 0,
-    /** @brief Normal: drawing updated every second. */
+    /**
+     * @brief Normal: drawing updated every second.
+     * @since 26.0.1
+     */
     OH_UI_CLOCK_MODE_NORMAL = 1,
 } OH_UI_ClockWorkMode;
 
@@ -63,8 +80,8 @@ typedef enum {
  * @brief Creates an analog clock view.
  *
  * @return Pointer to the created handle, or NULL on failure.
- *         Free with {@link OH_UI_View_Delete}.
- * @since 6.0
+ *     Free with {@link OH_UI_View_Delete}.
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_AnalogClock_Create(void);
 
@@ -90,7 +107,7 @@ OH_UI_ViewHandle* OH_UI_AnalogClock_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the hand image is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the clock, hand type, path, image, or dimensions are invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_AnalogClock_SetHandImage(OH_UI_ViewHandle* clock, OH_UI_ClockHandType handType,
     const char* path, int32 posX, int32 posY,
@@ -112,7 +129,7 @@ OH_UI_ErrCode OH_UI_AnalogClock_SetHandImage(OH_UI_ViewHandle* clock, OH_UI_Cloc
  *         <li>{@link OH_UI_ERR_OK} if the hand line is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the clock, hand type, coordinates, or dimensions are invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_AnalogClock_SetHandLine(OH_UI_ViewHandle* clock, OH_UI_ClockHandType handType,
     int32 posX, int32 posY, int32 centerX, int32 centerY,
@@ -131,7 +148,7 @@ OH_UI_ErrCode OH_UI_AnalogClock_SetHandLine(OH_UI_ViewHandle* clock, OH_UI_Clock
  *         <li>{@link OH_UI_ERR_OK} if the working mode is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the clock or mode is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_AnalogClock_SetWorkMode(OH_UI_ViewHandle* clock, OH_UI_ClockWorkMode mode);
 
@@ -146,7 +163,7 @@ OH_UI_ErrCode OH_UI_AnalogClock_SetWorkMode(OH_UI_ViewHandle* clock, OH_UI_Clock
  *         <li>{@link OH_UI_ERR_OK} if the time is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the clock or time values are invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_AnalogClock_SetTime(OH_UI_ViewHandle* clock, uint8 hour, uint8 minute, uint8 second);
 
