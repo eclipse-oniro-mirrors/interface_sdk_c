@@ -80,7 +80,7 @@ extern "C" {
  * @see OH_Audio_AccessoryOutputStreamManager_RegisterStartCallback
  * @since 26.1.0
  */
-typedef bool (*OH_AudioAccessory_OpenOutputStreamCallback)(
+typedef bool (*OH_Audio_Accessory_OpenOutputStreamCallback)(
     OH_AudioAccessory *accessory,
     OH_Audio_AccessoryOutputStream *stream,
     OH_AudioStreamInfo *streamInfo);
@@ -126,7 +126,7 @@ typedef enum {
  * the caller is allowed to call {@link OH_AudioAccessoryManager_Connected}.
  * @since 26.1.0
  */
-typedef void (*OH_AudioAccessory_OnOutputAuthorizationCallback)(
+typedef void (*OH_Audio_Accessory_OnOutputAuthorizationCallback)(
     OH_AudioAccessory *accessory,
     void *userData,
     OH_Audio_AccessoryOutputAuthorizationState state);
@@ -238,7 +238,7 @@ typedef bool (*OH_Audio_AccessoryOutputStream_FlushCallback)(
  *
  * <b>Key constraints: registration timing</b>
  *
- * This function must be called during the execution of {@link OH_AudioAccessory_OpenOutputStreamCallback}.
+ * This function must be called during the execution of {@link OH_Audio_Accessory_OpenOutputStreamCallback}.
  * If this function is called at any other time, {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
  *
  * <b>Requirement:</b> This callback must be registered. If this callback is not registered, the audio framework will
@@ -249,7 +249,7 @@ typedef bool (*OH_Audio_AccessoryOutputStream_FlushCallback)(
  *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: It is
- *     called outside of {@link OH_AudioAccessory_OpenOutputStreamCallback} or the stream has been released. </li>
+ *     called outside of {@link OH_Audio_Accessory_OpenOutputStreamCallback} or the stream has been released. </li>
  *     </ul>
  * @since 26.1.0
  */
@@ -262,7 +262,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterStartCallbac
  *
  * <b>Key constraints: registration timing</b>
  *
- * This function must be called during the execution of {@link OH_AudioAccessory_OpenOutputStreamCallback}.
+ * This function must be called during the execution of {@link OH_Audio_Accessory_OpenOutputStreamCallback}.
  * If this function is called at any other time, {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
  *
  * <b>Requirement:</b> This callback must be registered. If this callback is not registered, the audio framework will
@@ -273,7 +273,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterStartCallbac
  *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: It is
- *     called outside of {@link OH_AudioAccessory_OpenOutputStreamCallback} or the stream has been released. </li>
+ *     called outside of {@link OH_Audio_Accessory_OpenOutputStreamCallback} or the stream has been released. </li>
  *     </ul>
  * @since 26.1.0
  */
@@ -286,7 +286,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterStopCallback
  *
  * <b>Key constraints: registration timing</b>
  *
- * This function must be called during the execution of {@link OH_AudioAccessory_OpenOutputStreamCallback}.
+ * This function must be called during the execution of {@link OH_Audio_Accessory_OpenOutputStreamCallback}.
  * If this function is called at any other time, {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
  *
  * <b>Requirement:</b> This callback must be registered. If this callback is not registered, the audio framework will
@@ -297,7 +297,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterStopCallback
  *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: It is
- *     called outside of {@link OH_AudioAccessory_OpenOutputStreamCallback} or the stream has been released. </li>
+ *     called outside of {@link OH_Audio_Accessory_OpenOutputStreamCallback} or the stream has been released. </li>
  *     </ul>
  * @since 26.1.0
  */
@@ -310,7 +310,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterReleaseCallb
  *
  * <b>Key constraints: registration timing</b>
  *
- * This function must be called during the execution of {@link OH_AudioAccessory_OpenOutputStreamCallback}.
+ * This function must be called during the execution of {@link OH_Audio_Accessory_OpenOutputStreamCallback}.
  * If this function is called at any other time, {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
  *
  * <b>Requirement:</b> This callback must be registered. If this callback is not registered, the audio framework will
@@ -321,7 +321,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterReleaseCallb
  *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: It is
- *     called outside of {@link OH_AudioAccessory_OpenOutputStreamCallback} or the stream has been released. </li>
+ *     called outside of {@link OH_Audio_Accessory_OpenOutputStreamCallback} or the stream has been released. </li>
  *     </ul>
  * @since 26.1.0
  */
@@ -334,7 +334,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterLatencyCallb
  *
  * <b>Key constraints: registration timing</b>
  *
- * This function must be called during the execution of {@link OH_AudioAccessory_OpenOutputStreamCallback}.
+ * This function must be called during the execution of {@link OH_Audio_Accessory_OpenOutputStreamCallback}.
  * If this function is called at any other time, {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
  *
  * <b>Requirement:</b> This callback must be registered. If this callback is not registered, the audio framework will
@@ -345,7 +345,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterLatencyCallb
  *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: It is
- *     called outside of {@link OH_AudioAccessory_OpenOutputStreamCallback} or the stream has been released. </li>
+ *     called outside of {@link OH_Audio_Accessory_OpenOutputStreamCallback} or the stream has been released. </li>
  *     </ul>
  * @since 26.1.0
  */
@@ -358,7 +358,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterFramePositio
  *
  * <b>Key constraints: registration timing</b>
  *
- * This function must be called during the execution of {@link OH_AudioAccessory_OpenOutputStreamCallback}.
+ * This function must be called during the execution of {@link OH_Audio_Accessory_OpenOutputStreamCallback}.
  * If this function is called at any other time, {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
  *
  * <b>Requirement:</b> This callback must be registered. If this callback is not registered, the audio framework will
@@ -369,7 +369,7 @@ OH_AudioCommon_Result OH_Audio_AccessoryOutputStreamManager_RegisterFramePositio
  *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: It is
- *     called outside of {@link OH_AudioAccessory_OpenOutputStreamCallback} or the stream has been released. </li>
+ *     called outside of {@link OH_Audio_Accessory_OpenOutputStreamCallback} or the stream has been released. </li>
  *     </ul>
  * @since 26.1.0
  */

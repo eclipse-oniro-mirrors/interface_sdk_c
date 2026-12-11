@@ -15,7 +15,7 @@
 
 - **权限**：调用 `OH_AudioAccessoryManager_Connected/Disconnected` 需要 `ohos.permission.MANAGE_AUDIO_ACCESSORY`。建议优先接入智慧生活应用以避免直接管理权限。
 - **用户授权**：输出配件上线前**必须**先调用 `OH_AudioAccessoryManager_RequestOutputAuthorization` 获得用户授权（`OH_AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED`），否则 `Connected` 返回 `ILLEGAL_STATE`。该流程为异步非阻塞，结果通过回调返回。
-- **注册时机**：所有输出流回调（必选 + 可选）**只能**在 `OH_AudioAccessory_OpenOutputStreamCallback` 执行期间注册，其他时机注册返回 `ILLEGAL_STATE`。
+- **注册时机**：所有输出流回调（必选 + 可选）**只能**在 `OH_Audio_Accessory_OpenOutputStreamCallback` 执行期间注册，其他时机注册返回 `ILLEGAL_STATE`。
 - **必选回调**：`Start`、`Stop`、`Release`、`GetLatency`、`GetFramePosition` 为必选，缺失任一框架将拒绝建流并触发清理。
 - **数据节奏**：`Read` 为阻塞接口，每次读取 20ms 数据，配件须在流启动后以 20ms 节奏调用。
 - **版本控制**：`OH_AudioAccessoryInfo`、`OH_AudioAccessoryCapabilities` 均需调用方设置 `structSize`，以支持向前兼容。
@@ -104,13 +104,13 @@ OH_AudioAccessoryManager_Destroy(manager, accessory);        // 再销毁
 | `OH_AudioAccessoryManager_CreateOutput` | 创建输出配件实例 | — |
 | `OH_AudioAccessoryManager_RequestOutputAuthorization` | 异步请求用户授权 | 输出必经 |
 | `OH_AudioAccessoryManager_Connected/Disconnected/Destroy` | 上线/下线/销毁 | — |
-| `OH_AudioAccessory_OpenOutputStreamCallback` | 框架打开输出流回调（在此注册流回调） | 必选 |
+| `OH_Audio_Accessory_OpenOutputStreamCallback` | 框架打开输出流回调（在此注册流回调） | 必选 |
 | `Read` | 阻塞式读取播放音频数据 | — |
 | `RegisterStart/Stop/ReleaseCallback` | 注册生命周期回调 | 必选 |
 | `RegisterLatency/FramePositionCallback` | 注册时延/帧位置查询回调 | 必选 |
 | `RegisterFlushCallback` | 注册刷新回调 | 必选 |
 | `OH_Audio_AccessoryOutputAuthorizationState` | 授权状态枚举（AUTHORIZED/DENIED/FAILED） | — |
-| `OH_AudioAccessory_OnOutputAuthorizationCallback` | 授权结果回调 | — |
+| `OH_Audio_Accessory_OnOutputAuthorizationCallback` | 授权结果回调 | — |
 
 ## 5. 错误码
 

@@ -141,7 +141,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_CreateOutput(
     OH_AudioAccessoryManager *manager,
     const OH_AudioAccessoryInfo *info,
     const OH_AudioAccessoryCapabilities *capabilities,
-    OH_AudioAccessory_OpenOutputStreamCallback openOutputStream,
+    OH_Audio_Accessory_OpenOutputStreamCallback openOutputStream,
     OH_AudioAccessory **outOwnedAccessory);
 
 /**
@@ -238,7 +238,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_SetNoiseReductionMode(
  * @brief 将音频配件连接到音频系统。
  * 调用此函数前，必须通过{@link OH_AudioManager_GetAccessoryManager}获取的音频配件管理器实例，并通过{@link OH_AudioAccessoryManager_CreateInput}创建accessory实例。
  * 对于通过{@link OH_AudioAccessoryManager_CreateOutput}创建的输出（虚拟扬声器）配件，调用本函数前必须已通过{@link OH_AudioAccessoryManager_RequestOutputAuthorization}获得用户授权
- * （{@link OH_AudioAccessory_OnOutputAuthorizationCallback}回调上报
+ * （{@link OH_Audio_Accessory_OnOutputAuthorizationCallback}回调上报
  * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}）。
  *
  * <b>建议：</b>建议音频配件管理程序优先接入智慧生活应用，为用户提供设备发现与连接体验的一致性；
@@ -295,7 +295,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Destroy(
  * @brief 异步请求用户授权，以使虚拟扬声器（输出配件）上线。
  *
  * 本函数为非阻塞接口。系统收到请求后异步处理用户授权，最终授权结果通过
- * {@link OH_AudioAccessory_OnOutputAuthorizationCallback}回调返回。仅当回调上报
+ * {@link OH_Audio_Accessory_OnOutputAuthorizationCallback}回调返回。仅当回调上报
  * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}时，调用方才可调用
  * {@link OH_AudioAccessoryManager_Connected}使虚拟扬声器上线。对未授权的输出配件调用Connected
  * 将返回{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}。
@@ -316,7 +316,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Destroy(
 OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
 	OH_AudioAccessoryManager *manager,
 	OH_AudioAccessory *accessory,
-	OH_AudioAccessory_OnOutputAuthorizationCallback callback,
+	OH_Audio_Accessory_OnOutputAuthorizationCallback callback,
 	void *userData);
 #ifdef __cplusplus
 }
