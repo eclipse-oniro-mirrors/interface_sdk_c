@@ -157,10 +157,7 @@ int32_t OH_Http_StopAllInterceptors(int32_t groupId);
  *     For details about the error codes, see {@link OH_HTTP_RESULT_OK} and {@link OH_HTTP_PARAMETER_ERROR}. </li></ul>
  * @since 26.1.0
  */
-int32_t OH_Http_GetResponsePerformanceTimingInfo(
-    const struct OH_Http_Interceptor_Response *response,
-    OH_Http_PerformanceTimingInfo *timingInfo
-);
+int32_t OH_Http_GetResponsePerformanceTimingInfo(const struct OH_Http_Interceptor_Response *response, struct OH_Http_PerformanceTimingInfo *timingInfo);
 
 /**
  * @brief Obtains the extended connection information of the HTTP response in the interceptor processing function
@@ -196,10 +193,7 @@ int32_t OH_Http_GetResponsePerformanceTimingInfo(
  *     {@link OH_HTTP_RESULT_OK} and {@link OH_HTTP_PARAMETER_ERROR}. </li></ul>
  * @since 26.1.0
  */
-int32_t OH_Http_GetResponseConnectionExtraInfo(
-    const struct OH_Http_Interceptor_Response *response,
-    OH_Http_ConnectionExtraInfo *info
-);
+int32_t OH_Http_GetResponseConnectionExtraInfo(const struct OH_Http_Interceptor_Response *response, struct OH_Http_ConnectionExtraInfo *info);
 
 #ifdef __cplusplus
 }

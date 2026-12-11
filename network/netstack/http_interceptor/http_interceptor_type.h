@@ -253,80 +253,76 @@ typedef struct OH_Http_Interceptor_Response {
 } OH_Http_Interceptor_Response;
 
 /**
- * @brief Defines the extra connection information of an HTTP response, including the network protocol, TLS version,
- * <br>cipher suite, IP address and port, connection reuse, proxy, and redirection.
- * <br>It can be obtained through the {@link OH_Http_GetResponseConnectionExtraInfo} function in the interceptor
- * <br>handler callback. When redirects occur, the connection information reflects the final hop.
+ * @brief Defines the extra connection information of an HTTP response, same fields as
+ *        the connectionExtraInfo of @ohos.net.http HttpResponse.
  *
  * @since 26.1.0
  */
 typedef struct OH_Http_ConnectionExtraInfo {
     /**
-     * @brief Network protocol name, such as "HTTP/1.1", "HTTP/2", "HTTP/3", or "Unknown/Non-HTTP".
+     * Network protocol name of the connection, such as "HTTP/1.1", "HTTP/2" or "HTTP/3".
+     * Empty string if unknown.
      *
      * @since 26.1.0
      */
     char networkProtocolName[32];
     /**
-     * @brief TLS version. For details, see the {@link OH_Http_TlsVersion} enum. For plain HTTP connections,
-     * <br>this field is {@link OH_HTTP_TLS_VERSION_DEFAULT}.
+     * TLS version of the connection, see {@link Http_TlsVersion}.
      *
      * @since 26.1.0
      */
     int32_t tlsVersion;
     /**
-     * @brief IANA standard name of the negotiated cipher suite, for example "TLS_AES_128_GCM_SHA256". 
-     * <br>Empty string for plain HTTP connections.
+     * IANA standard name of the negotiated cipher suite, such as "TLS_AES_256_GCM_SHA384".
+     * Empty string if unknown or the connection is not protected by TLS.
      *
      * @since 26.1.0
      */
     char cipherSuite[64];
     /**
-     * @brief Local IP address. Empty string if no connection is available.
+     * Local IP address of the connection. Empty string if unknown.
      *
      * @since 26.1.0
      */
     char localAddress[48];
     /**
-     * @brief Remote IP address. Empty string if no connection is available. When a proxy is used, this field returns
-     * <br>the proxy server's IP address; check isProxyConnection to determine whether a proxy was used.
+     * Remote IP address of the connection. Empty string if unknown.
      *
      * @since 26.1.0
      */
     char remoteAddress[48];
     /**
-     * @brief Local port, -1 if no connection is available.
+     * Local port of the connection, -1 if unknown.
      *
      * @since 26.1.0
      */
     int32_t localPort;
     /**
-     * @brief Remote port, -1 if no connection is available.
+     * Remote port of the connection, -1 if unknown.
      *
      * @since 26.1.0
      */
     int32_t remotePort;
     /**
-     * @brief Whether the connection is reused. 1 indicates reused; 0 indicates not reused.
+     * Whether the connection is reused, 1 for true and 0 for false.
      *
      * @since 26.1.0
      */
     int32_t isReusedConnection;
     /**
-     * @brief Whether a proxy is used for the connection. 1 indicates a proxy is used; 0 indicates no proxy.
+     * Whether a proxy is used for the connection, 1 for true and 0 for false.
      *
      * @since 26.1.0
      */
     int32_t isProxyConnection;
     /**
-     * @brief Whether the response is hit from cache. 1 indicates a cache hit; 0 indicates a cache miss.
-     * <br>Because cache-hit responses are not intercepted, this field is always 0 currently.
+     * Whether the response is hit from cache, 1 for true and 0 for false.
      *
      * @since 26.1.0
      */
     int32_t isCacheHit;
     /**
-     * @brief Number of redirects of the request.
+     * The redirect count of the request.
      *
      * @since 26.1.0
      */
