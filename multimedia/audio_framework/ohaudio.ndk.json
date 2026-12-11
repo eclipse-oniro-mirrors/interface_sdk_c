@@ -834,5 +834,41 @@
     {
         "first_introduced": "26.1.0",
         "name": "OH_AudioStreamBuilder_SetKeepActiveOnSilence"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioAccessoryInputStreamManager_RegisterSetMuteCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioAccessoryManager_CreateOutput"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Audio_AccessoryOutputStreamManager_RegisterStartCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Audio_AccessoryOutputStreamManager_RegisterStopCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Audio_AccessoryOutputStreamManager_RegisterReleaseCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Audio_AccessoryOutputStreamManager_RegisterLatencyCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Audio_AccessoryOutputStreamManager_RegisterFramePositionCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Audio_AccessoryOutputStreamManager_RegisterFlushCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Audio_AccessoryOutputStreamManager_Read"
     }
 ]
