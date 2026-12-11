@@ -9,18 +9,18 @@
 - 生命周期控制（start/stop/flush）
 - 时延与帧位置查询（用于音视频同步）
 
-> 本指南对应输出链路（虚拟扬声器）。输入链路（虚拟麦克风）请参考输入流接入指导。双向设备需分别创建输入实例与输出实例。
+> 本指南对应输出链路（虚拟扬声器）。输入链路（虚拟麦克风）请参考输入流头文件 `native_audio_accessory_input_stream_manager.h`。双向设备需分别创建输入实例与输出实例。
 
 ## 2. 约束与限制
 
 - **权限**：调用 `OH_AudioAccessoryManager_Connected/Disconnected` 需要 `ohos.permission.MANAGE_AUDIO_ACCESSORY`。建议优先接入智慧生活应用以避免直接管理权限。
 - **用户授权**：输出配件上线前**必须**先调用 `OH_AudioAccessoryManager_RequestOutputAuthorization` 获得用户授权（`OH_AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED`），否则 `Connected` 返回 `ILLEGAL_STATE`。该流程为异步非阻塞，结果通过回调返回。
-- **注册时机**：所有输出流回调（必选 + 可选）**只能**在 `OH_Audio_Accessory_OpenOutputStreamCallback` 执行期间注册，其他时机注册返回 `ILLEGAL_STATE`。
-- **必选回调**：`Start`、`Stop`、`Release`、`GetLatency`、`GetFramePosition` 为必选，缺失任一框架将拒绝建流并触发清理。
+- **注册时机**：所有输出流回调（共 6 个，均为必选）**只能**在 `OH_Audio_Accessory_OpenOutputStreamCallback` 执行期间注册，其他时机注册返回 `ILLEGAL_STATE`。
+- **必选回调**：`Start`、`Stop`、`Release`、`Flush`、`GetLatency`、`GetFramePosition` 为必选，缺失任一框架将拒绝建流并触发清理。
 - **数据节奏**：`Read` 为阻塞接口，每次读取 20ms 数据，配件须在流启动后以 20ms 节奏调用。
 - **版本控制**：`OH_AudioAccessoryInfo`、`OH_AudioAccessoryCapabilities` 均需调用方设置 `structSize`，以支持向前兼容。
 - **API level**：输出链路相关接口自 26.1.0 引入；既有输入链路接口自 26.0.0 起。
-- **连接类型**：`OH_AudioAccessoryType` 支持 `AUDIO_ACCESSORY_TYPE_BT_SPP`（蓝牙 SPP）与 `OH_AUDIO_ACCESSORY_TYPE_WLAN`（Wi-Fi）。
+- **连接类型**：`OH_AudioAccessoryType` 支持 `AUDIO_ACCESSORY_TYPE_BT_SPP`（蓝牙 SPP）与 `AUDIO_ACCESSORY_TYPE_WLAN`（Wi-Fi）。
 
 ## 3. 接入流程
 
@@ -47,7 +47,7 @@ OH_AudioAccessoryManager_RequestOutputAuthorization(manager, accessory, OnAuthor
 // 非阻塞，等待 OnAuthorizationResult 回调
 ```
 
-在 `OnAuthorizationResult` 中收到 `OH_AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED` 后，才可继续步骤 4。若为 `DENIED`，不得调用 `Connected`；若为 `FAILED`，可重试。
+在 `OnAuthorizationResult` 中收到 `OH_AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED` 后，才可继续步骤 4。若为 `DENIED`，不得调用 `Connected`，可重新发起授权请求；若为 `FAILED`，可直接重试。
 
 ### 步骤 4：上线连接
 
@@ -126,4 +126,4 @@ OH_AudioAccessoryManager_Destroy(manager, accessory);        // 再销毁
 
 - 接口定义：`native_audio_accessory_output_stream_manager.h`、`native_audio_accessory_manager.h`、`native_audio_accessory_common.h`
 - 示例代码：见 `audio_accessory_output_sample.md`
-- 输入链路接入指导：参考虚拟麦克风（输入）接入指导
+- 输入链路接口：`native_audio_accessory_input_stream_manager.h`

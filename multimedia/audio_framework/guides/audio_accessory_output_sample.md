@@ -20,7 +20,7 @@ static void OnAuthorizationResult(OH_AudioAccessory *accessory, void *userData,
                                    OH_Audio_AccessoryOutputAuthorizationState state)
 {
     if (state != OH_AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED) {
-        /* DENIED 或 FAILED：不得调用 Connected；FAILED 可重试 */
+        /* DENIED 或 FAILED：不得调用 Connected；二者均可重新发起 RequestOutputAuthorization */
         return;
     }
     /* 步骤 4：授权通过，上线 */
@@ -80,13 +80,13 @@ int main(void)
     info.manufacturer = "Acme";
     info.modelNumber = "VS-1";
     info.macAddress = "00:11:22:33:44:55";
-    info.type = OH_AUDIO_ACCESSORY_TYPE_WLAN;  /* Wi-Fi 接入 */
+    info.type = AUDIO_ACCESSORY_TYPE_WLAN;  /* Wi-Fi 接入 */
     info.isUnidirectional = false;
 
     OH_AudioAccessoryCapabilities caps;
     memset(&caps, 0, sizeof(caps));
     caps.structSize = sizeof(caps);
-    OH_AudioStreamInfo streamCfg = {48000, AUDIOSTREAM_FORMAT_S16LE, AUDIOSTREAM_CHANNEL_MONO};  /* 简化示例 */
+    OH_AudioStreamInfo streamCfg = {48000, CH_LAYOUT_MONO, AUDIOSTREAM_ENCODING_TYPE_RAW, AUDIOSTREAM_SAMPLE_S16LE};  /* 简化示例 */
     caps.streamProperties = &streamCfg;
     caps.streamPropertyCount = 1;
 
