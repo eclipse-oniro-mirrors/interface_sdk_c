@@ -638,7 +638,8 @@ int OH_HiAppEvent_SetWatcherOnReceive(HiAppEvent_Watcher *watcher, OH_HiAppEvent
  *     are obtained.
  * @param onTake [in] Pointer to the callback. The event information is returned through this callback.
  * @return **0** if the API is called successfully; **-5** if the pointer to an input parameter is null; **-6** if
- *     {@link OH_HiAppEvent_AddWatcher} has not been called to add a watcher.
+ *     {@link OH_HiAppEvent_AddWatcher} has not been called to add a watcher; **-100** if a system call exception
+ *     occurs.
  * @since 12
  */
 int OH_HiAppEvent_TakeWatcherData(HiAppEvent_Watcher *watcher, uint32_t eventNum, OH_HiAppEvent_OnTake onTake);

@@ -588,7 +588,8 @@ int OH_HiAppEvent_SetWatcherOnReceive(HiAppEvent_Watcher *watcher, OH_HiAppEvent
  * @param watcher [in] 指向事件观察者的指针（即{@link OH_HiAppEvent_CreateWatcher}接口返回的指针）。
  * @param eventNum [in] 当输入值小于等于0时，取全部已保存事件；当输入值大于0时，按照事件发生时间倒序排列，取指定数量的已保存事件。
  * @param onTake [in] 回调函数指针，事件通过调用该函数返回事件信息。
- * @return 0：接口调用成功；-5：watcher入参空指针；-6：还未调用{@link OH_HiAppEvent_AddWatcher}，操作顺序有误。
+ * @return 0：接口调用成功；-5：watcher入参空指针；-6：还未调用{@link OH_HiAppEvent_AddWatcher}，操作顺序有误；
+ *     -100：系统调用异常。
  * @since 12
  */
 int OH_HiAppEvent_TakeWatcherData(HiAppEvent_Watcher *watcher, uint32_t eventNum, OH_HiAppEvent_OnTake onTake);
