@@ -314,10 +314,10 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Destroy(
  * @since 26.1.0
  */	
 OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
-	OH_AudioAccessoryManager *manager,
-	OH_AudioAccessory *accessory,
-	OH_Audio_Accessory_OnOutputAuthorizationCallback callback,
-	void *userData);
+    OH_AudioAccessoryManager *manager,
+    OH_AudioAccessory *accessory,
+    OH_Audio_Accessory_OnOutputAuthorizationCallback callback,
+    void *userData);
 #ifdef __cplusplus
 }
 #endif
