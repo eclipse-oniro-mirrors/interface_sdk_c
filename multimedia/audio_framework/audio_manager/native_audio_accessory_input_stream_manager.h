@@ -21,7 +21,6 @@
  *
  * @since 26.0.0
  */
-
 /**
  * @file native_audio_accessory_input_stream_manager.h
  *
@@ -44,32 +43,35 @@ extern "C" {
 #endif
 
 /**
- * @brief Callback for opening an input stream on an audio accessory.
+ * @brief Called when an input stream is opened on the audio accessory.
  *
- * <b>When Called:</b> The audio framework calls this callback when an
- * application requests audio capture from this audio accessory.
- * The framework passes the audio stream information of the stream being
- * opened, so the accessory can prepare the corresponding data path.
+ * <b>Triggering condition:</b>When the app recording routes
+ * to the audio of this virtual input accessory, the audio framework invokes this callback.
+ * The framework passes the audio stream information
+ * that is being opened, so that the accessory can prepare corresponding recording data path.
  *
- * <b>Usage Requirements:</b> In this callback, you MUST call
+ * <b>Usage requirements:</b> In this callback, you must call
  * {@link OH_AudioAccessoryInputStreamManager_RegisterStartCallback},
  * {@link OH_AudioAccessoryInputStreamManager_RegisterStopCallback},
  * {@link OH_AudioAccessoryInputStreamManager_RegisterReleaseCallback},
  * {@link OH_AudioAccessoryInputStreamManager_RegisterLatencyCallback}, and
- * {@link OH_AudioAccessoryInputStreamManager_RegisterFramePositionCallback} to
- * register required stream callbacks. This is the ONLY time when callback
- * registration is allowed.
- *
- * @param accessory [in] The audio accessory on which the stream is opened.
- * @param stream [in] Reference to the newly created input stream.
- *     Use this handle to register callbacks via Register...Callback.
- * @param streamInfo [in] Pointer to the audio stream information of the stream
- *     being opened. This parameter describes the requested stream format and
- *     can be used by the accessory to configure its data path.
+ * {@link OH_AudioAccessoryInputStreamManager_RegisterFramePositionCallback} to register the required stream callbacks.
+ * These callbacks can be registered only when this callback is invoked. You can also call
+ * {@link OH_AudioAccessoryInputStreamManager_RegisterSetMuteCallback} in this callback to register the optional mute
+ * notification callback.
+ * If this callback is not registered, the accessory will not receive mute status notifications, which may cause the
+ * mute status to be out of sync.
+ * (For example, the mute status displayed on the screen is inconsistent with the actual status.)
+ * @param accessory Audio accessory that opens the stream.
+ * @param stream Reference to the newly created input stream.
+ * Use this handle to register a callback by calling *Register...Callback*.
+ * @param streamInfo Pointer to the audio stream information.
+ * Opening. This parameter describes the format of the requested stream.
+ * This parameter can be used by the accessory to set its data path.
  * @return <ul>
- *         <li>`true` if the stream is accepted.</li>
- *         <li>`false` otherwise.</li>
- *         </ul>
+ * <li>**true** is returned if the stream is accepted. </li>
+ * <li>**false** otherwise. </li>
+ * </ul>
  * @see OH_AudioAccessoryInputStreamManager_RegisterStartCallback
  * @since 26.0.0
  */
@@ -176,6 +178,26 @@ typedef bool (*OH_AudioAccessoryInputStream_GetLatencyCallback)(
 typedef bool (*OH_AudioAccessoryInputStream_GetFramePositionCallback)(
     OH_AudioAccessory *accessory, OH_AudioAccessoryInputStream *stream,
     int64_t *framePosition, int64_t *timestamp);
+
+/**
+ * @brief Sets the callback function for notifying the audio accessory of the mute status of the input stream.
+ *
+ * <b>Called When:</b> This callback is triggered when the system requests to mute or unmute the input stream.
+ * After receiving this callback, the accessory should use the mute status. The accessory should continue to call this
+ * function at the normal 20 ms interval.
+ * {@link OH_AudioAccessoryInputStreamManager_Write} Writes muted (zero-padded) audio data
+ * rather than stopping writing data. This helps maintain the timing of the stream and avoid potential timing issues.
+ * @param accessory [in] Audio accessory that owns the stream.
+ * @param stream [in] Reference to the input stream.
+ * @param mute [in] The value **true** means to mute the input stream; **false** means to unmute the input stream.
+ * @return <ul>
+ *     <li>**true**: The operation is successful. </li>
+ *     <li>**false**: The operation failed. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+typedef bool (*OH_AudioAccessoryInputStream_SetMuteCallback)(
+    OH_AudioAccessory *accessory, OH_AudioAccessoryInputStream *stream, bool mute);
 
 /**
  * @brief Registers the callback for stream started event.
@@ -306,6 +328,30 @@ OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterLatencyCallbac
 OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterFramePositionCallback(
     OH_AudioAccessoryInputStream *stream,
     OH_AudioAccessoryInputStream_GetFramePositionCallback callback);
+
+/**
+ * @brief Registers a callback for notifying the mute status of the input stream.
+ *
+ * <b>Key constraints: registration timing</b>
+ *
+ * This function must be called during the execution of {@link OH_AudioAccessory_OpenInputStreamCallback}.
+ * If this function is called at any other time, {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
+ *
+ * <b>Requirement:</b> This callback is optional. If this callback is not registered, the accessory will not receive
+ * mute status notifications, which may cause the mute status to be out of sync.
+ * @param stream [in] Handle to the input stream.
+ * @param callback [in] Pointer to the callback function. This parameter cannot be null.
+ * @return <ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: It is
+ *     called outside of {@link OH_AudioAccessory_OpenInputStreamCallback} or the stream has been released. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_AudioCommon_Result OH_AudioAccessoryInputStreamManager_RegisterSetMuteCallback(
+    OH_AudioAccessoryInputStream *stream,
+    OH_AudioAccessoryInputStream_SetMuteCallback callback);
 
 /**
  * @brief Writes audio data to the audio accessory input stream.

@@ -21,7 +21,6 @@
  *
  * @since 26.0.0
  */
-
 /**
  * @file native_audio_accessory_common.h
  *
@@ -67,18 +66,58 @@ typedef struct OH_AudioAccessory OH_AudioAccessory;
 typedef struct OH_AudioAccessoryInputStream OH_AudioAccessoryInputStream;
 
 /**
+ * @brief Declare the audio accessory output stream.
+ *
+ * The output stream represents a virtual audio rendering sink. When an application plays audio that is routed to
+ * a connected virtual output accessory.
+ * The framework opens the output stream and passes the callbacks declared in
+ * {@link native_audio_accessory_output_stream_manager.h} to push the playback frames to the accessory.
+ * The callback declared in pushes the playback frame to the accessory.
+ * 
+ * @since 26.1.0
+ */
+typedef struct OH_Audio_AccessoryOutputStream OH_Audio_AccessoryOutputStream;
+
+/**
  * @brief Enumerates audio accessory connection types.
  *
  * @since 26.0.0
  */
 typedef enum {
     /**
-     * @brief Bluetooth SPP (Serial Port Profile) connection.
+     * @brief Connection of the Bluetooth Serial Port Profile (SPP).
      *
      * @since 26.0.0
      */
     AUDIO_ACCESSORY_TYPE_BT_SPP = 1,
+    /**
+     * @brief WLAN (Wi-Fi) connection.
+     * 
+     * @since 26.1.0
+     */
+    AUDIO_ACCESSORY_TYPE_WLAN = 2
 } OH_AudioAccessoryType;
+
+/**
+ * @brief Enumerates the Distributed Device Management (DM) device types for audio accessories.
+ *
+ * Use this type when an accessory is associated with a Distributed Device Management (DM) device to help the
+ * framework with audio routing and accessory management in a distributed scenario.
+ * 
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief Invalid device type. The accessory is not associated with any distributed devices.
+     * @since 26.1.0
+     */
+    OH_AUDIO_ACCESSORY_DM_DEVICE_TYPE_INVALID = 0,
+    /**
+     * @brief A smart screen device, such as a TV or tablet that displays output.
+     * @since 26.1.0
+     */
+    OH_AUDIO_ACCESSORY_DM_DEVICE_TYPE_SMART_DISPLAY = 1
+} OH_Audio_AccessoryDmDeviceType;
 
 /**
  * @brief Defines the basic information of an audio accessory.
