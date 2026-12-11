@@ -127,10 +127,22 @@ typedef struct NetStack_CertificatePinning {
     NetStack_CertificatePinningKind kind;
     /** 哈希算法。 */
     NetStack_HashAlgorithm hashAlgorithm;
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wc11-extensions"
+#elif defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
+#endif
     /** 哈希值。 */
     union {
         char *publicKeyHash;
     };
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 } NetStack_CertificatePinning;
 
 /**
