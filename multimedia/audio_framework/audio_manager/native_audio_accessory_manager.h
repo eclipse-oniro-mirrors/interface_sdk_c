@@ -404,7 +404,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
     OH_AudioAccessoryManager *manager,
     OH_AudioAccessory *accessory,
     OH_AudioAccessory_OnOutputAuthorizationCallback callback,
-    void *userData)
+    void *userData);
 #ifdef __cplusplus
 }
 #endif
