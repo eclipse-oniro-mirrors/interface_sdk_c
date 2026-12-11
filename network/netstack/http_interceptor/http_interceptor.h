@@ -119,6 +119,82 @@ int32_t OH_Http_StartAllInterceptors(int32_t groupId);
  */
 int32_t OH_Http_StopAllInterceptors(int32_t groupId);
 
+/**
+ * @brief Gets the complete performance time information of the HTTP response in the interceptor processing function
+ * callback.
+ *
+ * <br>-This interface can be invoked only in the callback of the interceptor in the response phase(OH_STAGE_RESPONSE),
+ * and the response must be the response pointer transferred in the callback.
+ * <br>response is held by the network kit and is valid only in the callback function. After the callback function is
+ * returned, the response is invalid and cannot be released by the caller.
+ * <br>- TimingInfo does not need to be initialized before invoking the interface. When the interface is successfully
+ * invoked, all fields are filled. If the interface fails to be invoked, the timingInfo remains unchanged.
+ * <br>- dnsTiming, tcpTiming, tlsTiming, firstSendTiming, firstReceiveTiming, totalFinishTiming,
+ * <br>redirectTiming is the same as the value of the performanceTiming field in the response structure.
+ * <br>responseHeaderTiming, responseBodyTiming,
+ * <br>totalTiming is timed by the Network Kit during callback. This parameter is valid only when an enabled response
+ * interceptor exists when the request is initiated.
+ * <br>The value is 0 when the response interceptor is not enabled when the request is initiated.
+ * <br>- This interface can only be invoked synchronously in the thread where the interceptor processing function
+ * callback is located. A new thread is started in the callback or
+ * <br>Invoke this interface asynchronously. As a result, the input parameter response pointer is null, and error code
+ * 401 is returned.
+ *
+ *
+ * @param response [in] Pointer to the {@link OH_Http_Interceptor_Response} structure for the HTTP response
+ *     transferred by the interceptor in function callback. The value cannot be NULL. This pointer is held by the
+ *     network kit and is valid only in the callback function. After the callback function is returned, it becomes
+ *     invalid and cannot be released by the caller.
+ * @param timingInfo [out] Pointer to the {@link OH_Http_PerformanceTimingInfo} structure for receiving performance
+ *     time information. The value cannot be NULL. You do not need to initialize the parameters before invoking the
+ *     interface. If the interface is successfully invoked, the fields are filled in. If the interface fails to be
+ *     invoked, the structure remains unchanged.
+ * @return <ul><li>If the return value is 0, the execution is successful. </li>
+ *     <li>If the return value is 401, it indicates that the parameter is incorrect. For example, if the pointer is
+ *     NULL, it is not invoked in the callback of the interceptor processing function,
+ *     The response is not created by the network kit, or the performance time information in the input parameter of the
+ *     response is unavailable.
+ *     For details about the error codes, see {@link OH_HTTP_RESULT_OK} and {@link OH_HTTP_PARAMETER_ERROR}. </li></ul>
+ * @since 26.1.0
+ */
+int32_t OH_Http_GetResponsePerformanceTimingInfo(const struct OH_Http_Interceptor_Response *response, struct OH_Http_PerformanceTimingInfo *timingInfo);
+
+/**
+ * @brief Obtains the extended connection information of the HTTP response in the interceptor processing function
+ * callback.
+ *
+ * <br>-This interface can be invoked only in the callback of the interceptor in the response phase(OH_STAGE_RESPONSE),
+ * and the response must be the response pointer transferred in the callback.
+ * <br>response is held by the network kit and is valid only in the callback function. After the callback function is
+ * returned, the response is invalid and cannot be released by the caller.
+ * <br>- The info does not need to be initialized before the invoking. When the invoking is successful, the fields are
+ * filled. The info remains unchanged when the call fails.
+ * <br>- This interface can only be invoked synchronously in the thread where the interceptor processing function
+ * callback is located. A new thread is started in the callback or
+ * <br>Invoke this interface asynchronously. As a result, the input parameter response pointer is null, and error code
+ * 401 is returned.
+ * <br>- For plaintext HTTP connections, the tlsVersion field in info is
+ * <br>{@link OH_HTTP_TLS_VERSION_DEFAULT}: The cipherSuite field is an empty string.
+ *
+ *
+ * @param response [in] Pointer to the {@link OH_Http_Interceptor_Response} structure for the HTTP response
+ *     transferred by the interceptor in function callback. The value cannot be NULL. This pointer is held by the
+ *     network kit and is valid only in the callback function. After the callback function is returned, it becomes
+ *     invalid and cannot be released by the caller.
+ * @param info [out] Pointer to the {@link OH_Http_ConnectionExtraInfo} structure for receiving connection
+ *     information. The value cannot be NULL. You do not need to initialize the parameters before invoking the
+ *     interface. If the interface is successfully invoked, the fields are filled in. If the interface fails to be
+ *     invoked, the structure remains unchanged.
+ * @return <ul><li>If the return value is 0, the execution is successful. </li>
+ *     <li>If the return value is 401, it indicates that the parameter is incorrect. For example, if the pointer is
+ *     NULL, it is not invoked in the callback of the interceptor processing function,
+ *     or the response was not created by the Network Kit, or the connection information is not available). For details
+ *     about error codes, see.
+ *     {@link OH_HTTP_RESULT_OK} and {@link OH_HTTP_PARAMETER_ERROR}. </li></ul>
+ * @since 26.1.0
+ */
+int32_t OH_Http_GetResponseConnectionExtraInfo(const struct OH_Http_Interceptor_Response *response, struct OH_Http_ConnectionExtraInfo *info);
+
 #ifdef __cplusplus
 }
 #endif

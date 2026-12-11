@@ -115,6 +115,65 @@ int32_t OH_Http_StartAllInterceptors(int32_t groupId);
  */
 int32_t OH_Http_StopAllInterceptors(int32_t groupId);
 
+/**
+ * @brief 获取拦截器处理函数回调中HTTP响应的完整性能时间信息。
+ *
+ * <br>- 该接口仅支持在响应阶段（OH_STAGE_RESPONSE）拦截器回调中调用，且response必须为回调传入的响应指针。
+ * <br>response由Network Kit持有，仅在回调函数内部有效，回调返回后失效，调用方不得释放。
+ * <br>- 调用前无需初始化timingInfo，调用成功时会填充各字段；调用失败时timingInfo保持不变。
+ * <br>- timingInfo返回的dnsTiming、tcpTiming、tlsTiming、firstSendTiming、firstReceiveTiming、totalFinishTiming、
+ * <br>redirectTiming与响应结构体response的performanceTiming字段中同名项的取值相同；
+ * <br>responseHeaderTiming、responseBodyTiming、
+ * <br>totalTiming在回调时由Network Kit自行计时，仅当请求发起时已存在启用的响应拦截器时才有意义；
+ * <br>未在请求发起时启用响应拦截器时为0。
+ * <br>- 该接口只能在拦截器处理函数回调所在线程内同步调用，在回调内另起新线程或
+ * <br>异步调用该接口会导致入参response指针为空，返回401错误码。
+ *
+ * @param response [in] 拦截器处理函数回调中传入的HTTP响应，指向
+ *     {@link OH_Http_Interceptor_Response}结构体的指针，不能为NULL。该指针由Network Kit持有，
+ *     仅在回调函数内部有效，回调返回后失效，调用方不得释放。
+ * @param timingInfo [out] 指向用于接收性能时间信息的
+ *     {@link OH_Http_PerformanceTimingInfo}结构体的指针，不能为NULL。调用前无需初始化，
+ *     调用成功时会填充各字段，调用失败时结构体保持不变。
+ * @return <ul><li>返回值为0表示执行成功。</li>
+ *     <li>返回值为401表示参数错误（如指针为NULL，不在拦截器处理函数回调中调用，
+ *     或响应并非由Network Kit创建，或response入参中的性能时间信息不可用）。
+ *     详细错误码请参考{@link OH_HTTP_RESULT_OK}和{@link OH_HTTP_PARAMETER_ERROR}。</li></ul>
+ * @since 26.1.0
+ */
+int32_t OH_Http_GetResponsePerformanceTimingInfo(
+    const struct OH_Http_Interceptor_Response *response,
+    OH_Http_PerformanceTimingInfo *timingInfo
+);
+
+/**
+ * @brief 获取拦截器处理函数回调中HTTP响应的扩展连接信息。
+ *
+ * <br>- 该接口仅支持在响应阶段（OH_STAGE_RESPONSE）拦截器回调中调用，且response必须为回调传入的响应指针。
+ * <br>response由Network Kit持有，仅在回调函数内部有效，回调返回后失效，调用方不得释放。
+ * <br>- 调用前无需初始化info，调用成功时会填充各字段；调用失败时info保持不变。
+ * <br>- 该接口只能在拦截器处理函数回调所在线程内同步调用，在回调内另起新线程或
+ * <br>异步调用该接口会导致入参response指针为空，返回401错误码。
+ * <br>- 对于明文HTTP连接，info中的tlsVersion字段为
+ * <br>{@link OH_HTTP_TLS_VERSION_DEFAULT}，cipherSuite字段为空字符串。
+ *
+ * @param response [in] 拦截器处理函数回调中传入的HTTP响应，指向
+ *     {@link OH_Http_Interceptor_Response}结构体的指针，不能为NULL。该指针由Network Kit持有，
+ *     仅在回调函数内部有效，回调返回后失效，调用方不得释放。
+ * @param info [out] 指向用于接收连接信息的
+ *     {@link OH_Http_ConnectionExtraInfo}结构体的指针，不能为NULL。调用前无需初始化，
+ *     调用成功时会填充各字段，调用失败时结构体保持不变。
+ * @return <ul><li>返回值为0表示执行成功。</li>
+ *     <li>返回值为401表示参数错误（如指针为NULL，不在拦截器处理函数回调中调用，
+ *     或响应并非由Network Kit创建，或连接信息不可用）。详细错误码请参考
+ *     {@link OH_HTTP_RESULT_OK}和{@link OH_HTTP_PARAMETER_ERROR}。</li></ul>
+ * @since 26.1.0
+ */
+int32_t OH_Http_GetResponseConnectionExtraInfo(
+    const struct OH_Http_Interceptor_Response *response,
+    OH_Http_ConnectionExtraInfo *info
+);
+
 #ifdef __cplusplus
 }
 #endif
