@@ -38,6 +38,7 @@
 
 #include <stdbool.h>
 #include "native_audio_accessory_input_stream_manager.h"
+#include "native_audio_accessory_output_stream_manager.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -313,10 +314,10 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Destroy(
  * @since 26.1.0
  */	
 OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
-	OH_AudioAccessoryManager *manager,
-	OH_AudioAccessory *accessory,
-	OH_AudioAccessory_OnOutputAuthorizationCallback callback,
-	void *userData)
+    OH_AudioAccessoryManager *manager,
+    OH_AudioAccessory *accessory,
+    OH_AudioAccessory_OnOutputAuthorizationCallback callback,
+    void *userData)
 #ifdef __cplusplus
 }
 #endif
