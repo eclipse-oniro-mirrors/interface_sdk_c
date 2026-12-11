@@ -38,6 +38,7 @@
 
 #include <stdbool.h>
 #include "native_audio_accessory_input_stream_manager.h"
+#include "native_audio_accessory_output_stream_manager.h"
 
 #ifdef __cplusplus
 extern "C" {

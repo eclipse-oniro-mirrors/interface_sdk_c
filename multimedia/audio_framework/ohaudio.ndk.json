@@ -870,5 +870,13 @@
     {
         "first_introduced": "26.1.0",
         "name": "OH_Audio_AccessoryOutputStreamManager_Read"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioAccessoryManager_SetDmDeviceType"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioAccessoryManager_RequestOutputAuthorization"
     }
 ]
