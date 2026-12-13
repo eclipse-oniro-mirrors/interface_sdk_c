@@ -238,7 +238,7 @@ typedef enum OH_Huks_KeyDigest {
      */
     OH_HUKS_DIGEST_MD5 = 1,
     /**
-     * @brief SM3摘要算法。
+     * @brief 使用SM3算法。
      *
      * @since 9
      */
@@ -615,7 +615,7 @@ typedef enum OH_Huks_KeyAlg {
      */
     OH_HUKS_ALG_SM2 = 150,
     /**
-     * @brief SM3摘要算法。
+     * @brief 使用SM3算法。
      *
      * @since 9
      */
@@ -1308,7 +1308,7 @@ typedef enum OH_Huks_Tag {
      */
     OH_HUKS_TAG_PURPOSE = OH_HUKS_TAG_TYPE_UINT | 2,
     /**
-     * @brief 密钥长度，长度可在枚举{@link OH_Huks_KeySize}中选择，单位：Bit。
+     * @brief 密钥长度，长度可在枚举{@link OH_Huks_KeySize}中选择，单位：bit。
      *
      * @since 9
      */
@@ -1405,7 +1405,7 @@ typedef enum OH_Huks_Tag {
      */
     OH_HUKS_TAG_AGREE_PUBLIC_KEY = OH_HUKS_TAG_TYPE_BYTES | 22,
     /**
-     * @brief 密钥认证时的别名。
+     * @brief 密钥的别名。
      *
      * @since 9
      */
@@ -1536,7 +1536,7 @@ typedef enum OH_Huks_Tag {
      */
     OH_HUKS_TAG_ATTESTATION_APPLICATION_ID = OH_HUKS_TAG_TYPE_BYTES | 502,
     /**
-     * @brief 密钥认证时的别名。
+     * @brief 密钥的别名。
      *
      * @since 9
      */
@@ -1837,7 +1837,7 @@ typedef struct OH_Huks_CertChain {
  */
 typedef struct OH_Huks_KeyInfo {
     /**
-     * @brief 密钥认证时的别名。
+     * @brief 密钥的别名。
      *
      * @since 9
      */
@@ -1863,7 +1863,7 @@ typedef struct OH_Huks_PubKeyInfo {
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * @brief 公钥的长度，单位：Bit。
+     * @brief 公钥的长度，单位：bit。
      *
      * @since 9
      */
@@ -1901,7 +1901,7 @@ typedef struct OH_Huks_KeyMaterialRsa {
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * @brief 密钥的长度，单位：Bit。
+     * @brief 密钥的长度，单位：bit。
      *
      * @since 9
      */
@@ -1939,7 +1939,7 @@ typedef struct OH_Huks_KeyMaterialEcc {
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * @brief 密钥的长度，单位：Bit。
+     * @brief 密钥的长度，单位：bit。
      *
      * @since 9
      */
@@ -1977,7 +1977,7 @@ typedef struct OH_Huks_KeyMaterialDsa {
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * @brief 密钥的长度，单位：Bit。
+     * @brief 密钥的长度，单位：bit。
      *
      * @since 9
      */
@@ -2027,7 +2027,7 @@ typedef struct OH_Huks_KeyMaterialDh {
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * @brief DH密钥的长度，单位：Bit。
+     * @brief DH密钥的长度，单位：bit。
      *
      * @since 9
      */
@@ -2065,7 +2065,7 @@ typedef struct OH_Huks_KeyMaterial25519 {
      */
     enum OH_Huks_KeyAlg keyAlg;
     /**
-     * @brief 25519类型密钥的长度，单位：Bit。
+     * @brief 25519类型密钥的长度，单位：bit。
      *
      * @since 9
      */
