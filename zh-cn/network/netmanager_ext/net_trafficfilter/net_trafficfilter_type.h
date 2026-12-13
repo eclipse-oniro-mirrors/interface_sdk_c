@@ -157,6 +157,57 @@ extern "C" {
 #define OH_TRAFFICFILTER_PROTO_ICMPV6        58
 
 /**
+ * @brief 全局最大捕获会话数。
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_SESSION_MAX      5
+
+/**
+ * @brief 每个用户的最大捕获会话数。
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_USER_SESSION_MAX 2
+
+/**
+ * @brief 以字节为单位的最大捕获长度(snaplen)。0表示不截断。
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_MAX_SNAPLEN      65535
+
+/**
+ * @brief 默认捕获长度（snaplen）以字节为单位。
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_DEFAULT_SNAPLEN  1500
+
+/**
+ * @brief 默认环形缓冲区容量（以字节为单位）。
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_DEFAULT_RINGBUF_SIZE   (2 * 1024 * 1024)
+
+/**
+ * @brief 最小环形缓冲区容量（以字节为单位）。
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_MIN_RINGBUF_SIZE      (1 * 1024 * 1024)
+
+/**
+ * @brief 最大环形缓冲区容量（以字节为单位）。
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_MAX_RINGBUF_SIZE      (16 * 1024 * 1024)
+
+/**
+ * @brief 默认捕获会话超时（以秒为单位）。
+ * 当没有观察到消费者活动时，系统将回收会话
+ * 在此窗口内(例如，捕获应用程序退出
+ * 悄无声息地)。
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_DEFAULT_TIMEOUT_SEC   600
+
+/**
  * @brief 流量过滤与重定向错误码。
  *
  * @since 26.0.0
@@ -216,7 +267,19 @@ typedef enum OH_TrafficFilter_ErrCode {
      * 以及服务不可用或IPC调用失败等场景。
      * @since 26.1.0
      */
-    OH_TRAFFICFILTER_ERROR_TPROXY_ERROR = (OH_TRAFFICFILTER_E_BASE + 106)
+    OH_TRAFFICFILTER_ERROR_TPROXY_ERROR = (OH_TRAFFICFILTER_E_BASE + 106),
+
+    /**
+     * @brief 已达到系统全局抓包会话上限（5个）或单个应用UID抓包会话上限（2个）。
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_ERROR_CAPTURE_SESSION_LIMIT = (OH_TRAFFICFILTER_E_BASE + 107),
+
+    /**
+     * @brief 抓包服务内部错误。抓包服务不可用、IPC调用失败或抓包资源分配失败时返回。
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_ERROR_CAPTURE_ERROR = (OH_TRAFFICFILTER_E_BASE + 108),
 } OH_TrafficFilter_ErrCode;
 
 /**
@@ -337,6 +400,29 @@ typedef enum OH_TrafficFilter_HookPoint {
      */
     OH_TRAFFICFILTER_HOOK_POSTROUTING
 } OH_TrafficFilter_HookPoint;
+
+/**
+ * @brief 旁路抓包的抓包方向。
+ * 用于指定抓包会话捕获入方向报文、出方向报文或双向报文。
+ * @since 26.1.0
+ */
+typedef enum OH_TrafficFilter_CaptureDirection {
+    /**
+     * @brief 同时抓取入方向和出方向的报文。
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_CAPTURE_DIR_BOTH = 0,
+    /**
+     * @brief 仅抓取入方向的报文。
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_CAPTURE_DIR_INGRESS = 1,
+    /**
+     * @brief 仅抓取出方向的报文。
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_CAPTURE_DIR_EGRESS = 2
+} OH_TrafficFilter_CaptureDirection;
 
 /**
  * @brief 二进制形式的IP地址，支持IPv4和IPv6。
@@ -1171,6 +1257,186 @@ typedef struct OH_TrafficFilter_FilterRule {
  * @since 26.0.1
  */
 typedef struct OH_TrafficFilter_PacketController OH_TrafficFilter_PacketController;
+
+/**
+ * @brief 抓包会话句柄。
+ * 该句柄由系统内部管理，调用者不得修改，不得拷贝到其他进程，也不得自行释放。
+ * 调用{@link OH_TrafficFilter_DestroyCaptureSession}成功后，句柄失效。
+ * @since 26.1.0
+ */
+typedef struct OH_TrafficFilter_CaptureSession OH_TrafficFilter_CaptureSession;
+
+/**
+ * @brief 抓包会话配置。
+ *
+ * 一个抓包会话由一个过滤规则和一个独立的内核环形缓冲区组成，过滤规则和环形缓冲区在调用
+ * {@link OH_TrafficFilter_CreateCaptureSession}时由系统创建，环形缓冲区的文件描述符由系统内部持有和使用，
+ * 不向调用者提供。抓包记录通过{@link OH_TrafficFilter_RegisterCaptureCallback}注册的回调递送，
+ * 调用{@link OH_TrafficFilter_StartCapture}启动抓包后，由系统内部的消费线程通过回调递送。
+ *
+ * 过滤条件由UID、抓包方向、协议、源/目的IP（单个IP）和源/目的端口范围组成。ifindex非0时，仅匹配该接口上的报文。
+ * 抓包方向与UID由系统在内核中匹配（并按系统用户隔离），其他条件（协议、源/目的IP、源/目的端口范围）在内核中匹配。
+ * 抓包可以看到经过内核抓包挂载点的所有报文，包括被防火墙或网络策略阻断的报文。
+ *
+ * 源/目的IP仅支持单个IPv4或IPv6地址，0.0.0.0或::表示任意IP。当源IP和目的IP均为具体地址时，
+ * 两者的地址族必须相同，否则接口将返回{@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}。
+ * ICMP/ICMPV6协议不支持端口过滤，配置这两个协议时所有端口字段必须为0，否则接口将返回
+ * {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}。
+ *
+ * UID选择（抓包范围）：
+ * - 抓取所有应用（全量抓包）时，将uid设置为UINT32_MAX。
+ * - 抓取指定应用时，将uid设置为该应用的UID。
+ * - 仅支持单UID过滤，不支持UID范围过滤；uid取其他值时，仅匹配该UID的报文。
+ *
+ * 初始化规则：调用{@link OH_TrafficFilter_CreateCaptureSession}之前，调用者必须将该结构体清零（例如使用memset），
+ * 然后将size设置为调用者分配的结构体实际大小，通常为sizeof(OH_TrafficFilter_CaptureConfig)。
+ *
+ * 二进制兼容规则（ABI，即应用程序二进制接口，保证新旧版本编译的代码能互相识别结构体布局）：
+ * 系统通过size来确定哪些字段可以被安全读取。如果size小于当前接口所需的最小大小，
+ * 接口将返回{@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}。如果size大于系统已知的大小，多余的字段将被忽略。
+ * 后续版本新增的字段在未使用时应保持零初始化。
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_TrafficFilter_CaptureConfig {
+    /**
+     * @brief 调用者分配的结构体实际大小。
+     * @since 26.1.0
+     */
+    uint32_t size;
+
+    /**
+     * @brief 应用UID。取值范围为[0, UINT32_MAX]。UINT32_MAX表示抓取所有UID（全量抓包）；
+     * 其他值表示仅抓取该UID的报文。不支持UID范围过滤。
+     * @since 26.1.0
+     */
+    uint32_t uid;
+
+    /**
+     * @brief 抓包方向，请参考{@link OH_TrafficFilter_CaptureDirection}。
+     * @since 26.1.0
+     */
+    uint8_t direction;
+
+    /**
+     * @brief 过滤的协议。取值必须为OH_TRAFFICFILTER_PROTO_ANY（表示任意协议）、OH_TRAFFICFILTER_PROTO_TCP、
+     * OH_TRAFFICFILTER_PROTO_UDP、OH_TRAFFICFILTER_PROTO_ICMP、OH_TRAFFICFILTER_PROTO_ICMPV6之一。
+     * 协议为TCP/UDP时端口过滤生效；协议为ANY时端口过滤仅对TCP/UDP报文生效；协议为ICMP/ICMPV6时
+     * 四个端口字段必须为0，否则接口将返回{@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}。
+     * @since 26.1.0
+     */
+    uint8_t protocol;
+
+    /**
+     * @brief 每个报文最多抓取的字节数。0表示不截断（上限为65535字节）。取值越大，内核拷贝开销和环形缓冲区压力越大。
+     * @since 26.1.0
+     */
+    uint16_t snaplen;
+
+    /**
+     * @brief 是否在每条抓包记录的data字段前添加16字节PCAP记录头。0表示不添加；非0表示添加
+     * （任意非0值等效，数据布局为16字节记录头后跟原始IP报文，可直接写入PCAP文件）。记录头由系统在消费侧生成，
+     * 不改变内核记录格式，会话创建后不可修改。系统仅生成每条记录的16字节记录头，
+     * PCAP文件的24字节全局头需由调用者生成。
+     * @since 26.1.0
+     */
+    uint8_t pcapHeader;
+
+    /**
+     * @brief 源IP匹配条件，仅支持匹配单个IP。family指定IPv4或IPv6，未设置时按IPv4处理。0.0.0.0或::表示任意IP。
+     * 当源、目的IP均为具体地址（非通配地址）时，两者的地址族必须相同，否则接口将返回
+     * {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}。
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_IPAddress srcIp;
+
+    /**
+     * @brief 目的IP匹配条件，语义同srcIp。
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_IPAddress dstIp;
+
+    /**
+     * @brief 源端口范围起始值。起始值和结束值均为0时匹配任意端口；结束值为0、起始值非0时匹配单个端口。
+     * @since 26.1.0
+     */
+    uint16_t srcPortStart;
+
+    /**
+     * @brief 源端口范围结束值（包含该值）。语义参见srcPortStart。
+     * @since 26.1.0
+     */
+    uint16_t srcPortEnd;
+
+    /**
+     * @brief 目的端口范围起始值。语义参见srcPortStart。
+     * @since 26.1.0
+     */
+    uint16_t dstPortStart;
+
+    /**
+     * @brief 目的端口范围结束值（包含该值）。语义参见srcPortStart。
+     * @since 26.1.0
+     */
+    uint16_t dstPortEnd;
+
+    /**
+     * @brief 网卡索引，0表示不限定网卡、捕获所有网络接口上符合当前过滤条件的数据报文，
+     * 非0仅捕获该索引对应网卡上符合过滤条件的数据报文，取值范围 [0, 65535]，超出范围时接口返回
+     * {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}。
+     * @since 26.1.0
+     */
+    uint32_t ifindex;
+} OH_TrafficFilter_CaptureConfig;
+
+/**
+ * @brief 抓包记录。
+ * 一条记录对应一个被捕获的报文（或其截断部分）。系统使用内部传输头存放UID、方向等过滤元数据，其后为原始IP数据；
+ * 系统会剥离内部传输头，并通过该结构体递送记录。
+ * @since 26.1.0
+ */
+typedef struct OH_TrafficFilter_CaptureRecord {
+    /**
+     * @brief 时间戳的秒部分（实际时间，在创建会话时对齐）。
+     * @since 26.1.0
+     */
+    uint32_t tsSec;
+    /**
+     * @brief 时间戳的微秒部分。
+     * @since 26.1.0
+     */
+    uint32_t tsUsec;
+    /**
+     * @brief 实际抓取长度（snaplen截断后），单位为字节。
+     * @since 26.1.0
+     */
+    uint32_t inclLen;
+    /**
+     * @brief 报文原始长度（snaplen截断前），单位为字节。
+     * @since 26.1.0
+     */
+    uint32_t origLen;
+    /**
+     * @brief 抓包数据指针。数据布局由{@link OH_TrafficFilter_CaptureConfig#pcapHeader}字段决定：非0时，
+     * 数据以16字节PCAP记录头（ts_sec/ts_usec/incl_len/orig_len，小端序）开始，后跟原始IP报文；
+     * 为0时，数据直接为原始IP报文。仅在回调调用期间有效，回调返回后不可再访问该指针。
+     * @since 26.1.0
+     */
+    const uint8_t *data;
+} OH_TrafficFilter_CaptureRecord;
+
+/**
+ * @brief 抓包记录回调函数类型。
+ * 每从环形缓冲区取到一条抓包记录时调用，需通过{@link OH_TrafficFilter_RegisterCaptureCallback}注册。
+ *
+ * @param record [in] 抓包记录。仅在当前回调调用期间有效。
+ * @param userData [in] 用户数据，即注册回调时传入的值。
+ * @since 26.1.0
+ */
+typedef void (*OH_TrafficFilter_CaptureCallback)(
+    const OH_TrafficFilter_CaptureRecord *record,
+    void *userData
+);
 
 #ifdef __cplusplus
 }

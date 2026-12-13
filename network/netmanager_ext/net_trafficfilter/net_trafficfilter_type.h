@@ -161,6 +161,57 @@ extern "C" {
 #define OH_TRAFFICFILTER_PROTO_ICMPV6        58
 
 /**
+ * @brief Maximum number of capture sessions globally.
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_SESSION_MAX      5
+
+/**
+ * @brief Maximum number of capture sessions per user.
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_USER_SESSION_MAX 2
+
+/**
+ * @brief Maximum capture length (snaplen) in bytes. 0 means no truncation.
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_MAX_SNAPLEN      65535
+
+/**
+ * @brief Default capture length (snaplen) in bytes.
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_DEFAULT_SNAPLEN  1500
+
+/**
+ * @brief Default ring buffer capacity in bytes.
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_DEFAULT_RINGBUF_SIZE   (2 * 1024 * 1024)
+
+/**
+ * @brief Minimum ring buffer capacity in bytes.
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_MIN_RINGBUF_SIZE      (1 * 1024 * 1024)
+
+/**
+ * @brief Maximum ring buffer capacity in bytes.
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_MAX_RINGBUF_SIZE      (16 * 1024 * 1024)
+
+/**
+ * @brief Default capture session timeout in seconds.
+ * The system reclaims the session when no consumer activity is observed
+ * within this window (for example, the capturing application exited
+ * silently).
+ * @since 26.1.0
+ */
+#define OH_TRAFFICFILTER_CAPTURE_DEFAULT_TIMEOUT_SEC   600
+
+/**
  * @brief Defines the error codes for traffic filtering and redirection.
  *
  * @since 26.0.0
@@ -220,7 +271,21 @@ typedef enum OH_TrafficFilter_ErrCode {
      * failure.
      * @since 26.1.0
      */
-    OH_TRAFFICFILTER_ERROR_TPROXY_ERROR = (OH_TRAFFICFILTER_E_BASE + 106)
+    OH_TRAFFICFILTER_ERROR_TPROXY_ERROR = (OH_TRAFFICFILTER_E_BASE + 106),
+
+    /**
+     * @brief The number of global packet capture sessions has reached the upper limit(five) of the system or the upper
+     * limit(two) of packet capture sessions of a single application UID.
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_ERROR_CAPTURE_SESSION_LIMIT = (OH_TRAFFICFILTER_E_BASE + 107),
+
+    /**
+     * @brief An internal error occurs in the packet capture service. This parameter is returned when the packet capture
+     * service is unavailable, the IPC fails to be invoked, or the packet capture resource fails to be allocated.
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_ERROR_CAPTURE_ERROR = (OH_TRAFFICFILTER_E_BASE + 108)
 } OH_TrafficFilter_ErrCode;
 
 /**
@@ -342,6 +407,30 @@ typedef enum OH_TrafficFilter_HookPoint {
      */
     OH_TRAFFICFILTER_HOOK_POSTROUTING
 } OH_TrafficFilter_HookPoint;
+
+/**
+ * @brief Indicates the direction in which packets are captured in bypass mode. This parameter specifies whether to
+ * capture incoming, outgoing, or bidirectional packets in a packet capture session.
+ * @since 26.1.0
+ */
+typedef enum OH_TrafficFilter_CaptureDirection {
+    /**
+     * @brief Capture incoming and outgoing packets at the same time.
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_CAPTURE_DIR_BOTH = 0,
+    /**
+     * @brief 
+Captures only incoming packets.
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_CAPTURE_DIR_INGRESS = 1,
+    /**
+     * @brief Only packets in the direction are captured.
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_CAPTURE_DIR_EGRESS = 2
+} OH_TrafficFilter_CaptureDirection;
 
 /**
  * @brief Defines an IP address in binary form, supporting both IPv4 and IPv6.
@@ -1210,6 +1299,199 @@ typedef struct OH_TrafficFilter_FilterRule {
  * @since 26.0.1
  */
 typedef struct OH_TrafficFilter_PacketController OH_TrafficFilter_PacketController;
+
+/**
+ * @brief Handle of the packet capture session. The handle is managed by the system. The caller cannot modify it, copy
+ * it to other processes, or release it. After {@link OH_TrafficFilter_DestroyCaptureSession} is successfully called,
+ * the handle becomes invalid.
+ * @since 26.1.0
+ */
+typedef struct OH_TrafficFilter_CaptureSession OH_TrafficFilter_CaptureSession;
+
+/**
+ * @brief Configure the packet capture session. A packet capture session consists of a filtering rule and an independent
+ * kernel ring buffer. The filtering rule and ring buffer are created by the system when
+ * {@link OH_TrafficFilter_CreateCaptureSession} is called. The file descriptor of the ring buffer is held and used by
+ * the system internally and is not provided to the caller. Packet capture records are delivered through the callback
+ * registered by {@link OH_TrafficFilter_RegisterCaptureCallback}. After {@link OH_TrafficFilter_StartCapture} is
+ * invoked to start packet capture, the internal consumption thread of the system delivers the records through the
+ * callback. The filter criteria consist of the UID, packet capture direction, protocol, source/destination IP address(
+ * single IP address), and source/destination port range. If the value of ifindex is not 0, only packets on the
+ * interface are matched. The packet capture direction and UID are matched by the system in the kernel(and isolated by
+ * system user). Other conditions are met.(Protocol, source/destination IP address, source/destination port range)
+ * Matches in the kernel. You can view all packets that pass through the mounting point of the kernel packet capture,
+ * including packets blocked by firewalls or network policies. The source/destination IP address must be a single IPv4
+ * or IPv6 address. 0.0.0.0 or:: indicates any IP address. When both the source and destination IP addresses are
+ * specific addresses, they must have the same address family; otherwise, {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}
+ * is returned. ICMP/ICMPv6 does not support port filtering. When configuring ICMP/ICMPv6, all port fields must be set
+ * to 0. Otherwise, {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM} is returned. UID selection(packet capture range): -
+ * When capturing all applications(full packet capture), set uid to UINT32_MAX. - Set uid to the UID of the specified
+ * application when fetching a specified application. - Only single-UID filtering is supported. UID range filtering is
+ * not supported. If uid is set to another value, only packets with this UID are matched. Initialization rule: Before
+ * calling {@link OH_TrafficFilter_CreateCaptureSession}, the caller must clear the structure(for example, use memset),
+ * and then set size to the actual size of the structure allocated by the caller, which is usually sizeof(
+ * OH_TrafficFilter_CaptureConfig). Binary compatibility rules(ABI, that is, the application binary interface, ensures
+ * that the code compiled in the old and new versions can identify the structure layout of each other): The system
+ * determines which fields can be securely read by size. If size is less than the minimum size required by the current
+ * interface, the interface returns {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}. If the size is greater than the size
+ * known to the system, the extra fields are ignored. Fields added in later versions should be zero-initialized when not
+ * in use.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_TrafficFilter_CaptureConfig {
+    /**
+     * @brief The actual size of the structure allocated by the caller.
+     * @since 26.1.0
+     */
+    uint32_t size;
+
+    /**
+     * @brief Application UID. The value range is [0, UINT32_MAX]. UINT32_MAX indicates that all UIDs are captured(full
+     * packet capture). Other values indicate that only the packets with the specified UID are captured. UID range
+     * filtering is not supported.
+     * @since 26.1.0
+     */
+    uint32_t uid;
+
+    /**
+     * @brief Packet capture direction. For details, see {@link OH_TrafficFilter_CaptureDirection}.
+     * @since 26.1.0
+     */
+    uint8_t direction;
+
+    /**
+     * @brief Indicates the protocol to be filtered. The value must be OH_TRAFFICFILTER_PROTO_ANI(indicating any
+     * protocol), OH_TRAFFICFILTER_PROTO_TCP, OH_TRAFFICFILTER_PROTO_UDP, OH_TRAFFICFILTER_PROTO_ICMP, or
+     * OH_TRAFFICFILTER_PROTO_ICMPV6. Port filtering takes effect when the protocol is TCP/UDP. When Protocol is set to
+     * ANY, port filtering takes effect only for TCP/UDP packets. If the protocol is ICMP/ICMPv6, the four port fields
+     * must be set to 0. Otherwise, {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM} is returned.
+     * @since 26.1.0
+     */
+    uint8_t protocol;
+
+    /**
+     * @brief Maximum number of bytes that can be captured in each packet. 0 means no truncation(up to 65535 bytes). The
+     * larger the value, the higher the kernel copy overhead and the higher the ring buffer pressure.
+     * @since 26.1.0
+     */
+    uint16_t snaplen;
+
+    /**
+     * @brief Indicates whether to add a 16-byte PCAP record header before the data field in each captured packet
+     * record. The value 0 indicates that no data is added. If the value is not 0, the value is added.(Any non-zero
+     * value is equivalent. The data layout is a 16-byte record header followed by the original IP packet, which can be
+     * directly written into the PCAP file.) The record header is generated by the system on the consumer side and does
+     * not change the kernel record format. After a session is created, the record header cannot be modified. The system
+     * generates only the 16-byte record header of each record. The 24-byte global header of the PCAP file is generated
+     * by the invoker.
+     * @since 26.1.0
+     */
+    uint8_t pcapHeader;
+
+    /**
+     * @brief Indicates the source IP address matching condition. Only one IP address can be matched. family specifies
+     * an IPv4 or IPv6 address. If this parameter is not set, the IPv4 address is used. 0.0.0.0 or:: indicates any IP
+     * address. If both the source and destination IP addresses are specific addresses(non-wildcard addresses), the
+     * address families of the two addresses must be the same. Otherwise, {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}
+     * is returned.
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_IPAddress srcIp;
+
+    /**
+     * @brief Destination IP address matching condition. The semantics are the same as those of srcIp.
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_IPAddress dstIp;
+
+    /**
+     * @brief Indicates the start value of the source port range. When the start and end values are both 0, any port is
+     * matched. If the end value is 0 and the start value is not 0, a single port is matched.
+     * @since 26.1.0
+     */
+    uint16_t srcPortStart;
+
+    /**
+     * @brief Indicates the end value of the source port range. See srcPortStart for semantics.
+     * @since 26.1.0
+     */
+    uint16_t srcPortEnd;
+
+    /**
+     * @brief Start value of the destination port range. See srcPortStart for semantics.
+     * @since 26.1.0
+     */
+    uint16_t dstPortStart;
+
+    /**
+     * @brief End value of the destination port range. For semantics, see srcPortStart.
+     * @since 26.1.0
+     */
+    uint16_t dstPortEnd;
+
+    /**
+     * @brief Indicates the network adapter index. The value 0 indicates that the network adapter is not limited and the
+     * data packets that meet the current filter criteria on all network interfaces are captured. If the value is not 0,
+     * only the data packets that meet the filter criteria on the network adapter corresponding to the index are
+     * captured. The value range is [0, 65535]. If the value is beyond the range,
+     * {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM} is returned.
+     * @since 26.1.0
+     */
+    uint32_t ifindex;
+} OH_TrafficFilter_CaptureConfig;
+
+/**
+ * @brief Indicates the packet capture record. A record corresponds to a captured packet(or its truncated part). The
+ * system uses the internal transmission header to store the filtering metadata such as the UID and direction, followed
+ * by the original IP data. The system peels off the internal transfer header and delivers the record through this
+ * structure.
+ * @since 26.1.0
+ */
+typedef struct OH_TrafficFilter_CaptureRecord {
+    /**
+     * @brief The second part of the timestamp (actual time, aligned when the session was created).
+     * @since 26.1.0
+     */
+    uint32_t tsSec;
+    /**
+     * @brief The microsecond portion of the timestamp.
+     * @since 26.1.0
+     */
+    uint32_t tsUsec;
+    /**
+     * @brief Actual capture length (after snaplen is truncated), in bytes.
+     * @since 26.1.0
+     */
+    uint32_t inclLen;
+    /**
+     * @brief Original packet length (before snaplen truncation), in bytes.
+     * @since 26.1.0
+     */
+    uint32_t origLen;
+    /**
+     * @brief Pointer to the packet capture data. The data layout is determined by the
+     * {@link OH_TrafficFilter_CaptureConfig#pcapHeader} field. If the value is not 0, the data starts with a 16-byte
+     * PCAP record header(ts_sec/ts_usec/incl_len/orig_len, little-endian order) followed by the original IP packet. If
+     * the value is 0, the data is the original IP packet. The pointer is valid only during the callback. The pointer
+     * cannot be accessed after the callback is returned.
+     * @since 26.1.0
+     */
+    const uint8_t *data;
+} OH_TrafficFilter_CaptureRecord;
+
+/**
+ * @brief Callback function type of packet capture records. This interface is invoked each time a packet capture record
+ * is obtained from the ring buffer. It needs to be registered through {@link OH_TrafficFilter_RegisterCaptureCallback}.
+ *
+ * @param record [in] Packet capture records. Valid only during the current callback call.
+ * @param userData [in] User data, that is, the value transferred during registration callback.
+ * @since 26.1.0
+ */
+typedef void (*OH_TrafficFilter_CaptureCallback)(
+    const OH_TrafficFilter_CaptureRecord *record,
+    void *userData
+);
 
 #ifdef __cplusplus
 }
