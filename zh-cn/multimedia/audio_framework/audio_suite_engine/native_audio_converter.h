@@ -108,7 +108,7 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
      */
     OH_AudioChannelLayout channelLayout;
     /**
-     * @brief 音频采样格式。
+     * @brief 音频采样格式。取值为{@link OH_Audio_SampleFormat}中的枚举值
      *
      * @since 26.1.0
      */
@@ -209,7 +209,7 @@ typedef enum {
      */
     AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED = 4,
     /**
-     * @error 输出缓存容量不足。例如设置的存储输出数据的容量不足以存储一帧输出数据量。
+     * @error 输出缓冲区容量不足。例如设置的存储输出数据的容量不足以存储一帧输出数据量。
      * @since 26.0.0
      */
     AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL = 5,
@@ -271,7 +271,7 @@ void OH_AudioConverter_Destroy(OH_AudioConverter* converter);
 /**
  * @brief 定义回调函数{@link OH_AudioConverter_RequestDataCallback}提供的输入音频数据的状态。
  * 转换器使用此状态来确定如何处理后续的转换逻辑。例如，继续提取数据，暂停或清除缓存数据。
- * <br>注意：即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用OH_AudioConverter_Process，
+ * <br>**注意**：即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用OH_AudioConverter_Process，
  * 直到{@link OH_AudioConverter_Process}
  * 返回AUDIOCONVERTER_SUCCESS，并且outputSize=0（表示所有缓存数据均已处理完成）。
  *
@@ -342,8 +342,8 @@ OH_AudioConverter_Result OH_AudioConverter_SetInputCallback(
 
 /**
  * @brief 执行音频格式转换处理函数。该函数执行音频转换过程，将输入音频转换为目标格式，
- * 需要注意：该函数必须在{@link OH_AudioConverter_SetInputCallback}之后调用，
- * 并且最终转换结果写入的输出缓冲区必须由调用方分配和管理。即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，
+ * **需要注意**：该函数必须在{@link OH_AudioConverter_SetInputCallback}之后调用，
+ * 并且最终转换结果写入的输出缓冲区必须由调用者分配和管理。即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，
  * 也必须重复调用此函数，
  * 直到返回AUDIOCONVERTER_SUCCESS且outputSize=0（表示所有缓存数据均已处理完成）。
  *
@@ -374,7 +374,7 @@ OH_AudioConverter_Result OH_AudioConverter_Process(
  * @systemapi
  * @param inputFormat [入参] 指向输入音频格式的指针。不可为NULL，且调用者须保证其在本次调用返回前始终有效。
  * @param outputFormat [入参] 指向输出音频格式的指针。不可为NULL，且调用者须保证其在本次调用返回前始终有效。
- * @param outOwnedConverter [出参] 用于接收所创建的音频转换器实例的指针。该实例的所有权归调用方，须调用
+ * @param outOwnedConverter [出参] 用于接收所创建的音频转换器实例的指针。该实例的所有权归调用者，须调用
  *     {@link OH_AudioConverter_Destroy}将其释放。该指针参数不可为NULL，且无需预先初始化。调用失败时，不会向该参数写入任何内容。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
@@ -417,9 +417,9 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
     OH_AudioConverter *converter, uint32_t *inputMinSize, uint32_t *outputMinSize);
 
 /**
- * @brief 执行音频格式转换，输入数据由调用方直接传入。
+ * @brief 执行音频格式转换，输入数据由调用者直接传入。
  *
- * 该接口处理由调用方直接传入的输入数据，每次调用最多可输入1000毫秒的音频数据。
+ * 该接口处理由调用者直接传入的输入数据，每次调用最多可输入1000毫秒的音频数据。
  * 同一转换器实例同一时刻只能选用一种数据传入方式：通过{@link OH_AudioConverter_SetInputCallback}设置输入回调，或通过本接口传入数据。
  * 输入与输出采样率不同时，首次调用，以及每次调用{@link OH_AudioSuite_ConverterFlush}之后的首次调用，
  * 输出数据前都会填充一段静音数据；采样率相同时不填充。
@@ -430,7 +430,7 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
  * @param inData [入参] 输入音频数据描述符指针。该参数不可为NULL，且在本次调用期间必须保持有效。
  *     **inData->size**为输入字节数，必须是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
  * @param outData [入参，出参] 输出音频数据描述符的指针。该参数不可为NULL，且在本次调用期间必须保持有效。
- *     <br>调用方须分配输出缓冲区，并设置**outData->data**与**outData->size**。
+ *     <br>调用者须分配输出缓冲区，并设置**outData->data**与**outData->size**。
  *     若**inData->size**为最小输入字节数的k倍，则**outData->size**不得小于最小输出字节数的k倍，
  *     最小输入字节数与最小输出字节数由{@link OH_AudioSuite_ConverterGetMinInOutSizes}获取。
  *     <br>转换结果写入**outData->data**，实际写入的字节数通过**outData->writeSize**回传。
