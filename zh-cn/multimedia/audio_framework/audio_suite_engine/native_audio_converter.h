@@ -341,7 +341,7 @@ OH_AudioConverter_Result OH_AudioConverter_SetInputCallback(
 );
 
 /**
- * @brief 执行音频格式转换处理函数。该函数执行音频转换过程，将输入音频转换为目标格式，
+ * @brief 执行音频格式转换处理函数。该函数执行音频转换过程，将输入音频转换为目标格式。
  * **需要注意**：该函数必须在{@link OH_AudioConverter_SetInputCallback}之后调用，
  * 并且最终转换结果写入的输出缓冲区必须由调用者分配和管理。即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，
  * 也必须重复调用此函数，
