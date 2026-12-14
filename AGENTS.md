@@ -18,6 +18,7 @@ update only the links in this index.
 | C API declaration-comment and user-facing API rules | writing or validating Doxygen/API documentation | [user_guide.md](./docs/user_guide.md) |
 | Adding C API build targets and NDK version metadata | adding a library/header target or determining introduction version | [howto_add.md](./docs/howto_add.md) |
 | C API / NDK build pipeline internals | working on `build/ohos/ndk` scripts, header processing, syscap/ANI cleanup, or Native SDK artifact layout | [AGENTS-build-pipeline.md](./docs/AGENTS-build-pipeline.md) |
+| API common contract integration | generating, validating, or consuming cross-language API contracts or `counterpart` fields | Prerequisite: `ohos-design-api-common-contract` skill → [AGENTS-api-common-contract.md](./docs/AGENTS-api-common-contract.md) |
 
 The C metadata guide dynamically links to:
 
