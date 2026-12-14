@@ -165,8 +165,8 @@ int32_t OH_DisplaySoloist_Stop(OH_DisplaySoloist* displaySoloist);
  * @param displaySoloist [in] Pointer to an OH_DisplaySoloist instance. Must not be null.
  * @param range [in] Pointer to a DisplaySoloist_ExpectedRateRange instance of the expected frame rate range. Must not
  *     be null. Contains three fields: expected, min, and max, in frames per second (fps). The fields must be
- *     non-negative integers within the range [0, maximum device frame rate], and must satisfy
- *     min <= expected <= max. If the value is out of the valid range, parameter verification fails.
+ *     non-negative integers within the range [0, maximum device frame rate], must satisfy min <= expected <= max, 
+ *     and must not all be 0. If the value is out of the valid range, parameter verification fails.
  * @return <ul>
  *         <li>0 indicates that the operation is successful.</li>
  *         <li>-1 indicates that the operation fails. Possible failure causes:
