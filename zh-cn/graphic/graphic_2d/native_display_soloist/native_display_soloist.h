@@ -144,7 +144,7 @@ int32_t OH_DisplaySoloist_Stop(OH_DisplaySoloist* displaySoloist);
  *
  * @param displaySoloist [入参] 一个指向OH_DisplaySoloist实例的指针，不能为空。
  * @param range [入参] 一个指向期望帧率范围DisplaySoloist_ExpectedRateRange实例的指针，不能为空。包含expected、min、max三个字段，单位为帧/秒（fps），
- *     字段需为非负整数，取值范围为[0, 设备最大帧率]，且满足min <= expected <= max。超出有效范围时参数校验失败。
+ *     字段需为非负整数，取值范围为[0, 设备最大帧率]，三个值不能同时为0，且满足min <= expected <= max。超出有效范围时参数校验失败。
  * @return <ul>
  *         <li>返回值为0表示执行成功。</li>
  *         <li>返回值为-1表示执行失败，可能的失败原因：1. 必填参数未指定；2. 参数类型错误；3. 参数校验失败或DisplaySoloist_ExpectedRateRange无效。</li>
