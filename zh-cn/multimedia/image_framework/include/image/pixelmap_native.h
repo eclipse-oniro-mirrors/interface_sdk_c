@@ -1026,8 +1026,7 @@ Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative *pixelmap, float rat
 
 /**
  * @brief 根据指定的宽高缩放倍数对Pixelmap进行水平或垂直方向的缩放。
- *
- * @note 本接口不支持被Y8格式的Pixelmap调用。
+ * <br>本接口不支持入参为Y8格式的Pixelmap。
  *
  * @param pixelmap [in] 被缩放的OH_PixelmapNative的指针。
  * @param scaleX [in] 宽度的缩放倍数。
@@ -1038,9 +1037,8 @@ Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative *pixelmap, float rat
  *     <br>IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。
  *     <br>IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。
  *     <br>IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。
- *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. scaleX或scaleY为0。
- *     3. ASTC格式下，scaleX或scaleY为NaN、无穷大等非有限数值，或者缩放后的Pixelmap宽或高小于等于0或超出int32取值范围。
- *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap尺寸过大。2. 系统内存不足。
+ *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. scaleX或scaleY不在取值范围内。
+ *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap占用内存过大。2. 系统内存不足。
  * @since 26.0.0
  */
 Image_ErrorCode OH_PixelmapNative_ApplyScale(OH_PixelmapNative *pixelmap, float scaleX, float scaleY);
@@ -1062,8 +1060,7 @@ Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative *pixelmap, float scale
 
 /**
  * @brief 根据指定的宽高缩放倍数和缩放算法对Pixelmap进行水平或垂直方向的缩放。
- *
- * @note 本接口不支持被Y8格式的Pixelmap调用。
+ * <br>本接口不支持入参为Y8格式的Pixelmap。
  *
  * @param pixelmap [in] 被缩放的OH_PixelmapNative的指针。
  * @param scaleX [in] 宽度的缩放倍数。
@@ -1076,9 +1073,8 @@ Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative *pixelmap, float scale
  *     <br>IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。
  *     <br>IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。
  *     <br>IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。
- *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. scaleX或scaleY为0。
- *     3. ASTC格式下，scaleX或scaleY为NaN、无穷大等非有限数值，或者缩放后的Pixelmap宽或高小于等于0或超出int32取值范围。
- *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap尺寸过大。2. 系统内存不足。
+ *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. scaleX或scaleY不在取值范围内。
+ *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap占用内存过大。2. 系统内存不足。
  * @since 26.0.0
  */
 Image_ErrorCode OH_PixelmapNative_ApplyScaleWithAntiAliasing(OH_PixelmapNative *pixelmap, float scaleX, float scaleY,
@@ -1116,7 +1112,7 @@ Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixel
  *     <br>取值不能为0，建议取正数，否则会产生翻转效果。
  * @return IMAGE_SUCCESS：执行成功。缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足）时仍返回IMAGE_SUCCESS，
  *     此时通过dstPixelmap返回的Pixelmap未经缩放，其尺寸与源Pixelmap相同；其他错误码只在缩放之前的步骤失败时返回。
- *     <br>IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. srcPixelmap为空指针或已释放，或dstPixelmap为空指针。2. 创建源Pixelmap的副本失败。
+ *     <br>IMAGE_BAD_PARAMETER：参数错误。可能的原因：srcPixelmap为空指针或已释放，或dstPixelmap为空指针。
  * @since 18
  */
 Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMap(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap,
@@ -1136,7 +1132,7 @@ Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMap(OH_PixelmapNative *srcPix
  *     <br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。
  * @return IMAGE_SUCCESS：执行成功。缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足）时仍返回IMAGE_SUCCESS，
  *     此时通过dstPixelmap返回的Pixelmap未经缩放，其尺寸与源Pixelmap相同；其他错误码只在缩放之前的步骤失败时返回。
- *     <br>IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. srcPixelmap为空指针或已释放，或dstPixelmap为空指针。2. 创建源Pixelmap的副本失败。
+ *     <br>IMAGE_BAD_PARAMETER：参数错误。可能的原因：srcPixelmap为空指针或已释放，或dstPixelmap为空指针。
  * @since 18
  */
 Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMapWithAntiAliasing(OH_PixelmapNative *srcPixelmap,
@@ -1182,7 +1178,7 @@ Image_ErrorCode OH_PixelmapNative_Clone(OH_PixelmapNative *srcPixelmap, OH_Pixel
  * @return IMAGE_SUCCESS：操作成功。缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足）时仍返回IMAGE_SUCCESS，
  *     此时通过dstPixelmap返回的Pixelmap已裁剪但未经缩放，其尺寸与region指定的裁剪区域相同；其他错误码只在缩放之前的步骤失败时返回。
  *     <br>IMAGE_BAD_PARAMETER：参数无效。可能的原因：1. srcPixelmap、region、scale或dstPixelmap为空指针，或srcPixelmap已释放。
- *     2. region的x、y、width或height超出int32取值范围。3. 按region裁剪失败，例如region超出源Pixelmap的范围，或者region的宽或高为0。
+ *     2. region不是源Pixelmap内可裁剪的有效区域。
  *     <br>IMAGE_UNSUPPORTED_DATA_FORMAT：像素格式不支持。本接口通过创建源Pixelmap的副本来实现，不支持YUV格式。
  *     <br>IMAGE_TOO_LARGE：源Pixelmap的尺寸过大。
  *     <br>IMAGE_INIT_FAILED：目标Pixelmap初始化失败。
@@ -1198,8 +1194,7 @@ Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNati
  * <br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：
  * 非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），
  * YUV格式填充为白色（Y分量为255、UV分量为128）。
- *
- * @note 本接口不支持被Y8格式的Pixelmap调用。
+ * <br>本接口不支持入参为Y8格式的Pixelmap。
  *
  * @param pixelmap [in] 被平移的OH_PixelmapNative的指针。
  * @param x [in] 横向平移的距离。方向为正数向右，负数向左。取值范围是(-图像宽度, +∞)。单位：像素（px）。
@@ -1210,9 +1205,8 @@ Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNati
  *     <br>IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。
  *     <br>IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。
  *     <br>IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。
- *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. x或y为NaN、无穷大等非有限数值。
- *     3. YUV格式下，x和y取整后都为0，或者入参导致平移后的Pixelmap宽或高小于等于0或尺寸过大。
- *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap尺寸过大。2. 系统内存不足。
+ *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. x或y不在取值范围内。
+ *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap占用内存过大。2. 系统内存不足。
  *     3. 入参导致平移后的Pixelmap宽或高小于等于0，或超出int32取值范围。
  * @since 26.0.0
  */
@@ -1242,11 +1236,10 @@ Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x
  * <br>非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式下，旋转角度入参无限制，
  * 超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
  * <br>YUV格式下，仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
- * 入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
- * 入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
- * 入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
- *
- * @note 本接口不支持被Y8格式的Pixelmap调用。
+ * 入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+ * 入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+ * 入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
+ * <br>本接口不支持入参为Y8格式的Pixelmap。
  *
  * @param pixelmap [in] 被旋转的OH_PixelmapNative的指针。
  * @param angle [in] 旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。
@@ -1254,8 +1247,8 @@ Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x
  *     <br>IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。
  *     <br>IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。
  *     <br>IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。
- *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. 非YUV格式下，angle为NaN、无穷大等非有限数值。
- *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap尺寸过大。2. 系统内存不足。
+ *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. angle为NaN、无穷大等非有限数值。
+ *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap占用内存过大。2. 系统内存不足。
  * @since 26.0.0
  */
 Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float angle);
@@ -1265,9 +1258,9 @@ Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float
  * <br>非[YUV](docroot://media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式下，旋转角度入参无限制，
  * 超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
  * <br>YUV格式下，仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。
- * 入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。
- * 入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。
- * 入参大于等于360°时不做矫正，因此不会旋转。例如，-90°按270°旋转，90.5°按90°旋转，450°和89.9°不做旋转。
+ * 入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。
+ * 入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。
+ * 入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
  * <br>从API版本26.0.0开始，建议使用{@link OH_PixelmapNative_ApplyRotate}代替，以获得更完善的异常报错信息。
  *
  * @param pixelmap [in] 被操作的OH_PixelmapNative指针。
@@ -1280,8 +1273,7 @@ Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angl
 
 /**
  * @brief 根据指定的水平或垂直翻转条件对Pixelmap进行翻转。
- *
- * @note 本接口不支持被Y8格式的Pixelmap调用。
+ * <br>本接口不支持入参为Y8格式的Pixelmap。
  *
  * @param pixelmap [in] 被翻转的OH_PixelmapNative的指针。
  * @param shouldFlipHorizontally [in] 是否进行水平翻转。true表示进行水平翻转，false表示不进行水平翻转。
@@ -1313,16 +1305,17 @@ Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative *pixelmap, bool shouldF
 
 /**
  * @brief 根据指定的区域信息对Pixelmap进行裁剪。
- *
- * @note 本接口不支持被Y8格式的Pixelmap调用。
+ * <br>本接口不支持入参为Y8格式的Pixelmap。
  *
  * @param pixelmap [in] 被裁剪的OH_PixelmapNative的指针。
- * @param region [in] 裁剪区域的指针。
+ * @param region [in] 裁剪区域的指针。裁剪区域必须完全位于当前Pixelmap内。
+ *     <br>YUV格式下，区域的宽高必须大于等于2×2。
  * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。
+ *     <br>IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。
+ *     2. Pixelmap格式不支持。3. ASTC格式下，指定的区域无效或超出范围。
  *     <br>IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。
  *     <br>IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。
- *     <br>IMAGE_INVALID_REGION：指定的区域无效或超出范围。
+ *     <br>IMAGE_INVALID_REGION：指定的区域无效或超出当前Pixelmap的范围。
  *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：pixelmap或region为空指针。
  *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 处理像素数据失败。2. 系统内存不足。
  * @since 26.0.0
@@ -1430,8 +1423,7 @@ Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(OH_Pixelmap_Initialization
  * @param pixelmap 被创建的OH_PixelmapNative对象指针。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
- *     <br>IMAGE_UNSUPPORTED_OPERATION：操作不支持。可能的原因：1. options中的srcPixelFormat或pixelFormat不是有效的像素格式。
- *     2. allocator指定的内存类型不支持options中pixelFormat指定的像素格式，支持的组合请参见参数allocator的说明。
+ *     <br>IMAGE_UNSUPPORTED_OPERATION：操作不支持。可能的原因：1. options中的像素格式无效。2. allocator指定的内存类型不支持options中的像素格式。
  *     <br>IMAGE_ALLOCATOR_MODE_UNSUPPORTED：不支持分配当前内存类型。例如，使用共享内存创建HDR图。
  * @since 20
  */
@@ -1535,7 +1527,7 @@ Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative *pixelmap, OH_Pi
  * @param key 元数据的关键字。
  * @param value 元数据的值。
  * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. pixelmap为空指针或已释放，或value为空指针。2. Pixelmap的DMA内存缓冲区为空指针。
+ *     <br>IMAGE_BAD_PARAMETER：参数错误。可能的原因：pixelmap为空指针或已释放，或value为空指针。
  *     <br>IMAGE_DMA_NOT_EXIST：不存在DMA内存。
  *     <br>IMAGE_COPY_FAILED：如果内存拷贝失败。
  * @since 12
@@ -1617,8 +1609,7 @@ Image_ErrorCode OH_PixelmapNative_GetAllocationByteCount(OH_PixelmapNative *pixe
  * @param pixelmap 被操作的Pixelmap指针。
  * @param addr Pixelmap内存地址的双指针。
  * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. pixelmap为空指针或已释放，或addr为空指针。
- *     2. 无法获取Pixelmap的可写像素地址，例如ASTC格式的Pixelmap不支持该操作。
+ *     <br>IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. pixelmap为空指针或已释放，或addr为空指针。2. 无法获取Pixelmap的可写像素地址。
  * @since 15
  */
 Image_ErrorCode OH_PixelmapNative_AccessPixels(OH_PixelmapNative *pixelmap, void **addr);
