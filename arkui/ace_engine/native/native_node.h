@@ -17124,19 +17124,6 @@ typedef enum {
     NODE_TEXT_EDITOR_ON_INPUT_FILTER_ERROR = 22011,
 
     /**
-     * @brief Sets whether the keyboard pops up when TextEditor gains focus.
-     * It supports property setting, property reset and property acquisition interfaces.
-     *
-     * Attribute setting method parameter {@link ArkUI_AttributeItem} format:\n
-     * .value[0].i32: Whether to pop up the keyboard. \n
-     * \n
-     * Attribute acquisition method return value {@link ArkUI_AttributeItem} format:\n
-     * .value[0].i32: Whether to pop up the keyboard. \n
-     *
-     */
-	 NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS = 22012,
-
-    /**
      * @brief Defines the event triggered when the index of the currently displayed element of this
      * <b>ARKUI_NODE_ARC_ALPHABET_INDEXER</b> instance changes.
      *
