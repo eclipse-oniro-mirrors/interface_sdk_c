@@ -362,7 +362,8 @@ typedef enum OH_Interceptor_Type {
      */
     OH_TYPE_READ_ONLY,
     /**
-     * @brief interceptor will modify the packet from Network Kit
+     * @brief Modifiable interceptor. Takes effect only for Network Kit HTTP requests.
+     *
      * @since 26.0.0
      */
     OH_TYPE_MODIFY_NETWORK_KIT
@@ -387,15 +388,17 @@ typedef enum OH_Interceptor_Result {
      */
     OH_ABORT
 } OH_Interceptor_Result;
+
 /**
  * @brief Defines the HTTP interceptor handler function.
  *
- * @param request Pointer to the HTTP request data packet (valid only in the request stage).
- * @param response Pointer to the HTTP response data packet (valid only in the response stage).
- * @param isModified Output parameter, which indicates whether the interceptor has modified the data packet. This
- *     parameter is invalid for the interceptor of the **OH_TYPE_READ_ONLY** type.
- * @return Interceptor processing result. - **OH_CONTINUE**: The processing continues. - **OH_ABORT**: The processing
- *     is aborted.
+ * @param request Pointer to the HTTP request packet (valid only during the request phase).
+ * @param response Pointer to the HTTP response packet (valid only during the response phase).
+ * @param isModified Pointer to whether the interceptor has modified the packet. This is invalid for
+ *     **OH_TYPE_READ_ONLY** interceptors and can be set to **nullptr**.<br>- **0** indicates that no modification has
+ *     been performed on the data.<br>- Non-0 values indicate that modification has been performed on the data.
+ * @return Interceptor processing result. <ul><li>**OH_CONTINUE**: continue processing</li>
+ *     <li>**OH_ABORT**: abort processing</li></ul>
  * @since 24
  */
 typedef OH_Interceptor_Result (*OH_Http_InterceptorHandler)(

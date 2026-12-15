@@ -219,7 +219,7 @@ typedef struct OH_Http_Interceptor_Response {
      */
     Http_Buffer body;
     /**
-     * @brief 响应状态码，详情请参考{@link Http_ResponseCode} 枚举定义。
+     * @brief 响应状态码，详情请参考{@link Http_ResponseCode}枚举定义。
      *
      * @since 24
      */
@@ -341,11 +341,13 @@ typedef enum OH_Interceptor_Stage {
 typedef enum OH_Interceptor_Type {
     /**
      * @brief 只读拦截器。
+     *
      * @since 24
      */
     OH_TYPE_READ_ONLY,
     /**
      * @brief 可修改拦截器。仅针对Network Kit HTTP请求生效。
+     *
      * @since 26.0.0
      */
     OH_TYPE_MODIFY_NETWORK_KIT
@@ -370,17 +372,18 @@ typedef enum OH_Interceptor_Result {
      */
     OH_ABORT
 } OH_Interceptor_Result;
+
 /**
  * @brief 定义HTTP拦截器处理函数。
  *
  * @param request HTTP请求数据包指针（仅在请求阶段有效）。
  * @param response HTTP响应数据包指针（仅在响应阶段有效）。
  * @param isModified 标识拦截器是否修改了数据包。对OH_TYPE_READ_ONLY类型拦截器无效，可配置为nullptr。
- *     <br>- 0表示未对数据执行修改操作。
- *     <br>- 非0表示已对数据执行修改操作。
+ *     <br>**0**：表示未对数据执行修改操作。
+ *     <br>**非0**：表示已对数据执行修改操作。
  * @return 拦截器处理结果。
- *     <br>- OH_CONTINUE：继续处理
- *     <br>- OH_ABORT：拦截处理
+ *     <br>**OH_CONTINUE**：继续处理。
+ *     <br>**OH_ABORT**：拦截处理。
  * @since 24
  */
 typedef OH_Interceptor_Result (*OH_Http_InterceptorHandler)(
@@ -401,19 +404,19 @@ typedef struct OH_Http_Interceptor {
      */
     int32_t groupId;
     /**
-     * @brief 拦截器的执行阶段，详情请参考{@link OH_Interceptor_Stage} 枚举定义。
+     * @brief 拦截器的执行阶段，详情请参考{@link OH_Interceptor_Stage}枚举定义。
      *
      * @since 24
      */
     OH_Interceptor_Stage stage;
     /**
-     * @brief 拦截器的类型，详情请参考{@link OH_Interceptor_Type} 枚举定义。
+     * @brief 拦截器的类型，详情请参考{@link OH_Interceptor_Type}枚举定义。
      *
      * @since 24
      */
     OH_Interceptor_Type type;
     /**
-     * @brief 拦截器处理函数，详情请参考{@link OH_Http_InterceptorHandler} 函数指针定义。
+     * @brief 拦截器处理函数，详情请参考{@link OH_Http_InterceptorHandler}函数指针定义。
      *
      * @since 24
      */

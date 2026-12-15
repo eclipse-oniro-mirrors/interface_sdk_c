@@ -24,8 +24,26 @@
 
 /**
  * @file http_interceptor.h
- * @brief Defines the APIs of the HTTP global interceptor module. With interceptors, you can monitor HTTP mobile data
- * and implement the logging feature.
+ * @brief Defines the APIs of the HTTP global interceptor module, which includes read-only interceptors and writable
+ * interceptors. With global read-only interceptors, you can monitor all HTTP requests initiated by the application
+ * through supported system network components to implement the logging feature. With global writable interceptors,
+ * you can add custom logic to modify the request headers, response headers, and response bodies of HTTP requests
+ * initiated by the application through supported system network components.
+ *
+ * - Read-only interceptors are supported since API version 24. Writable interceptors are supported since API
+ *   version 26.0.0.
+ * - **Restrictions on read-only interceptors**: Do not modify the request and response content or release the pointer
+ *   in a read-only interceptor. Even if you modify the content, the modification will not take effect on the request,
+ *   but may affect the subsequent read-only interceptors' reading of the data packet content. In addition, setting
+ *   **OH_ABORT** in a read-only interceptor will not take effect.
+ * - **Supported components**:
+ *   - Read-only interceptors currently support **\@ohos.net.http**, **net_http.h**, **rcp**, and
+ *     **\@ohos.request.cacheDownload**.
+ *   - Writable interceptors currently support **\@ohos.net.http** and **net_http.h**.
+ *
+ * - **Trigger conditions**:
+ *   - The intermediate process of automatic redirection is not intercepted (only the final response is exposed).
+ *   - The response when a cache hit occurs is not intercepted (because there is no actual network request).
  *
  * @library libhttp_interceptor.so
  * @kit NetworkKit
@@ -45,27 +63,50 @@ extern "C" {
 /**
  * @brief Adds a global read-only HTTP interceptor.
  *
- * @param interceptor Http global interceptor configuration, Pointer to {@link OH_Http_Interceptor}.
- * @return {@link OH_HTTP_RESULT_OK} 0 -if the operation is successful.
- *     {@link OH_HTTP_PERMISSION_DENIED} 201 -if permission is denied.
+ * > **NOTE**
+ * > - Currently, only read-only response (OH_STAGE_RESPONSE) interceptors are supported.
+ * > - After an interceptor is added, it takes effect continuously. You need to explicitly call APIs to release
+ * >   resources. You can call {@link OH_Http_RemoveInterceptor} to remove a single interceptor, or call
+ * >   {@link OH_Http_RemoveAllInterceptors} to remove an entire interceptor group to release resources.
+ * > - On-demand startup control is supported. If the **enabled** property of the interceptor
+ * >   {@link OH_Http_Interceptor} is set to **0**, the interceptor will not start immediately after the add API is
+ * >   called. You need to call {@link OH_Http_StartAllInterceptors} later to enable the interceptor. If the
+ * >   **enabled** property is set to **1**, you can also call {@link OH_Http_StopAllInterceptors} to disable the
+ * >   interceptor.
+ *
+ * @param interceptor Pointer to the {@link OH_Http_Interceptor} struct, which is the interceptor to add.
+ * @return <ul><li>**0**: Success.</li>
+ *     <li>**201**: Permission denied.</li>
+ *     <li>**401**: Invalid parameter. For example, the pointer is **nullptr**, or the added interceptor type is not
+ *     supported.</li></ul>
+ *     For details about the error codes, see {@link OH_HTTP_RESULT_OK}, {@link OH_HTTP_PERMISSION_DENIED}, and
+ *     {@link OH_HTTP_PARAMETER_ERROR}.
  * @permission ohos.permission.INTERNET
- * @note The interceptor remains active until it is explicitly removed by the developer.
- *     you must call {@link OH_Http_RemoveInterceptor} to release a specific interceptor
- *     or {@link OH_Http_RemoveAllInterceptors} to release a group of interceptors.
  * @since 24
  */
 int32_t OH_Http_AddReadOnlyInterceptor(struct OH_Http_Interceptor *interceptor);
 
 /**
- * @brief add a writable http global interceptor for HTTP requests.
+ * @brief Adds a global writable HTTP interceptor.
  *
- * @param interceptor Http global interceptor configuration, Pointer to {@link OH_Http_Interceptor}.
- * @return {@link OH_HTTP_RESULT_OK} 0 -if the operation is successful.
- *         {@link OH_HTTP_PERMISSION_DENIED} 201 -if permission is denied.
+ * > **NOTE**
+ * > - After an interceptor is added, it takes effect continuously. You need to explicitly call APIs to release
+ * >   resources. You can call {@link OH_Http_RemoveInterceptor} to remove a single interceptor, or call
+ * >   {@link OH_Http_RemoveAllInterceptors} to remove an entire interceptor group to release resources.
+ * > - On-demand startup control is supported. If the **enabled** property of the interceptor
+ * >   {@link OH_Http_Interceptor} is set to **0**, the interceptor will not start immediately after the add API is
+ * >   called. You need to call {@link OH_Http_StartAllInterceptors} later to enable the interceptor. If the
+ * >   **enabled** property is set to **1**, you can also call {@link OH_Http_StopAllInterceptors} to disable the
+ * >   interceptor.
+ *
+ * @param interceptor Pointer to the {@link OH_Http_Interceptor} struct to be added.
+ * @return <ul><li>**0**: Success.</li>
+ *     <li>**201**: Permission denied.</li>
+ *     <li>**401**: Invalid parameter. For example, the pointer is **nullptr** or the added interceptor type is not
+ *     supported.</li></ul>
+ *     For details about the error codes, see {@link OH_HTTP_RESULT_OK}, {@link OH_HTTP_PERMISSION_DENIED}, and
+ *     {@link OH_HTTP_PARAMETER_ERROR}.
  * @permission ohos.permission.INTERNET
- * @note The interceptor remains active until it is explicitly removed by the developer.
- *     you must call {@link OH_Http_RemoveInterceptor} to release a specific interceptor
- *     or {@link OH_Http_RemoveAllInterceptors} to release a group of interceptors.
  * @since 26.0.0
  */
 int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor *interceptor);
@@ -73,47 +114,59 @@ int32_t OH_Http_AddWritableInterceptor(struct OH_Http_Interceptor *interceptor);
 /**
  * @brief Removes a specified global HTTP interceptor.
  *
- * @param interceptor Http global interceptor configuration, Pointer to {@link OH_Http_Interceptor}.
- * @return {@link OH_HTTP_RESULT_OK} 0 -if the operation is successful.
- *     {@link OH_HTTP_PERMISSION_DENIED} 201 -if permission is denied.
+ * @param interceptor Pointer to the {@link OH_Http_Interceptor} struct to be removed.
+ * @return <ul><li>**0**: Success.</li>
+ *     <li>**201**: Permission denied.</li>
+ *     <li>**401**: Invalid parameter. For example, the pointer is **nullptr**.</li></ul>
+ *     For details about the error codes, see {@link OH_HTTP_RESULT_OK}, {@link OH_HTTP_PERMISSION_DENIED}, and
+ *     {@link OH_HTTP_PARAMETER_ERROR}.
  * @permission ohos.permission.INTERNET
  * @since 24
  */
 int32_t OH_Http_RemoveInterceptor(struct OH_Http_Interceptor *interceptor);
 
 /**
- * @brief Removes all HTTP interceptors of a specified group ID.
+ * @brief Removes all HTTP interceptors of a specified group ID. - The group ID is allocated and managed by the
+ * application when the interceptors are created. - If multiple modules in the application use interceptors,
+ * you must properly set group IDs to avoid conflicts. - If a group ID conflict occurs, interceptors of other
+ * modules may be deleted unexpectedly when this function is called.
  *
- * @param groupId http global interceptor group id
- * @return {@link OH_HTTP_RESULT_OK} 0 -if the operation is successful.
- *     {@link OH_HTTP_PERMISSION_DENIED} 201 -if permission is denied.
+ * > **NOTE**
+ * > The groupId is allocated and managed by the application itself when creating interceptors. If multiple modules
+ * > within the application need to use interceptors, the application must properly allocate and manage groupId to
+ * > avoid conflicts. Conflicts in groupId between internal modules may lead to accidental deletion of interceptors
+ * > when calling this function.
+ *
+ * @param groupId Interceptor group ID.
+ * @return <ul><li>**0**: Success.</li>
+ *     <li>**201**: Permission denied.</li></ul>
+ *     For details about the error codes, see {@link OH_HTTP_RESULT_OK} and {@link OH_HTTP_PERMISSION_DENIED}.
  * @permission ohos.permission.INTERNET
- * @note The groupId is allocated and managed by the application itself when creating
- *     interceptors. If multiple modules within the application need to use interceptors,
- *     the application must properly allocate and manage groupId to avoid conflicts.
- *     Conflicts in groupId between internal modules may lead to accidental deletion
- *     of interceptors when calling this function.
  * @since 24
  */
 int32_t OH_Http_RemoveAllInterceptors(int32_t groupId);
 
 /**
- * @brief Enables all HTTP interceptors of a specified group ID.
+ * @brief Enables all HTTP interceptors of a specified group ID. - Call {@link OH_Http_StopAllInterceptors} to stop the
+ * interceptors.
  *
- * @param groupId http global interceptor group id
- * @return {@link OH_HTTP_RESULT_OK} 0 -if the operation is successful.
- *     {@link OH_HTTP_PERMISSION_DENIED} 201 -if permission is denied.
+ * @param groupId Interceptor group ID.
+ * @return <ul><li>**0**: Success.</li>
+ *     <li>**201**: Permission denied.</li></ul>
+ *     For details about the error codes, see {@link OH_HTTP_RESULT_OK} and {@link OH_HTTP_PERMISSION_DENIED}.
  * @permission ohos.permission.INTERNET
  * @since 24
  */
 int32_t OH_Http_StartAllInterceptors(int32_t groupId);
 
 /**
- * @brief Disables all HTTP interceptors of a specified group ID.
+ * @brief Disables all HTTP interceptors of a specified group ID. - Call {@link OH_Http_StartAllInterceptors} to enable
+ * the interceptors again.
  *
- * @param groupId http global interceptor group id
- * @return {@link OH_HTTP_RESULT_OK} 0 -if the operation is successful.
- *     {@link OH_HTTP_PERMISSION_DENIED} 201 -if permission is denied.
+ * @param groupId Interceptor group ID.
+ * @return <ul><li>**0**: Success.</li>
+ *     <li>**201**: Permission denied.</li></ul>
+ *     For details about the error codes, see {@link OH_HTTP_RESULT_OK} and {@link OH_HTTP_PERMISSION_DENIED}.
  * @permission ohos.permission.INTERNET
  * @since 24
  */

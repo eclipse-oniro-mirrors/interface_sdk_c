@@ -49,103 +49,115 @@ extern "C" {
 #endif
 
 /**
- * @brief Certificate type enums.
+ * @brief 证书类型枚举。
  *
  * @since 11
  * @version 1.0
  */
 enum NetStack_CertType {
     /**
-     * PEM certificate.
+     * PEM证书类型。
      */
     NETSTACK_CERT_TYPE_PEM = 0,
     /**
-     * DER certificate.
+     * DER证书类型。
      */
     NETSTACK_CERT_TYPE_DER = 1,
     /**
-     * Invalid certificate.
+     * 错误证书类型。
      */
     NETSTACK_CERT_TYPE_INVALID
 };
 
 /**
- * @brief Defines the certificate data structure.
+ * @brief 证书数据结构体。
  *
  * @since 11
  * @version 1.0
  */
 struct NetStack_CertBlob {
     /**
-     * Certificate type.
+     * 证书类型。
      */
     enum NetStack_CertType type;
     /**
-     * Certificate content length.
+     * 证书内容长度。
      */
     uint32_t size;
     /**
-     * Certificate data.
+     * 证书数据。
      */
     uint8_t *data;
 };
 
 /**
- * @brief Certificate pinning type enums.
+ * @brief 定义证书锁定类型枚举。
  *
  * @since 12
  * @version 1.0
  */
 typedef enum NetStack_CertificatePinningKind {
     /**
-     * Public key lock type.
+     * 公钥锁定类型。
      */
     PUBLIC_KEY
 } NetStack_CertificatePinningKind;
 
 /**
- * @brief Hash algorithm enums.
+ * @brief 定义哈希算法。
  *
  * @since 12
  * @version 1.0
  */
 typedef enum NetStack_HashAlgorithm {
     /**
-     * Sha256
+     * Sha256算法。
      */
     SHA_256
 } NetStack_HashAlgorithm;
 
 /**
- * @brief Defines certificate pinning information.
+ * @brief 定义证书锁定信息。
  *
  * @since 12
  * @version 1.0
  */
 typedef struct NetStack_CertificatePinning {
-    /** Certificate lock type */
+    /** 证书锁定类型。 */
     NetStack_CertificatePinningKind kind;
-    /** Hash algorithm */
+    /** 哈希算法。 */
     NetStack_HashAlgorithm hashAlgorithm;
-    /** Hash value */
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wc11-extensions"
+#elif defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
+#endif
+    /** 哈希值。 */
     union {
         char *publicKeyHash;
     };
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 } NetStack_CertificatePinning;
 
 /**
- * @brief Define certificate information.
+ * @brief 定义证书信息。
  *
  * @since 12
  * @version 1.0
  */
 typedef struct NetStack_Certificates {
     /**
-     * PEM content of the certificate.
+     * 证书的PEM内容。
      */
     char **content;
     /**
-     * Number of certificates.
+     * 证书数量。
      */
     size_t length;
 } NetStack_Certificates;
@@ -155,4 +167,5 @@ typedef struct NetStack_Certificates {
 #endif
 
 /** @} */
+
 #endif // NET_SSL_C_TYPE_H
