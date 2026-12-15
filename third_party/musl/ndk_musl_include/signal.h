@@ -221,6 +221,30 @@ int sigqueue(pid_t, int, union sigval);
 
 int pthread_sigmask(int, const sigset_t *__restrict, sigset_t *__restrict);
 int pthread_kill(pthread_t, int);
+/**
+ * @brief Queues a signal and data to a specified thread.
+ *
+ * This function queues the signal sig with the accompanying value to the thread identified
+ * by t. If the signal is successfully queued, the function returns 0; otherwise it returns an
+ * error number without modifying errno. This function is the thread-targeted counterpart of
+ * sigqueue().
+ *
+ * @param t [in] ID of the thread to receive the signal.
+ * @param sig [in] Signal number to queue. Must be a valid signal; 0 may be used to check
+ *     whether the target thread exists without sending a signal.
+ * @param value [in] Accompanying value delivered to the signal handler via
+ *     the si_value field of siginfo_t.
+ * @return <ul>
+ *     <li>0 on success.</li>
+ *     <li>EAGAIN if the limit on queued signals has been reached.</li>
+ *     <li>ESRCH if the thread does not exist.</li>
+ *     <li>EINVAL if sig is invalid.</li>
+ *     <li>EPERM if the caller does not have permission to send the signal to the target thread.</li>
+ *     <li>ENOSYS if the SYS_rt_tgsigqueueinfo system call is not available on the target architecture.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int pthread_sigqueue(pthread_t t, int sig, const union sigval value);
 
 void psiginfo(const siginfo_t *, const char *);
 void psignal(int, const char *);

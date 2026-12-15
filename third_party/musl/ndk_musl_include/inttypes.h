@@ -19,6 +19,68 @@ imaxdiv_t imaxdiv(intmax_t, intmax_t);
 intmax_t strtoimax(const char *__restrict, char **__restrict, int);
 uintmax_t strtoumax(const char *__restrict, char **__restrict, int);
 
+/**
+ * @brief Enables redirection of the ordinary names in this header to the C23 entry points.
+ *
+ * Define _OHOS_ISOC23_CONVERSION_SOURCE before including any header to enable
+ * redirection. Defining it as 0 also enables redirection. Without it, ordinary
+ * names keep their legacy behavior. _GNU_SOURCE, _ALL_SOURCE, _ISOC23_SOURCE,
+ * _ISOC2X_SOURCE and C2x/C23 language modes do not enable this redirection.
+ * Explicit __isoc23_* calls do not require this macro.
+ *
+ * @since 26.1.0
+ */
+
+/**
+ * @brief Converts a string to intmax_t with C23 binary-prefix support.
+ *
+ * Skips leading whitespace and accepts an optional sign. Base 0 detects decimal,
+ * leading-zero octal, and 0x/0X hexadecimal input. Base 16 also accepts 0x/0X.
+ * Base 0 or 2 also accepts 0b/0B followed by a binary digit. Conversion stops at
+ * the first character outside the selected base. An incomplete prefix such as
+ * 0b converts the leading zero and leaves the prefix letter unconsumed.
+ *
+ * @param nptr [in] Readable, null-terminated input string. Must not be NULL.
+ * @param endptr [out] May be NULL. Otherwise, points to writable pointer storage that
+ *     receives the first unconverted character, or nptr if no conversion is performed.
+ * @param base [in] Numeric base: 0 for automatic detection, or an integer from 2 to 36.
+ * @return <ul>
+ *     <li>The converted value on success. Successful conversions leave errno unchanged.</li>
+ *     <li>0 if no initial digit can be converted. errno is set to EINVAL.</li>
+ *     <li>INTMAX_MIN or INTMAX_MAX, according to the sign, on overflow. errno is set to ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+intmax_t __isoc23_strtoimax(const char *__restrict nptr, char **__restrict endptr, int base);
+
+/**
+ * @brief Converts a string to uintmax_t with C23 binary-prefix support.
+ *
+ * Skips leading whitespace and accepts an optional sign. Base 0 detects decimal,
+ * leading-zero octal, and 0x/0X hexadecimal input. Base 16 also accepts 0x/0X.
+ * Base 0 or 2 also accepts 0b/0B followed by a binary digit. Conversion stops at
+ * the first character outside the selected base. An incomplete prefix such as
+ * 0b converts the leading zero and leaves the prefix letter unconsumed.
+ * A leading minus sign negates a representable magnitude in unsigned arithmetic.
+ *
+ * @param nptr [in] Readable, null-terminated input string. Must not be NULL.
+ * @param endptr [out] May be NULL. Otherwise, points to writable pointer storage that
+ *     receives the first unconverted character, or nptr if no conversion is performed.
+ * @param base [in] Numeric base: 0 for automatic detection, or an integer from 2 to 36.
+ * @return <ul>
+ *     <li>The converted value on success. Successful conversions leave errno unchanged.</li>
+ *     <li>0 if no initial digit can be converted. errno is set to EINVAL.</li>
+ *     <li>UINTMAX_MAX on overflow. errno is set to ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+uintmax_t __isoc23_strtoumax(const char *__restrict nptr, char **__restrict endptr, int base);
+
+#ifdef _OHOS_ISOC23_CONVERSION_SOURCE
+__REDIR(strtoimax, __isoc23_strtoimax);
+__REDIR(strtoumax, __isoc23_strtoumax);
+#endif
+
 intmax_t wcstoimax(const wchar_t *__restrict, wchar_t **__restrict, int);
 uintmax_t wcstoumax(const wchar_t *__restrict, wchar_t **__restrict, int);
 
@@ -193,6 +255,93 @@ uintmax_t wcstoumax(const wchar_t *__restrict, wchar_t **__restrict, int);
 #define SCNoFAST16 "o"
 #define SCNoFAST32 "o"
 #define SCNoFAST64 __PRI64 "o"
+
+/** These formats require an explicit C23 scanning entry point or an ordinary
+ * scanning call redirected by _OHOS_ISOC23_CONVERSION_SOURCE. Defining the
+ * format macros does not enable binary input in legacy scanning functions. */
+/**
+ * @brief Binary scanning format for uint8_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNb8   "hhb"
+
+/**
+ * @brief Binary scanning format for uint16_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNb16  "hb"
+
+/**
+ * @brief Binary scanning format for uint32_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNb32  "b"
+
+/**
+ * @brief Binary scanning format for uint64_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNb64  __PRI64 "b"
+
+/**
+ * @brief Binary scanning format for uint_least8_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbLEAST8  "hhb"
+
+/**
+ * @brief Binary scanning format for uint_least16_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbLEAST16 "hb"
+
+/**
+ * @brief Binary scanning format for uint_least32_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbLEAST32 "b"
+
+/**
+ * @brief Binary scanning format for uint_least64_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbLEAST64 __PRI64 "b"
+
+/**
+ * @brief Binary scanning format for uint_fast8_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbFAST8  "hhb"
+
+/**
+ * @brief Binary scanning format for uint_fast16_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbFAST16 "b"
+
+/**
+ * @brief Binary scanning format for uint_fast32_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbFAST32 "b"
+
+/**
+ * @brief Binary scanning format for uint_fast64_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbFAST64 __PRI64 "b"
+
+/**
+ * @brief Binary scanning format for uintmax_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbMAX __PRI64 "b"
+
+/**
+ * @brief Binary scanning format for uintptr_t with a C23 scanning entry point.
+ * @since 26.1.0
+ */
+#define SCNbPTR __PRIPTR "b"
 
 #define SCNx8   "hhx"
 #define SCNx16  "hx"

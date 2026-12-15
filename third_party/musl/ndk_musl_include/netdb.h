@@ -134,6 +134,96 @@ int gethostbyname_r(const char *, struct hostent *, char *, size_t, struct hoste
 int gethostbyname2_r(const char *, int, struct hostent *, char *, size_t, struct hostent **, int *);
 struct hostent *gethostbyname2(const char *, int);
 int gethostbyaddr_r(const void *, socklen_t, int, struct hostent *, char *, size_t, struct hostent **, int *);
+/**
+ * @brief Retrieves a protocol entry by name in a reentrant manner.
+ *
+ * This function looks up the protocol database entry whose official name matches name and
+ * stores the result in the caller-provided struct protoent. The caller must supply a buffer
+ * large enough to hold the protocol name and the alias pointer array. This function does not
+ * use static internal state for storing the result, making it safe for concurrent use.
+ *
+ * @param name [in] Protocol name to look up. Cannot be NULL.
+ * @param res [out] Caller-provided struct protoent to be filled with the result. Must not be NULL.
+ * @param buf [out] Caller-provided buffer for string data and the alias pointer array. Must not be NULL.
+ * @param buflen [in] Size of buf in bytes.
+ * @param result [out] Set to res on success, or NULL on failure (including ENOENT, EINVAL, and ERANGE).
+ * @return <ul>
+ *     <li>0 on success.</li>
+ *     <li>ENOENT when the protocol name is not found.</li>
+ *     <li>EINVAL when name is NULL.</li>
+ *     <li>ERANGE when the supplied buffer is too small; retry with a larger buffer.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int getprotobyname_r(const char *name, struct protoent *res, char *buf, size_t buflen, struct protoent **result);
+/**
+ * @brief Retrieves a protocol entry by number in a reentrant manner.
+ *
+ * This function looks up the protocol database entry whose protocol number matches proto and
+ * stores the result in the caller-provided struct protoent. The caller must supply a buffer
+ * large enough to hold the protocol name and the alias pointer array. This function does not
+ * use static internal state for storing the result, making it safe for concurrent use.
+ *
+ * @param proto [in] Protocol number to look up.
+ * @param res [out] Caller-provided struct protoent to be filled with the result. Must not be NULL.
+ * @param buf [out] Caller-provided buffer for string data and the alias pointer array. Must not be NULL.
+ * @param buflen [in] Size of buf in bytes.
+ * @param result [out] Set to res on success, or NULL on failure (including ENOENT and ERANGE).
+ * @return <ul>
+ *     <li>0 on success.</li>
+ *     <li>ENOENT when the protocol number is not found.</li>
+ *     <li>ERANGE when the supplied buffer is too small; retry with a larger buffer.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int getprotobynumber_r(int proto, struct protoent *res, char *buf, size_t buflen, struct protoent **result);
+/**
+ * @brief Enumerates protocol database entries in a reentrant manner.
+ *
+ * This function sequentially enumerates the protocol database, returning one entry per call.
+ * Each successful call fills the caller-provided struct protoent with the next protocol entry.
+ * The caller must supply a buffer large enough to hold the protocol name and the alias pointer
+ * array. Enumeration uses an internal cursor protected by an internal lock; mixing this
+ * function with the non-reentrant getprotoent(), setprotoent(), or endprotoent() is strictly
+ * prohibited.
+ *
+ * @param res [out] Caller-provided struct protoent to be filled with the next entry. Must not be NULL.
+ * @param buf [out] Caller-provided buffer for string data and the alias pointer array. Must not be NULL.
+ * @param buflen [in] Size of buf in bytes.
+ * @param result [out] Set to res on success, or NULL on failure (including ENOENT and ERANGE).
+ * @return <ul>
+ *     <li>0 on success.</li>
+ *     <li>ENOENT when all entries have been enumerated, or the database is empty.</li>
+ *     <li>ERANGE when the supplied buffer is too small; retry with a larger buffer.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int getprotoent_r(struct protoent *res, char *buf, size_t buflen, struct protoent **result);
+/**
+ * @brief Enumerates the services database entries in a reentrant manner.
+ *
+ * This function sequentially enumerates the services database, returning one entry per call.
+ * Each successful call fills the caller-provided struct servent with the next service entry.
+ * The caller must supply a buffer large enough to hold the service name, protocol name, and
+ * the alias pointer array. Enumeration uses an internal file cursor protected by an internal
+ * lock; mixing this function with the non-reentrant getservent(), setservent(), or
+ * endservent() is strictly prohibited.
+ *
+ * @param se [out] Caller-provided struct servent to be filled with the next entry. Must not be NULL.
+ * @param buf [out] Caller-provided buffer for string data and the alias pointer array. Must not be NULL.
+ * @param buflen [in] Size of buf in bytes.
+ * @param result [out] Set to res on success, or NULL on failure (including ENOENT, ERANGE, ESPIPE, and ENOMEM).
+ * @return <ul>
+ *     <li>0 on success.</li>
+ *     <li>ENOENT when all entries have been enumerated, or the database cannot be opened.</li>
+ *     <li>ERANGE when the supplied buffer is too small; retry with a larger buffer.</li>
+ *     <li>ESPIPE when the file position could not be saved or restored during an ERANGE retry.</li>
+ *     <li>ENOMEM when an internal data structure allocation fails.</li>
+ *     <li>A raw errno value (e.g., EIO, EBADF) when a stream error occurs while reading /etc/services.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int getservent_r(struct servent *se, char *buf, size_t buflen, struct servent **result);
 #define EAI_NODATA     -5
 #define EAI_ADDRFAMILY -9
 #define EAI_INPROGRESS -100
