@@ -281,7 +281,8 @@ typedef enum {
  * @brief 枚举滚动到指定索引时每次调用可选的优化模式。
  *
  * 该模式仅在带动画的滚动中生效。省略该模式时使用OH_ARKUI_FAST_SCROLL_MODE_NONE，保持组件原有行为。
- * 通过{@link NODE_LIST_SCROLL_TO_INDEX}、{@link NODE_GRID_SCROLL_TO_INDEX}或{@link NODE_WATER_FLOW_SCROLL_TO_INDEX}的.value[4].i32设置所需模式。
+ * 通过{@link NODE_LIST_SCROLL_TO_INDEX}、{@link NODE_GRID_SCROLL_TO_INDEX}或{@link NODE_WATER_FLOW_SCROLL_TO_INDEX}的
+ * .value[4].i32设置所需模式。
  * 仅当.value[1].i32为1时生效。WaterFlow还需使用{@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW}布局模式。
  * List、Grid以及采用滑动窗口布局模式的WaterFlow支持此优化。
  * 保留的子项包括动画开始和结束时视口内的子组件、确定目标实际布局所需的子组件，以及与目标视口相交的跨行跨列项。
@@ -293,11 +294,20 @@ typedef enum {
  * > - 快速滚动不保证遍历并显示滚动路径上的每一个子组件。
  * > - 向.value[4].i32传入本枚举未定义的值时，按OH_ARKUI_FAST_SCROLL_MODE_NONE处理，不启用快速滚动优化，其余滚动参数仍按原有规则生效。
  *
- * 对于Grid，目标项和中间项的跨行、跨列信息在滚动开始时可能尚未确定。OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE可按需创建中间GridItem以获取这些信息；OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE需通过{@link ArkUI_GridLayoutOptions}提前提供完整、准确的跨度信息，详见下文。该要求不适用于OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE和OH_ARKUI_FAST_SCROLL_MODE_NONE。
+ * 对于Grid，目标项和中间项的跨行、跨列信息在滚动开始时可能尚未确定。OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE可按需创建中间GridItem以获取这些信息；
+ * OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE需通过{@link ArkUI_GridLayoutOptions}提前提供完整、准确的跨度信息，详见下文。
+ * 该要求不适用于OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE和OH_ARKUI_FAST_SCROLL_MODE_NONE。
  *
- * 使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE时，如果存在尚未创建且跨度未知的子项，需在请求滚动前通过{@link ArkUI_GridLayoutOptions}配置完整的行列跨度，确保相应子项创建前可获取这些信息。通过{@link OH_ArkUI_GridLayoutOptions_SetIrregularIndexes}配置不规则子项索引，通过{@link OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback}提供其跨度，并遵循这些接口的要求；自定义定位需遵循{@link OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback}的位置和跨度要求。先通过{@link NODE_GRID_LAYOUT_OPTIONS}应用配置，再设置{@link NODE_GRID_SCROLL_TO_INDEX}。跨度信息需覆盖所有占用行列会影响目标位置的跨行跨列项，包括目标视口外的中间项；不能只提供目标项的跨度，且每个跨度需与实际内容一致。该要求针对占用的行列，不要求预先知道测量后的像素尺寸。
+ * 使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE时，如果存在尚未创建且跨度未知的子项，需在请求滚动前通过
+ * {@link ArkUI_GridLayoutOptions}配置完整的行列跨度，确保相应子项创建前可获取这些信息。
+ * 通过{@link OH_ArkUI_GridLayoutOptions_SetIrregularIndexes}配置不规则子项索引，
+ * 通过{@link OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback}提供其跨度，并遵循这些接口的要求；
+ * 自定义定位需遵循{@link OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback}的位置和跨度要求。
+ * 先通过{@link NODE_GRID_LAYOUT_OPTIONS}应用配置，再设置{@link NODE_GRID_SCROLL_TO_INDEX}。
+ * 跨度信息需覆盖所有占用行列会影响目标位置的跨行跨列项，包括目标视口外的中间项；不能只提供目标项的跨度，且每个跨度需与实际内容一致。该要求针对占用的行列，不要求预先知道测量后的像素尺寸。
  *
- * 此模式仅支持满足上述跨度前提的输入。跨度缺失或与实际内容不一致时，不保证滚动结果，且不会自动降级为其他模式。滚动请求不会同步返回到达结果或跨度缺失错误。OH_ARKUI_FAST_SCROLL_MODE_NONE和OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE不增加上述跨度要求。
+ * 此模式仅支持满足上述跨度前提的输入。跨度缺失或与实际内容不一致时，不保证滚动结果，且不会自动降级为其他模式。滚动请求不会同步返回到达结果或跨度缺失错误。
+ * OH_ARKUI_FAST_SCROLL_MODE_NONE和OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE不增加上述跨度要求。
  *
  * @since 26.1.0
  */
