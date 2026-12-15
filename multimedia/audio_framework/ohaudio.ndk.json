@@ -878,5 +878,21 @@
     {
         "first_introduced": "26.1.0",
         "name": "OH_AudioAccessoryManager_RequestOutputAuthorization"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioRenderer_SetSystemFadeInEnabled"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioRenderer_SetSystemFadeOutEnabled"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSessionManager_SetSystemFadeInEnabled"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSessionManager_SetSystemFadeOutEnabled"
     }
 ]
