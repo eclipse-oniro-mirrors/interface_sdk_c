@@ -9328,6 +9328,26 @@ typedef enum {
      */
     NODE_TEXT_EDITOR_INPUT_FILTER = 22048,
 
+
+    /**
+     * @brief 设置TextEditor组件获取焦点时是否弹出键盘，支持属性设置，属性重置和属性获取接口。
+     *
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
+     * <ul>
+     * <li>.value[0].i32：获取焦点时是否弹出键盘。\n
+     * 1表示弹出键盘，0表示不弹出键盘。\n
+     * 默认值1。</li>
+     * </ul>
+     *
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
+     * <ul>
+     * <li>.value[0].i32：获取焦点时是否弹出键盘。1表示弹出键盘，0表示不弹出键盘。</li>
+     * </ul>
+     *
+     * @ingroup Text Editor[富文本]
+     */
+	  NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS = 22049,
+
     /**
      * @brief 设置子组件在Stack容器中的对齐方式，支持属性设置，属性重置和属性获取接口。
      *
@@ -14289,25 +14309,6 @@ typedef enum {
      * @since 26.1.0
      */
     NODE_TEXT_EDITOR_ON_INPUT_FILTER_ERROR = 22011,
-
-    /**
-     * @brief 设置TextEditor组件获取焦点时是否弹出键盘，支持属性设置，属性重置和属性获取接口。
-     *
-     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
-     * <ul>
-     * <li>.value[0].i32：获取焦点时是否弹出键盘。\n
-     * 1表示弹出键盘，0表示不弹出键盘。\n
-     * 默认值1。</li>
-     * </ul>
-     *
-     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
-     * <ul>
-     * <li>.value[0].i32：获取焦点时是否弹出键盘。1表示弹出键盘，0表示不弹出键盘。</li>
-     * </ul>
-     *
-     * @ingroup Text Editor[富文本]
-     */
-	  NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS = 22012,
 
     /**
      * @brief Defines the event triggered when the index of the currently displayed element of this
