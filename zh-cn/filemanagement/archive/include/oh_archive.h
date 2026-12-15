@@ -159,7 +159,7 @@ typedef enum {
 } OH_Archive_StreamChecksumAlg;
 
 /**
- * @brief 流式压缩配置结构体。
+ * @brief 流式压缩/解压缩配置结构体。
  * @since 26.0.0
  */
 typedef struct {
@@ -196,10 +196,10 @@ typedef struct {
 typedef OH_Archive_ProgressType (*OH_Archive_ProgressHandlerWithData)(int32_t progress, void *userData);
 
 /**
- * @brief 用户自定义回调函数指针类型，用于处理压缩后的数据。
+ * @brief 用户自定义回调函数指针类型，用于处理压缩/解压缩后的输出数据。
  * @param userData 用户自定义上下文，将在回调中传回。
- * @param data 指向压缩数据的指针。
- * @param size 压缩数据的长度。
+ * @param data 指向压缩/解压缩后输出数据的指针。
+ * @param size 压缩/解压缩后输出数据的长度。
  * @return 成功处理的字节数。
  * @since 26.0.0
  */
@@ -209,7 +209,7 @@ typedef uint64_t (*OH_Archive_Stream_OutputHandler)(const void* data, uint64_t s
  * @brief 打开文件进行读取。
  * @note 返回的上下文必须通过调用OH_Archive_Reader_Close()释放相关资源。
  * @param infile 源文件的路径，应用需要有读取权限，绝对路径长度需不超过4096bytes。
- * @return 返回文件读取器的上下文结构体，操作失败时返回NULL。
+ * @return 返回文件解压缩器的上下文结构体，操作失败时返回NULL。
  * @since 26.0.0
  * @release archive/OH_Archive_Reader_Close {return}
  */
@@ -229,7 +229,7 @@ OH_Archive_ErrCode OH_Archive_Reader_SetProgressHandlerWithData(OH_Archive_Reade
                                                                 OH_Archive_ProgressHandlerWithData progressHandler,
                                                                 void *userData);
 /**
- * @brief 从压缩包中提取所有文件。
+ * @brief 从归档文件中提取所有文件。
  * @param arc 文件解压缩器上下文句柄。
  * @param outDir 输出目录路径，应用需要有写入权限。
  * @return 返回接口执行的结果。成功返回OH_ARCHIVE_OK，失败返回对应错误码。
@@ -250,7 +250,7 @@ OH_Archive_ErrCode OH_Archive_Reader_Close(OH_Archive_Reader_Ctx arc);
  * @note 返回的上下文必须通过调用OH_Archive_Writer_Close()释放相关资源。
  * @param outfile 目标压缩文件的路径，应用需有写入权限，绝对路径长度需不超过4096bytes。
  * @param openMode 文件打开模式。
- * @param fmt 压缩包格式。
+ * @param fmt 归档文件格式。
  * @return 返回文件压缩器上下文句柄，操作失败时返回NULL。
  * @since 26.0.0
  * @release archive/OH_Archive_Writer_Close {return}
@@ -263,8 +263,8 @@ OH_Archive_Writer_Ctx OH_Archive_Writer_OpenFile(const char *outfile,
  * @brief 设置压缩文件的压缩算法。
  * @param arc 文件压缩器的上下文句柄。
  * @param method 压缩算法。
- * @param compressLevel 压缩等级。-1表示默认压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认等级为6。
- *     0表示不压缩，1提供最快速度，9提供最高压缩率，压缩等级越高，压缩率越高，速度越慢。
+ * @param compressLevel 压缩级别。-1表示默认压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认等级为6。
+ *     0表示不压缩，1提供最快速度，9提供最高压缩率，压缩级别越高，压缩率越高，速度越慢。
  * @return 返回接口执行的结果。成功返回OH_ARCHIVE_OK，失败返回对应错误码。
  *         {@link OH_ARCHIVE_OK} - 操作成功。
  *         {@link OH_ARCHIVE_PARAM_ERROR} - 无效入参。
@@ -288,7 +288,7 @@ OH_Archive_ErrCode OH_Archive_Writer_SetProgressHandlerWithData(OH_Archive_Write
                                                                 void *userData);
 
 /**
- * @brief 向压缩包中添加文件列表。
+ * @brief 向归档文件中添加文件列表。
  * @param arc 文件压缩器上下文句柄。
  * @param infiles 待压缩的文件。
  * @param fileNum 文件数量。
@@ -299,7 +299,7 @@ OH_Archive_ErrCode OH_Archive_Writer_Add(OH_Archive_Writer_Ctx arc, const char *
 
 /**
  * @brief 关闭文件压缩器。
- * 该函数完成压缩包写入过程，将缓冲数据刷新到输出，并释放与文件压缩器的上下文结构体相关的资源。
+ * 该函数完成归档文件写入过程，将缓冲数据刷新到输出，并释放与文件压缩器的上下文结构体相关的资源。
  * @param arc 文件压缩器上下文句柄。
  * @return 返回接口执行的结果。成功返回OH_ARCHIVE_OK，失败返回对应错误码。
  * @since 26.0.0
@@ -322,8 +322,8 @@ uint64_t OH_Archive_BufferWriteCompressBound(OH_Archive_CompressMethod method, u
  * @param srcBuffer 指向包含待压缩数据的源缓冲区的指针。
  * @param srcSize 源缓冲区数据的大小，单位为bytes。
  * @param method 压缩算法类型。当前仅支持OH_ARCHIVE_COMPRESS_DEFLATE。
- * @param compressLevel 压缩等级。-1表示默认压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认等级为6。
- *     0表示不压缩，1提供最快速度，9提供最高压缩率，压缩等级越高，压缩率越高，速度越慢。
+ * @param compressLevel 压缩级别。-1表示默认压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认等级为6。
+ *     0表示不压缩，1提供最快速度，9提供最高压缩率，压缩级别越高，压缩率越高，速度越慢。
  * @return 返回接口执行的结果。成功返回OH_ARCHIVE_OK，失败返回对应错误码。
  * @since 26.0.0
  */
@@ -369,7 +369,7 @@ OH_Archive_ErrCode OH_Archive_StreamWrite_Start(OH_Archive_StreamWrite_Ctx ctx,
 /**
  * @brief 设置流式压缩的压缩级别。
  * @param ctx 流式压缩的上下文结构体。
- * @param compressLevel 压缩等级。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认等级为6。0表示不压缩，压缩等级越高，压缩率越高，速度越慢。
+ * @param compressLevel 压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认等级为6。0表示不压缩，压缩级别越高，压缩率越高，速度越慢。
  * @return 返回接口执行的结果。成功返回OH_ARCHIVE_OK，失败返回对应错误码。
  * @since 26.0.0
  */
@@ -423,7 +423,7 @@ OH_Archive_StreamRead_Ctx OH_Archive_StreamRead_Create(OH_Archive_Stream_Config 
  * @brief 启动解压缩任务，初始化用户回调函数和用户数据。
  * @param ctx 流式解压缩的上下文结构体。
  * @param outputHandler 用户自定义的解压缩数据回调函数。
- * @param userData 用户自定义上下文数据，将在回调中传回。userData由调用方拥有，在{@link OH_Archive_StreamRead_End}完成前必须保持有效。
+ * @param userData 用户自定义上下文，将在回调中传回。userData由调用方持有，在{@link OH_Archive_StreamRead_End}完成前必须保持有效。
  * @return 返回接口执行的结果。成功返回OH_ARCHIVE_OK，失败返回对应错误码。
  * @since 26.0.0
  */
