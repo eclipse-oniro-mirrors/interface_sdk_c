@@ -276,6 +276,7 @@ int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参devMmap为空指针或*devMmap为空指针，请检查参数有效性。
  *     <br>{@link USB_DDK_MEMORY_ERROR} 内存映射失败或devMmap的内存分配失败，请检查内存大小和有效性。
+ * @release OH_Usb_DestroyDeviceMemMap {devMmap}
  * @since 10
  * @version 1.0
  */
