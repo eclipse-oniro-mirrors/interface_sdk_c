@@ -1053,6 +1053,17 @@ typedef struct {
 } JSVM_DefineClassOptions;
 
 /**
+ * @brief 原始堆快照输出格式。JSVM默认输出v4。
+ * @since 26.1.0
+ */
+typedef enum {
+    /** 历史rawheap v3格式，适用于依赖v3格式的解析端。 */
+    JSVM_RAW_HEAP_V3 = 3,
+    /** 优化后的rawheap v4格式，默认使用该格式，需配合支持v4的解析端使用。 */
+    JSVM_RAW_HEAP_V4 = 4,
+} JSVM_RawHeapSnapshotFormat;
+
+/**
  * @brief 调试选项。
  *
  * @since 20
