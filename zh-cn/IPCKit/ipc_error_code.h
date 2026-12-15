@@ -17,14 +17,14 @@
  * @addtogroup OHIPCErrorCode
  * @{
  *
- * @brief 提供IPC错误码定义，用于标识和处理IPC通信过程中可能发生的各类错误。开发者可根据返回的错误码快速定位问题原因，如参
- * 数错误、序列化失败、内存分配失败、远端对象死亡等场景，从而采取相应的错误处理措施。
+ * @brief 提供统一的错误码定义，用于标识通信过程中的各类错误。开发者可根据返回的错误码快速定位问题原因（如参数错误、序列化
+ * 失败、内存分配失败、远端对象死亡等），并采取相应的处理措施。
  */
 /**
  * @file ipc_error_code.h
  *
- * @brief 提供IPC错误码定义，用于标识和处理IPC通信过程中可能发生的各类错误。开发者可根据返回的错误码快速定位问题原因，如参
- * 数错误、序列化失败、内存分配失败、远端对象死亡等场景，从而采取相应的错误处理措施。
+ * @brief 提供统一的错误码定义，用于标识通信过程中的各类错误。开发者可根据返回的错误码快速定位问题原因（如参数错误、序列化
+ * 失败、内存分配失败、远端对象死亡等），并采取相应的处理措施。
  *
  * @syscap SystemCapability.Communication.IPC.Core
  * @include <IPCKit/ipc_error_code.h>
@@ -38,7 +38,7 @@
 
 /**
  * @brief IPC错误码定义。
- *
+ * 
  * @since 12
  */
 typedef enum {
@@ -69,7 +69,7 @@ typedef enum {
      */
     OH_IPC_MEM_ALLOCATOR_ERROR = OH_IPC_ERROR_CODE_BASE + 3,
     /**
-     * 命令字超出定义范围[0x01,0x00FFFFFF]。当IPC通信使用的命令字不在有效范围内时返回此错误码。开发者应检查命令字定义是否
+     * 命令字超出定义范围[0x01, 0x00ffffff]。当IPC通信使用的命令字不在有效范围内时返回此错误码。开发者应检查命令字定义是否
      * 符合规范要求。
      */
     OH_IPC_CODE_OUT_OF_RANGE = OH_IPC_ERROR_CODE_BASE + 4,
