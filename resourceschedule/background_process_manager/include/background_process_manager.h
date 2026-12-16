@@ -26,7 +26,8 @@
  * @brief The **background_process_manager.h** file declares the APIs for background child process management. You can
  * use these APIs to suppress and unsuppress child processes to prevent child processes from occupying too many system
  * resources and causing system stuttering. The APIs take effect only for the child processes created through
- * {@link OH_Ability_StartNativeChildProcess()}.
+ * [OH_Ability_StartNativeChildProcess()]
+ * (docroot://reference/apis-ability-kit/c-apis/capi-native-child-process-h.md#oh_ability_startnativechildprocess).
  *
  * @syscap SystemCapability.Resourceschedule.BackgroundProcessManager
  * @include <background_process_manager/background_process_manager.h>
@@ -102,7 +103,10 @@ typedef enum BackgroundProcessManager_ErrorCode {
  * foreground, the child process changes with the main process. To suppress the child process, call this API again.
  *
  * @param pid [in] ID of the child process to be suppressed, which is the value of the **pid** parameter after the
- *     child process is created through the {@link OH_Ability_StartNativeChildProcess()} API.
+ *     child process is created through the
+ *     [OH_Ability_StartNativeChildProcess()]
+ *     (docroot://reference/apis-ability-kit/c-apis/capi-native-child-process-h.md#oh_ability_startnativechildprocess)
+ *     API.
  * @param priority [in] Suppression priority.
  * @return <ul>
  *     <li>{@link ERR_BACKGROUND_PROCESS_MANAGER_SUCCESS} if the suppression parameter is sent successfully.</li>
@@ -118,7 +122,9 @@ int OH_BackgroundProcessManager_SetProcessPriority(int pid, BackgroundProcessMan
  * the child process changes with the main process. The effect is the same as calling **resetProcessPriority**.
  *
  * @param pid [in] ID of the child process, which is the value of the **pid** parameter of the
- *     {@link OH_Ability_StartNativeChildProcess()} API.
+ *     [OH_Ability_StartNativeChildProcess()]
+ *     (docroot://reference/apis-ability-kit/c-apis/capi-native-child-process-h.md#oh_ability_startnativechildprocess)
+ *     API.
  * @return {@link ERR_BACKGROUND_PROCESS_MANAGER_SUCCESS} is returned if the suppression parameter is sent successfully
  * @since 17
  */
