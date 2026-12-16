@@ -175,7 +175,7 @@ typedef struct ArkUI_RenderNodeMaskOption ArkUI_RenderNodeMaskOption;
 typedef struct ArkUI_RenderNodeClipOption ArkUI_RenderNodeClipOption;
 
 /**
- * @brief 定义模糊样式结构体。
+ * @brief 定义模糊样式配置项。
  *
  * @since 26.0.0
  */
@@ -491,7 +491,7 @@ int32_t OH_ArkUI_RenderNodeUtils_GetNextSibling(ArkUI_RenderNodeHandle node, Ark
 int32_t OH_ArkUI_RenderNodeUtils_GetPreviousSibling(ArkUI_RenderNodeHandle node, ArkUI_RenderNodeHandle* sibling);
 
 /**
- * @brief 获取父渲染节点的所有子渲染节点，调用者负责释放返回的子节点数组。
+ * @brief 获取父渲染节点的所有子渲染节点，调用方负责释放返回的子节点数组。
  *
  * @param node 目标父渲染节点。
  * @param children 用于存储所有子渲染节点的指针数组。
