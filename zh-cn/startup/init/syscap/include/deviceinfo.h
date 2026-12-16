@@ -29,7 +29,7 @@
  * @include <deviceinfo.h>
  * @kit BasicServicesKit
  * @brief 声明用于查询终端设备信息的API。
- * 该模块提供了获取设备类型、制造商、品牌、型号、版本信息等设备基础信息的能力，
+ * 该模块提供了获取设备类型、品牌、型号、系统版本、安全补丁级别、设备唯一标识等设备基础信息的能力，
  * 适用于需要根据设备特性进行适配、统计设备信息或进行设备管理的场景。
  * 这些API通过读取系统属性获取设备信息，返回值为指向常量字符串的指针。
  * 该指针指向系统内部存储的数据，调用者无需释放内存。
@@ -140,9 +140,9 @@ const char *OH_GetHardwareModel(void);
 const char *OH_GetBootloaderVersion(void);
 
 /**
- * @brief 获取应用二进制接口（Abi）。
+ * @brief 获取应用二进制接口（ABI）。
  *
- * @return 字符串类型的应用二进制接口（Abi）。返回支持的ABI列表，多个取值以英文逗号分隔。常见的取值包括："arm64-v8a"等。
+ * @return 字符串类型的应用二进制接口（ABI）。返回支持的ABI列表，多个取值以英文逗号分隔。常见的取值包括："arm64-v8a"等。
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
