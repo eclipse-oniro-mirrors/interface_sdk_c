@@ -196,7 +196,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserve
  *
  * 本次调用完成后，不再调用对应的回调函数。
  *
- * 该函数不是线程安全的，不能在非主线程中调用。
+ * 该函数不是线程安全的，不能在非UI线程中调用。
  *
  * @param registerID [入参] 注册成功时返回的注册ID。
  * @return <ul>
@@ -227,7 +227,7 @@ typedef enum {
      */
     OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_FULL = 0,
     /**
-     * @brief 采集经过可见性、裁剪、离屏和遮挡过滤后的可见UI树。
+     * @brief 采集经过可见性、裁剪、离屏和完全透明节点过滤后的可见UI树。遮挡过滤默认不启用，可通过采集请求选项开启。
      *
      * @since 26.1.0
      */
@@ -526,7 +526,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetPageText(
 typedef struct OH_ArkUI_NativeModule_UIContentChangeEvent OH_ArkUI_NativeModule_UIContentChangeEvent;
 
 /**
- * @brief 定义UI内容变化事件类别的枚举。
+ * @brief 定义ArkUI内容变化事件类别的枚举。
  * @since 26.1.0
  */
 typedef enum OH_ArkUI_NativeModule_UIContentChangeEventCategory {
@@ -557,7 +557,7 @@ typedef enum OH_ArkUI_NativeModule_UIContentChangeEventCategory {
 } OH_ArkUI_NativeModule_UIContentChangeEventCategory;
 
 /**
- * @brief 定义可忽略的UI内容变化事件类型。
+ * @brief 定义可忽略的ArkUI内容变化事件类型。
  * @since 26.1.0
  */
 typedef enum OH_ArkUI_NativeModule_UIContentChangeIgnoreType {
@@ -778,7 +778,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContext(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, ArkUI_ContextHandle* uiContext);
 
 /**
- * @brief 从ArkUI状态变化事件快照中获取内容变化事件详情，并以JSON封装对象返回。
+ * @brief 从ArkUI状态变化事件快照中获取内容变化事件详情，并以JSON数据对象返回。
  *
  * JSON输出的顶层包含schemaVersion字段，并包含内容变化类型、触发节点、目标节点、浮层类型，
  * 以及根据事件类别决定是否包含的子树转储信息。
@@ -787,7 +787,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContext(
  * 触发节点是引起内容变化的节点，在浮层事件和一般的开始、结束场景中可用。
  * 对于页面事件和滚动事件，如果无法提供触发节点，则该节点为NULL。
  * 如果无法提供目标节点，操作仍然成功，返回的JSON中仍包含schemaVersion字段。
- * JSON封装对象中引用的句柄均为借用句柄，不得释放，也不得在回调返回后使用。
+ * JSON数据对象中引用的句柄均为借用句柄，不得释放，也不得在回调返回后使用。
  *
  * @param event [入参] 指向事件快照的指针，仅在回调执行期间有效。
  * @param json [出参] 用于接收包含内容变化事件详情的{@link OH_ArkUI_NativeModule_UIJsonWrapper}对象的输出参数，生命周期由框架
@@ -857,7 +857,7 @@ typedef void (*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode er
  * 如果上一次请求尚未完成，本函数返回{@link ARKUI_ERROR_CODE_COMMAND_UNFINISHED}。
  * 调用方必须等待该请求完成后再提交下一次请求。
  *
- * @param context [入参] 用于处理请求的ArkUI上下文，不能为<b>NULL</b>。
+ * @param context [入参] 用于处理请求的UI上下文，不能为<b>NULL</b>。
  * @param nodeIds [入参] 指向节点ID数组首元素的指针。数组包含<b>count</b>个互不重复的ArkUI节点ID，
  *     指针不能为NULL。
  * @param count [入参] 节点ID的数量，有效范围为(0, 20]。

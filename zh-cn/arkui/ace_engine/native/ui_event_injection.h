@@ -134,16 +134,16 @@ typedef void (*OH_ArkUI_NativeModule_UIEventInjectionCallback)(
  * 字段缺失或值超出其有效范围，
  * 返回{@link RKUI_ERROR_CODE_PARAM_INVALID}。
  *
- * 这个函数是线程安全的，可以从任何线程调用，不会阻塞调用者，并且是
+ * 这个函数是线程安全的，可以从任何线程调用，不会阻塞调用方，并且是
  * 而不是async-signal-safe。
  *
- * @param uiContext 【in】指向UI实例的指针。不能为空。
- * @param command 【in】配置的JSON命令。它不能为空，并且必须对
+ * @param uiContext 【in】指向UI实例的指针。不能为NULL。
+ * @param command 【in】配置的JSON命令。它不能为NULL，并且必须对
  * 呼叫的持续时间。被调用方不保留。
  * @param callback 【in】可选回调，当注入的命令执行完成时调用一次。
- * 可以为空。
- * @param userData 【in】传递给回调的自定义用户数据。可以为空。框架做了
- * 而不是取得它的所有权；调用者必须保持它有效，直到回调完成。
+ * 可以为NULL。
+ * @param userData 【in】传递给回调的自定义用户数据。可以为NULL。框架做了
+ * 而不是取得它的所有权；调用方必须保持它有效，直到回调完成。
  * @return <ul>
  * <li>{@link RKUI_ERROR_CODE_NO_ERROR}如果命令排队成功。</li>
  * <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID}如果参数无效或缺少必填字段。</li>
