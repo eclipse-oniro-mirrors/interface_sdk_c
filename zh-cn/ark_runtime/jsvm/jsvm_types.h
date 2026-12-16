@@ -1074,6 +1074,13 @@ typedef enum {
 } JSVM_DebugOption;
 
 /**
+ * @brief 表示SharedArrayBuffer的BackingStore，可在多个VM环境之间共享。
+ *
+ * @since 26.1.0
+ */
+typedef struct JSVM_BackingStore__* JSVM_BackingStore;
+
+/**
  * @brief 与JSVM_COMPILE_BACKGROUND_DESERIALIZE_RESULT一起传递的后台反序列化结果。
  *
  * @since 24
