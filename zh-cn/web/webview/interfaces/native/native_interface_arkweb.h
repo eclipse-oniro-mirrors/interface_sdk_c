@@ -92,6 +92,7 @@ typedef void (*OH_ArkWeb_OnCookieSaveCallback)(ArkWeb_ErrorCode errorCode);
  *     <br>{@link ARKWEB_LIBRARY_OPEN_FAILURE} 打开动态链接库失败。
  *     <br>{@link ARKWEB_LIBRARY_SYMBOL_NOT_FOUND} 动态链接库中找不到所需的符号。
  * @param cookieValue 获取与URL对应的cookies。函数将为cookieValue分配内存，开发者必须通过{@link OH_ArkWeb_ReleaseString}释放该字符串。
+ * @release arkweb_scheme_handler/OH_ArkWeb_ReleaseString {cookieValue}
  * @since 26.0.0
  */
 typedef void (*OH_ArkWeb_OnCookieFetchCallback)(ArkWeb_ErrorCode errorCode, char* cookieValue);
@@ -425,6 +426,7 @@ bool OH_NativeArkWeb_IsActiveWebEngineEvergreen();
  * @param includeHttpOnly true表示标记为HTTP-Only属性的cookie也将包含在cookieValue中，false表示不包含。
  * @param includePartitionedCookies true表示第一方partitioned cookies也将包含在cookieValue中，false表示不包含。
  * @param cookieValue 获取与URL对应的cookie值。函数将为cookieValue分配内存，开发者必须通过{@link OH_ArkWeb_ReleaseString}释放该字符串。
+ * @release arkweb_scheme_handler/OH_ArkWeb_ReleaseString {cookieValue}
  * @return 返回值错误码。
  *     <br>{@link ARKWEB_SUCCESS} 获取cookie成功。
  *     <br>{@link ARKWEB_INVALID_URL} 无效的URL。

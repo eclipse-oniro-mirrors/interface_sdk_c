@@ -188,7 +188,8 @@ typedef enum ArkWeb_ResourceType {
     XHR = 13,
 
     /**
-     * Ping request for <a ping>/sendBeacon.
+     * A network request triggered by the ping attribute of the HTML <a> element or through
+     * the navigator.sendBeacon() method.
      */
     PING = 14,
 
@@ -409,6 +410,8 @@ int32_t OH_ArkWebRequestHeaderList_GetSize(const ArkWeb_RequestHeaderList* reque
  * @param key Key of the request header. You should use the **OH_ArkWeb_ReleaseString** function to release this string.
  * @param value Value of the request header. You should use the **OH_ArkWeb_ReleaseString** function to release this
  *     string.
+ * @release OH_ArkWeb_ReleaseString {key}
+ * @release OH_ArkWeb_ReleaseString {value}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -447,6 +450,7 @@ void* OH_ArkWebResourceRequest_GetUserData(const ArkWeb_ResourceRequest* resourc
  * @param resourceRequest **ArkWeb_ResourceRequest**.
  * @param method HTTP request method. This function allocates memory for the **method** string. You should use
  *     **OH_ArkWeb_ReleaseString** to release the string.
+ * @release OH_ArkWeb_ReleaseString {method}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -458,6 +462,7 @@ void OH_ArkWebResourceRequest_GetMethod(const ArkWeb_ResourceRequest* resourceRe
  * @param resourceRequest **ArkWeb_ResourceRequest**.
  * @param url URL of a request. This function allocates memory for the **url** string. You should release the string
  *     using **OH_ArkWeb_ReleaseString**.
+ * @release OH_ArkWeb_ReleaseString {url}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -469,6 +474,7 @@ void OH_ArkWebResourceRequest_GetUrl(const ArkWeb_ResourceRequest* resourceReque
  * @param resourceRequest **ArkWeb_ResourceRequest**.
  * @param httpBodyStream Uploaded data of the request. This function allocates memory for **httpBodyStream**. You
  *     should use **OH_ArkWebResourceRequest_DestroyHttpBodyStream** to release **httpBodyStream**.
+ * @release OH_ArkWebResourceRequest_DestroyHttpBodyStream {httpBodyStream}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -501,6 +507,7 @@ int32_t OH_ArkWebResourceRequest_GetResourceType(const ArkWeb_ResourceRequest* r
  * @param resourceRequest **ArkWeb_ResourceRequest**.
  * @param frameUrl URL of the frame that triggers the request. This function allocates memory for the URL string. You
  *     should release the string using **OH_ArkWeb_ReleaseString**.
+ * @release OH_ArkWeb_ReleaseString {frameUrl}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -579,7 +586,8 @@ int32_t OH_ArkWebHttpBodyStream_Init(ArkWeb_HttpBodyStream* httpBodyStream,
  * which returns the actual number of bytes read.
  *
  * @param httpBodyStream **ArkWeb_HttpBodyStream**.
- * @param buffer Buffer for receiving data. The buffer size must be greater than bufLen.
+ * @param buffer Indicates the buffer for receiving data. The size of the buffer must be greater than
+ *     or equal to bufLen.
  * @param bufLen Number of bytes to read. The value must be a positive integer. The behavior is undefined if a negative
  *     number is passed.
  * @syscap SystemCapability.Web.Webview.Core
@@ -588,12 +596,12 @@ int32_t OH_ArkWebHttpBodyStream_Init(ArkWeb_HttpBodyStream* httpBodyStream,
 void OH_ArkWebHttpBodyStream_Read(const ArkWeb_HttpBodyStream* httpBodyStream, uint8_t* buffer, int bufLen);
 
 /**
- * @brief Exports the uploaded data of a request to the buffer. The buffer size must be greater than **bufLen**. The
- * data from the worker thread is exported to the buffer. Therefore, before the callback returns the data, the buffer
- * should not be used in other threads to avoid concurrency problems.
+ * @brief Reads the requested data to be uploaded to the buffer. The size of the buffer must be greater than or
+ * equal to bufLen. The data will be read to the buffer by the worker thread, so the buffer should not be used
+ * in other threads until the callback function returns to avoid concurrency problems.
  *
  * @param httpBodyStream **ArkWeb_HttpBodyStream**.
- * @param buffer Buffer that receives data.
+ * @param buffer Buffer for receiving data. The size of the buffer must be greater than or equal to bufLen.
  * @param bufLen Number of bytes to read.
  * @since 20
  */
@@ -669,6 +677,7 @@ int32_t OH_ArkWebResourceRequest_Destroy(const ArkWeb_ResourceRequest* resourceR
  * @param resourceRequest **ArkWeb_ResourceRequest**.
  * @param referrer Referrer of the request. This function allocates memory for the referrer string. The caller must
  *     release the string using OH_ArkWeb_ReleaseString.
+ * @release OH_ArkWeb_ReleaseString {referrer}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -681,6 +690,7 @@ void OH_ArkWebResourceRequest_GetReferrer(const ArkWeb_ResourceRequest* resource
  *
  * @param resourceRequest **ArkWeb_ResourceRequest**.
  * @param requestHeaderList List of request headers.
+ * @release OH_ArkWebRequestHeaderList_Destroy {requestHeaderList}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -799,6 +809,7 @@ int32_t OH_ArkWeb_ClearSchemeHandlers(const char* webTag);
  *
  * @param schemeHandler Created ArkWeb_SchemeHandler. Destroy it using {@link OH_ArkWeb_DestroySchemeHandler} when it
  *     is no longer needed.
+ * @release OH_ArkWeb_DestroySchemeHandler {schemeHandler}
  * @since 12
  */
 void OH_ArkWeb_CreateSchemeHandler(ArkWeb_SchemeHandler** schemeHandler);
@@ -863,6 +874,7 @@ int32_t OH_ArkWebSchemeHandler_SetOnRequestStop(ArkWeb_SchemeHandler* schemeHand
  *
  * @param response A created **ArkWeb_Response**. Use **OH_ArkWeb_DestroyResponse** to destroy it when it is not
  *     required.
+ * @release OH_ArkWeb_DestroyResponse {response}
  * @since 12
  */
 void OH_ArkWeb_CreateResponse(ArkWeb_Response** response);
@@ -895,6 +907,7 @@ int32_t OH_ArkWebResponse_SetUrl(ArkWeb_Response* response, const char* url);
  * @param response **ArkWeb_Response**.
  * @param url Parsed URL. This function allocates memory for the URL string. The caller must release the string using
  *     OH_ArkWeb_ReleaseString.
+ * @release OH_ArkWeb_ReleaseString {url}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -965,6 +978,7 @@ int32_t OH_ArkWebResponse_SetStatusText(ArkWeb_Response* response, const char* s
  * @param response **ArkWeb_Response**.
  * @param statusText Status text of **ArkWeb_Response**. This function allocates memory for the **statusText** string.
  *     You need to release the string using **OH_ArkWeb_ReleaseString**.
+ * @release OH_ArkWeb_ReleaseString {statusText}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -989,6 +1003,7 @@ int32_t OH_ArkWebResponse_SetMimeType(ArkWeb_Response* response, const char* mim
  * @param response **ArkWeb_Response**.
  * @param mimeType Mime type of **ArkWeb_Response**. This function allocates memory for the **mimeType** string. You
  *     need to release the string using **OH_ArkWeb_ReleaseString**.
+ * @release OH_ArkWeb_ReleaseString {mimeType}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -1014,6 +1029,7 @@ int32_t OH_ArkWebResponse_SetCharset(ArkWeb_Response* response, const char* char
  * @param response **ArkWeb_Response**.
  * @param charset Character set of **ArkWeb_Response**. This function allocates memory for the **charset** string. You
  *     need to release the string using **OH_ArkWeb_ReleaseString**.
+ * @release OH_ArkWeb_ReleaseString {charset}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -1045,6 +1061,7 @@ int32_t OH_ArkWebResponse_SetHeaderByName(ArkWeb_Response* response,
  * @param name Name of the header.
  * @param value Value of the header. This function allocates memory for the **value **string. You need to release the
  *     string using **OH_ArkWeb_ReleaseString**.
+ * @release OH_ArkWeb_ReleaseString {value}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -1147,6 +1164,7 @@ int32_t OH_ArkWebResourceHandler_DidFailWithErrorV2(const ArkWeb_ResourceHandler
  * If the creation succeeds, *errorInfo points to the newly created object, which must be destroyed using
  * {@link OH_ArkWeb_DestroyErrorInfo} when no longer needed. If the creation fails, *errorInfo is set to NULL.
  * @param errorInfo The created ArkWeb_ErrorInfo object.
+ * @release OH_ArkWeb_DestroyErrorInfo {errorInfo}
  *
  * @since 26.0.1
  */
