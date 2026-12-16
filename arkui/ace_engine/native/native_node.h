@@ -13808,28 +13808,52 @@ typedef enum {
     NODE_WATER_FLOW_FOOTER,
 
     /**
-     * @brief Scrolls to the item with the specified index. When **smooth** is set to **true**, all passed items are
-     * loaded and counted in layout calculation. This may result in performance issues if a large number of items are
-     * involved.
-     * <br>The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute is as follows.
+     * @brief Slide to the specified index. When smooth scrolling is enabled and fast scrolling optimization is not enabled,
+     * all items that pass through are loaded and layout calculations are performed.
+     * Performance problems may occur when a large number of items are loaded. Starting with API version 26.1.0, the fast
+     * scrolling mode can be set using.value[4]?.i32,
+     * Reduce the creation or measurement overhead of intermediate subcomponents.
+     * As the attribute setting method parameter {@link ArkUI_AttributeItem} The format is as follows:
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **Attribute Setting Method Parameter {@link ArkUI_AttributeItem} Format: * *
      * <ul>
-     * <li>.value[0].i32: The index value of the target element to be slid to in the current container.</li>
-     * <li>.value[1].i32: Set whether there is an action when sliding to the index value of a list item in the list,
-     * where 1 indicates an action and 0 indicates no action. This parameter is optional, default value is 0.</li>
-     * <li>.value[2].i32: Specify the alignment of the sliding element with the current container. The parameter type
-     * is {@link ArkUI_ScrollAlignment}. This parameter is optional, default value is
-     * </b>ARKUI_SCROLL_ALIGNMENT_START</b>.</li>
-     * <li>.value[3].f32: Extra offset after scrolling to a specified index, in vp. This parameter is optional, the
-     * default value is <b>0</b>. If value[3] is positive, it will offset further towards the bottom. If value[3] is
-     * negative, it will offset further towards the top. This parameter is supported since API version 23.</li>
-     * <li>.value[4]?.i32: fast scroll mode for scrolling to a specified index. The parameter type is
-     * {@link OH_ArkUI_FastScrollMode}, and the default value is <b>OH_ARKUI_FAST_SCROLL_MODE_NONE</b>.
-     * This parameter is valid only when .value[1].i32 is set to 1, and is supported since API version 26.1.0.</li>
+     * <li>.value[0].i32 Index value of the target element in the current container. </li>
+     * <li>.value[1]?.i32: indicates whether there is a dynamic effect when you slide to the index value of a list item in
+     * the list. The value 1 indicates that there is a dynamic effect, and the value 0 indicates that there is no dynamic
+     * effect. Default value: 0. </li>
+     * <li>.value[2]?.i32 specifies the alignment between the element to be moved and the current container. The parameter
+     * type is {@link ArkUI_ScrollAlignment}. Default value: {@link ARKUI_SCROLL_ALIGNMENT_START}
+     *.</li>
+     * <li>.value[3]?.f32 Additional offset after sliding to the target element. The default value is 0. The unit is px. If
+     * the value is positive, an additional offset is made to the bottom. If the value is negative, an additional offset is
+     * made to the top. This parameter is supported since API version 23. </li>
+     * <li>.value[4]?.i32 Fast scrolling mode. The parameter type is {@link OH_ArkUI_FastScrollMode}.
+     * This parameter is valid only when.value[1]?.i32 is set to 1(startup effect) and the layout mode is
+     * {@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW}.
+     * When this parameter is set to {@link OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE}, the measurement of the intermediate
+     * subcomponent is skipped.
+     * When set to {@link OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE}, the creation and measurement of intermediate
+     * subcomponents are skipped.
+     * Default value: {@link OH_ARKUI_FAST_SCROLL_MODE_NONE}. The behavior is the same as that when this parameter is not
+     * set.
+     *Value range: 0, 1, or 2. If the value is out of this range, press {@link OH_ARKUI_FAST_SCROLL_MODE_NONE},
+     * Fast scrolling optimization is not enabled. Other scrolling parameters still take effect according to the original
+     * rules. Start version: 26.1.0. </li>
      * </ul>
      *
-     * @ingroup Scrollable Container Component
+     * > **Description: * *
+     * >
+     * > - The fast scrolling mode takes effect only in {@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW} layout mode.
+     * > In other layout modes, the scrolling mode is still the same.
+     * > - The fast scrolling mode does not change the meaning of the target index and alignment mode. When the startup
+     * > function is not enabled, the system still jumps in the original way.
+     * > - When the fast scrolling mode takes effect,.value[3]?.f32 is converted based on the default length unit of the
+     * > node(vp by default). If this parameter is not set to take effect, the processing is the same as that of API
+     * > versions earlier than 26.1.0. The actual offset of the same value may be different in the two cases. Pay
+     * > attention to this when switching the fast scrolling mode.
+     *
+     *
+     * @ingroup Scrollable Container Component [Scrollable Container Component]
      */
     NODE_WATER_FLOW_SCROLL_TO_INDEX,
 
@@ -14397,28 +14421,56 @@ The format of * as the return value of the attribute setting method parameter an
     NODE_GRID_MULTI_SELECTABLE = 1013013,
 
     /**
-     * @brief Scrolls to the item with the specified index.
-     * <br>When the animation is enabled, all passed child components are loaded and counted in layout calculation. This
-     * may result in performance issues if a large number of child components are involved.
-     * <br>The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute is as follows.
+     * @brief Slide to the specified index.
+     * When the fast scrolling mode is not enabled, the startup effect loads and measures the intermediate subcomponents
+     * that pass through. Performance may be affected when Grid contains a large number of subcomponents.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **Attribute Setting Method Parameter {@link ArkUI_AttributeItem} Format: * *
      * <ul>
-     * <li>.value[0].i32: index value of the target element to be slid to in the current container.</li>
-     * <li>.value[1].i32: whether there is an animation when sliding to the target element, where 1 indicates an
-     * animation and 0 indicates no animation. This parameter is optional. Default value: <b>0</b>.</li>
-     * <li>.value[2].i32: alignment of the target element with the current container. The parameter type is
-     * {@link ArkUI_ScrollAlignment}. This parameter is optional. The default value is
-     * <b>ARKUI_SCROLL_ALIGNMENT_AUTO</b>.</li>
-     * <li>.value[3].f32: extra offset after scrolling to a specified index, in vp. This parameter is optional. The
-     * default value is <b>0</b>. If value[3] is positive, it will offset further towards the bottom. If value[3] is
-     * negative, it will offset further towards the top.</li>
-     * <li>.value[4]?.i32: fast scroll mode for scrolling to a specified index. The parameter type is
-     * {@link OH_ArkUI_FastScrollMode}, and the default value is <b>OH_ARKUI_FAST_SCROLL_MODE_NONE</b>.
-     * This parameter is valid only when .value[1].i32 is set to 1, and is supported since API version 26.1.0.</li>
+     * <li>.value[0].i32 Index value of the target element in the current container. The valid range is from 0 to the number
+     * of subcomponents minus one. Other index values do not trigger index scrolling. </li>
+     * <li>.value[1]?.i32 Sets whether there is a motion effect when sliding to the target element. The value 1 indicates
+     * that there is a motion effect, and the value 0 indicates that there is no motion effect. Default value: 0. </li>
+     * <li>.value[2]?.i32 specifies the alignment mode between the target element to be moved and the current container. The
+     * parameter type is {@link ArkUI_ScrollAlignment}. Default value: RKUI_SCroll_ALIGNMENT_AUTO. </li>
+     * <li>.value[3]?.f32 Additional offset after sliding to the target element. The default value is 0. The unit is px. If
+     * the value is positive, an additional offset is made to the bottom. If the value is negative, an additional offset is
+     * made to the top. </li>
+     * <li>.value[4]?.i32 fast scrolling mode. The parameter type is {@link OH_ArkUI_FastScrollMode}. This parameter is
+     * supported in API version 26.1.0 and later versions. Default value: OH_ARKUI_FAST_SCROLL_MODE_NONE. This parameter is
+     * valid only when.value[1] or.i32 is set to 1. If this parameter is omitted, an invalid value is transferred, or the
+     * function is not enabled, the original scrolling behavior is retained. This mode takes effect only for the current
+     * call. </li>
      * </ul>
+     * When setting.value[4], you need to provide.value[0] to.value[4] and set item.size to at least 5. The default values
+     * for.value[1] to.value[3] are 0, RKUI_SCroll_ALIGNMENT_AUTO, and 0, respectively.
      *
-     * @ingroup Scrollable Container Component
+     * For Grid, special row and column positions are expressed by {@link ArkUI_GridLayoutOptions}.
+     * OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE cannot discover explicit locations that are set only when cold
+     * children are created; This restriction does not affect OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE and
+     * OH_ARKUI_FAST_SCROLL_MODE_NONE.
+     *
+     * When the OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE is used, if there are subitems that have not been created
+     * and have an unknown span, you need to configure the complete row and column span by calling {@link ArkUI_GridLayoutOptions} before
+     * requesting scrolling to ensure that the information can be obtained before the subitems are created. Configure
+     * irregular subitem indexes through {@link ArkUI_GridLayoutOptions}, provide their spans through {@link OH_ArkUI_GridLayoutOptions_SetIrregularIndexes}, and comply with the
+     * requirements of these interfaces. Custom positioning must comply with the location and span requirements of
+     * {@link OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback}. Apply the configuration through {@link OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback}, and
+     * then set {@link NODE_GRID_LAYOUT_OPTIONS}. The span information must cover all row and column items that occupy rows and columns and affect
+     * the target position, including intermediate items outside the target viewport. Do not only provide the span of the
+     * target item, and each span must be consistent with the actual content. This requirement is specific to the occupied
+     * row and column, and does not require that the measured pixel size be known in advance.
+     *
+     * This mode only supports inputs that meet the above span prerequisites. When a span is missing or inconsistent with
+     * the actual content, scrolling results are not guaranteed and are not automatically demoted to another mode. Rollover
+     * requests do not synchronously return arrival results or span missing errors. The preceding span requirements are not
+     * added to OH_ARKUI_FAST_SCROLL_MODE_NONE and OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE.
+     *
+     * Set NODE_GRID_SCroll_TO_INDEX. If a success is returned, the attribute request is accepted, the target index is not
+     * verified, and the scrolling is complete.
+     *
+     *
+     * @ingroup Scrollable Container Component [Scrollable Container Component]
      * @since 23
      */
     NODE_GRID_SCROLL_TO_INDEX = 1013014,

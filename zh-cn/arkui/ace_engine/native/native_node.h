@@ -11509,7 +11509,9 @@ typedef enum {
     NODE_WATER_FLOW_FOOTER,
 
     /**
-     * @brief 滑动到指定index。开启smooth动效时，会对经过的所有item进行加载和布局计算，当大量加载item时会导致性能问题。
+     * @brief 滑动到指定index。开启平滑滚动动效且未启用快速滚动优化时，会对经过的所有item进行加载和布局计算。
+     * 当大量加载item时会导致性能问题。从API版本26.1.0开始，可通过.value[4]?.i32设置快速滚动模式，
+     * 减少中间子组件的创建或测量开销。
      * 作为属性设置方法参数{@link ArkUI_AttributeItem}格式如下。
      *
      * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
@@ -11518,8 +11520,21 @@ typedef enum {
      * <li>.value[1]?.i32 设置滑动到列表项在列表中的索引值时是否有动效，1表示有动效，0表示没有动效。默认值：0。</li>
      * <li>.value[2]?.i32 指定滑动到的元素与当前容器的对齐方式，参数类型{@link ArkUI_ScrollAlignment}。默认值为：{@link ARKUI_SCROLL_ALIGNMENT_START}
      * 。</li>
-     * <li>.value[3]?.f32 滑动到目标元素后的额外偏移量，默认值：0，单位：vp。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。该参数从API version 23开始支持。</li>
+     * <li>.value[3]?.f32 滑动到目标元素后的额外偏移量，默认值：0，单位：px。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。该参数从API version 23开始支持。</li>
+     * <li>.value[4]?.i32 快速滚动模式，参数类型为{@link OH_ArkUI_FastScrollMode}。
+     * 仅当.value[1]?.i32为1（开启动效）且布局模式为{@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW}时生效。
+     * 设置为{@link OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE}时，跳过中间子组件的测量；
+     * 设置为{@link OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE}时，跳过中间子组件的创建和测量。
+     * 默认值：{@link OH_ARKUI_FAST_SCROLL_MODE_NONE}，与不设置此参数时的行为相同。
+     * 取值范围：0、1、2。超出此范围时，按{@link OH_ARKUI_FAST_SCROLL_MODE_NONE}处理，
+     * 不启用快速滚动优化，其余滚动参数仍按原有规则生效。起始版本：26.1.0。</li>
      * </ul>
+     *
+     * > **说明：**
+     * >
+     * > - 快速滚动模式仅在{@link ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW}布局模式下生效，其他布局模式仍按原有方式滚动。
+     * > - 快速滚动模式不改变目标索引和对齐方式的含义；未开启动效时，仍按原有方式跳转。
+     * > - 快速滚动模式生效时，.value[3]?.f32按节点的默认长度单位（默认为vp）换算；未生效时，与API版本26.1.0之前的处理方式相同。同一取值在两种情况下的实际偏移量可能不同，切换快速滚动模式时需注意。
      *
      * @ingroup Scrollable Container Component[滚动容器类组件]
      */
@@ -12009,16 +12024,25 @@ typedef enum {
 
     /**
      * @brief 滑动到指定index。
-     * 开启动效时，会对经过的所有子组件进行加载和布局计算，当大量加载子组件时会导致性能问题。
-     * 作为属性设置方法参数{@link ArkUI_AttributeItem}格式如下。
+     * 未启用快速滚动模式时，开启动效会加载并测量经过的中间子组件；当Grid包含大量子组件时可能影响性能。
      *
      * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
-     * <li>.value[0].i32 要滑动到的目标元素在当前容器中的索引值。</li>
+     * <li>.value[0].i32 要滑动到的目标元素在当前容器中的索引值。有效范围为0到子组件数量减一。其他索引值不会触发索引滚动。</li>
      * <li>.value[1]?.i32 设置滑动到目标元素时是否有动效，1表示有动效，0表示没有动效。默认值：0。</li>
      * <li>.value[2]?.i32 指定滑动到的目标元素与当前容器的对齐方式，参数类型{@link ArkUI_ScrollAlignment}。默认值：ARKUI_SCROLL_ALIGNMENT_AUTO。</li>
-     * <li>.value[3]?.f32 滑动到目标元素后的额外偏移量，默认值：0，单位：vp。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。</li>
+     * <li>.value[3]?.f32 滑动到目标元素后的额外偏移量，默认值：0，单位：px。如果值为正数，则向底部额外偏移；如果值为负数，则向顶部额外偏移。</li>
+     * <li>.value[4]?.i32 快速滚动模式，参数类型{@link OH_ArkUI_FastScrollMode}，从API版本26.1.0开始支持。默认值：OH_ARKUI_FAST_SCROLL_MODE_NONE。仅在.value[1]?.i32为1（开启动效）时生效；省略该参数、传入非法值或未开启动效时，保持原有滚动行为。该模式仅对本次调用生效。</li>
      * </ul>
+     * 设置.value[4]时，需同时提供.value[0]到.value[4]，并将item.size设置为至少5。.value[1]到.value[3]的默认值分别为0、ARKUI_SCROLL_ALIGNMENT_AUTO和0。
+     *
+     * 对于Grid，特殊行列位置通过{@link ArkUI_GridLayoutOptions}表达。OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE无法发现仅在创建冷子项时才设置的显式位置；该限制不影响OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE和OH_ARKUI_FAST_SCROLL_MODE_NONE。
+     *
+     * 使用OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE时，如果存在尚未创建且跨度未知的子项，需在请求滚动前通过{@link ArkUI_GridLayoutOptions}配置完整的行列跨度，确保相应子项创建前可获取这些信息。通过{@link OH_ArkUI_GridLayoutOptions_SetIrregularIndexes}配置不规则子项索引，通过{@link OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback}提供其跨度，并遵循这些接口的要求；自定义定位需遵循{@link OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback}的位置和跨度要求。先通过{@link NODE_GRID_LAYOUT_OPTIONS}应用配置，再设置{@link NODE_GRID_SCROLL_TO_INDEX}。跨度信息需覆盖所有占用行列会影响目标位置的跨行跨列项，包括目标视口外的中间项；不能只提供目标项的跨度，且每个跨度需与实际内容一致。该要求针对占用的行列，不要求预先知道测量后的像素尺寸。
+     *
+     * 此模式仅支持满足上述跨度前提的输入。跨度缺失或与实际内容不一致时，不保证滚动结果，且不会自动降级为其他模式。滚动请求不会同步返回到达结果或跨度缺失错误。OH_ARKUI_FAST_SCROLL_MODE_NONE和OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE不增加上述跨度要求。
+     *
+     * 设置NODE_GRID_SCROLL_TO_INDEX返回成功表示属性请求已被接受，不校验目标索引，也不表示滚动已完成。
      *
      * @ingroup Scrollable Container Component[滚动容器类组件]
      * @since 23
