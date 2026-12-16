@@ -15311,7 +15311,7 @@ typedef enum {
 *
 * @since 12
 */
-ArkUI_NodeAdapterHandle OH_ArkUI_NodeAdapter_Create();
+ArkUI_NodeAdapterHandle OH_ArkUI_NodeAdapter_Create(void);
 
 /**
 * @brief Destroys a component adapter.
@@ -15552,7 +15552,7 @@ typedef struct {
     void (*disposeNode)(ArkUI_NodeHandle node);
 
     /**
-     * @brief 将组件挂载到某个父节点之下。本接口属于节点操作接口，不建议在非主线程上调用。
+     * @brief 将组件挂载到某个父节点之下。本接口属于节点操作接口，不建议在非主线程上调用。如果组件在调用接口前已有父节点，本接口会将组件再次挂载到新父节点下，导致节点树混乱，不建议在此场景下使用此接口。
      *
      * @param parent 父节点指针。
      * @param child 子节点指针。
@@ -15566,7 +15566,7 @@ typedef struct {
     int32_t (*addChild)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child);
 
     /**
-     * @brief 将组件从父节点中移除。本接口属于节点操作接口，不建议在非主线程上调用。
+     * @brief 将组件从父节点中移除。本接口属于节点操作接口，不建议在非主线程上调用。如果组件并不是父节点的子节点，调用本接口不会生效，不建议在此场景下使用此接口。
      *
      * @param parent 父节点指针。
      * @param child 子节点指针。
