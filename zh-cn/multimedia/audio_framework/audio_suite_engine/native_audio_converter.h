@@ -271,7 +271,7 @@ void OH_AudioConverter_Destroy(OH_AudioConverter* converter);
 /**
  * @brief 定义回调函数{@link OH_AudioConverter_RequestDataCallback}提供的输入音频数据的状态。
  * 转换器使用此状态来确定如何处理后续的转换逻辑。例如，继续提取数据，暂停或清除缓存数据。
- * <br>**注意**：即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用OH_AudioConverter_Process，
+ * <br>**注意：**即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用OH_AudioConverter_Process，
  * 直到{@link OH_AudioConverter_Process}
  * 返回AUDIOCONVERTER_SUCCESS，并且outputSize=0（表示所有缓存数据均已处理完成）。
  *
@@ -342,7 +342,7 @@ OH_AudioConverter_Result OH_AudioConverter_SetInputCallback(
 
 /**
  * @brief 执行音频格式转换处理函数。该函数执行音频转换过程，将输入音频转换为目标格式。
- * **需要注意**：该函数必须在{@link OH_AudioConverter_SetInputCallback}之后调用，
+ * <br>**注意：**该函数必须在{@link OH_AudioConverter_SetInputCallback}之后调用，
  * 并且最终转换结果写入的输出缓冲区必须由调用者分配和管理。即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，
  * 也必须重复调用此函数，
  * 直到返回AUDIOCONVERTER_SUCCESS且outputSize=0（表示所有缓存数据均已处理完成）。
