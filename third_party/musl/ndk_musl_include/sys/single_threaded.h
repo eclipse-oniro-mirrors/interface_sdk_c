@@ -50,9 +50,9 @@ extern "C" {
  * Applications may read this variable at runtime to perform single-threaded optimizations,
  * for example, skipping locking on data structures that are only accessed from a single
  * thread while the process remains single-threaded. Since the transition is one-way (1 to 0),
- * a value of 1 read at any point guarantees that no additional threads have been or are being
- * created; however, once the value is observed as 0, the process must be treated as
- * multi-threaded for the rest of its lifetime.
+ * a value of 1 read in the absence of concurrent pthread_create() indicates that no additional
+ * threads have been created; however, once the value is observed as 0, the process must be
+ * treated as multi-threaded for the rest of its lifetime.
  *
  * @since 26.1.0
  */

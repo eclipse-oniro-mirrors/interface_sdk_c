@@ -102,19 +102,14 @@ long long wcstoll (const wchar_t *__restrict, wchar_t **__restrict, int);
 unsigned long long wcstoull (const wchar_t *__restrict, wchar_t **__restrict, int);
 
 /**
- * @brief Enables redirection of the ordinary names in this header to the C23 entry points.
+ * @brief Converts a wide string to long with C23 binary-prefix support.
  *
  * Define _OHOS_ISOC23_CONVERSION_SOURCE before including any header to enable
- * redirection. Defining it as 0 also enables redirection. Without it, ordinary
- * names keep their legacy behavior. _GNU_SOURCE, _ALL_SOURCE, _ISOC23_SOURCE,
+ * redirection of the ordinary names in this header to the C23 entry points.
+ * Defining it as 0 also enables redirection. Without it, ordinary names keep
+ * their legacy behavior. _GNU_SOURCE, _ALL_SOURCE, _ISOC23_SOURCE,
  * _ISOC2X_SOURCE and C2x/C23 language modes do not enable this redirection.
  * Explicit __isoc23_* calls do not require this macro.
- *
- * @since 26.1.0
- */
-
-/**
- * @brief Converts a wide string to long with C23 binary-prefix support.
  *
  * Skips leading whitespace and accepts an optional sign. Base 0 detects decimal,
  * leading-zero octal, and 0x/0X hexadecimal input. Base 16 also accepts 0x/0X.

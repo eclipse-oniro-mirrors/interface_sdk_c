@@ -208,11 +208,13 @@ int getprotoent_r(struct protoent *res, char *buf, size_t buflen, struct protoen
  * the alias pointer array. Enumeration uses an internal file cursor protected by an internal
  * lock; mixing this function with the non-reentrant getservent(), setservent(), or
  * endservent() is strictly prohibited.
+ * On standard system targets (non-LiteOS), this function is currently a stub that returns 0
+ * and sets *result to NULL without enumerating any entries.
  *
  * @param se [out] Caller-provided struct servent to be filled with the next entry. Must not be NULL.
  * @param buf [out] Caller-provided buffer for string data and the alias pointer array. Must not be NULL.
  * @param buflen [in] Size of buf in bytes.
- * @param result [out] Set to res on success, or NULL on failure (including ENOENT, ERANGE, ESPIPE, and ENOMEM).
+ * @param result [out] Set to se on success, or NULL on failure (including ENOENT, ERANGE, ESPIPE, and ENOMEM).
  * @return <ul>
  *     <li>0 on success.</li>
  *     <li>ENOENT when all entries have been enumerated, or the database cannot be opened.</li>

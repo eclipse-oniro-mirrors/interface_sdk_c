@@ -43,6 +43,8 @@ void           setgrent(void);
  * returns ENOENT and sets *res to NULL. Access to the shared internal file cursor is
  * serialized via an internal lock, but mixing this function with the non-reentrant getgrent(),
  * setgrent(), getgrgid(), or getgrnam() is strictly prohibited.
+ * When musl_extended_function is enabled, after exhausting /etc/group, enumeration continues
+ * from /etc/group_ext.
  *
  * @param gr [out] Caller-provided struct group to be filled with the next entry. Must not be NULL.
  * @param buf [out] Caller-provided buffer for string data and the member pointer array. Must not be NULL.

@@ -121,6 +121,8 @@ int setegid(gid_t);
  * is equivalent to getuid() and returns the user id of the calling process. When
  * musl_extended_function support is enabled, getappuid() returns the value most recently set
  * by setappuid(). If setappuid() has never been called, the return value is unspecified.
+ * When musl_extended_function is enabled and the access token query fails, falls back
+ * to getuid() and sets errno to ENOTSUP. On success, errno is left unchanged.
  *
  * @return The application user identifier. When musl_extended_function is disabled, returns
  *     the same value as getuid().
@@ -134,7 +136,10 @@ uid_t getappuid(void);
  * the value specified by uid. When musl_extended_function support is enabled, setappuid()
  * applies the app uid change to all threads of the process. When musl_extended_function
  * support is disabled, setappuid() is equivalent to setuid(uid) and sets the user id of
- * the calling process.
+ * the calling process. When musl_extended_function is enabled and all threads fail the
+ * ioctl, falls back to setuid(uid) and sets errno to ENOTSUP. If the ioctl succeeds on
+ * some threads but fails on others, the process is terminated with SIGKILL and this
+ * function does not return.
  *
  * @param uid [in] Application user identifier to set.
  * @return <ul>
@@ -250,7 +255,7 @@ pid_t gettid(void);
  * @brief Checks whether the calling process is a member of the specified group.
  *
  * This function returns 1 if the calling process is a member of the group identified by gid,
- * and 0 otherwise. It checks both the effective group ID and the supplementary group list.
+ * and 0 otherwise. It checks the supplementary group list.
  *
  * @param gid [in] Group ID to check.
  * @return <ul>
@@ -283,9 +288,9 @@ int close_range(unsigned int first, unsigned int last, int flags);
 /**
  * @brief Closes all open file descriptors starting from the given descriptor.
  *
- * This function closes all open file descriptors greater than or equal to lowfd. It is
- * equivalent to close_range(lowfd, ~0U, 0) but may be implemented more efficiently by the
- * kernel. Different device forms have different seccomp policies.
+ * This function closes all open file descriptors greater than or equal to lowfd. If lowfd
+ * is negative, it is treated as 0. It is equivalent to close_range(max(lowfd,0), ~0U, 0)
+ * but may be implemented more efficiently by the kernel. Different device forms have different seccomp policies.
  * This function may be blocked by the system seccomp policy.
  *
  * @param lowfd [in] Lower bound of the file descriptors to close.

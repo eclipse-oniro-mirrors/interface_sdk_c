@@ -130,10 +130,12 @@ char *strptime (const char *__restrict, const char *__restrict, struct tm *__res
  * @param s [in] NUL-terminated string to be parsed. Cannot be NULL.
  * @param format [in] NUL-terminated format string. Cannot be NULL.
  * @param tm [out] Receives the parsed broken-down time. Cannot be NULL.
- * @param loc [in] Locale handle returned by newlocale() or one of the predefined locale handles.
+ * @param loc [in] Locale handle returned by newlocale(). Passing LC_GLOBAL_LOCALE is not
+ *     supported and results in undefined behavior; use strptime() instead.
  * @return <ul>
  *     <li>A pointer to the first character in s not consumed by the conversion if successful.</li>
- *     <li>NULL if the input does not match the format. errno is not set.</li>
+ *     <li>NULL if the input does not match the format. errno is not used to report parse failures;
+ *     however, internal calls may modify errno, so callers must not rely on errno being unchanged.</li>
  *     </ul>
  * @since 26.1.0
  */

@@ -123,19 +123,14 @@ int vfscanf(FILE *__restrict, const char *__restrict, __isoc_va_list);
 int vsscanf(const char *__restrict, const char *__restrict, __isoc_va_list);
 
 /**
- * @brief Enables redirection of the ordinary names in this header to the C23 entry points.
+ * @brief Reads formatted input from stdin with C23 scanning extensions.
  *
  * Define _OHOS_ISOC23_CONVERSION_SOURCE before including any header to enable
- * redirection. Defining it as 0 also enables redirection. Without it, ordinary
- * names keep their legacy behavior. _GNU_SOURCE, _ALL_SOURCE, _ISOC23_SOURCE,
+ * redirection of the ordinary names in this header to the C23 entry points.
+ * Defining it as 0 also enables redirection. Without it, ordinary names keep
+ * their legacy behavior. _GNU_SOURCE, _ALL_SOURCE, _ISOC23_SOURCE,
  * _ISOC2X_SOURCE and C2x/C23 language modes do not enable this redirection.
  * Explicit __isoc23_* calls do not require this macro.
- *
- * @since 26.1.0
- */
-
-/**
- * @brief Reads formatted input from stdin with C23 scanning extensions.
  *
  * Supports binary input with %b and 0b/0B prefixes with %i, plus the wN and wfN
  * length modifiers for integer conversions and %n, where N is 8, 16, 32, or 64.

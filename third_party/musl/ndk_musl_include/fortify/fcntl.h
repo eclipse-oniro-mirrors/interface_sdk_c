@@ -31,12 +31,12 @@ int __openat64_chk(int, const char*, int);
 /**
  * @brief Fortify-checked entry point for the three-argument form of openat64().
  *
- * This function is the FORTIFY runtime entry point invoked by the compiler-generated fortify
- * inline when openat64() is called with three arguments (fd, pathname, flags) and without a
- * mode argument. It checks whether the flags include O_CREAT or O_TMPFILE. If either flag is
+ * This function is a FORTIFY runtime entry point for the three-argument form of openat64().
+ * The current SDK fortify inline uses __openat64_chk/__openat_chk; this entry point is
+ * retained for ABI compatibility and should not be called directly by application code.
+ * It checks whether the flags include O_CREAT or O_TMPFILE. If either flag is
  * present, a mode argument is required; in that case the process is terminated via abort().
  * Otherwise it calls the real openat64() system call with a mode of 0 and returns its result.
- * This function is not intended to be called directly by application code.
  *
  * @param fd [in] File descriptor of the directory relative to which pathname is interpreted.
  * @param pathname [in] Path of the file to open. Cannot be NULL.

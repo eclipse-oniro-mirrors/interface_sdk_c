@@ -54,7 +54,8 @@ int getpwnam_r (const char *, struct passwd *, char *, size_t, struct passwd **)
  * @return <ul>
  *     <li>0 on success.</li>
  *     <li>ENOENT when the end of the stream is reached.</li>
- *     <li>ERANGE when the supplied buffer is too small; retry with a larger buffer.</li>
+ *     <li>ERANGE when the supplied buffer is too small; the entry has already been consumed,
+ *     so retrying reads the next entry.</li>
  *     <li>ENOMEM when an internal data structure allocation fails.</li>
  *     <li>A raw errno value (e.g., EIO, EBADF) when a stream error occurs while reading the stream.</li>
  *     </ul>
@@ -73,6 +74,8 @@ int fgetpwent_r(FILE *f, struct passwd *pw, char *buf, size_t size, struct passw
  * the database is reached, it returns ENOENT and sets *res to NULL. Access to the shared
  * internal file cursor is serialized via an internal lock, but mixing this function with the
  * non-reentrant getpwent(), setpwent(), getpwuid(), or getpwnam() is strictly prohibited.
+ * When musl_extended_function is enabled, after exhausting /etc/passwd, enumeration continues
+ * from /etc/passwd_ext.
  *
  * @param pw [out] Caller-provided struct passwd to be filled with the next entry. Must not be NULL.
  * @param buf [out] Caller-provided buffer for string data. Must not be NULL.
