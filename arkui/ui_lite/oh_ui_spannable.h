@@ -36,7 +36,7 @@
  * @include <arkui/oh_ui_spannable.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_SPANNABLE_H
@@ -50,16 +50,34 @@ extern "C" {
 
 /**
  * @brief Opaque handle for a spannable string.
+ * @since 26.0.1
  */
 typedef struct OH_UI_Spannable OH_UI_Spannable;
 
 /**
  * @brief Text style for a spannable range.
+ * @since 26.0.1
  */
 typedef enum {
+    /**
+     * @brief Normal text style.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_STYLE_NORMAL = 0,
+    /**
+     * @brief Italic text style.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_STYLE_ITALIC = 1,
+    /**
+     * @brief Bold text style.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_STYLE_BOLD = 2,
+    /**
+     * @brief Bold italic text style.
+     * @since 26.0.1
+     */
     OH_UI_TEXT_STYLE_BOLD_ITALIC = 3,
 } OH_UI_TextStyle;
 
@@ -67,8 +85,8 @@ typedef enum {
  * @brief Creates a spannable string.
  *
  * @return Pointer to the created spannable, or NULL on failure.
- *         Free with {@link OH_UI_Spannable_Delete}.
- * @since 6.0
+ *     Free with {@link OH_UI_Spannable_Delete}.
+ * @since 26.0.1
  */
 OH_UI_Spannable* OH_UI_Spannable_Create(void);
 
@@ -84,7 +102,7 @@ OH_UI_Spannable* OH_UI_Spannable_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the operation succeeds.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_Delete(OH_UI_Spannable* spannable);
 
@@ -102,7 +120,7 @@ OH_UI_ErrCode OH_UI_Spannable_Delete(OH_UI_Spannable* spannable);
  *         the text exceeds 65535 bytes, or copying fails.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating a copy of the text fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_SetText(OH_UI_Spannable* spannable, const char* text);
 
@@ -117,7 +135,7 @@ OH_UI_ErrCode OH_UI_Spannable_SetText(OH_UI_Spannable* spannable, const char* te
  *         <li>{@link OH_UI_ERR_OK} if the operation succeeds.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable or range is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_SetFontSize(OH_UI_Spannable* spannable, uint8 size, uint32 start, uint32 end);
 
@@ -132,7 +150,7 @@ OH_UI_ErrCode OH_UI_Spannable_SetFontSize(OH_UI_Spannable* spannable, uint8 size
  *         <li>{@link OH_UI_ERR_OK} if the operation succeeds.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable or range is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_SetForegroundColor(OH_UI_Spannable* spannable, uint32 color, uint32 start, uint32 end);
 
@@ -147,7 +165,7 @@ OH_UI_ErrCode OH_UI_Spannable_SetForegroundColor(OH_UI_Spannable* spannable, uin
  *         <li>{@link OH_UI_ERR_OK} if the operation succeeds.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable or range is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_SetBackgroundColor(OH_UI_Spannable* spannable, uint32 color, uint32 start, uint32 end);
 
@@ -162,7 +180,7 @@ OH_UI_ErrCode OH_UI_Spannable_SetBackgroundColor(OH_UI_Spannable* spannable, uin
  *         <li>{@link OH_UI_ERR_OK} if the operation succeeds.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable, range or style is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_SetStyleRange(OH_UI_Spannable* spannable, OH_UI_TextStyle style,
     uint32 start, uint32 end);
@@ -180,7 +198,7 @@ OH_UI_ErrCode OH_UI_Spannable_SetStyleRange(OH_UI_Spannable* spannable, OH_UI_Te
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the label is invalid or the spannable
  *         has no text or is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Label_SetSpannableText(OH_UI_ViewHandle* label, OH_UI_Spannable* spannable);
 
@@ -191,6 +209,7 @@ OH_UI_ErrCode OH_UI_Label_SetSpannableText(OH_UI_ViewHandle* label, OH_UI_Spanna
  *         <li>{@link OH_UI_ERR_OK} if the spannable is reset.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_Reset(OH_UI_Spannable* spannable);
 
@@ -204,6 +223,7 @@ OH_UI_ErrCode OH_UI_Spannable_Reset(OH_UI_Spannable* spannable);
  *         <li>{@link OH_UI_ERR_OK} if the color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable or range is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_SetLineBackgroundColor(OH_UI_Spannable* spannable, uint32 color,
     uint32 start, uint32 end);
@@ -218,6 +238,7 @@ OH_UI_ErrCode OH_UI_Spannable_SetLineBackgroundColor(OH_UI_Spannable* spannable,
  *         <li>{@link OH_UI_ERR_OK} if the font ID is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable or range is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_SetFontId(OH_UI_Spannable* spannable, uint16 fontId, uint32 start, uint32 end);
 
@@ -230,6 +251,7 @@ OH_UI_ErrCode OH_UI_Spannable_SetFontId(OH_UI_Spannable* spannable, uint16 fontI
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable or ratio is invalid.</li>
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if font scaling is disabled in the product.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_SetFontSizeScale(OH_UI_Spannable* spannable, float ratio);
 
@@ -243,6 +265,7 @@ OH_UI_ErrCode OH_UI_Spannable_SetFontSizeScale(OH_UI_Spannable* spannable, float
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if no corresponding style is set at the offset.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable, offset or output pointer is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_GetTextStyle(OH_UI_Spannable* spannable, uint32 offset, OH_UI_TextStyle* style);
 
@@ -256,6 +279,7 @@ OH_UI_ErrCode OH_UI_Spannable_GetTextStyle(OH_UI_Spannable* spannable, uint32 of
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if no corresponding style is set at the offset.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable, offset or output pointer is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_GetFontSize(OH_UI_Spannable* spannable, uint32 offset, uint8* size);
 
@@ -269,6 +293,7 @@ OH_UI_ErrCode OH_UI_Spannable_GetFontSize(OH_UI_Spannable* spannable, uint32 off
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if no corresponding style is set at the offset.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable, offset or output pointer is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_GetFontId(OH_UI_Spannable* spannable, uint32 offset, uint16* fontId);
 
@@ -282,6 +307,7 @@ OH_UI_ErrCode OH_UI_Spannable_GetFontId(OH_UI_Spannable* spannable, uint32 offse
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if no corresponding style is set at the offset.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable, offset or output pointer is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_GetForegroundColor(OH_UI_Spannable* spannable, uint32 offset, uint32* color);
 
@@ -295,6 +321,7 @@ OH_UI_ErrCode OH_UI_Spannable_GetForegroundColor(OH_UI_Spannable* spannable, uin
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if no corresponding style is set at the offset.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable, offset or output pointer is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_GetBackgroundColor(OH_UI_Spannable* spannable, uint32 offset, uint32* color);
 
@@ -308,6 +335,7 @@ OH_UI_ErrCode OH_UI_Spannable_GetBackgroundColor(OH_UI_Spannable* spannable, uin
  *         <li>{@link OH_UI_ERR_NOT_SUPPORTED} if no corresponding style is set at the offset.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the spannable, offset or output pointer is invalid.</li>
  *         </ul>
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Spannable_GetLineBackgroundColor(OH_UI_Spannable* spannable, uint32 offset, uint32* color);
 

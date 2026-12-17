@@ -25,7 +25,7 @@
  * @include <arkui/oh_ui_qrcode.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_QRCODE_H
@@ -41,8 +41,8 @@ extern "C" {
  * @brief Creates a QR code view.
  *
  * @return Pointer to the created handle, or NULL on failure.
- *         Free with {@link OH_UI_View_Delete}.
- * @since 6.0
+ *     Free with {@link OH_UI_View_Delete}.
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Qrcode_Create(void);
 
@@ -60,7 +60,7 @@ OH_UI_ViewHandle* OH_UI_Qrcode_Create(void);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if qrcode is not a QR code view or text is NULL.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating the state or copied content fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Qrcode_SetContent(OH_UI_ViewHandle* qrcode, const char* text);
 
@@ -78,7 +78,7 @@ OH_UI_ErrCode OH_UI_Qrcode_SetContent(OH_UI_ViewHandle* qrcode, const char* text
  *         <li>{@link OH_UI_ERR_OK} if the colors are set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if qrcode is not a QR code view or no content is set.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Qrcode_SetColors(OH_UI_ViewHandle* qrcode, uint32 backgroundColor, uint32 qrColor);
 

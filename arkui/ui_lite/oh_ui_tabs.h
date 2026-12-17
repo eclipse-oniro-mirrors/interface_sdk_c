@@ -32,7 +32,7 @@
  * @include <arkui/oh_ui_tabs.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_TABS_H
@@ -52,7 +52,7 @@ extern "C" {
  *
  * @param tabs [in] Handle of the tabs container.
  * @param index [in] The newly selected tab index (0-based).
- * @since 6.0
+ * @since 26.0.1
  */
 typedef void (*OH_UI_OnTabChangeCallback)(OH_UI_ViewHandle* tabs, int32 index);
 
@@ -60,8 +60,8 @@ typedef void (*OH_UI_OnTabChangeCallback)(OH_UI_ViewHandle* tabs, int32 index);
  * @brief Creates a tabs container.
  *
  * @return Pointer to the created handle, or NULL on failure.
- *         Free with {@link OH_UI_View_Delete}.
- * @since 6.0
+ *     Free with {@link OH_UI_View_Delete}.
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Tabs_Create(void);
 
@@ -81,7 +81,7 @@ OH_UI_ViewHandle* OH_UI_Tabs_Create(void);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if an argument or page relationship is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating the label or listener fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Tabs_AddTab(OH_UI_ViewHandle* tabs, const char* label, OH_UI_ViewHandle* page);
 
@@ -94,7 +94,7 @@ OH_UI_ErrCode OH_UI_Tabs_AddTab(OH_UI_ViewHandle* tabs, const char* label, OH_UI
  *         <li>{@link OH_UI_ERR_OK} if the height is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if tabs or height is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Tabs_SetTabBarHeight(OH_UI_ViewHandle* tabs, int32 height);
 
@@ -107,7 +107,7 @@ OH_UI_ErrCode OH_UI_Tabs_SetTabBarHeight(OH_UI_ViewHandle* tabs, int32 height);
  *         <li>{@link OH_UI_ERR_OK} if the color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if tabs is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Tabs_SetTabBarColor(OH_UI_ViewHandle* tabs, uint32 color);
 
@@ -123,7 +123,7 @@ OH_UI_ErrCode OH_UI_Tabs_SetTabBarColor(OH_UI_ViewHandle* tabs, uint32 color);
  *         <li>{@link OH_UI_ERR_OK} if the tab is selected.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if tabs or index is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Tabs_SetCurrentTab(OH_UI_ViewHandle* tabs, int32 index);
 
@@ -136,7 +136,7 @@ OH_UI_ErrCode OH_UI_Tabs_SetCurrentTab(OH_UI_ViewHandle* tabs, int32 index);
  *         <li>{@link OH_UI_ERR_OK} if the tab index is retrieved.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if tabs or index is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Tabs_GetCurrentTab(OH_UI_ViewHandle* tabs, int32* index);
 
@@ -149,7 +149,7 @@ OH_UI_ErrCode OH_UI_Tabs_GetCurrentTab(OH_UI_ViewHandle* tabs, int32* index);
  *         <li>{@link OH_UI_ERR_OK} if the duration is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if tabs or ms is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Tabs_SetSwipeAnimatorTime(OH_UI_ViewHandle* tabs, uint32 ms);
 
@@ -164,7 +164,7 @@ OH_UI_ErrCode OH_UI_Tabs_SetSwipeAnimatorTime(OH_UI_ViewHandle* tabs, uint32 ms)
  *         <li>{@link OH_UI_ERR_OK} if the callback is registered or removed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if tabs is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Tabs_SetOnTabChangeListener(OH_UI_ViewHandle* tabs, OH_UI_OnTabChangeCallback cb);
 

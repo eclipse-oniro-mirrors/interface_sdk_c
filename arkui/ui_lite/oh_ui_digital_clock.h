@@ -26,7 +26,7 @@
  * @include <arkui/oh_ui_digital_clock.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_DIGITAL_CLOCK_H
@@ -40,15 +40,28 @@ extern "C" {
 
 /**
  * @brief Digital clock display mode.
+ * @since 26.0.1
  */
 typedef enum {
-    /** @brief 12-hour format, no seconds. */
+    /**
+     * @brief 12-hour format, no seconds.
+     * @since 26.0.1
+     */
     OH_UI_CLOCK_DISPLAY_12_HOUR_NO_SECONDS = 0,
-    /** @brief 24-hour format, no seconds. */
+    /**
+     * @brief 24-hour format, no seconds.
+     * @since 26.0.1
+     */
     OH_UI_CLOCK_DISPLAY_24_HOUR_NO_SECONDS = 1,
-    /** @brief 12-hour format with seconds. */
+    /**
+     * @brief 12-hour format with seconds.
+     * @since 26.0.1
+     */
     OH_UI_CLOCK_DISPLAY_12_HOUR = 2,
-    /** @brief 24-hour format with seconds. */
+    /**
+     * @brief 24-hour format with seconds.
+     * @since 26.0.1
+     */
     OH_UI_CLOCK_DISPLAY_24_HOUR = 3,
 } OH_UI_ClockDisplayMode;
 
@@ -60,8 +73,8 @@ typedef enum {
  * the clock is deleted.
  *
  * @return Pointer to the created handle, or NULL on failure.
- *         Free with {@link OH_UI_View_Delete}.
- * @since 6.0
+ *     Free with {@link OH_UI_View_Delete}.
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_DigitalClock_Create(void);
 
@@ -74,7 +87,7 @@ OH_UI_ViewHandle* OH_UI_DigitalClock_Create(void);
  *         <li>{@link OH_UI_ERR_OK} if the display mode is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the clock or mode is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_DigitalClock_SetDisplayMode(OH_UI_ViewHandle* clock, OH_UI_ClockDisplayMode mode);
 
@@ -88,7 +101,7 @@ OH_UI_ErrCode OH_UI_DigitalClock_SetDisplayMode(OH_UI_ViewHandle* clock, OH_UI_C
  *         <li>{@link OH_UI_ERR_OK} if the font is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the clock, fontName or fontSize is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_DigitalClock_SetFont(OH_UI_ViewHandle* clock, const char* fontName, int32 fontSize);
 
@@ -101,7 +114,7 @@ OH_UI_ErrCode OH_UI_DigitalClock_SetFont(OH_UI_ViewHandle* clock, const char* fo
  *         <li>{@link OH_UI_ERR_OK} if the color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if clock is not a digital clock.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_DigitalClock_SetColor(OH_UI_ViewHandle* clock, uint32 color);
 

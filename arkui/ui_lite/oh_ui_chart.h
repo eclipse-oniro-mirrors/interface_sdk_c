@@ -35,7 +35,7 @@
  * @include <arkui/oh_ui_chart.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_CHART_H
@@ -49,21 +49,35 @@ extern "C" {
 
 /**
  * @brief Chart type.
+ * @since 26.0.1
  */
 typedef enum {
-    /** @brief Pillar (bar) chart. */
+    /**
+     * @brief Pillar (bar) chart.
+     * @since 26.0.1
+     */
     OH_UI_CHART_TYPE_PILLAR = 0,
-    /** @brief Polyline (line) chart. */
+    /**
+     * @brief Polyline (line) chart.
+     * @since 26.0.1
+     */
     OH_UI_CHART_TYPE_POLYLINE = 1,
 } OH_UI_ChartType;
 
 /**
  * @brief A 2D data point for a chart serial.
+ * @since 26.0.1
  */
 typedef struct {
-    /** @brief X value. */
+    /**
+     * @brief X value.
+     * @since 26.0.1
+     */
     int32 x;
-    /** @brief Y value. */
+    /**
+     * @brief Y value.
+     * @since 26.0.1
+     */
     int32 y;
 } OH_UI_ChartPoint;
 
@@ -72,8 +86,8 @@ typedef struct {
  *
  * @param type [in] The chart type (pillar or polyline).
  * @return Pointer to the created handle, or NULL on failure.
- *         Free with {@link OH_UI_View_Delete}.
- * @since 6.0
+ *     Free with {@link OH_UI_View_Delete}.
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_Chart_Create(OH_UI_ChartType type);
 
@@ -86,7 +100,7 @@ OH_UI_ViewHandle* OH_UI_Chart_Create(OH_UI_ChartType type);
  * {@link OH_UI_View_Delete}.
  *
  * @return Pointer to the created handle, or NULL on failure.
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_ChartSerial_Create(void);
 
@@ -102,7 +116,7 @@ OH_UI_ViewHandle* OH_UI_ChartSerial_Create(void);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if serial is invalid, already
  *         transferred, or count is outside 1..65535.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ChartSerial_SetMaxCount(OH_UI_ViewHandle* serial, uint32 count);
 
@@ -119,10 +133,10 @@ OH_UI_ErrCode OH_UI_ChartSerial_SetMaxCount(OH_UI_ViewHandle* serial, uint32 cou
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the points are added.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the serial, points, count or a point coordinate is invalid,
- *             or if the serial cannot accept the points.</li>
+ *         or if the serial cannot accept the points.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if allocating a temporary point buffer fails.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ChartSerial_AddPoints(OH_UI_ViewHandle* serial, const OH_UI_ChartPoint* points, uint32 count);
 
@@ -138,7 +152,7 @@ OH_UI_ErrCode OH_UI_ChartSerial_AddPoints(OH_UI_ViewHandle* serial, const OH_UI_
  *         <li>{@link OH_UI_ERR_OK} if the color is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if serial is invalid or already transferred.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ChartSerial_SetLineColor(OH_UI_ViewHandle* serial, uint32 color);
 
@@ -151,13 +165,13 @@ OH_UI_ErrCode OH_UI_ChartSerial_SetLineColor(OH_UI_ViewHandle* serial, uint32 co
  *
  * @param chart [in] Handle from {@link OH_UI_Chart_Create}.
  * @param serial [in] Handle from {@link OH_UI_ChartSerial_Create} (must not be
- *               already transferred).
+ *     already transferred).
  * @return <ul>
  *         <li>{@link OH_UI_ERR_OK} if the serial is attached.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if chart is not a chart view,
  *         or serial is invalid or already transferred.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Chart_AddSerial(OH_UI_ViewHandle* chart, OH_UI_ViewHandle* serial);
 
@@ -172,7 +186,7 @@ OH_UI_ErrCode OH_UI_Chart_AddSerial(OH_UI_ViewHandle* chart, OH_UI_ViewHandle* s
  *         <li>{@link OH_UI_ERR_OK} if the range is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if chart or the range is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Chart_SetAxisRange(OH_UI_ViewHandle* chart, boolean isX, uint32 min, uint32 max);
 
@@ -187,7 +201,7 @@ OH_UI_ErrCode OH_UI_Chart_SetAxisRange(OH_UI_ViewHandle* chart, boolean isX, uin
  *         <li>{@link OH_UI_ERR_OK} if the chart is refreshed.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if chart is not a chart view.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_Chart_Refresh(OH_UI_ViewHandle* chart);
 

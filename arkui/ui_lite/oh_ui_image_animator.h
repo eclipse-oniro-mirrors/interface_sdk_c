@@ -24,7 +24,7 @@
  * @include <arkui/oh_ui_image_animator.h>
  * @library libohui_lite.so
  * @kit ArkUI
- * @since 6.0
+ * @since 26.0.1
  */
 
 #ifndef OH_UI_IMAGE_ANIMATOR_H
@@ -38,17 +38,33 @@ extern "C" {
 
 /**
  * @brief Describes a single frame in an image animator sequence.
+ * @since 26.0.1
  */
 typedef struct {
-    /** @brief Image file path (borrow: caller keeps it alive while the animator is in use). */
+    /**
+     * @brief Image file path (borrow: caller keeps it alive while the animator is in use).
+     * @since 26.0.1
+     */
     const char* path;
-    /** @brief Image start X position, relative to the animator view. */
+    /**
+     * @brief Image start X position, relative to the animator view.
+     * @since 26.0.1
+     */
     int32 x;
-    /** @brief Image start Y position, relative to the animator view. */
+    /**
+     * @brief Image start Y position, relative to the animator view.
+     * @since 26.0.1
+     */
     int32 y;
-    /** @brief Image width in pixels. */
+    /**
+     * @brief Image width in pixels.
+     * @since 26.0.1
+     */
     int32 width;
-    /** @brief Image height in pixels. */
+    /**
+     * @brief Image height in pixels.
+     * @since 26.0.1
+     */
     int32 height;
 } OH_UI_ImageAnimatorItem;
 
@@ -56,8 +72,8 @@ typedef struct {
  * @brief Creates an image animator view.
  *
  * @return Pointer to the created handle, or NULL on failure.
- *         Free with {@link OH_UI_View_Delete}.
- * @since 6.0
+ *     Free with {@link OH_UI_View_Delete}.
+ * @since 26.0.1
  */
 OH_UI_ViewHandle* OH_UI_ImageAnimator_Create(void);
 
@@ -77,7 +93,7 @@ OH_UI_ViewHandle* OH_UI_ImageAnimator_Create(void);
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view, array, count or any frame is invalid.</li>
  *         <li>{@link OH_UI_ERR_NO_MEMORY} if frame storage cannot be allocated.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ImageAnimator_SetImages(OH_UI_ViewHandle* animator,
     const OH_UI_ImageAnimatorItem* images, uint32 count);
@@ -91,7 +107,7 @@ OH_UI_ErrCode OH_UI_ImageAnimator_SetImages(OH_UI_ViewHandle* animator,
  *         <li>{@link OH_UI_ERR_OK} if the interval is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if the view or interval is invalid.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ImageAnimator_SetUpdateTime(OH_UI_ViewHandle* animator, uint32 ms);
 
@@ -104,7 +120,7 @@ OH_UI_ErrCode OH_UI_ImageAnimator_SetUpdateTime(OH_UI_ViewHandle* animator, uint
  *         <li>{@link OH_UI_ERR_OK} if the repeat setting is applied.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if animator is not an image animator.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ImageAnimator_SetRepeat(OH_UI_ViewHandle* animator, boolean repeat);
 
@@ -120,7 +136,7 @@ OH_UI_ErrCode OH_UI_ImageAnimator_SetRepeat(OH_UI_ViewHandle* animator, boolean 
  *         <li>{@link OH_UI_ERR_OK} if the count is set.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if animator is not an image animator.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ImageAnimator_SetRepeatTimes(OH_UI_ViewHandle* animator, uint32 times);
 
@@ -132,7 +148,7 @@ OH_UI_ErrCode OH_UI_ImageAnimator_SetRepeatTimes(OH_UI_ViewHandle* animator, uin
  *         <li>{@link OH_UI_ERR_OK} if the animator is started.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if animator is not an image animator.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ImageAnimator_Start(OH_UI_ViewHandle* animator);
 
@@ -144,7 +160,7 @@ OH_UI_ErrCode OH_UI_ImageAnimator_Start(OH_UI_ViewHandle* animator);
  *         <li>{@link OH_UI_ERR_OK} if the animator is stopped.</li>
  *         <li>{@link OH_UI_ERR_INVALID_PARAM} if animator is not an image animator.</li>
  *         </ul>
- * @since 6.0
+ * @since 26.0.1
  */
 OH_UI_ErrCode OH_UI_ImageAnimator_Stop(OH_UI_ViewHandle* animator);
 
