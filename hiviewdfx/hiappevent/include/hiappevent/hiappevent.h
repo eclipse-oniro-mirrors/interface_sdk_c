@@ -272,6 +272,7 @@ typedef void (*OH_HiAppEvent_OnTake)(const char *const *events, uint32_t eventLe
  * no longer used, destroy it by calling {@link OH_HiAppEvent_DestroyParamList}.
  *
  * @return Pointer to the parameter list object.
+ * @release OH_HiAppEvent_DestroyParamList {return}
  * @since 8
  */
 ParamList OH_HiAppEvent_CreateParamList(void);
@@ -533,6 +534,7 @@ bool OH_HiAppEvent_Configure(const char *name, const char *value);
  * @param name [in] Pointer to the watcher name.
  * @return Pointer to the new watcher if the API is called successfully; **NULL** if the **name** parameter is
  *     invalid.
+ * @release OH_HiAppEvent_DestroyWatcher {return}
  * @since 12
  */
 HiAppEvent_Watcher *OH_HiAppEvent_CreateWatcher(const char *name);
@@ -698,6 +700,7 @@ void OH_HiAppEvent_ClearData();
  *     It cannot start with a digit and cannot exceed 256 characters.
  * @return Pointer to the new processor if the API is called successfully; **NULL** if the **name** parameter is
  *     invalid.
+ * @release OH_HiAppEvent_DestroyProcessor {return}
  * @since 18
  */
 HiAppEvent_Processor *OH_HiAppEvent_CreateProcessor(const char *name);
@@ -924,6 +927,7 @@ int OH_HiAppEvent_RemoveProcessor(int64_t processorId);
  * used, destroy it by calling {@link OH_HiAppEvent_DestroyConfig}.
  *
  * @return Pointer to the configuration object that sets the conditions for triggering system events.
+ * @release OH_HiAppEvent_DestroyConfig {return}
  * @since 15
  */
 HiAppEvent_Config *OH_HiAppEvent_CreateConfig(void);

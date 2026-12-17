@@ -265,6 +265,7 @@ typedef void (*OH_HiAppEvent_OnTake)(const char *const *events, uint32_t eventLe
  * 必须通过{@link OH_HiAppEvent_DestroyParamList}接口进行销毁。
  *
  * @return 指向参数列表对象的指针。
+ * @release OH_HiAppEvent_DestroyParamList {return}
  * @since 8
  */
 ParamList OH_HiAppEvent_CreateParamList(void);
@@ -508,6 +509,7 @@ bool OH_HiAppEvent_Configure(const char *name, const char *value);
  *
  * @param name [in] 事件观察者名称。
  * @return 接口调用成功时返回指向的新建事件观察者的指针，当name为空指针时返回NULL。
+ * @release OH_HiAppEvent_DestroyWatcher {return}
  * @since 12
  */
 HiAppEvent_Watcher *OH_HiAppEvent_CreateWatcher(const char *name);
@@ -635,6 +637,7 @@ void OH_HiAppEvent_ClearData();
  *
  * @param name [in] 处理者名称。只能包含大小写字母、数字、下划线和$，不能以数字开头，长度非空且不超过256个字符。
  * @return 接口调用成功时返回指向的新建处理者的指针，name参数异常时返回NULL。
+ * @release OH_HiAppEvent_DestroyProcessor {return}
  * @since 18
  */
 HiAppEvent_Processor *OH_HiAppEvent_CreateProcessor(const char *name);
@@ -836,6 +839,7 @@ int OH_HiAppEvent_RemoveProcessor(int64_t processorId);
  * @brief 创建一个指向设置系统事件自定义规格的配置对象的指针。注意：创建的指向设置系统事件自定义规格的配置对象的指针不再使用后，必须通过{@link OH_HiAppEvent_DestroyConfig}接口进行销毁。
  *
  * @return 指向设置系统事件自定义规格的配置对象的指针。
+ * @release OH_HiAppEvent_DestroyConfig {return}
  * @since 15
  */
 HiAppEvent_Config *OH_HiAppEvent_CreateConfig(void);
