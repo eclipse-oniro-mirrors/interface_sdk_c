@@ -31,14 +31,14 @@
  *     <br>
  *     <br>生命周期管理：本模块遵循严格的创建/销毁配对原则和绑定/解绑配对原则：
  *     <br>
- *     <br>- 绑定/解绑配对：OH_InputMethodController_Attach必须与OH_InputMethodController_Detach配对调用，未解绑会导致输入法
+ *     <br>- 绑定/解绑配对：{@link OH_InputMethodController_Attach}必须与{@link OH_InputMethodController_Detach}配对调用，未解绑会导致输入法
  * 资源泄漏。
  *     <br>- 创建/销毁配对：所有Create函数创建的对象必须通过对应的Destroy函数销毁，否则会导致内存泄漏。
  *     <br>- 调用顺序：先创建依赖对象（TextEditorProxy、AttachOptions），再执行Attach绑定，绑定成功后使用InputMethodProxy交
  * 互，最后Detach解绑并销毁所有创建的对象。
  *     <br>
  *     <br>线程安全：本模块的API非线程安全，建议在主线程调用。TextEditorProxy的回调执行线程可通过
- * OH_TextEditorProxy_SetCallbackInMainThread配置。
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}配置。
  *
  *     <br>模块架构: 本模块由9个头文件组成，按职责分为四层：
  *     <br>
@@ -70,7 +70,7 @@
  * @file inputmethod_text_config_capi.h
  *
  * @brief 输入框配置信息的头文件，提供TextConfig实例的创建、销毁与属性读写方法。InputMethod_TextConfig承载编辑框的配置信息，
- * 包括输入类型、回车键类型、光标信息、避让信息、选区范围、窗口ID、占位文本等，在[OH_TextEditorProxy_GetTextConfigFunc]
+ * 包括输入类型、回车键类型、光标信息、避让信息、选区范围、窗口ID、占位文本等，在[{@link OH_TextEditorProxy_GetTextConfigFunc}]
  *(capi-inputmethod-text-editor-proxy-capi-h.
  *md#oh_texteditorproxy_gettextconfigfunc)回调中使用，开发者需在回调内对config
  * 参数设置各配置项。
@@ -101,71 +101,71 @@ extern "C" {
  *     <br>
  *     <br>结构体用途:
  *     <br>InputMethod_TextConfig承载编辑框的配置信息，包括输入类型、回车键类型、预上屏支持、选区范围、光标信息、避让信息、窗口
- * ID、占位符文本、abilityName等。该配置信息在[OH_TextEditorProxy_GetTextConfigFunc](capi-inputmethod-text-editor-proxy-capi-h.
+ * ID、占位符文本、abilityName等。该配置信息在[{@link OH_TextEditorProxy_GetTextConfigFunc}](capi-inputmethod-text-editor-proxy-capi-h.
  *md#oh_texteditorproxy_gettextconfigfunc)回调中使用，开发者需在回调内对config
  * 参数设置各配置项，输入法框架据此调整键盘布局和输入行为。
  *     <br>
  *     <br>包含关系:
  *     <br>InputMethod_TextConfig内部包含以下子结构体信息：
- *     <br>- [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md)：光标信息，包括光标位置、高度等。可通过
- * [OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo)获取，通过输出双指针返回
+ *     <br>- [{@link InputMethod_CursorInfo}](capi-inputmethod-inputmethod-cursorinfo.md)：光标信息，包括光标位置、高度等。可通过
+ * [{@link OH_TextConfig_GetCursorInfo}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo)获取，通过输出双指针返回
  * 内嵌光标信息的可写借用视图，不分配新对象，也不转移所有权。
- *     <br>- [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md)：避让信息，包括避让区域的位置和尺
- * 寸。可通过[OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo)获
+ *     <br>- [{@link InputMethod_TextAvoidInfo}](capi-inputmethod-inputmethod-textavoidinfo.md)：避让信息，包括避让区域的位置和尺
+ * 寸。可通过[{@link OH_TextConfig_GetTextAvoidInfo}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo)获
  * 取，通过输出双指针返回内嵌避让信息的可写借用视图，不分配新对象，也不转移所有权。
  *     <br>
  *     <br>相关函数：<br>
  *     <br>- 创建/销毁函数：<br>
  * | 函数 | 描述 |
  * | -- | -- |
- * | [OH_TextConfig_Create](capi-inputmethod-text-config-capi-h.md#oh_textconfig_create) | 创建一个新的
+ * | [{@link OH_TextConfig_Create}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_create) | 创建一个新的
  * InputMethod_TextConfig实例。 |
- * | [OH_TextConfig_Destroy](capi-inputmethod-text-config-capi-h.md#oh_textconfig_destroy) | 销毁一个
+ * | [{@link OH_TextConfig_Destroy}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_destroy) | 销毁一个
  * InputMethod_TextConfig实例。 |
  *     <br>
  *     <br>- 设置函数（Set*）：<br>
  * | 函数 | 描述 |
  * | -- | -- |
- * | [OH_TextConfig_SetInputType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setinputtype) | 设置文本
+ * | [{@link OH_TextConfig_SetInputType}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setinputtype) | 设置文本
  * 配置信息中的输入框类型。 |
- * | [OH_TextConfig_SetEnterKeyType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setenterkeytype) | 设
+ * | [{@link OH_TextConfig_SetEnterKeyType}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setenterkeytype) | 设
  * 置文本配置信息中的回车键功能类型。 |
- * | [OH_TextConfig_SetPreviewTextSupport](capi-inputmethod-text-config-capi-h.
+ * | [{@link OH_TextConfig_SetPreviewTextSupport}](capi-inputmethod-text-config-capi-h.
  *md#oh_textconfig_setpreviewtextsupport) | 设置预上屏支持情况。 |
- * | [OH_TextConfig_SetSelection](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setselection) | 设置选中
+ * | [{@link OH_TextConfig_SetSelection}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setselection) | 设置选中
  * 文本范围。 |
- * | [OH_TextConfig_SetWindowId](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setwindowid) | 设置所属窗口
+ * | [{@link OH_TextConfig_SetWindowId}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setwindowid) | 设置所属窗口
  * 的窗口ID。 |
- * | [OH_TextConfig_SetPlaceholder](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setplaceholder) | 设置
+ * | [{@link OH_TextConfig_SetPlaceholder}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setplaceholder) | 设置
  * 占位符文本信息。 |
- * | [OH_TextConfig_SetAbilityName](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setabilityname) | 设置
+ * | [{@link OH_TextConfig_SetAbilityName}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setabilityname) | 设置
  * abilityName信息。 |
- * | [OH_TextConfig_SetConsumeKeyEvents](capi-inputmethod-text-config-capi-h.
+ * | [{@link OH_TextConfig_SetConsumeKeyEvents}](capi-inputmethod-text-config-capi-h.
  *md#oh_textconfig_setconsumekeyevents) | 将编辑框是否具有完整处理字母、字符、功能等按键的能力设
  * 置到文本配置信息中。<br/>**起始版本：** 26.0.0 |
  *     <br>
  *     <br>- 获取函数（Get*）：<br>
  * | 函数 | 描述 |
  * | -- | -- |
- * | [OH_TextConfig_GetInputType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getinputtype) | 获取输入
+ * | [{@link OH_TextConfig_GetInputType}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getinputtype) | 获取输入
  * 框类型。 |
- * | [OH_TextConfig_GetEnterKeyType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getenterkeytype) | 获
+ * | [{@link OH_TextConfig_GetEnterKeyType}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getenterkeytype) | 获
  * 取回车键功能类型。 |
- * | [OH_TextConfig_IsPreviewTextSupported](capi-inputmethod-text-config-capi-h.
+ * | [{@link OH_TextConfig_IsPreviewTextSupported}](capi-inputmethod-text-config-capi-h.
  *md#oh_textconfig_ispreviewtextsupported) | 获取是否支持预上屏。 |
- * | [OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo) | 获取光
+ * | [{@link OH_TextConfig_GetCursorInfo}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo) | 获取光
  * 标信息（通过输出双指针返回内嵌对象的可写借用视图，不分配新对象）。 |
- * | [OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo) |
+ * | [{@link OH_TextConfig_GetTextAvoidInfo}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo) |
  *  获取避让信息（通过输出双指针返回内嵌对象的可写借用视图，不分配新对象）。 |
- * | [OH_TextConfig_GetSelection](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getselection) | 获取选区
+ * | [{@link OH_TextConfig_GetSelection}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getselection) | 获取选区
  * 范围信息。 |
- * | [OH_TextConfig_GetWindowId](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getwindowid) | 获取所属窗口
+ * | [{@link OH_TextConfig_GetWindowId}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getwindowid) | 获取所属窗口
  * 的窗口ID。 |
- * | [OH_TextConfig_GetPlaceholder](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getplaceholder) | 获取
+ * | [{@link OH_TextConfig_GetPlaceholder}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getplaceholder) | 获取
  * 占位符文本信息。 |
- * | [OH_TextConfig_GetAbilityName](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getabilityname) | 获取
+ * | [{@link OH_TextConfig_GetAbilityName}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getabilityname) | 获取
  * abilityName信息。 |
- * | [OH_TextConfig_GetConsumeKeyEvents](capi-inputmethod-text-config-capi-h.
+ * | [{@link OH_TextConfig_GetConsumeKeyEvents}](capi-inputmethod-text-config-capi-h.
  *md#oh_textconfig_getconsumekeyevents) | 获取文本配置中编辑框是否具有完整处理字母、字符、功能等按键的能力。<br/>**起始版本：** 26.0.0 |
  *     <br>
  *     <br>句柄与所有权：仅可使用本API创建的有效句柄或框架提供的借用句柄；仅可销毁独立创建的对象。
@@ -179,7 +179,7 @@ extern "C" {
 typedef struct InputMethod_TextConfig InputMethod_TextConfig;
 
 /**
- * @brief 创建一个新的{@link InputMethod_TextConfig}实例。主要用于在[OH_TextEditorProxy_GetTextConfigFunc]
+ * @brief 创建一个新的{@link InputMethod_TextConfig}实例。主要用于在[{@link OH_TextEditorProxy_GetTextConfigFunc}]
  *(capi-inputmethod-text-editor-proxy-capi-h.
  *md#oh_texteditorproxy_gettextconfigfunc)回调中对config参数进行设置操作。
  *     <br>
@@ -188,14 +188,14 @@ typedef struct InputMethod_TextConfig InputMethod_TextConfig;
  *     <br>
  *     <br>使用后效果：创建成功后返回一个新的TextConfig实例指针，后续可通过Set*接口设置配置属性。
  *     <br>
- *     <br>生命周期管理：返回的对象必须通过[OH_TextConfig_Destroy](#oh_textconfig_destroy)销毁。Create与Destroy必须配对使
+ *     <br>生命周期管理：返回的对象必须通过[{@link OH_TextConfig_Destroy}](#oh_textconfig_destroy)销毁。Create与Destroy必须配对使
  * 用，同一个实例只能被销毁一次，未销毁会导致内存泄漏。
  *     <br>
  *     <br> > **说明：**
  *     <br> >
- *     <br> > 由[OH_TextEditorProxy_GetTextConfigFunc](capi-inputmethod-text-editor-proxy-capi-h.
+ *     <br> > 由[{@link OH_TextEditorProxy_GetTextConfigFunc}](capi-inputmethod-text-editor-proxy-capi-h.
  *md#oh_texteditorproxy_gettextconfigfunc)回调框架提供的config参数的内存由框架管理，回调返回后自动释放，不可调用Destroy销毁，
- * 仅由OH_TextConfig_Create创建的对象需要自行销毁。
+ * 仅由{@link OH_TextConfig_Create}创建的对象需要自行销毁。
  *
  * @return 如果创建成功，返回一个指向新创建的{@link InputMethod_TextConfig}实例的指针。如果创建失败，返回NULL，可能的失败原因有
  * 内存不足。返回的指针在使用完毕后必须通过
@@ -210,7 +210,7 @@ InputMethod_TextConfig *OH_TextConfig_Create(void);
  *     <br>
  *     <br>使用后效果：config对象将被释放，其内部资源被回收，此后不可再通过config指针调用任何函数。
  *     <br>
- *     <br>生命周期管理：与[OH_TextConfig_Create](#oh_textconfig_create)配对使用。同一个实例只能被销毁一次，不可重复销毁。若
+ *     <br>生命周期管理：与[{@link OH_TextConfig_Create}](#oh_textconfig_create)配对使用。同一个实例只能被销毁一次，不可重复销毁。若
  * config为NULL，函数不做任何处理。
  *     <br>仅可销毁独立创建的对象。框架回调提供的是借用对象，即使在回调执行期间也不可销毁。
  *     对借用对象或未注册对象的销毁请求会被拒绝并记录日志。
@@ -493,7 +493,7 @@ InputMethod_ErrorCode OH_TextConfig_GetCursorInfo(InputMethod_TextConfig *config
  *     不转移所有权。不可调用{@link OH_TextAvoidInfo_Destroy}或free释放该视图。
  *     <br>
  *     <br> 生命周期：视图仅在config有效期间有效。若config由回调提供，视图仅在该回调执行期间有效。
- *     不可调用OH_TextAvoidInfo_Destroy或free释放该视图。
+ *     不可调用{@link OH_TextAvoidInfo_Destroy}或free释放该视图。
  *
  * @param config [in] 输入指针，表示文本配置信息。不可为NULL。
  * @param avoidInfo [out] 输出双指针，不可为NULL。返回config内嵌的{@link InputMethod_TextAvoidInfo}的可写借用视图。

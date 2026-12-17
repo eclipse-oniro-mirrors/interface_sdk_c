@@ -58,63 +58,63 @@ extern "C" {
  *     this module. <br> <br>Function of the structure: <br>InputMethod_TextConfig carries the configuration information
  *     of the edit box. including input type, enter key type, pre-screen support, selection range, cursor information,
  *     avoidance information, window ID, placeholder text, abilityName, etc. The configuration information is used in
- *     the [OH_TextEditorProxy_GetTextConfigFunc](capi-inputmethod-text-editor-proxy-capi-h.
+ *     the [{@link OH_TextEditorProxy_GetTextConfigFunc}](capi-inputmethod-text-editor-proxy-capi-h.
  *     md#oh_texteditorproxy_gettextconfigfunc) callback. Developers need to set configuration items in the config
  *     parameter in the callback. The input method framework adjusts the keyboard layout and input behavior accordingly.
  *     <br><br>InputMethod_TextConfig contains the following substructure information: <br>-
- *     [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md): cursor information, including the cursor
+ *     [{@link InputMethod_CursorInfo}](capi-inputmethod-inputmethod-cursorinfo.md): cursor information, including the cursor
  *     position and height. This command can be obtained through
- *     [OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo). It returns a
+ *     [{@link OH_TextConfig_GetCursorInfo}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo). It returns a
  *     writable borrowable view with embedded cursor information by outputting double pointers. No new object is
  *     allocated and no ownership is transferred. <br>-
- *     [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md): avoidance information, including the
+ *     [{@link InputMethod_TextAvoidInfo}](capi-inputmethod-inputmethod-textavoidinfo.md): avoidance information, including the
  *     location and size of the avoidance area. It can be obtained through
- *     [OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo). The
+ *     [{@link OH_TextConfig_GetTextAvoidInfo}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo). The
  *     output double pointer returns a writable borrowable view with embedded avoidance information. No new object is
  *     allocated and no ownership is transferred. <br> <br> Related functions: <br> <br> - Create/Destroy function: <br>
  *     | Function | Description | | -- | -- | |
- *     [OH_TextConfig_Create](capi-inputmethod-text-config-capi-h.md#oh_textconfig_create) | Creates a new
+ *     [{@link OH_TextConfig_Create}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_create) | Creates a new
  *     InputMethod_TextConfig instance. | |
- *     [OH_TextConfig_Destroy](capi-inputmethod-text-config-capi-h.md#oh_textconfig_destroy) | Destroys an instance of
- *     InputMethod_TextConfig. | <br> <br>-Setting function (Set*): <br> | Function | Describes the text box type in the
- *     | | -- | -- | | [OH_TextConfig_SetInputType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setinputtype) |
+ *     [{@link OH_TextConfig_Destroy}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_destroy) | Destroys an instance of
+ *     {@link InputMethod_TextConfig}. | <br> <br>-Setting function (Set*): <br> | Function | Describes the text box type in the
+ *     | | -- | -- | | [{@link OH_TextConfig_SetInputType}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setinputtype) |
  *     setting text configuration information. | |
- *     [OH_TextConfig_SetEnterKeyType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setenterkeytype) | Sets the
+ *     [{@link OH_TextConfig_SetEnterKeyType}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setenterkeytype) | Sets the
  *     function type of the Enter key in the text configuration information. | |
- *     [OH_TextConfig_SetPreviewTextSupport](capi-inputmethod-text-config-capi-h.
+ *     [{@link OH_TextConfig_SetPreviewTextSupport}](capi-inputmethod-text-config-capi-h.
  *     md#oh_textconfig_setpreviewtextsupport) | Sets whether the pre-up screen is supported. | |
- *     [OH_TextConfig_SetSelection](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setselection) | Sets the
+ *     [{@link OH_TextConfig_SetSelection}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setselection) | Sets the
  *     selected text range. Indicates the ID of the window to which the | |
- *     [OH_TextConfig_SetWindowId](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setwindowid) | parameter is set.
- *     | | [OH_TextConfig_SetPlaceholder](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setplaceholder) | Sets
+ *     [{@link OH_TextConfig_SetWindowId}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setwindowid) | parameter is set.
+ *     | | [{@link OH_TextConfig_SetPlaceholder}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setplaceholder) | Sets
  *     placeholder text information. The | |
- *     [OH_TextConfig_SetAbilityName](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setabilityname) | sets the
+ *     [{@link OH_TextConfig_SetAbilityName}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setabilityname) | sets the
  *     ability name information. The | |
- *     [OH_TextConfig_SetConsumeKeyEvents](capi-inputmethod-text-config-capi-h. md#oh_textconfig_setconsumekeyevents) |
+ *     [{@link OH_TextConfig_SetConsumeKeyEvents}](capi-inputmethod-text-config-capi-h. md#oh_textconfig_setconsumekeyevents) |
  *     sets whether the editing box has the capability of completely processing keys such as letters, characters, and
  *     functions in the text configuration information. <br/>**Start version: ** 26.0.0 | <br> <br>-Get function (Get*):
  *     <br> | Function | Description | | -- | -- | |
- *     [OH_TextConfig_GetInputType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getinputtype) | Obtains the
+ *     [{@link OH_TextConfig_GetInputType}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getinputtype) | Obtains the
  *     text box type. | |
- *     [OH_TextConfig_GetEnterKeyType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getenterkeytype) | Obtains
+ *     [{@link OH_TextConfig_GetEnterKeyType}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getenterkeytype) | Obtains
  *     the function type of the Enter key. | |
- *     [OH_TextConfig_IsPreviewTextSupported](capi-inputmethod-text-config-capi-h.
+ *     [{@link OH_TextConfig_IsPreviewTextSupported}](capi-inputmethod-text-config-capi-h.
  *     md#oh_textconfig_ispreviewtextsupported) | Obtains whether pre-screen display is supported. | |
- *     [OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo) | Obtaining
+ *     [{@link OH_TextConfig_GetCursorInfo}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo) | Obtaining
  *     Cursor Information (Returns a writable borrowed view of the embedded object by outputting a double pointer,
  *     without allocating a new object). | |
- *     [OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo) |
+ *     [{@link OH_TextConfig_GetTextAvoidInfo}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo) |
  *     Obtaining Avoidance Information (Returns a writable borrowed view of the embedded object by outputting a double
  *     pointer, without allocating a new object). The | |
- *     [OH_TextConfig_GetSelection](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getselection) | obtains the
+ *     [{@link OH_TextConfig_GetSelection}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getselection) | obtains the
  *     selection area information. | |
- *     [OH_TextConfig_GetWindowId](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getwindowid) | Obtains the ID of
+ *     [{@link OH_TextConfig_GetWindowId}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getwindowid) | Obtains the ID of
  *     the owning window. | |
- *     [OH_TextConfig_GetPlaceholder](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getplaceholder) | Gets the
+ *     [{@link OH_TextConfig_GetPlaceholder}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getplaceholder) | Gets the
  *     placeholder text information. The | |
- *     [OH_TextConfig_GetAbilityName](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getabilityname) | obtains the
+ *     [{@link OH_TextConfig_GetAbilityName}](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getabilityname) | obtains the
  *     information about the ability name. The | |
- *     [OH_TextConfig_GetConsumeKeyEvents](capi-inputmethod-text-config-capi-h. md#oh_textconfig_getconsumekeyevents) |
+ *     [{@link OH_TextConfig_GetConsumeKeyEvents}](capi-inputmethod-text-config-capi-h. md#oh_textconfig_getconsumekeyevents) |
  *     obtains whether the edit box in the text configuration has the capability of completely processing letters,
  *     characters, and function keys. <br/>**Start version: ** 26.0.0 | <br> <br>Handles and ownership: Only valid
  *     handles created by this API or borrowed handles provided by the framework can be used. Only independently created
@@ -141,7 +141,7 @@ InputMethod_TextConfig *OH_TextConfig_Create(void);
  * You are advised to set the pointer to NULL to avoid misuse. <br> <br> Usage scenario: This function is invoked to
  * release resources when the TextConfig object is no longer needed. <br> <br> Effect: The config object is released and
  * its internal resources are reclaimed. After that, no function can be invoked through the config pointer. <br>
- * <br>Lifecycle Management: used with [OH_TextConfig_Create](#oh_textconfig_create). An instance can be destroyed only
+ * <br>Lifecycle Management: used with [{@link OH_TextConfig_Create}](#oh_textconfig_create). An instance can be destroyed only
  * once. If the value of config is NULL, the function does not perform any processing. <br>Only independently created
  * objects can be destroyed. Framework callbacks provide borrowed objects that cannot be destroyed even during callback
  * execution. Destroy requests for borrowed or unregistered objects are rejected and logged.
@@ -370,7 +370,7 @@ InputMethod_ErrorCode OH_TextConfig_GetCursorInfo(InputMethod_TextConfig *config
  * avoidInfo returns the writable borrowing view of {@link InputMethod_TextAvoidInfo} embedded in config. No new object
  * is allocated and ownership is transferred. You cannot call {@link OH_TextAvoidInfo_Destroy} or free to release the
  * view. <br> <br>Lifecycle: The view is valid only during the config validity period. If config is provided by a
- * callback, the view is valid only for the duration of the callback. Do not call OH_TextAvoidInfo_Destroy or free to
+ * callback, the view is valid only for the duration of the callback. Do not call {@link OH_TextAvoidInfo_Destroy} or free to
  * release the view.
  
  * @param config [in] Input pointer, indicating text configuration information. Cannot be NULL.

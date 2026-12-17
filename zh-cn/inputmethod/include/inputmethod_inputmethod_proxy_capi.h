@@ -31,14 +31,14 @@
  *     <br>
  *     <br>生命周期管理：本模块遵循严格的创建/销毁配对原则和绑定/解绑配对原则：
  *     <br>
- *     <br>- 绑定/解绑配对：OH_InputMethodController_Attach必须与OH_InputMethodController_Detach配对调用，未解绑会导致输入法
+ *     <br>- 绑定/解绑配对：{@link OH_InputMethodController_Attach}必须与{@link OH_InputMethodController_Detach}配对调用，未解绑会导致输入法
  * 资源泄漏。
  *     <br>- 创建/销毁配对：所有Create函数创建的对象必须通过对应的Destroy函数销毁，否则会导致内存泄漏。
  *     <br>- 调用顺序：先创建依赖对象（TextEditorProxy、AttachOptions），再执行Attach绑定，绑定成功后使用InputMethodProxy交
  * 互，最后Detach解绑并销毁所有创建的对象。
  *     <br>
  *     <br>线程安全：本模块的API非线程安全，建议在主线程调用。TextEditorProxy的回调执行线程可通过
- * OH_TextEditorProxy_SetCallbackInMainThread配置。
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}配置。
  *
  *     <br>模块架构: 本模块由9个头文件组成，按职责分为四层：
  *     <br>
@@ -70,7 +70,7 @@
  * @file inputmethod_inputmethod_proxy_capi.h
  *
  * @brief 输入法代理的头文件，提供应用主动向输入法服务发送请求和通知的方法，包括显示/隐藏键盘、通知选区变更、通知光标更新、通知配
- * 置变更、发送私有命令等。InputMethodProxy实例由OH_InputMethodController_Attach返回，不可自行创建，在Detach之前保持有效。
+ * 置变更、发送私有命令等。InputMethodProxy实例由{@link OH_InputMethodController_Attach}返回，不可自行创建，在Detach之前保持有效。
  *
  * @include <inputmethod/inputmethod_inputmethod_proxy_capi.h>
  * @library libohinputmethod.so
@@ -101,9 +101,9 @@ extern "C"{
  *     <br>
  *     <br>生命周期管理
  *     <br>
- *     <br>- 创建方式：由[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>- 创建方式：由[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)函数创建并作为输出参数返回，调用者不可手动创建此对象。
- *     <br>- 销毁方式：不可手动销毁。当调用[OH_InputMethodController_Detach](capi-inputmethod-controller-capi-h.
+ *     <br>- 销毁方式：不可手动销毁。当调用[{@link OH_InputMethodController_Detach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_detach)解除绑定后，InputMethod_InputMethodProxy对象将由系统自动释放并失效。
  *     <br>- 有效性：InputMethod_InputMethodProxy仅在Attach与Detach之间有效。Detach后，所有通过此对象调用的函数将返回
  * IME_ERR_DETACHED错误码，不可再使用。
@@ -111,7 +111,7 @@ extern "C"{
  *     <br>
  *     <br>使用注意事项
  *     <br>
- *     <br>- 调用任何InputMethod_InputMethodProxy相关函数前，必须确保已通过[OH_InputMethodController_Attach]
+ *     <br>- 调用任何InputMethod_InputMethodProxy相关函数前，必须确保已通过[{@link OH_InputMethodController_Attach}]
  *(capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)成功获取该对象，且尚未调用Detach。
  *     <br>- inputMethodProxy指针不可为NULL，传入NULL指针将导致IME_ERR_NULL_POINTER错误码。示例：调用前未判空即调用函数时触
@@ -122,10 +122,10 @@ extern "C"{
  *     <br>- 非线程安全，不建议在多线程环境下同时操作同一个inputMethodProxy对象，如需多线程访问请自行加锁保护。
  *     <br>
  *     <br>关联关系:
- *     <br>- 与TextEditorProxy的关系：[InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md)负责
+ *     <br>- 与TextEditorProxy的关系：[{@link InputMethod_TextEditorProxy}](capi-inputmethod-inputmethod-texteditorproxy.md)负责
  * 接收输入法应用的请求和通知，InputMethod_InputMethodProxy负责向输入法服务发送请求和通知。两者在Attach时同时建立关联，构成双向
  * 通信通道。
- *     <br>- 与AttachOptions的关系：[InputMethod_AttachOptions](capi-inputmethod-inputmethod-attachoptions.md)在Attach时
+ *     <br>- 与AttachOptions的关系：[{@link InputMethod_AttachOptions}](capi-inputmethod-inputmethod-attachoptions.md)在Attach时
  * 传入，用于配置绑定选项（如是否显示键盘、请求键盘原因等），Attach成功后生成InputMethod_InputMethodProxy实例。
  *
  * @since 12
@@ -139,24 +139,24 @@ typedef struct InputMethod_InputMethodProxy InputMethod_InputMethodProxy;
  *     <br>
  *     <br>使用后效果：调用成功后，输入法应用将弹出软键盘界面；调用失败后，返回对应的错误码，需根据错误码进行处理。
  *     <br>
- *     <br>前置条件：必须先调用[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>前置条件：必须先调用[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)获取inputMethodProxy实例，且当前处于已绑定（Attached）状态。
  *     <br>
- *     <br>生命周期管理：inputMethodProxy由[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>生命周期管理：inputMethodProxy由[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)创建输出，不可手动销毁。当调用[OH_InputMethodController_Detach]
  *(capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_detach)解除绑定后，inputMethodProxy将失效，此后再调用此
  * 函数将返回IME_ERR_DETACHED错误码。
  *     <br>
- *     <br>调用顺序：OH_InputMethodController_Attach → OH_InputMethodProxy_ShowKeyboard →
- *  OH_InputMethodProxy_HideKeyboard → OH_InputMethodController_Detach
+ *     <br>调用顺序：{@link OH_InputMethodController_Attach} → {@link OH_InputMethodProxy_ShowKeyboard} →
+ *  {@link OH_InputMethodProxy_HideKeyboard} → {@link OH_InputMethodController_Detach}
  *     <br>
  *     <br>线程安全：此函数非线程安全，不建议在多线程环境下同时操作同一个inputMethodProxy对象，如需多线程访问请自行加锁保护。
  *     Controller与InputMethodProxy操作必须串行执行。并发或回调重入的C接口会话操作会在影响当前会话之前被拒绝，
  *     并返回IME_ERR_IMCLIENT。此保护不代表对原生层、ArkTS或服务端操作的一般线程安全保证。
  *
  * @param inputMethodProxy [in] 输入指针，表示指向{@link InputMethod_InputMethodProxy}实例的指针。inputMethodProxy由调用
- *     [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该指针不
+ *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该指针不
  *     可为NULL，若传入NULL指针将返回IME_ERR_NULL_POINTER错误码。Detach后该指针失效，不可再用于调用任何InputMethodProxy相关函数。
  * @return 返回一个特定的错误码。
  *     <ul>
@@ -181,18 +181,18 @@ InputMethod_ErrorCode OH_InputMethodProxy_ShowKeyboard(InputMethod_InputMethodPr
  *     <br>使用后效果：调用成功后，系统将根据options中的RequestKeyboardReason决定是否弹出键盘并激活文本输入；调用失败后，返回对
  * 应的错误码。
  *     <br>
- *     <br>前置条件：必须先调用[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>前置条件：必须先调用[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)获取inputMethodProxy实例，且当前处于已绑定（Attached）状态。options参数需先通过
- * [OH_AttachOptions_Create](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_create)创建。
+ * [{@link OH_AttachOptions_Create}](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_create)创建。
  *     <br>
- *     <br>生命周期管理：inputMethodProxy由[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>生命周期管理：inputMethodProxy由[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)创建输出，不可手动销毁。Detach后失效。options的生命周期由调用者管理，使用完毕后需调用
- * [OH_AttachOptions_Destroy](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_destroy)销毁。
+ * [{@link OH_AttachOptions_Destroy}](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_destroy)销毁。
  *     <br>
  *     <br>线程安全：此函数非线程安全，不建议在多线程环境下同时操作同一个inputMethodProxy对象。
  *
  * @param inputMethodProxy [in] 输入指针，表示指向{@link InputMethod_InputMethodProxy}实例的指针。inputMethodProxy由调用
- *     [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
+ *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
  * 指针不可为NULL，若传入NULL指针将返回IME_ERR_NULL_POINTER错误码。Detach后该指针失效。
  * @param options [in] 输入指针，表示指向{@link InputMethod_AttachOptions}实例的指针，用于获取配置选项。该指针不可为NULL，
  *     若传入NULL指针将返回IME_ERR_NULL_POINTER错误码。此接口中只需关注{@link InputMethod_RequestKeyboardReason}属性，表示请
@@ -219,16 +219,16 @@ InputMethod_ErrorCode OH_InputMethodProxy_ShowTextInput(
  *     <br>
  *     <br>使用后效果：调用成功后，输入法应用将收起软键盘界面；调用失败后，返回对应的错误码。
  *     <br>
- *     <br>前置条件：必须先调用[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>前置条件：必须先调用[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)获取inputMethodProxy实例，且当前处于已绑定（Attached）状态。
  *     <br>
- *     <br>生命周期管理：inputMethodProxy由[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>生命周期管理：inputMethodProxy由[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)创建输出，不可手动销毁。Detach后失效，再调用此函数将返回IME_ERR_DETACHED。
  *     <br>
  *     <br>线程安全：此函数非线程安全，不建议在多线程环境下同时操作同一个inputMethodProxy对象。
  *
  * @param inputMethodProxy [in] 输入指针，表示指向{@link InputMethod_InputMethodProxy}实例的指针。inputMethodProxy由调用
- *     [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
+ *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
  *     指针不可为NULL，若传入NULL指针将返回IME_ERR_NULL_POINTER错误码。Detach后该指针失效。
  * @return 返回一个特定的错误码。
  *     <ul>
@@ -255,10 +255,10 @@ InputMethod_ErrorCode OH_InputMethodProxy_HideKeyboard(InputMethod_InputMethodPr
  *     <br>使用后效果：调用成功后，输入法应用将接收到选区变更信息，并据此更新输入法内部状态（如候选词、联想等）；调用失败后，返回
  * 对应的错误码。
  *     <br>
- *     <br>前置条件：必须先调用[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>前置条件：必须先调用[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)获取inputMethodProxy实例，且当前处于已绑定（Attached）状态。
  *     <br>
- *     <br>生命周期管理：inputMethodProxy由[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>生命周期管理：inputMethodProxy由[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)创建输出，不可手动销毁。Detach后失效。
  *     <br>
  *     <br>内存管理：text参数为输入指针，由调用者分配内存，函数内部仅读取该数据，不会修改或释放。调用者负责text数组内存的生命周期
@@ -267,7 +267,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_HideKeyboard(InputMethod_InputMethodPr
  *     <br>线程安全：此函数非线程安全，不建议在多线程环境下同时操作同一个inputMethodProxy对象。
  *
  * @param inputMethodProxy [in] 输入指针，表示指向{@link InputMethod_InputMethodProxy}实例的指针。inputMethodProxy由调用
- *     [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
+ *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
  *     指针不可为NULL，若传入NULL指针将返回IME_ERR_NULL_POINTER错误码。Detach后该指针失效。
  * @param text [in] 输入指针，整个输入文本，采用UTF-16编码。由调用者分配内存，函数仅读取该数据。该指针不可为NULL。长度最大限制为
  *     8K（8192个char16_t字符，对应16384字节），超出此限制将返回IME_ERR_PARAMCHECK。
@@ -301,16 +301,16 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifySelectionChange(
  *     <br>
  *     <br>使用后效果：调用成功后，输入法应用将根据新的配置调整键盘布局和回车键显示；调用失败后，返回对应的错误码。
  *     <br>
- *     <br>前置条件：必须先调用[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>前置条件：必须先调用[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)获取inputMethodProxy实例，且当前处于已绑定（Attached）状态。
  *     <br>
- *     <br>生命周期管理：inputMethodProxy由[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>生命周期管理：inputMethodProxy由[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)创建输出，不可手动销毁。Detach后失效。
  *     <br>
  *     <br>线程安全：此函数非线程安全，不建议在多线程环境下同时操作同一个inputMethodProxy对象。
  *
  * @param inputMethodProxy [in] 输入指针，表示指向{@link InputMethod_InputMethodProxy}实例的指针。inputMethodProxy由调用
- *     [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
+ *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
  *     指针不可为NULL，若传入NULL指针将返回IME_ERR_NULL_POINTER错误码。Detach后该指针失效。
  * @param enterKey [in] 输入参数，回车键类型。取值范围：{@link InputMethod_EnterKeyType}枚举值，如IME_ENTER_KEY_UNSPECIFIED、
  *     IME_ENTER_KEY_GO、IME_ENTER_KEY_SEARCH等。使用后效果：输入法将据此调整回车键的显示标签和功能。
@@ -342,7 +342,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyConfigurationChange(InputMethod_
  *     <br>
  *     <br>使用后效果：调用成功后，输入法应用将接收到新的光标信息，并据此调整候选词窗口的定位；调用失败后，返回对应的错误码。
  *     <br>
- *     <br>前置条件：必须先调用[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>前置条件：必须先调用[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)获取inputMethodProxy实例。cursorInfo须为通过{@link OH_CursorInfo_Create}创建的有效
  *     CursorInfo句柄，或TextConfig返回且仍有效的子对象借用视图，并已设置相关属性。
  *     <br>
@@ -381,11 +381,11 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyCursorUpdate(
  *     <br>使用场景：当应用需要向输入法应用传递自定义的私有数据（如业务特定的指令、配置参数等）时调用此函数，适用于应用与输入法之
  * 间有私有通信协议的场景。
  *     <br>
- *     <br>使用后效果：调用成功后，输入法应用将通过[OH_TextEditorProxy_ReceivePrivateCommandFunc](capi-inputmethod-text-editor-proxy-capi-h.
+ *     <br>使用后效果：调用成功后，输入法应用将通过[{@link OH_TextEditorProxy_ReceivePrivateCommandFunc}](capi-inputmethod-text-editor-proxy-capi-h.
  *md#oh_texteditorproxy_receiveprivatecommandfunc)回调接收到私有命令数据；调用
  * 失败后，返回对应的错误码。
  *     <br>
- *     <br>前置条件：必须先调用[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
+ *     <br>前置条件：必须先调用[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
  *md#oh_inputmethodcontroller_attach)获取inputMethodProxy实例，且当前处于已绑定（Attached）状态。
  *     <br>
  *     <br>生命周期管理：inputMethodProxy由Attach创建输出，不可手动销毁，Detach后失效。privateCommand数组中的自有对象由调用者
@@ -397,7 +397,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyCursorUpdate(
  *     <br>线程安全：此函数非线程安全，不建议在多线程环境下同时操作同一个inputMethodProxy对象。
  *
  * @param inputMethodProxy [in] 输入指针，表示指向{@link InputMethod_InputMethodProxy}实例的指针。inputMethodProxy由调用
- *     [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
+ *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)获取。该
  * 指针不可为NULL，若传入NULL指针将返回IME_ERR_NULL_POINTER错误码。Detach后该指针失效。
  * @param privateCommand [in] 输入指针，私有命令数组，每个元素必须为有效的自有命令对象或回调提供的借用命令对象，指向
  *     InputMethod_PrivateCommand实例；未注册或已失效的值对象句柄返回IME_ERR_PARAMCHECK。

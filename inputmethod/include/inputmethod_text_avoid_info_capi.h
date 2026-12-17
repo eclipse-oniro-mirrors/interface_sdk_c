@@ -52,27 +52,27 @@ extern "C" {
  *     height (height of the edit box. The value must be a valid height value greater than 0.) Determine the complete
  *     vertical range (positionY to positionY+height) of the edit box on the screen, compare it with the screen area
  *     occupied by the keyboard, and calculate whether to avoid and the offset. <br> <br>Application scenario: After the
- *     edit box is bound to the input method service (through OH_InputMethodController_Attach), the edit box client
- *     transfers TextAvoidInfo to the input method framework through InputMethod_TextConfig. When the keyboard pops up,
+ *     edit box is bound to the input method service (through {@link OH_InputMethodController_Attach}), the edit box client
+ *     transfers TextAvoidInfo to the input method framework through {@link InputMethod_TextConfig}. When the keyboard pops up,
  *     the input method framework reads the avoidance information, determines whether the edit box is in the keyboard
  *     block area, and triggers the corresponding avoidance adjustment. This structure can also be read by the input
  *     method application to understand the screen position of the edit box to optimize the keyboard layout. <br> <br>
  *     Related functions: <br> | Function | Description | | --- | --- | |
- *     [OH_TextAvoidInfo_Create](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_create) | Creating an
+ *     [{@link OH_TextAvoidInfo_Create}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_create) | Creating an
  *     InputMethod_TextAvoidInfo Instance | |
- *     [OH_TextAvoidInfo_Destroy](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_destroy) | Destroying an
+ *     [{@link OH_TextAvoidInfo_Destroy}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_destroy) | Destroying an
  *     InputMethod_TextAvoidInfo Instance | |
- *     [OH_TextAvoidInfo_SetPositionY](capi-inputmethod-text-avoid-info-capi-h. md#oh_textavoidinfo_setpositiony) |
+ *     [{@link OH_TextAvoidInfo_SetPositionY}](capi-inputmethod-text-avoid-info-capi-h. md#oh_textavoidinfo_setpositiony) |
  *     Setting the Y Coordinate Value | |
- *     [OH_TextAvoidInfo_SetHeight](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_setheight) | Setting the
+ *     [{@link OH_TextAvoidInfo_SetHeight}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_setheight) | Setting the
  *     Height Value | |
- *     [OH_TextAvoidInfo_GetPositionY](capi-inputmethod-text-avoid-info-capi-h. md#oh_textavoidinfo_getpositiony) |
+ *     [{@link OH_TextAvoidInfo_GetPositionY}](capi-inputmethod-text-avoid-info-capi-h. md#oh_textavoidinfo_getpositiony) |
  *     Obtaining the Y Coordinate Value | |
- *     [OH_TextAvoidInfo_GetHeight](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_getheight) | Obtaining
+ *     [{@link OH_TextAvoidInfo_GetHeight}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_getheight) | Obtaining
  *     the Height Value | |
- *     [OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h. md#oh_textconfig_gettextavoidinfo) |
+ *     [{@link OH_TextConfig_GetTextAvoidInfo}](capi-inputmethod-text-config-capi-h. md#oh_textconfig_gettextavoidinfo) |
  *     Obtains TextAvoidInfo from TextConfig | <br> <br> Related structures: <br> | Structure | Description | | --- |
- *     --- | | [InputMethod_TextConfig](capi-inputmethod-inputmethod-textconfig.md) | Text box configuration structure.
+ *     --- | | [{@link InputMethod_TextConfig}](capi-inputmethod-inputmethod-textconfig.md) | Text box configuration structure.
  *     TextAvoidInfo is contained as its sub-attribute. | <br> <br> Handle and ownership: Only valid handles created by
  *     this API or borrowed handles provided by the framework can be used. Only independently created objects can be
  *     destroyed. The object provided by the callback and the child object view of TextConfig are borrowed objects. The
@@ -99,10 +99,10 @@ InputMethod_TextAvoidInfo *OH_TextAvoidInfo_Create(double positionY, double heig
  * @brief Destroy a {@link InputMethod_TextAvoidInfo} instance to release the memory resources occupied by the instance.
  * <br> <br> Usage scenario: When the TextAvoidInfo instance is no longer used, this function is called to destroy the
  * instance. It must be called after the Create function returns successfully and the instance is no longer referenced
- * by any other object. <br> <br>Lifecycle management: OH_TextAvoidInfo_Create and OH_TextAvoidInfo_Destroy must be used
+ * by any other object. <br> <br>Lifecycle management: {@link OH_TextAvoidInfo_Create} and {@link OH_TextAvoidInfo_Destroy} must be used
  * together. Each instance created by Create must have a corresponding Destroy call. Otherwise, memory leakage occurs.
  * After Destroy is called, the original pointer becomes invalid and cannot be used any more. <br> <br>Prerequisites:
- * The info parameter must be a non-null pointer returned by OH_TextAvoidInfo_Create. <br>Only independently created
+ * The info parameter must be a non-null pointer returned by {@link OH_TextAvoidInfo_Create}. <br>Only independently created
  * objects are owned by the caller. The TextConfig interface returns a borrowed view and cannot be transferred to this
  * interface. A request to destroy a borrowed view is rejected and the TextConfig to which it belongs is not released.
  * The original pointer cannot be used after it is destroyed. <br> <br> Effect: The memory pointed to by info is
@@ -118,7 +118,7 @@ void OH_TextAvoidInfo_Destroy(InputMethod_TextAvoidInfo *info);
  * position of the edit box changes(for example, the window moves or the layout is adjusted), the Y coordinate in the
  * avoidance information needs to be updated so that the input method framework can recalculate the avoidance area based
  * on the latest position. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned by
- * OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig.
+ * {@link OH_TextAvoidInfo_Create} successfully, or a valid borrowed view returned by TextConfig.
  * @param info Pointer to the {@link InputMethod_TextAvoidInfo} instance whose value is to be set.
  * @param positionY Y coordinate, that is, the absolute value of the distance between the text box's top vertex and the
  *     top edge of the physical screen, in px.
@@ -139,7 +139,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_SetPositionY(InputMethod_TextAvoidInfo *i
  * updated so that the input method framework can recalculate the avoidance area based on the latest height. The
  * calculation of the avoidance area depends on the combination of positionY and height to ensure that the edit box is
  * not blocked when the keyboard is displayed. <br> <br> Prerequisites: The info parameter must be a non-null pointer
- * returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig.
+ * returned by {@link OH_TextAvoidInfo_Create} successfully, or a valid borrowed view returned by TextConfig.
  * @param info Pointer to the {@link InputMethod_TextAvoidInfo} instance whose value is to be set.
  * @param height Height, in px.
  * @return Returns a specific error code.
@@ -158,7 +158,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_SetHeight(InputMethod_TextAvoidInfo *info
  * scenario: When processing the avoidance logic, the input method application needs to obtain the Y coordinate value of
  * the edit box to determine the vertical position of the edit box on the screen and determine whether to adjust the
  * position or layout of the edit box. <br> <br> Prerequisites: The info parameter must be a non-null pointer returned
- * by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig. The output parameter
+ * by {@link OH_TextAvoidInfo_Create} successfully, or a valid borrowed view returned by TextConfig. The output parameter
  * positionY must be a non-null pointer of the double type, and the memory is allocated by the caller.
  * @param info Pointer to the {@link InputMethod_TextAvoidInfo} instance whose value is to be obtained.
  * @param positionY Y coordinate, that is, the absolute value of the distance between the text box's top vertex and the
@@ -180,7 +180,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_GetPositionY(InputMethod_TextAvoidInfo *i
  * input method application needs to obtain the height of the edit box and determine the complete vertical range(from
  * positionY to positionY+height) of the edit box on the screen based on the Y coordinate value. In this way, you can
  * determine whether the edit box is blocked by the keyboard. <br> <br> Prerequisites: The info parameter must be a
- * non-null pointer returned by OH_TextAvoidInfo_Create successfully, or a valid borrowed view returned by TextConfig.
+ * non-null pointer returned by {@link OH_TextAvoidInfo_Create} successfully, or a valid borrowed view returned by TextConfig.
  * The output parameter height must be a non-null pointer of the double type, and the memory is allocated by the caller.
  * @param info Pointer to the {@link InputMethod_TextAvoidInfo} instance whose value is to be obtained.
  * @param height Height of the text box, in px.

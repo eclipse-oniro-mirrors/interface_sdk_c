@@ -50,24 +50,24 @@ extern "C"{
  * positioning: The candidate word area of the input method is displayed near the cursor, providing accurate input
  * experience. <br>-Avoidance calculation: The input method calculates the area to be avoided based on the cursor height
  * and position. <br> <br>Application scenario: <br>1. The cursor information is carried in TextConfig: When the
- * application returns TextConfig in [OH_TextEditorProxy_GetTextConfigFunc](capi-inputmethod-text-editor-proxy-capi-h.
+ * application returns TextConfig in [{@link OH_TextEditorProxy_GetTextConfigFunc}](capi-inputmethod-text-editor-proxy-capi-h.
  *     md#oh_texteditorproxy_gettextconfigfunc)
  * callback, CursorInfo notifies the input method of the current cursor position and size. <br>2. Actively notify cursor
  * update: when the cursor position changes(e.g. cursor shift caused by user moving or text insertion) The application
  * notifies the input method of the latest cursor position through the
- *     [OH_InputMethodProxy_NotifyCursorUpdate](capi-inputmethod-inputmethod-proxy-capi-h.
+ *     [{@link OH_InputMethodProxy_NotifyCursorUpdate}](capi-inputmethod-inputmethod-proxy-capi-h.
  *     md#oh_inputmethodproxy_notifycursorupdate).
- * <br> <br>Relationship with other structures:<br>-Relationship with InputMethod_TextConfig: CursorInfo is a
- * sub-attribute of TextConfig. When the application returns TextConfig in the [OH_TextEditorProxy_GetTextConfigFunc](
+ * <br> <br>Relationship with other structures:<br>-Relationship with {@link InputMethod_TextConfig}: CursorInfo is a
+ * sub-attribute of TextConfig. When the application returns TextConfig in the [{@link OH_TextEditorProxy_GetTextConfigFunc}](
  * capi-inputmethod-text-editor-proxy-capi-h. md#oh_texteditorproxy_gettextconfigfunc) callback, TextConfig contains
  * CursorInfo. The input method obtains cursor information through
- * [OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h. md#oh_textconfig_getcursorinfo). Therefore, the
+ * [{@link OH_TextConfig_GetCursorInfo}](capi-inputmethod-text-config-capi-h. md#oh_textconfig_getcursorinfo). Therefore, the
  * application needs to create CursorInfo, set the correct cursor coordinates, and then put CursorInfo into TextConfig
- * in the GetTextConfig callback. <br>-Relationship with OH_InputMethodProxy_NotifyCursorUpdate: CursorInfo is directly
+ * in the GetTextConfig callback. <br>-Relationship with {@link OH_InputMethodProxy_NotifyCursorUpdate}: CursorInfo is directly
  * transferred as a parameter of the NotifyCursorUpdate function and is used to notify the input method when the cursor
  * position changes. After an app creates or updates CursorInfo, the app sends the latest cursor information to the
- * input method through NotifyCursorUpdate. <br>- Relationship with InputMethod_InputMethodProxy: The NotifyCursorUpdate
- * function requires the InputMethod_InputMethodProxy parameter(returned by Attach) and the InputMethod_CursorInfo
+ * input method through NotifyCursorUpdate. <br>- Relationship with {@link InputMethod_InputMethodProxy}: The NotifyCursorUpdate
+ * function requires the InputMethod_InputMethodProxy parameter(returned by Attach) and the {@link InputMethod_CursorInfo}
  * parameter. The inputMethodProxy parameter identifies the interaction channel and the cursorInfo parameter carries the
  * cursor information. <br> <br>Handles and ownership: Only valid handles created by this API or borrowed handles
  * provided by the framework can be used. Only independently created objects can be destroyed. The object provided by
@@ -98,7 +98,7 @@ InputMethod_CursorInfo *OH_CursorInfo_Create(double left, double top, double wid
 
 /**
  * @brief Destroys a {@link InputMethod_CursorInfo} instance to release the memory resources allocated by the Create
- * function. <br> <br> Paired invoking: This interface must be invoked together with OH_CursorInfo_Create. Destroy must
+ * function. <br> <br> Paired invoking: This interface must be invoked together with {@link OH_CursorInfo_Create}. Destroy must
  * be called only once per Create instance. <br> <br>Lifecycle management: <br>- After Destroy, the cursorInfo pointer
  * is no longer valid and cannot be used. <br>- Do not call Destroy twice for the same cursorInfo pointer. Otherwise,
  * double-free will occur. <br>- If cursorInfo is being used by the input method callback(for example, during the
@@ -114,12 +114,12 @@ void OH_CursorInfo_Destroy(InputMethod_CursorInfo *cursorInfo);
 /**
  * @brief Sets the cursor information and updates the position and size of the cursor. This method is used to modify the
  * cursor information on an existing CursorInfo instance without creating a new instance. <br> <br> Prerequisites:
- * cursorInfo must be a valid instance created through OH_CursorInfo_Create, or a valid borrowed view returned by
+ * cursorInfo must be a valid instance created through {@link OH_CursorInfo_Create}, or a valid borrowed view returned by
  * TextConfig.
  * @param cursorInfo Input pointer to the InputMethod_CursorInfo instance. <br>**Meaning/Function: * * Specifies the
  *     CursorInfo instance to be modified. <br>**NULL pointer processing: * * cannot be NULL. If NULL is input,
  *     IME_ERR_NULL_POINTER is returned. <br>**Prerequisites: * * Must be a valid instance created for
- *     OH_CursorInfo_Create, or a still valid borrowed view returned by TextConfig.
+ *     {@link OH_CursorInfo_Create}, or a still valid borrowed view returned by TextConfig.
  * @param left Absolute value of the distance between the cursor's leftmost point and the left edge of the physical
  *     screen, in px.
  * @param top Absolute value of the distance between the cursor's top point and the top edge of the physical screen, in
@@ -144,12 +144,12 @@ InputMethod_ErrorCode OH_CursorInfo_SetRect(
 
 /**
  * @brief Obtains the cursor information content, and reads the position and size of the cursor. <br> <br>
- * Prerequisites: cursorInfo must be a valid instance created through OH_CursorInfo_Create, or a valid borrowed view
+ * Prerequisites: cursorInfo must be a valid instance created through {@link OH_CursorInfo_Create}, or a valid borrowed view
  * returned by TextConfig. left, top, width, and height must point to valid double variables.
  * @param cursorInfo Input pointer to the InputMethod_CursorInfo instance. <br>**Meaning/Function: * * Specifies the
  *     CursorInfo instance to be read. <br>**NULL pointer processing: * * cannot be NULL. If NULL is input,
  *     IME_ERR_NULL_POINTER is returned. <br>**Prerequisites: * * Must be a valid instance created for
- *     OH_CursorInfo_Create, or a still valid borrowed view returned by TextConfig.
+ *     {@link OH_CursorInfo_Create}, or a still valid borrowed view returned by TextConfig.
  * @param left Absolute value of the distance between the cursor's leftmost point and the left edge of the physical
  *     screen, in px.
  * @param top Absolute value of the distance between the cursor's top point and the top edge of the physical screen, in

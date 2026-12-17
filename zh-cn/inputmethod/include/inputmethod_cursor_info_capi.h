@@ -31,14 +31,14 @@
  *     <br>
  *     <br>生命周期管理：本模块遵循严格的创建/销毁配对原则和绑定/解绑配对原则：
  *     <br>
- *     <br>- 绑定/解绑配对：OH_InputMethodController_Attach必须与OH_InputMethodController_Detach配对调用，未解绑会导致输入法
+ *     <br>- 绑定/解绑配对：{@link OH_InputMethodController_Attach}必须与{@link OH_InputMethodController_Detach}配对调用，未解绑会导致输入法
  * 资源泄漏。
  *     <br>- 创建/销毁配对：所有Create函数创建的对象必须通过对应的Destroy函数销毁，否则会导致内存泄漏。
  *     <br>- 调用顺序：先创建依赖对象（TextEditorProxy、AttachOptions），再执行Attach绑定，绑定成功后使用InputMethodProxy交
  * 互，最后Detach解绑并销毁所有创建的对象。
  *     <br>
  *     <br>线程安全：本模块的API非线程安全，建议在主线程调用。TextEditorProxy的回调执行线程可通过
- * OH_TextEditorProxy_SetCallbackInMainThread配置。
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}配置。
  *
  *     <br>模块架构: 本模块由9个头文件组成，按职责分为四层：
  *     <br>
@@ -80,7 +80,7 @@
  *     <br>1. 在TextConfig中设置光标信息：应用在GetTextConfig回调中返回TextConfig时，其中包含的CursorInfo告知输入法当前光标位
  * 置，输入法据此定位光标区域。
  *     <br>2. 主动通知光标更新：当光标位置发生变化时（如用户移动光标、文本插入导致光标偏移），应用通过
- * OH_InputMethodProxy_NotifyCursorUpdate主动通知输入法最新的光标位置。
+ * {@link OH_InputMethodProxy_NotifyCursorUpdate}主动通知输入法最新的光标位置。
  *     <br>
  *     <br>使用后效果：输入法根据CursorInfo中的光标位置调整键盘面板位置以实现光标跟随效果，同时在光标附近显示候选词区域。
  *
@@ -107,21 +107,21 @@ extern "C"{
  *     <br>- 避让计算：输入法根据光标高度和位置计算需要避让的区域。
  *     <br>
  *     <br>使用场景：
- *     <br>1. 在TextConfig中携带光标信息：应用在[OH_TextEditorProxy_GetTextConfigFunc](capi-inputmethod-text-editor-proxy-capi-h.
+ *     <br>1. 在TextConfig中携带光标信息：应用在[{@link OH_TextEditorProxy_GetTextConfigFunc}](capi-inputmethod-text-editor-proxy-capi-h.
  *md#oh_texteditorproxy_gettextconfigfunc)回调中返回TextConfig时，其中包含的
  * CursorInfo告知输入法当前光标位置和尺寸。
  *     <br>2. 主动通知光标更新：当光标位置发生变化时（如用户移动光标、文本插入导致光标偏移），应用通过
- * [OH_InputMethodProxy_NotifyCursorUpdate](capi-inputmethod-inputmethod-proxy-capi-h.
+ * [{@link OH_InputMethodProxy_NotifyCursorUpdate}](capi-inputmethod-inputmethod-proxy-capi-h.
  *md#oh_inputmethodproxy_notifycursorupdate)主动通知输入法最新的光标位置。
  *     <br>
  *     <br>与其他结构体的关系：
- *     <br>- 与InputMethod_TextConfig的关系：CursorInfo是TextConfig的子属性。应用在[OH_TextEditorProxy_GetTextConfigFunc]
+ *     <br>- 与InputMethod_TextConfig的关系：CursorInfo是TextConfig的子属性。应用在[{@link OH_TextEditorProxy_GetTextConfigFunc}]
  *(capi-inputmethod-text-editor-proxy-capi-h.
  *md#oh_texteditorproxy_gettextconfigfunc)回调中返回TextConfig时，TextConfig
- * 内部包含CursorInfo，输入法通过[OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h.
+ * 内部包含CursorInfo，输入法通过[{@link OH_TextConfig_GetCursorInfo}](capi-inputmethod-text-config-capi-h.
  *md#oh_textconfig_getcursorinfo)获取光标信息。因此应用需先创建CursorInfo并设置正确的光标坐标，然后在GetTextConfig回调中将
  * CursorInfo放入TextConfig。
- *     <br>- 与OH_InputMethodProxy_NotifyCursorUpdate的关系：CursorInfo作为NotifyCursorUpdate函数的参数直接传入，用于在光标
+ *     <br>- 与{@link OH_InputMethodProxy_NotifyCursorUpdate}的关系：CursorInfo作为NotifyCursorUpdate函数的参数直接传入，用于在光标
  * 位置变化时主动通知输入法。应用创建或更新CursorInfo后，通过NotifyCursorUpdate将最新光标信息发送给输入法。
  *
  *     <br>- 与InputMethod_InputMethodProxy的关系：NotifyCursorUpdate函数需要InputMethod_InputMethodProxy参数（由Attach返
@@ -140,7 +140,7 @@ typedef struct InputMethod_CursorInfo InputMethod_CursorInfo;
 /**
  * @brief 创建一个新的{@link InputMethod_CursorInfo}实例，初始化光标的位置和尺寸信息。
  *     <br>
- *     <br>配对调用：必须与[OH_CursorInfo_Destroy](#oh_cursorinfo_destroy)配对调用，Create创建的对象必须通过Destroy销毁，否
+ *     <br>配对调用：必须与[{@link OH_CursorInfo_Destroy}](#oh_cursorinfo_destroy)配对调用，Create创建的对象必须通过Destroy销毁，否
  * 则会导致内存泄漏。
  *     <br>
  *     <br>生命周期管理：
@@ -185,7 +185,7 @@ typedef struct InputMethod_CursorInfo InputMethod_CursorInfo;
  *     <br>**创建成功：** 返回一个指向新创建的InputMethod_CursorInfo实例的指针，该指针有效且可用于后续操作。
  *     <br>**创建失败：** 返回NULL，可能的失败原因包括应用程序的地址空间耗尽（内存不足）。
  *     <br>**NULL判断：** 调用者必须在使用返回值前检查是否为NULL，若为NULL则不可使用该指针，应排查内存状况或稍后重试。
- *     <br>**内存管理：** 返回的指针由Create函数内部分配内存，调用者需通过OH_CursorInfo_Destroy释放，不可使用free()或其他方式释
+ *     <br>**内存管理：** 返回的指针由Create函数内部分配内存，调用者需通过{@link OH_CursorInfo_Destroy}释放，不可使用free()或其他方式释
  * 放。
  *
  * @since 12
@@ -195,7 +195,7 @@ InputMethod_CursorInfo *OH_CursorInfo_Create(double left, double top, double wid
 /**
  * @brief 销毁一个{@link InputMethod_CursorInfo}实例，释放由Create函数分配的内存资源。
  *     <br>
- *     <br>配对调用：必须与OH_CursorInfo_Create配对调用。每个Create创建的实例必须且只能调用一次Destroy。
+ *     <br>配对调用：必须与{@link OH_CursorInfo_Create}配对调用。每个Create创建的实例必须且只能调用一次Destroy。
  *     <br>
  *     <br>生命周期管理：
  *     <br>- Destroy后，cursorInfo指针不再有效，不可继续使用。
@@ -218,13 +218,13 @@ void OH_CursorInfo_Destroy(InputMethod_CursorInfo *cursorInfo);
 /**
  * @brief 设置光标信息内容，更新光标的位置和尺寸。适用于在已有的CursorInfo实例上修改光标信息，无需重新创建实例。
  *     <br>
- *     <br>前置条件：cursorInfo必须是通过OH_CursorInfo_Create创建的有效实例，
+ *     <br>前置条件：cursorInfo必须是通过{@link OH_CursorInfo_Create}创建的有效实例，
  *     或TextConfig返回且仍有效的借用视图。
  *
  * @param cursorInfo 输入指针，表示指向InputMethod_CursorInfo实例的指针。
  *     <br>**含义/功能：** 指定要修改的CursorInfo实例。
  *     <br>**NULL指针处理：** 不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。
- *     <br>**前提条件：** 必须为OH_CursorInfo_Create创建的有效实例，或TextConfig返回且仍有效的借用视图。
+ *     <br>**前提条件：** 必须为{@link OH_CursorInfo_Create}创建的有效实例，或TextConfig返回且仍有效的借用视图。
  * @param left 输入参数，光标靠左点与物理屏幕左侧距离的绝对值。
  *     <br>**含义/功能：** 定义光标矩形区域的左边界在物理屏幕上的水平位置。
  *     <br>**参数单位：** px（物理像素）。
@@ -265,14 +265,14 @@ InputMethod_ErrorCode OH_CursorInfo_SetRect(
 /**
  * @brief 获取光标信息内容，读取光标的位置和尺寸。
  *     <br>
- *     <br>前置条件：cursorInfo必须是通过OH_CursorInfo_Create创建的有效实例，
+ *     <br>前置条件：cursorInfo必须是通过{@link OH_CursorInfo_Create}创建的有效实例，
  *     或TextConfig返回且仍有效的借用视图。left、top、width、height必须指向有效的double变
  * 量。
  *
  * @param cursorInfo 输入指针，表示指向InputMethod_CursorInfo实例的指针。
  *     <br>**含义/功能：** 指定要读取的CursorInfo实例。
  *     <br>**NULL指针处理：** 不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。
- *     <br>**前提条件：** 必须为OH_CursorInfo_Create创建的有效实例，或TextConfig返回且仍有效的借用视图。
+ *     <br>**前提条件：** 必须为{@link OH_CursorInfo_Create}创建的有效实例，或TextConfig返回且仍有效的借用视图。
  * @param left 输出指针，靠左点与物理屏幕左侧距离的绝对值。
  *     <br>**含义/功能：** 接收光标左边界的水平坐标值。
  *     <br>**参数单位：** px（物理像素）。

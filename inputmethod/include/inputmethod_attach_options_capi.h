@@ -46,7 +46,7 @@ extern "C" {
  * @brief Input method binding option, which is used to carry related configurations when the input method is bound.
  * This is an opaque type. The caller cannot directly access its member variables and can perform operations only
  * through the functions provided in this header file. <br><br>Function: This parameter is a mandatory parameter of
- * OH_InputMethodController_Attach and OH_InputMethodController_AttachWithUIContext. It is used to configure the
+ * {@link OH_InputMethodController_Attach} and {@link OH_InputMethodController_AttachWithUIContext}. It is used to configure the
  * behavior options when the input method is bound, including: <br>- Whether to automatically display the keyboard(
  * showKeyboard) during binding. Controls whether the keyboard pops up immediately after the binding is complete.
  * <br>-Reason for requesting the keyboard(requestKeyboardReason): indicates the scenario reason that triggers the
@@ -58,11 +58,11 @@ extern "C" {
  * the keyboard is not displayed, and the ShowKeyboard is used to automatically start the interface. <br>-
  * requestKeyboardReason: This parameter is applicable to the scenario where the reason for triggering the input method
  * needs to be explained to the system, helping the system select an appropriate input policy. <br><br>Relationship with
- * other structures: <br>- InputMethod_AttachOptions is a mandatory parameter of OH_InputMethodController_Attach and
- * OH_InputMethodController_AttachWithUIContext. The Attach function requires both InputMethod_TextEditorProxy and
- * InputMethod_AttachOptions. The requestKeyboardReason parameter in <br>- InputMethod_AttachOptions uses the
+ * other structures: <br>- InputMethod_AttachOptions is a mandatory parameter of {@link OH_InputMethodController_Attach} and
+ * {@link OH_InputMethodController_AttachWithUIContext}. The Attach function requires both InputMethod_TextEditorProxy and
+{@link InputMethod_AttachOptions}ons. The requestKeyboardReason parameter in <br>- InputMethod_AttachOptions uses the
  * InputMethod_RequestKeyboardReason enumeration type, which is defined in
- * [inputmethod_types_capi.h](capi-inputmethod-types-capi-h.md). The <br>- OH_InputMethodProxy_ShowTextInput function
+ * [inputmethod_types_capi.h](capi-inputmethod-types-capi-h.md). The <br>- {@link OH_InputMethodProxy_ShowTextInput} function
  * also takes InputMethod_AttachOptions as a parameter to re-request the display keyboard in the bound state and specify
  * the reason for the request. <br> <br>Handles and ownership: Only valid handles created by this API or borrowed
  * handles provided by the framework can be used. Only independently created objects can be destroyed. The object
@@ -80,7 +80,7 @@ typedef struct InputMethod_AttachOptions InputMethod_AttachOptions;
  * needs to be controlled. If you also need to specify the reason for requesting the keyboard, it is recommended that
  * you use {@link OH_AttachOptions_CreateWithRequestKeyboardReason}.
  * <br>Paired calls: This function must be called in pairs with {@link OH_AttachOptions_Destroy}. Objects created by **
- * OH_AttachOptions_Create** must be destroyed via **OH_AttachOptions_Destroy**; otherwise, memory leaks will occur.
+ * {@link OH_AttachOptions_Create}** must be destroyed via **{@link OH_AttachOptions_Destroy}**; otherwise, memory leaks will occur.
  * <br>Lifecycle management:
  * <br>
  * <br> - After creation, it can be read multiple times (IsShowKeyboard).
@@ -95,7 +95,7 @@ typedef struct InputMethod_AttachOptions InputMethod_AttachOptions;
  *     with no keyboard brought up (for example, a search box that brings up the keyboard only after user clicks).
  *     <br>Use effect: When **showKeyboard** is **true**, the keyboard pops up automatically upon successful attachment.
  *     When **showKeyboard** is **false**, the keyboard does not pop up after successful attachment; you need to call *
- *     *OH_InputMethodProxy_ShowKeyboard** to bring up the keyboard.
+ *     *{@link OH_InputMethodProxy_ShowKeyboard}** to bring up the keyboard.
  *     <br>Value range: **true** or **false**.
  *     <br>Default value: No default value. You must specify it explicitly.
  *     <br>Value‑setting guideline: Parameter values are determined based on service scenarios. A value of **true**
@@ -108,7 +108,7 @@ typedef struct InputMethod_AttachOptions InputMethod_AttachOptions;
  *     <br>Null check: You must check whether the return value is **NULL** before using it. If **NULL** is returned,
  *     the pointer cannot be used and you should troubleshoot memory conditions or retry later.
  *     <br>Memory management: Memory for the returned pointer is allocated internally by the create function. You need
- *     to release it using **OH_AttachOptions_Destroy**. Do not use **free()** or other methods to release the memory.
+ *     to release it using **{@link OH_AttachOptions_Destroy}**. Do not use **free()** or other methods to release the memory.
  * @since 12
  */
 InputMethod_AttachOptions *OH_AttachOptions_Create(bool showKeyboard);
@@ -117,13 +117,13 @@ InputMethod_AttachOptions *OH_AttachOptions_Create(bool showKeyboard);
  * requesting the keyboard. The **requestKeyboardReason** parameter identifies the scenario that triggers the keyboard
  * request, enabling the system to recognize input scenarios and deliver improved user experience.
  * <br>Paired calls: This function must be called in pairs with {@link OH_AttachOptions_Destroy}. The object created by
- * the create function must be destroyed via **OH_AttachOptions_Destroy**.
- * <br>Lifecycle management: Consistent with **OH_AttachOptions_Create**. Multiple read operations can be performed
+ * the create function must be destroyed via **{@link OH_AttachOptions_Destroy}**.
+ * <br>Lifecycle management: Consistent with **{@link OH_AttachOptions_Create}**. Multiple read operations can be performed
  * after creation. The instance can be destroyed immediately once the attach operation completes.
  *
  * @param showKeyboard Input parameter indicating whether to show the keyboard upon attachment. Its meaning,
  *     functionality, usage scenarios, use effect, value range and value‑setting guideline are consistent with the **
- *     showKeyboard** parameter in **OH_AttachOptions_Create**.
+ *     showKeyboard** parameter in **{@link OH_AttachOptions_Create}**.
  * @param requestKeyboardReason Input parameter indicating the reason for requesting keyboard input.
  *     <br>Meaning/Function: Identifies the scenario triggering the keyboard request to help the system recognize input
  *     scenarios and optimize user experience.
@@ -148,48 +148,48 @@ InputMethod_AttachOptions *OH_AttachOptions_Create(bool showKeyboard);
  *     <br>Null check: You must check whether the return value is **NULL** before using it. If **NULL** is returned,
  *     the pointer cannot be used.
  *     <br>Memory management: Memory for the returned pointer is allocated internally by the create function. You need
- *     to release it using **OH_AttachOptions_Destroy**. Do not use **free()** or other methods to release the memory.
+ *     to release it using **{@link OH_AttachOptions_Destroy}**. Do not use **free()** or other methods to release the memory.
  * @since 15
  */
 InputMethod_AttachOptions *OH_AttachOptions_CreateWithRequestKeyboardReason(
     bool showKeyboard, InputMethod_RequestKeyboardReason requestKeyboardReason);
 /**
  * @brief Destroys an {@link InputMethod_AttachOptions} instance, releasing memory resources allocated by the **
- * OH_AttachOptions_Create** function. This method is used in pairs with **OH_AttachOptions_Create** and **
- * OH_AttachOptions_CreateWithRequestKeyboardReason**.
- * <br>Paired calls: This function must be called in pairs with **OH_AttachOptions_Create** or **
- * OH_AttachOptions_CreateWithRequestKeyboardReason**. Each instance created by **OH_AttachOptions_Create** shall be
- * destroyed by exactly one invocation of **OH_AttachOptions_Destroy**.
+ * {@link OH_AttachOptions_Create}** function. This method is used in pairs with **{@link OH_AttachOptions_Create}** and **
+ * {@link OH_AttachOptions_CreateWithRequestKeyboardReason}**.
+ * <br>Paired calls: This function must be called in pairs with **{@link OH_AttachOptions_Create}** or **
+ * {@link OH_AttachOptions_CreateWithRequestKeyboardReason}**. Each instance created by **{@link OH_AttachOptions_Create}** shall be
+ * destroyed by exactly one invocation of **{@link OH_AttachOptions_Destroy}**.
  * <br>Lifecycle management:
- * <br> - After OH_AttachOptions_Destroy is called, the options pointer becomes invalid and shall not be used further.
- * <br> - OH_AttachOptions_Destroy cannot be called twice on the same options pointer; otherwise,
+ * <br> - After {@link OH_AttachOptions_Destroy} is called, the options pointer becomes invalid and shall not be used further.
+ * <br> - {@link OH_AttachOptions_Destroy} cannot be called twice on the same options pointer; otherwise,
  * a double-free error will occur.
- * <br> - It is recommended that you call OH_AttachOptions_Destroy immediately after a successful attach operation,
+ * <br> - It is recommended that you call {@link OH_AttachOptions_Destroy} immediately after a successful attach operation,
  * since configuration information has already been read upon attachment.
  *
  * @param options Input pointer representing the **InputMethod_AttachOptions** instance to be destroyed.
- *     <br>Meaning/Function: Specifies the **AttachOptions** instance to destroy. **OH_AttachOptions_Destroy** releases
+ *     <br>Meaning/Function: Specifies the **AttachOptions** instance to destroy. **{@link OH_AttachOptions_Destroy}** releases
  *     memory occupied by this instance.
  *     <br>Usage scenarios: Called when the **AttachOptions** is no longer required, typically after the attach
  *     operation completes.
  *     <br>Use effect: Memory pointed to by **options** is released, and the pointer becomes invalid.
- *     <br>Null pointer handling: If **options** is **NULL**, **OH_AttachOptions_Destroy** performs no operation (safe
+ *     <br>Null pointer handling: If **options** is **NULL**, **{@link OH_AttachOptions_Destroy}** performs no operation (safe
  *     handling) and will not trigger a crash. However, you are advised to avoid passing **NULL**, as this indicates
- *     unsuccessful handling of failures from **OH_AttachOptions_Create**.
- *     <br>Memory release responsibility: You are responsible for calling **OH_AttachOptions_Destroy** at the
+ *     unsuccessful handling of failures from **{@link OH_AttachOptions_Create}**.
+ *     <br>Memory release responsibility: You are responsible for calling **{@link OH_AttachOptions_Destroy}** at the
  *     appropriate time to release memory.
  * @since 12
  */
 void OH_AttachOptions_Destroy(InputMethod_AttachOptions *options);
 /**
  * @brief Obtains the value that indicates whether to show the keyboard from {@link InputMethod_AttachOptions}.
- * <br>Preconditions: **options** must be a valid instance created via the **OH_AttachOptions_Create** function, and **
+ * <br>Preconditions: **options** must be a valid instance created via the **{@link OH_AttachOptions_Create}** function, and **
  * showKeyboard** must point to a valid **bool** variable.
  *
  * @param options Input pointer to the **InputMethod_AttachOptions** instance to be read.
  *     <br>Meaning/Function: Specifies the **AttachOptions** instance from which to read **showKeyboard**.
  *     <br>Null pointer handling: The pointer cannot be **NULL**. Passing **NULL** returns **IME_ERR_NULL_POINTER**.
- *     <br>Preconditions: It must be a valid instance created via the **OH_AttachOptions_Create** function.
+ *     <br>Preconditions: It must be a valid instance created via the **{@link OH_AttachOptions_Create}** function.
  * @param showKeyboard Output pointer that obtains the value from **InputMethod_AttachOptions** indicating whether to
  *     display the keyboard.
  *     <br>Meaning/Function: Obtains the value of the **showKeyboard** property. **true** indicates that the keyboard
@@ -219,7 +219,7 @@ InputMethod_ErrorCode OH_AttachOptions_IsShowKeyboard(InputMethod_AttachOptions 
 /**
  * @brief Obtains the reason for requesting the keyboard from {@link InputMethod_AttachOptions}.
  * <br>Preconditions: **options** must be a valid instance created via **
- * OH_AttachOptions_CreateWithRequestKeyboardReason** (For instances created via **OH_AttachOptions_Create**, the
+ * {@link OH_AttachOptions_CreateWithRequestKeyboardReason}** (For instances created via **{@link OH_AttachOptions_Create}**, the
  * default value of **requestKeyboardReason** is **IME_REQUEST_REASON_NONE**). **requestKeyboardReason** must point to
  * a valid variable of **InputMethod_RequestKeyboardReason**.
  *
@@ -228,8 +228,8 @@ InputMethod_ErrorCode OH_AttachOptions_IsShowKeyboard(InputMethod_AttachOptions 
  *     attribute is read.
  *     <br>Null pointer handling: Must not be **NULL**. Passing **NULL** returns **IME_ERR_NULL_POINTER**.
  *     <br>Preconditions: Must be a valid instance created through the **
- *     OH_AttachOptions_CreateWithRequestKeyboardReason** function. If the instance is created through **
- *     OH_AttachOptions_Create** (rather than **CreateWithRequestKeyboardReason**), the default value of the read **
+ *     {@link OH_AttachOptions_CreateWithRequestKeyboardReason}** function. If the instance is created through **
+ *     {@link OH_AttachOptions_Create}** (rather than **CreateWithRequestKeyboardReason**), the default value of the read **
  *     requestKeyboardReason** is **IME_REQUEST_REASON_NONE**.
  * @param requestKeyboardReason Output pointer, representing the reason for requesting keyboard input.
  *     <br>Meaning/Function: Output parameter used to obtain the enum value of the reason that triggers the input
