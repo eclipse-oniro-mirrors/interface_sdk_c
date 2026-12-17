@@ -1918,7 +1918,7 @@ typedef struct OH_ArkUI_LinearGradientBlurOptions OH_ArkUI_LinearGradientBlurOpt
  *
  * @return 返回指向{@link OH_ArkUI_LinearGradientBlurOptions}对象的指针。调用者拥有返回的对象，
  *     不再使用时需要调用{@link OH_ArkUI_NativeModule_LinearGradientBlurOptions_Destroy}释放该对象。
- * @release 调用者不再使用该对象时，需要调用{@link OH_ArkUI_NativeModule_LinearGradientBlurOptions_Destroy}释放该对象。
+ * @release OH_ArkUI_NativeModule_LinearGradientBlurOptions_Destroy {return}
  * @since 26.1.0
  */
 OH_ArkUI_LinearGradientBlurOptions* OH_ArkUI_NativeModule_LinearGradientBlurOptions_Create(void);
