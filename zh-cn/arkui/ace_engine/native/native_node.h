@@ -9345,6 +9345,7 @@ typedef enum {
      * </ul>
      *
      * @ingroup Text Editor[富文本]
+     * @since 26.1.0
      */
 	  NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS = 22049,
 
