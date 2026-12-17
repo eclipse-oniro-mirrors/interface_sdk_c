@@ -9330,7 +9330,7 @@ typedef enum {
 
 
     /**
-     * @brief 设置TextEditor组件获取焦点时是否弹出键盘，支持属性设置，属性重置和属性获取接口。
+     * @brief 设置TextEditor组件获取焦点时是否弹出软键盘，支持属性设置、属性重置和属性获取接口。
      *
      * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
