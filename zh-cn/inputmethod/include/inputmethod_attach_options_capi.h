@@ -136,10 +136,9 @@ typedef struct InputMethod_AttachOptions InputMethod_AttachOptions;
 
 /**
  * @brief 创建一个{@link InputMethod_AttachOptions}实例，适用于仅需控制键盘显示状态的简单场景。
- * 如需同时指定触发输入法拉起的场景原因，建议使用[{@link OH_AttachOptions_CreateWithRequestKeyboardReason}]
- *(#oh_attachoptions_createwithrequestkeyboardreason)。
+ * 如需同时指定触发输入法拉起的场景原因，建议使用{@link OH_AttachOptions_CreateWithRequestKeyboardReason}
  *     <br>
- *     <br>配对调用：必须与[{@link OH_AttachOptions_Destroy}](#oh_attachoptions_destroy)配对调用，{@link OH_AttachOptions_Create}创建的对象
+ *     <br>配对调用：必须与{@link OH_AttachOptions_Destroy}配对调用，{@link OH_AttachOptions_Create}创建的对象
  * 必须通过{@link OH_AttachOptions_Destroy}销毁，否则会导致内存泄漏。
  *     <br>
  *     <br>生命周期管理：
@@ -170,7 +169,7 @@ InputMethod_AttachOptions *OH_AttachOptions_Create(bool showKeyboard);
  * @brief 创建一个{@link InputMethod_AttachOptions}实例，同时指定键盘显示状态和请求键盘的原因。
  * requestKeyboardReason参数用于标识触发输入法拉起的场景原因，帮助系统识别输入场景以提供更好的用户体验。
  *     <br>
- *     <br>配对调用：必须与[{@link OH_AttachOptions_Destroy}](#oh_attachoptions_destroy)配对调用，Create创建的对象必须通过
+ *     <br>配对调用：必须与{@link OH_AttachOptions_Destroy}配对调用，Create创建的对象必须通过
  * {@link OH_AttachOptions_Destroy}销毁。
  *     <br>
  *     <br>生命周期管理：与{@link OH_AttachOptions_Create}一致。创建后可多次读取，Attach完成后可立即销毁。

@@ -58,21 +58,21 @@ extern "C" {
  *     block area, and triggers the corresponding avoidance adjustment. This structure can also be read by the input
  *     method application to understand the screen position of the edit box to optimize the keyboard layout. <br> <br>
  *     Related functions: <br> | Function | Description | | --- | --- | |
- *     [{@link OH_TextAvoidInfo_Create}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_create) | Creating an
+ *     {@link OH_TextAvoidInfo_Create} | Creating an
  *     InputMethod_TextAvoidInfo Instance | |
- *     [{@link OH_TextAvoidInfo_Destroy}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_destroy) | Destroying an
+ *     {@link OH_TextAvoidInfo_Destroy} | Destroying an
  *     InputMethod_TextAvoidInfo Instance | |
- *     [{@link OH_TextAvoidInfo_SetPositionY}](capi-inputmethod-text-avoid-info-capi-h. md#oh_textavoidinfo_setpositiony) |
+ *     {@link OH_TextAvoidInfo_SetPositionY} |
  *     Setting the Y Coordinate Value | |
- *     [{@link OH_TextAvoidInfo_SetHeight}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_setheight) | Setting the
+ *     {@link OH_TextAvoidInfo_SetHeight} | Setting the
  *     Height Value | |
- *     [{@link OH_TextAvoidInfo_GetPositionY}](capi-inputmethod-text-avoid-info-capi-h. md#oh_textavoidinfo_getpositiony) |
+ *     {@link OH_TextAvoidInfo_GetPositionY} |
  *     Obtaining the Y Coordinate Value | |
- *     [{@link OH_TextAvoidInfo_GetHeight}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_getheight) | Obtaining
+ *     {@link OH_TextAvoidInfo_GetHeight} | Obtaining
  *     the Height Value | |
- *     [{@link OH_TextConfig_GetTextAvoidInfo}](capi-inputmethod-text-config-capi-h. md#oh_textconfig_gettextavoidinfo) |
+ *     {@link OH_TextConfig_GetTextAvoidInfo} |
  *     Obtains TextAvoidInfo from TextConfig | <br> <br> Related structures: <br> | Structure | Description | | --- |
- *     --- | | [{@link InputMethod_TextConfig}](capi-inputmethod-inputmethod-textconfig.md) | Text box configuration structure.
+ *     --- | | {@link InputMethod_TextConfig} | Text box configuration structure.
  *     TextAvoidInfo is contained as its sub-attribute. | <br> <br> Handle and ownership: Only valid handles created by
  *     this API or borrowed handles provided by the framework can be used. Only independently created objects can be
  *     destroyed. The object provided by the callback and the child object view of TextConfig are borrowed objects. The

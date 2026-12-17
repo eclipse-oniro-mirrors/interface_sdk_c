@@ -63,12 +63,11 @@ typedef struct InputMethod_InputMethodProxy InputMethod_InputMethodProxy;
  * after the edit box is focused. <br> <br> Effect after use: After the interface is successfully invoked, the soft
  * keyboard interface is displayed. If the interface fails to be invoked, an error code is returned. You need to rectify
  * the fault based on the error code. <br> <br>Prerequisites: You must invoke
- * [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h. md#oh_inputmethodcontroller_attach) to obtain
+ * {@link OH_InputMethodController_Attach} to obtain
  * the inputMethodProxy instance and the instance is in the Attached state. <br> <br>Life cycle management: The
  * inputMethodProxy is created by the
- * [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h. md#oh_inputmethodcontroller_attach) and cannot
- * be manually destroyed. After [{@link OH_InputMethodController_Detach}](capi-inputmethod-controller-capi-h.
- * md#oh_inputmethodcontroller_detach) is called to unbind the inputMethodProxy, the inputMethodProxy becomes invalid.
+ * {@link OH_InputMethodController_Attach} and cannot
+ * be manually destroyed. After {@link OH_InputMethodController_Detach} is called to unbind the inputMethodProxy, the inputMethodProxy becomes invalid.
  * If this function is called again, the error code IME_ERR_DETAACHE is returned. <br><br>Invoking sequence:
  * {@link OH_InputMethodController_Attach} → {@link OH_InputMethodProxy_ShowKeyboard} → {@link OH_InputMethodProxy_HideKeyboard} →
  * {@link OH_InputMethodController_Detach} <br> <br> Thread security: This function is not thread-safe. You are not advised to
@@ -79,7 +78,7 @@ typedef struct InputMethod_InputMethodProxy InputMethod_InputMethodProxy;
  * ArkTS, or server-side operations.
  * @param inputMethodProxy [in] Input pointer to the {@link InputMethod_InputMethodProxy} instance. The value of
  *     inputMethodProxy is obtained by invoking
- *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The
+ *     {@link OH_InputMethodController_Attach}. The
  *     pointer cannot be null. If the pointer is null, the error code IME_ERR_NULL_POINTER is returned. After Detach,
  *     the pointer becomes invalid and cannot be used to invoke any functions related to InputMethodProxy.
  * @return Returns a specific error code.
@@ -104,7 +103,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_ShowKeyboard(InputMethod_InputMethodPr
  *
  * @param inputMethodProxy [in] Input pointer to the {@link InputMethod_InputMethodProxy} instance. The value of
  *     inputMethodProxy is obtained by invoking
- *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The
+ *     {@link OH_InputMethodController_Attach}. The
  *     pointer cannot be null. If the pointer is null, the error code IME_ERR_NULL_POINTER is returned. The pointer
  *     becomes invalid after the Detach operation.
  * @param options [in] Input pointer to the {@link InputMethod_AttachOptions} instance, which is used to obtain
@@ -135,7 +134,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_ShowTextInput(
  *
  * @param inputMethodProxy [in] Input pointer to the {@link InputMethod_InputMethodProxy} instance. The value of
  *     inputMethodProxy is obtained by invoking
- *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The
+ *     {@link OH_InputMethodController_Attach}. The
  *     pointer cannot be null. If the pointer is null, the error code IME_ERR_NULL_POINTER is returned. The pointer
  *     becomes invalid after the Detach operation.
  * @return Returns a specific error code.
@@ -161,7 +160,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_HideKeyboard(InputMethod_InputMethodPr
  *
  * @param inputMethodProxy [in] Input pointer to the {@link InputMethod_InputMethodProxy} instance. The value of
  *     inputMethodProxy is obtained by invoking
- *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The
+ *     {@link OH_InputMethodController_Attach}. The
  *     pointer cannot be null. If the pointer is null, the error code IME_ERR_NULL_POINTER is returned. The pointer
  *     becomes invalid after the Detach operation.
  * @param text [in] Pointer to the input text, which is encoded using UTF-16. Memory is allocated by the caller, and
@@ -199,7 +198,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifySelectionChange(
  *
  * @param inputMethodProxy [in] Input pointer to the {@link InputMethod_InputMethodProxy} instance. The value of
  *     inputMethodProxy is obtained by invoking
- *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The
+ *     {@link OH_InputMethodController_Attach}. The
  *     pointer cannot be null. If the pointer is null, the error code IME_ERR_NULL_POINTER is returned. The pointer
  *     becomes invalid after the Detach operation.
  * @param enterKey [in] Enter the input parameter. Value range: {@link InputMethod_EnterKeyType} Enumerated value,
@@ -236,7 +235,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyConfigurationChange(InputMethod_
  * or the code actively moves the cursor. <br> <br> Effect after use: After the call is successful, the input method
  * application receives the new cursor information and adjusts the positioning of the candidate word window accordingly.
  * If the interface fails to be invoked, the corresponding error code is returned. <br> <br>Prerequisites: You must
- * invoke [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h. md#oh_inputmethodcontroller_attach) to
+ * invoke {@link OH_InputMethodController_Attach} to
  * obtain the inputMethodProxy instance. The cursorInfo must be a valid CursorInfo handle created with
  * {@link OH_CursorInfo_Create}, or a still valid child object borrow view returned by TextConfig, and the relevant
  * properties have been set. <br> <br>Life cycle management: The inputMethodProxy is created and output by the attach
@@ -280,10 +279,9 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyCursorUpdate(
  * data(such as service-specific instructions and configuration parameters) to an input method application. This
  * function is applicable to the scenario where a private communication protocol is used between the application and the
  * input method. <br> <br> Effect: After the invoking is successful, the input method application receives the private
- * command data through the [{@link OH_TextEditorProxy_ReceivePrivateCommandFunc}](capi-inputmethod-text-editor-proxy-capi-h.
- *     md#oh_texteditorproxy_receiveprivatecommandfunc)
+ * command data through the {@link OH_TextEditorProxy_ReceivePrivateCommandFunc}
  * callback. If the interface fails to be invoked, the corresponding error code is returned. <br> <br>Prerequisites: You
- * must invoke [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h. md#oh_inputmethodcontroller_attach)
+ * must invoke {@link OH_InputMethodController_Attach}
  * to obtain the inputMethodProxy instance and the instance is in the Attached state. <br> <br>Life cycle management:
  * The inputMethodProxy is created and output by the attach process and cannot be manually destroyed. The
  * inputMethodProxy becomes invalid after the detach process. Self-owned objects in the privateCommand array are managed
@@ -296,7 +294,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyCursorUpdate(
  * environment.
  * @param inputMethodProxy [in] Input pointer to the {@link InputMethod_InputMethodProxy} instance. The value of
  *     inputMethodProxy is obtained by invoking
- *     [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach). The
+ *     {@link OH_InputMethodController_Attach}. The
  *     pointer cannot be null. If the pointer is null, the error code IME_ERR_NULL_POINTER is returned. The pointer
  *     becomes invalid after the Detach operation.
  * @param privateCommand [in] Input pointer, private command array. Each element must be a valid self-owned command

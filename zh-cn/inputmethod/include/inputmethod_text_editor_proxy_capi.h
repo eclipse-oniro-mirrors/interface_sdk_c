@@ -105,16 +105,12 @@ extern "C" {
  * 对象中注册的回调函数进行处理。开发者需实现各回调函数并通过Set*Func接口将其注册到TextEditorProxy中，再通过Attach完成注册。
  *     <br>
  *     <br>生命周期管理：
- *     <br>- 创建方式：通过[{@link OH_TextEditorProxy_Create}](capi-inputmethod-text-editor-proxy-capi-h.
- *md#oh_texteditorproxy_create)函数创建，返回一个新的InputMethod_TextEditorProxy实例指针。创建失败时返回NULL，可能原因为内存
+ *     <br>- 创建方式：通过{@link OH_TextEditorProxy_Create}函数创建，返回一个新的InputMethod_TextEditorProxy实例指针。创建失败时返回NULL，可能原因为内存
  * 不足。
- *     <br>- 销毁方式：通过[{@link OH_TextEditorProxy_Destroy}](capi-inputmethod-text-editor-proxy-capi-h.
- *md#oh_texteditorproxy_destroy)函数销毁，传入要销毁的实例指针。销毁后指针不可再使用，建议将指针设置为NULL避免误用。
+ *     <br>- 销毁方式：通过{@link OH_TextEditorProxy_Destroy}函数销毁，传入要销毁的实例指针。销毁后指针不可再使用，建议将指针设置为NULL避免误用。
  *     <br>- 配对关系：{@link OH_TextEditorProxy_Create}与{@link OH_TextEditorProxy_Destroy}必须配对使用，创建的对象必须最终通过Destroy释
  * 放，否则会导致内存泄漏。同一个TextEditorProxy实例只能被销毁一次，不可重复销毁。
- *     <br>- 使用时机：创建TextEditorProxy后，须先通过Set*Func接口注册回调函数，再通过[{@link OH_InputMethodController_Attach}]
- *(capi-inputmethod-controller-capi-h.
- *md#oh_inputmethodcontroller_attach)完成绑定注册。Attach之后不建议再修改回调函数设
+ *     <br>- 使用时机：创建TextEditorProxy后，须先通过Set*Func接口注册回调函数，再通过{@link OH_InputMethodController_Attach}完成绑定注册。Attach之后不建议再修改回调函数设
  * 置。
  *     <br>
  *     <br>回调机制说明：
@@ -123,28 +119,24 @@ extern "C" {
  *     <br>- 回调触发时机：当输入法应用向编辑器发送请求或通知时，系统自动调用TextEditorProxy中已注册的对应回调函数。
  *     <br>- 回调函数中指针的临时性：回调函数中接收到的指针参数（如text、privateCommand等）仅在回调执行期间有效，回调返回后该内
  * 存将被释放，不可再访问。开发者应在回调内部完成必要的数据拷贝或处理，不得在回调外部继续使用这些指针。
- *     <br>- GetTextConfigFunc不受SetCallbackInMainThread影响：[{@link OH_TextEditorProxy_GetTextConfigFunc}]
- *(capi-inputmethod-text-editor-proxy-capi-h.
- *md#oh_texteditorproxy_gettextconfigfunc)的执行线程由调用
- * [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)的线程决定，不
- * 受[{@link OH_TextEditorProxy_SetCallbackInMainThread}](capi-inputmethod-text-editor-proxy-capi-h.
- *md#oh_texteditorproxy_setcallbackinmainthread)的影响。若需GetTextConfigFunc也在主线程执行，需确保Attach在主线程调用。
+ *     <br>- GetTextConfigFunc不受SetCallbackInMainThread影响：{@link OH_TextEditorProxy_GetTextConfigFunc}的执行线程由调用
+ * {@link OH_InputMethodController_Attach}的线程决定，不
+ * 受{@link OH_TextEditorProxy_SetCallbackInMainThread}的影响。若需GetTextConfigFunc也在主线程执行，需确保Attach在主线程调用。
  *     <br>
  *     <br>使用注意事项：
  *     <br>- 所有Set*Func接口必须在Attach之前调用，Attach后设置的回调函数将不会被输入法调用。
  *     <br>- 回调函数中的指针参数具有临时性，回调返回后不可再访问，必须在回调内部完成数据处理。
  *     <br>- 建议至少注册GetTextConfigFunc和InsertTextFunc两个核心回调，否则输入法可能无法正常工作。
  *     <br>- 非线程安全，不建议在多线程环境下同时操作同一个TextEditorProxy对象。可通过
- * [{@link OH_TextEditorProxy_SetCallbackInMainThread}](capi-inputmethod-text-editor-proxy-capi-h.
- *md#oh_texteditorproxy_setcallbackinmainthread)将回调切换到主线程执行以避免多线程并发问题。
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}将回调切换到主线程执行以避免多线程并发问题。
  *     <br>- 此对象为不透明类型，不可直接访问内部成员或进行内存操作。
  *     <br>
  *     <br>关联关系：
  *     <br>
- *     <br>- 与InputMethodProxy的关系：[{@link InputMethod_InputMethodProxy}](capi-inputmethod-inputmethod-inputmethodproxy.md)负
+ *     <br>- 与InputMethodProxy的关系：{@link InputMethod_InputMethodProxy}负
  * 责向输入法服务发送请求和通知，InputMethod_TextEditorProxy负责接收输入法应用的请求和通知。两者在Attach时同时建立关联，构成双向
  * 通信通道。
- *     <br>- 与TextConfig的关系：[{@link InputMethod_TextConfig}](capi-inputmethod-inputmethod-textconfig.md)在GetTextConfigFunc
+ *     <br>- 与TextConfig的关系：{@link InputMethod_TextConfig}在GetTextConfigFunc
  * 回调中使用，用于向输入法传递编辑框的配置信息。GetTextConfigFunc回调被触发时，开发者需在回调内对config参数赋值以填充配置信息。
  *
  * @since 12
@@ -161,10 +153,9 @@ typedef struct InputMethod_TextEditorProxy InputMethod_TextEditorProxy;
  *     <br>使用后效果：回调返回后，输入法框架将读取config中的配置信息并据此调整键盘行为。config参数的内存将在回调返回后被释放，不
  * 可再访问。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetGetTextConfigFunc}](#oh_texteditorproxy_setgettextconfigfunc)将此回调设置
- * 到TextEditorProxy中，并通过[{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.
- *md#oh_inputmethodcontroller_attach)完成注册。此回调的执行线程由调用Attach的线程决定，不受
- * [{@link OH_TextEditorProxy_SetCallbackInMainThread}](#oh_texteditorproxy_setcallbackinmainthread)影响。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetGetTextConfigFunc}将此回调设置
+ * 到TextEditorProxy中，并通过{@link OH_InputMethodController_Attach}完成注册。此回调的执行线程由调用Attach的线程决定，不受
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}影响。
  *     <br>
  *     <br>回调管理：必须在绑定编辑器前注册回调，并串行执行回调替换与对象销毁操作。
  *     正在执行的回调可能仍使用旧的函数指针，必须保证其代码和状态在该回调返回前有效。
@@ -220,7 +211,7 @@ typedef void (*OH_TextEditorProxy_DeleteForwardFunc)(InputMethod_TextEditorProxy
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应从光标位置向左删除指定数量的字符，并更新文本内容和光标位置。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetDeleteBackwardFunc}](#oh_texteditorproxy_setdeletebackwardfunc)将此回调设
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetDeleteBackwardFunc}将此回调设
  * 置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -236,7 +227,7 @@ typedef void (*OH_TextEditorProxy_DeleteBackwardFunc)(InputMethod_TextEditorProx
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应据此更新对键盘可见性的感知，例如调整避让策略或UI布局。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetSendKeyboardStatusFunc}](#oh_texteditorproxy_setsendkeyboardstatusfunc)
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetSendKeyboardStatusFunc}
  * 将此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -254,7 +245,7 @@ typedef void (*OH_TextEditorProxy_SendKeyboardStatusFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应据此执行对应的回车键行为（如搜索、发送、完成等）。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetSendEnterKeyFunc}](#oh_texteditorproxy_setsendenterkeyfunc)将此回调设置到
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetSendEnterKeyFunc}将此回调设置到
  * TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -272,7 +263,7 @@ typedef void (*OH_TextEditorProxy_SendEnterKeyFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应据此移动光标位置，并更新光标显示。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetMoveCursorFunc}](#oh_texteditorproxy_setmovecursorfunc)将此回调设置到
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetMoveCursorFunc}将此回调设置到
  * TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -289,7 +280,7 @@ typedef void (*OH_TextEditorProxy_MoveCursorFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应将start到end范围内的文本选中，并更新选中状态和UI显示。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetHandleSetSelectionFunc}](#oh_texteditorproxy_sethandlesetselectionfunc)
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetHandleSetSelectionFunc}
  * 将此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -306,7 +297,7 @@ typedef void (*OH_TextEditorProxy_HandleSetSelectionFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应据此执行对应的扩展编辑动作。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetHandleExtendActionFunc}](#oh_texteditorproxy_sethandleextendactionfunc)
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetHandleExtendActionFunc}
  * 将此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -324,8 +315,7 @@ typedef void (*OH_TextEditorProxy_HandleExtendActionFunc)(
  *     <br>
  *     <br>使用后效果：回调返回后，输入法应用将读取text和length中的数据用于上下文分析。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetGetLeftTextOfCursorFunc}]
- *(#oh_texteditorproxy_setgetlefttextofcursorfunc)将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetGetLeftTextOfCursorFunc}
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @param number 输入参数，要获取的字符数量（单位：字符个数）。取值范围：大于0。取值原则：若number超过光标左侧已有文本长度，应返
@@ -346,8 +336,7 @@ typedef void (*OH_TextEditorProxy_GetLeftTextOfCursorFunc)(
  *     <br>
  *     <br>使用后效果：回调返回后，输入法应用将读取text和length中的数据用于上下文分析。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetGetRightTextOfCursorFunc}]
- *(#oh_texteditorproxy_setgetrighttextofcursorfunc)将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetGetRightTextOfCursorFunc}
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @param number 输入参数，要获取的字符数量（单位：字符个数）。取值范围：大于0。取值原则：若number超过光标右侧剩余文本长度，应返
@@ -367,8 +356,7 @@ typedef void (*OH_TextEditorProxy_GetRightTextOfCursorFunc)(
  *     <br>
  *     <br>使用后效果：回调返回后，输入法应用将读取返回的索引值用于定位上下文。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetGetTextIndexAtCursorFunc}]
- *(#oh_texteditorproxy_setgettextindexatcursorfunc)将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetGetTextIndexAtCursorFunc}
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @return 返回光标在文本内容中的字符索引位置，索引从0开始计数（单位：字符偏移量）。取值范围：大于等于0且小于文本总长度。
@@ -378,13 +366,11 @@ typedef int32_t (*OH_TextEditorProxy_GetTextIndexAtCursorFunc)(InputMethod_TextE
 /**
  * @brief 输入法应用发送私有数据命令时触发的回调函数。开发者需实现此函数，在函数中处理输入法应用发送的私有命令数据。
  *     <br>
- *     <br>使用场景：当输入法应用通过[{@link OH_InputMethodProxy_SendPrivateCommand}](capi-inputmethod-inputmethod-proxy-capi-h.
- *md#oh_inputmethodproxy_sendprivatecommand)向编辑框发送私有命令时，系统将自动调用此回调。
+ *     <br>使用场景：当输入法应用通过{@link OH_InputMethodProxy_SendPrivateCommand}向编辑框发送私有命令时，系统将自动调用此回调。
  *     <br>
  *     <br>使用后效果：回调返回后，输入法应用将根据返回值判断命令是否被成功处理。
  *     <br>
- *     <br>前置条件：须通过[{@link OH_TextEditorProxy_SetReceivePrivateCommandFunc}]
- *(#oh_texteditorproxy_setreceiveprivatecommandfunc)将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetReceivePrivateCommandFunc}
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @param privateCommand 输入指针，私有数据命令数组。此指针仅在回调执行期间有效，回调返回后该内存将被释放，不可再访问。开发者应在
@@ -404,7 +390,7 @@ typedef int32_t (*OH_TextEditorProxy_ReceivePrivateCommandFunc)(
  *     <br>
  *     <br> 使用后效果：回调执行后，编辑框应将text内容以预上屏样式显示在start到end范围内，并将返回值反馈给输入法。
  *     <br>
- *     <br> 前置条件：须通过[{@link OH_TextEditorProxy_SetSetPreviewTextFunc}](#oh_texteditorproxy_setsetpreviewtextfunc)将此回调
+ *     <br> 前置条件：须通过{@link OH_TextEditorProxy_SetSetPreviewTextFunc}将此回调
  * 设置到TextEditorProxy中，并通过Attach完成注册。编辑框需在TextConfig中设置支持预上屏（supported=true）。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -429,9 +415,8 @@ typedef int32_t (*OH_TextEditorProxy_SetPreviewTextFunc)(
  * <br> 使用后效果：回调执行后，编辑框应将text内容以预上屏样式显示在start到end范围内，并按照style参数指定的样式进行渲染，
  * 同时将返回值反馈给输入法。
  * <br>
- * <br> 前置条件：须通过[{@link OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc}]
- * (#oh_inputmethod_texteditorproxy_setsetpreviewtextwithstylefunc)将此回调设置到TextEditorProxy中，并通过
- * [{@link OH_InputMethodController_Attach}](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)完成注册。
+ * <br> 前置条件：须通过{@link OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc}
+ * {@link OH_InputMethodController_Attach}完成注册。
  *
  * <br>**说明：**
  * <br>当输入法应用设置带有样式的预上屏文本时，会同时回调{@link OH_TextEditorProxy_SetPreviewTextFunc}，开发者需要注意避免重复
@@ -458,7 +443,7 @@ typedef int32_t (*OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc)(
  *     <br>
  *     <br> 使用后效果：回调执行后，编辑框应清理预上屏显示状态，恢复到正常文本显示。
  *     <br>
- *     <br> 前置条件：须通过[{@link OH_TextEditorProxy_SetFinishTextPreviewFunc}](#oh_texteditorproxy_setfinishtextpreviewfunc)将
+ *     <br> 前置条件：须通过{@link OH_TextEditorProxy_SetFinishTextPreviewFunc}将
  * 此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -474,7 +459,7 @@ typedef void (*OH_TextEditorProxy_FinishTextPreviewFunc)(InputMethod_TextEditorP
  *     <br>
  *     <br> 使用后效果：创建成功后返回一个新的TextEditorProxy实例指针，后续可通过Set*Func接口注册回调函数。
  *     <br>
- *     <br> 生命周期管理：返回的对象必须通过[{@link OH_TextEditorProxy_Destroy}](#oh_texteditorproxy_destroy)销毁，Create与Destroy
+ *     <br> 生命周期管理：返回的对象必须通过{@link OH_TextEditorProxy_Destroy}销毁，Create与Destroy
  * 必须配对使用。未销毁会导致内存泄漏。同一个实例只能被销毁一次。
  *
  * @return 如果创建成功，返回一个指向新创建的{@link InputMethod_TextEditorProxy}实例的指针。如果创建失败，返回NULL，可能的失败
@@ -490,7 +475,7 @@ InputMethod_TextEditorProxy *OH_TextEditorProxy_Create(void);
  *     <br>
  *     <br>使用后效果：创建成功后返回一个新的TextEditorProxy实例指针，后续可通过Set*Func接口注册回调函数。
  *     <br>
- *     <br>生命周期管理：返回的对象必须通过[{@link OH_TextEditorProxy_Destroy}](#oh_texteditorproxy_destroy)销毁，Create与Destroy必
+ *     <br>生命周期管理：返回的对象必须通过{@link OH_TextEditorProxy_Destroy}销毁，Create与Destroy必
  * 须配对使用。未销毁会导致内存泄漏。同一个实例只能被销毁一次。
  *
  * @param proxy 输入指针，表示指向即将被销毁的{@link InputMethod_TextEditorProxy}实例的指针。若传入NULL，函数不做任何处理，不
@@ -507,7 +492,7 @@ void OH_TextEditorProxy_Destroy(InputMethod_TextEditorProxy *proxy);
  *     <br> 使用后效果：设置成功后，GetTextConfigFunc回调将被注册到TextEditorProxy中，Attach后当输入法请求获取配置时将自动触发
  * 此回调。
  *     <br>
- *     <br> 前置条件：proxy须先通过[{@link OH_TextEditorProxy_Create}](#oh_texteditorproxy_create)创建。
+ *     <br> 前置条件：proxy须先通过{@link OH_TextEditorProxy_Create}创建。
  *
  * @param proxy 输入指针，指向即将被设置的{@link InputMethod_TextEditorProxy}实例的指针。不可为NULL，若传入NULL将返回
  * IME_ERR_NULL_POINTER。
@@ -1035,7 +1020,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetFinishTextPreviewFunc(
  *     <br>使用后效果：设置为true后，除GetTextConfigFunc外的所有回调将在主线程执行，避免多线程并发但需注意避免在回调内执行耗时操
  * 作；设置为false后，回调在IPC线程执行，响应更快但可能存在并发问题。
  *     <br>
- *     <br>前置条件：proxy须先通过[{@link OH_TextEditorProxy_Create}](#oh_texteditorproxy_create)创建。建议在Attach之前调用此接口配
+ *     <br>前置条件：proxy须先通过{@link OH_TextEditorProxy_Create}创建。建议在Attach之前调用此接口配
  * 置线程策略。
  *
  * @param proxy 输入指针，指向目标InputMethod_TextEditorProxy实例的指针。不可为NULL，若传入NULL将返回IME_ERR_NULL_POINTER。

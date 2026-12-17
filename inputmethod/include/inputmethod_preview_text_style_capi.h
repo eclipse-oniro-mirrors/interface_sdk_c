@@ -68,12 +68,12 @@ extern "C" {
  * applied.
  * <br>
  * <br>Lifecycle Management:
- * <br>-Creation mode: The [{@link OH_InputMethod_PreviewTextStyle_Create}](#oh_inputmethod_previewtextstyle_create) function is
+ * <br>-Creation mode: The {@link OH_InputMethod_PreviewTextStyle_Create} function is
  * used to create a file. One is returned.
  * Pointer to the new {@link OH_InputMethod_PreviewTextStyle} instance. If the creation fails, NULL is returned. The possible
  * cause is that the memory is insufficient.
  * <br>- Destruction mode: Destroy by using the
- * [{@link OH_InputMethod_PreviewTextStyle_Destroy}](#oh_inputmethod_previewtextstyle_destroy) function.
+ * {@link OH_InputMethod_PreviewTextStyle_Destroy} function.
  * Pointer to the instance to be destroyed. The pointer cannot be used after being destroyed. You are advised to set the
  * pointer to NULL to avoid misuse.
  * <br>-Pairing relationship: {@link OH_InputMethod_PreviewTextStyle_Create} and {@link OH_InputMethod_PreviewTextStyle_Destroy} must be
@@ -91,7 +91,7 @@ typedef struct OH_InputMethod_PreviewTextStyle OH_InputMethod_PreviewTextStyle;
  * <br>Application scenario: This function is called when you need to construct a pre-screen text style object.
  * <br>
  * <br>Lifecycle management: The returned object must pass the
- * [{@link OH_InputMethod_PreviewTextStyle_Destroy}](#oh_inputmethod_previewtextstyle_destroy).
+ * {@link OH_InputMethod_PreviewTextStyle_Destroy}.
  * Destroy. Create and Destroy must be used in pairs. If the memory is not destroyed, a memory leak occurs.
  *
  * @returnIf the creation is successful, a pointer to the newly created {@link OH_InputMethod_PreviewTextStyle}

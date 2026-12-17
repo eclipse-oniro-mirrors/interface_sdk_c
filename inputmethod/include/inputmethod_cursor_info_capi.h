@@ -50,18 +50,15 @@ extern "C"{
  * positioning: The candidate word area of the input method is displayed near the cursor, providing accurate input
  * experience. <br>-Avoidance calculation: The input method calculates the area to be avoided based on the cursor height
  * and position. <br> <br>Application scenario: <br>1. The cursor information is carried in TextConfig: When the
- * application returns TextConfig in [{@link OH_TextEditorProxy_GetTextConfigFunc}](capi-inputmethod-text-editor-proxy-capi-h.
- *     md#oh_texteditorproxy_gettextconfigfunc)
+ * application returns TextConfig in {@link OH_TextEditorProxy_GetTextConfigFunc}
  * callback, CursorInfo notifies the input method of the current cursor position and size. <br>2. Actively notify cursor
  * update: when the cursor position changes(e.g. cursor shift caused by user moving or text insertion) The application
  * notifies the input method of the latest cursor position through the
- *     [{@link OH_InputMethodProxy_NotifyCursorUpdate}](capi-inputmethod-inputmethod-proxy-capi-h.
- *     md#oh_inputmethodproxy_notifycursorupdate).
+ *     {@link OH_InputMethodProxy_NotifyCursorUpdate}.
  * <br> <br>Relationship with other structures:<br>-Relationship with {@link InputMethod_TextConfig}: CursorInfo is a
- * sub-attribute of TextConfig. When the application returns TextConfig in the [{@link OH_TextEditorProxy_GetTextConfigFunc}](
- * capi-inputmethod-text-editor-proxy-capi-h. md#oh_texteditorproxy_gettextconfigfunc) callback, TextConfig contains
+ * sub-attribute of TextConfig. When the application returns TextConfig in the {@link OH_TextEditorProxy_GetTextConfigFunc} callback, TextConfig contains
  * CursorInfo. The input method obtains cursor information through
- * [{@link OH_TextConfig_GetCursorInfo}](capi-inputmethod-text-config-capi-h. md#oh_textconfig_getcursorinfo). Therefore, the
+ * {@link OH_TextConfig_GetCursorInfo}. Therefore, the
  * application needs to create CursorInfo, set the correct cursor coordinates, and then put CursorInfo into TextConfig
  * in the GetTextConfig callback. <br>-Relationship with {@link OH_InputMethodProxy_NotifyCursorUpdate}: CursorInfo is directly
  * transferred as a parameter of the NotifyCursorUpdate function and is used to notify the input method when the cursor

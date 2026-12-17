@@ -107,23 +107,20 @@ extern "C" {
  *     <br>相关函数：<br>
  * | 函数 | 说明 |
  * | --- | --- |
- * | [{@link OH_TextAvoidInfo_Create}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_create) | 创建
+ * | {@link OH_TextAvoidInfo_Create} | 创建
  * InputMethod_TextAvoidInfo实例 |
- * | [{@link OH_TextAvoidInfo_Destroy}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_destroy) | 销毁
+ * | {@link OH_TextAvoidInfo_Destroy} | 销毁
  * InputMethod_TextAvoidInfo实例 |
- * | [{@link OH_TextAvoidInfo_SetPositionY}](capi-inputmethod-text-avoid-info-capi-h.
- *md#oh_textavoidinfo_setpositiony) | 设置Y坐标值 |
- * | [{@link OH_TextAvoidInfo_SetHeight}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_setheight) | 设置高度值 |
- * | [{@link OH_TextAvoidInfo_GetPositionY}](capi-inputmethod-text-avoid-info-capi-h.
- *md#oh_textavoidinfo_getpositiony) | 获取Y坐标值 |
- * | [{@link OH_TextAvoidInfo_GetHeight}](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_getheight) | 获取高度值 |
- * | [{@link OH_TextConfig_GetTextAvoidInfo}](capi-inputmethod-text-config-capi-h.
- *md#oh_textconfig_gettextavoidinfo) | 从TextConfig中获取TextAvoidInfo |
+ * | {@link OH_TextAvoidInfo_SetPositionY} | 设置Y坐标值 |
+ * | {@link OH_TextAvoidInfo_SetHeight} | 设置高度值 |
+ * | {@link OH_TextAvoidInfo_GetPositionY} | 获取Y坐标值 |
+ * | {@link OH_TextAvoidInfo_GetHeight} | 获取高度值 |
+ * | {@link OH_TextConfig_GetTextAvoidInfo} | 从TextConfig中获取TextAvoidInfo |
  *     <br>
  *     <br>相关结构体：<br>
  * | 结构体 | 说明 |
  * | --- | --- |
- * | [{@link InputMethod_TextConfig}](capi-inputmethod-inputmethod-textconfig.md) | 文本输入框配置结构体，TextAvoidInfo作
+ * | {@link InputMethod_TextConfig} | 文本输入框配置结构体，TextAvoidInfo作
  * 为其子属性被包含 |
  *     <br>
  *     <br>句柄与所有权：仅可使用本API创建的有效句柄或框架提供的借用句柄；仅可销毁独立创建的对象。

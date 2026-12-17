@@ -107,19 +107,14 @@ extern "C"{
  *     <br>- 避让计算：输入法根据光标高度和位置计算需要避让的区域。
  *     <br>
  *     <br>使用场景：
- *     <br>1. 在TextConfig中携带光标信息：应用在[{@link OH_TextEditorProxy_GetTextConfigFunc}](capi-inputmethod-text-editor-proxy-capi-h.
- *md#oh_texteditorproxy_gettextconfigfunc)回调中返回TextConfig时，其中包含的
+ *     <br>1. 在TextConfig中携带光标信息：应用在{@link OH_TextEditorProxy_GetTextConfigFunc}回调中返回TextConfig时，其中包含的
  * CursorInfo告知输入法当前光标位置和尺寸。
  *     <br>2. 主动通知光标更新：当光标位置发生变化时（如用户移动光标、文本插入导致光标偏移），应用通过
- * [{@link OH_InputMethodProxy_NotifyCursorUpdate}](capi-inputmethod-inputmethod-proxy-capi-h.
- *md#oh_inputmethodproxy_notifycursorupdate)主动通知输入法最新的光标位置。
+ * {@link OH_InputMethodProxy_NotifyCursorUpdate}主动通知输入法最新的光标位置。
  *     <br>
  *     <br>与其他结构体的关系：
- *     <br>- 与InputMethod_TextConfig的关系：CursorInfo是TextConfig的子属性。应用在[{@link OH_TextEditorProxy_GetTextConfigFunc}]
- *(capi-inputmethod-text-editor-proxy-capi-h.
- *md#oh_texteditorproxy_gettextconfigfunc)回调中返回TextConfig时，TextConfig
- * 内部包含CursorInfo，输入法通过[{@link OH_TextConfig_GetCursorInfo}](capi-inputmethod-text-config-capi-h.
- *md#oh_textconfig_getcursorinfo)获取光标信息。因此应用需先创建CursorInfo并设置正确的光标坐标，然后在GetTextConfig回调中将
+ *     <br>- 与InputMethod_TextConfig的关系：CursorInfo是TextConfig的子属性。应用在{@link OH_TextEditorProxy_GetTextConfigFunc}回调中返回TextConfig时，TextConfig
+ * 内部包含CursorInfo，输入法通过{@link OH_TextConfig_GetCursorInfo}获取光标信息。因此应用需先创建CursorInfo并设置正确的光标坐标，然后在GetTextConfig回调中将
  * CursorInfo放入TextConfig。
  *     <br>- 与{@link OH_InputMethodProxy_NotifyCursorUpdate}的关系：CursorInfo作为NotifyCursorUpdate函数的参数直接传入，用于在光标
  * 位置变化时主动通知输入法。应用创建或更新CursorInfo后，通过NotifyCursorUpdate将最新光标信息发送给输入法。
@@ -140,7 +135,7 @@ typedef struct InputMethod_CursorInfo InputMethod_CursorInfo;
 /**
  * @brief 创建一个新的{@link InputMethod_CursorInfo}实例，初始化光标的位置和尺寸信息。
  *     <br>
- *     <br>配对调用：必须与[{@link OH_CursorInfo_Destroy}](#oh_cursorinfo_destroy)配对调用，Create创建的对象必须通过Destroy销毁，否
+ *     <br>配对调用：必须与{@link OH_CursorInfo_Destroy}配对调用，Create创建的对象必须通过Destroy销毁，否
  * 则会导致内存泄漏。
  *     <br>
  *     <br>生命周期管理：

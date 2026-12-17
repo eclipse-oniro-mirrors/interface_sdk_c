@@ -59,44 +59,40 @@ extern "C" {
  *     The total size of all private data and key values sent at a time is limited to 32 KB. <br><br>Application
  *     scenario: <br>-An input method application sends a private instruction to the edit box: An input method
  *     application creates a PrivateCommand instance, sets the key and value, and sends the private instruction to the
- *     edit box client through [{@link OH_InputMethodProxy_SendPrivateCommand}](capi-inputmethod-inputmethod-proxy-capi-h.
- *     md#oh_inputmethodproxy_sendprivatecommand). <br>- The edit box client receives private instructions: The edit box
- *     client receives the private command instance array in the [{@link OH_TextEditorProxy_ReceivePrivateCommandFunc}]
- *     (capi-inputmethod-text-editor-proxy-capi-h. md#oh_texteditorproxy_receiveprivatecommandfunc) callback, traverses
+ *     edit box client through {@link OH_InputMethodProxy_SendPrivateCommand}. <br>- The edit box client receives private instructions: The edit box
+ *     client receives the private command instance array in the {@link OH_TextEditorProxy_ReceivePrivateCommandFunc}
  *     the array, and parses the key and value of each instance. <br> <br> Related functions: <br> | Function |
  *     Description | | --- | --- | |
- *     [{@link OH_PrivateCommand_Create}](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_create) | Creates an
+ *     {@link OH_PrivateCommand_Create} | Creates an
  *     InputMethod_PrivateCommand instance. | |
- *     [{@link OH_PrivateCommand_Destroy}](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_destroy) | Destroys the
+ *     {@link OH_PrivateCommand_Destroy} | Destroys the
  *     InputMethod_PrivateCommand instance. | |
- *     [{@link OH_PrivateCommand_SetKey}](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setkey) | Sets the key
+ *     {@link OH_PrivateCommand_SetKey} | Sets the key
  *     value. | |
- *     [{@link OH_PrivateCommand_SetBoolValue}](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_setboolvalue) |
+ *     {@link OH_PrivateCommand_SetBoolValue} |
  *     Sets the value of the Boolean type. | |
- *     [{@link OH_PrivateCommand_SetIntValue}](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_setintvalue) | Sets
+ *     {@link OH_PrivateCommand_SetIntValue} | Sets
  *     the value of the integer type. | |
- *     [{@link OH_PrivateCommand_SetStrValue}](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_setstrvalue) | Sets
+ *     {@link OH_PrivateCommand_SetStrValue} | Sets
  *     the value of the string type. | |
- *     [{@link OH_PrivateCommand_GetKey}](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getkey) | Obtains the key
+ *     {@link OH_PrivateCommand_GetKey} | Obtains the key
  *     value. | |
- *     [{@link OH_PrivateCommand_GetValueType}](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getvaluetype) |
+ *     {@link OH_PrivateCommand_GetValueType} |
  *     Obtains the data type of the value. | |
- *     [{@link OH_PrivateCommand_GetBoolValue}](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getboolvalue) |
+ *     {@link OH_PrivateCommand_GetBoolValue} |
  *     Obtains the value of the Boolean type. | |
- *     [{@link OH_PrivateCommand_GetIntValue}](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getintvalue) |
+ *     {@link OH_PrivateCommand_GetIntValue} |
  *     Obtains the value of the integer type. | |
- *     [{@link OH_PrivateCommand_GetStrValue}](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getstrvalue) |
+ *     {@link OH_PrivateCommand_GetStrValue} |
  *     Obtains the value of the character string type. | <br> <br> Related interfaces: <br> | Interface | Description
- *     The | | --- | --- | | [{@link OH_InputMethodProxy_SendPrivateCommand}](capi-inputmethod-inputmethod-proxy-capi-h.
- *     md#oh_inputmethodproxy_sendprivatecommand) | input method application sends a private instruction to the edit box
+ *     The | | --- | --- | | {@link OH_InputMethodProxy_SendPrivateCommand} | input method application sends a private instruction to the edit box
  *     client. The PrivateCommand instance array is transferred as a parameter. A maximum of five instances are
  *     supported, and the total data size is limited to 32 KB. Callback function for the | |
- *     [{@link OH_TextEditorProxy_ReceivePrivateCommandFunc}](capi-inputmethod-text-editor-proxy-capi-h.
- *     md#oh_texteditorproxy_receiveprivatecommandfunc) | edit box client to receive private instructions. The
+ *     {@link OH_TextEditorProxy_ReceivePrivateCommandFunc} | edit box client to receive private instructions. The
  *     PrivateCommand instance array is transferred as a parameter. The instance memory is released after the callback
  *     is returned. | <br> <br> Related enumerations: <br> | Enumeration | Describes the enumeration of the data type
  *     (NONE, STRING, BOOL, and INT32) of the value in | | --- | --- | |
- *     [{@link InputMethod_CommandValueType}](capi-inputmethod-types-capi-h. md#inputmethod_commandvaluetype) | PrivateCommand.
+ *     {@link InputMethod_CommandValueType} | PrivateCommand.
  *     | <br> <br> Handle and Ownership: Only valid handles created by this API or borrowed handles provided by the
  *     framework can be used. Only independently created objects can be destroyed. The object provided by the callback
  *     and the child object view of TextConfig are borrowed objects. The provider returns IME_ERR_PARAMCHECK for an

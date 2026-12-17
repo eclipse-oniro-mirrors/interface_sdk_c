@@ -61,9 +61,9 @@ extern "C" {
  * <br>- 是否显式设置颜色（hasUnderlineColor）：false表示跟随应用主题色。
  * <br>
  * <br>生命周期管理：
- * <br>- 创建方式：通过[{@link OH_InputMethod_PreviewTextStyle_Create}](#oh_inputmethod_previewtextstyle_create)函数创建，返回一个
+ * <br>- 创建方式：通过{@link OH_InputMethod_PreviewTextStyle_Create}函数创建，返回一个
  * 新的{@link OH_InputMethod_PreviewTextStyle}实例指针。创建失败时返回NULL，可能原因为内存不足。
- * <br>- 销毁方式：通过[{@link OH_InputMethod_PreviewTextStyle_Destroy}](#oh_inputmethod_previewtextstyle_destroy)函数销毁，传入
+ * <br>- 销毁方式：通过{@link OH_InputMethod_PreviewTextStyle_Destroy}函数销毁，传入
  * 要销毁的实例指针。销毁后指针不可再使用，建议将指针设置为NULL避免误用。
  * <br>- 配对关系：{@link OH_InputMethod_PreviewTextStyle_Create}与{@link OH_InputMethod_PreviewTextStyle_Destroy}必须配对使用，创建的对象
  * 必须最终通过Destroy释放，否则会导致内存泄漏。
@@ -78,7 +78,7 @@ typedef struct OH_InputMethod_PreviewTextStyle OH_InputMethod_PreviewTextStyle;
  * <br>
  * <br>使用场景：当需要构造预上屏文本样式对象时调用此函数。
  * <br>
- * <br>生命周期管理：返回的对象必须通过[{@link OH_InputMethod_PreviewTextStyle_Destroy}](#oh_inputmethod_previewtextstyle_destroy)
+ * <br>生命周期管理：返回的对象必须通过{@link OH_InputMethod_PreviewTextStyle_Destroy}
  * 销毁，Create与Destroy必须配对使用。未销毁会导致内存泄漏。
  *
  * @return 如果创建成功，返回一个指向新创建的{@link OH_InputMethod_PreviewTextStyle}实例的指针。如果创建失败，返回NULL，
