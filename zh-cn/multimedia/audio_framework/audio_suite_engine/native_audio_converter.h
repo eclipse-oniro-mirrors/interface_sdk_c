@@ -74,7 +74,7 @@ typedef struct OH_AudioConverter_Format {
 } OH_AudioConverter_Format;
 
 /**
- * @brief 定义扩展音频转换器的格式信息结构体。采样率须为10Hz的整数倍并且在[8000Hz, 5644800Hz]范围内；11025Hz不受10Hz整数倍的限制。
+ * @brief 定义音频转换器的扩展格式信息结构体。采样率须为10Hz的整数倍并且在[8000Hz, 5644800Hz]范围内；11025Hz不受10Hz整数倍的限制。
  *
  * @systemapi
  * @since 26.1.0
