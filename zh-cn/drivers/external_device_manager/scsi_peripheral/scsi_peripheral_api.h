@@ -87,6 +87,7 @@ int32_t OH_ScsiPeripheral_Release(void);
  *     <br>{@link SCSIPERIPHERAL_DDK_IO_ERROR} DDK发生I/O错误。请检查设备状态是否正常、参数是否正确。
  *     <br>{@link SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND} 通过deviceId和interfaceIndex找不到设备。
  *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_OPERATION} 不支持该操作。请检查设备规格和状态。
+ * @release OH_ScsiPeripheral_Close {dev}
  * @since 18
  */
 int32_t OH_ScsiPeripheral_Open(uint64_t deviceId, uint8_t interfaceIndex, ScsiPeripheral_Device **dev);
@@ -287,6 +288,7 @@ int32_t OH_ScsiPeripheral_SendRequestByCdb(ScsiPeripheral_Device *dev, ScsiPerip
  * @return {@link SCSIPERIPHERAL_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} dev为空、devMmap为空或*devMmap为空。请检查指针参数是否正确。
  *     <br>{@link SCSIPERIPHERAL_DDK_MEMORY_ERROR} 内存操作失败。请检查内存状态以及是否存在越界操作。
+ * @release OH_ScsiPeripheral_DestroyDeviceMemMap {devMmap}
  * @since 18
  */
 int32_t OH_ScsiPeripheral_CreateDeviceMemMap(ScsiPeripheral_Device *dev, size_t size,

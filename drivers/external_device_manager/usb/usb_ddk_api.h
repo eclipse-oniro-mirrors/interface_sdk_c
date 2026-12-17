@@ -346,6 +346,7 @@ int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_
  *     pointer. Check the parameter validity.
  *     <br>{@link USB_DDK_MEMORY_ERROR}: The memory mapping fails, or the memory allocation of **devMmap** fails. Check
  *     the memory size and validity.
+ * @release OH_Usb_DestroyDeviceMemMap {devMmap}
  * @since 10
  * @version 1.0
  */
