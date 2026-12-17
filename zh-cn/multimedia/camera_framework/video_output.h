@@ -14,7 +14,7 @@
  */
 
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief 为相机模块提供C接口的定义。
@@ -35,7 +35,6 @@
  * <!--RP1--><!--RP1End-->
  *
  * @since 11
- * @version 1.0
  */
 
 /**
@@ -47,7 +46,6 @@
  * @kit CameraKit
  * @syscap SystemCapability.Multimedia.Camera.Core
  * @since 11
- * @version 1.0
  */
 
 #ifndef NATIVE_INCLUDE_CAMERA_VIDEOOUTPUT_H
@@ -301,6 +299,30 @@ Camera_ErrorCode OH_VideoOutput_SetFrameRate(Camera_VideoOutput* videoOutput,
  */
 Camera_ErrorCode OH_VideoOutput_GetActiveFrameRate(Camera_VideoOutput* videoOutput,
     Camera_FrameRateRange* frameRateRange);
+
+/**
+ * @brief 查询视频输出是否支持动态帧率。
+ *
+ * @param videoOutput [in] 指向视频输出 {@link Camera_VideoOutput} 的实例。
+ * @return true表示支持动态帧率，false表示不支持。
+ * @since 26.1.0
+ */
+bool OH_Camera_VideoOutput_IsAutoVideoFrameRateSupported(const Camera_VideoOutput *videoOutput);
+
+/**
+ * @brief 启用或关闭视频输出的动态帧率。
+ *
+ * @param videoOutput [in] 指向视频输出 {@link Camera_VideoOutput} 的实例。
+ * @param enable [in] true表示启用动态帧率，false表示关闭动态帧率。
+ * @return <ul>
+ *         <li>{@link CAMERA_OK}: 操作成功。 </li>
+ *         <li>{@link CAMERA_INVALID_ARGUMENT}: 缺少参数或参数类型不正确。 </li>
+ *         <li>{@link CAMERA_ERROR_CAPABILITY_NOT_SUPPORTED}: 特性不支持。 </li>
+ *         <li>{@link CAMERA_SERVICE_FATAL_ERROR}: 相机服务异常。 </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+Camera_ErrorCode OH_Camera_VideoOutput_SetAutoVideoFrameRateEnabled(Camera_VideoOutput *videoOutput, bool enable);
 
 #ifdef __cplusplus
 }

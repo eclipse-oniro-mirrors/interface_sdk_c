@@ -14,7 +14,7 @@
  */
 
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief 为相机模块提供C接口的定义。
@@ -35,7 +35,6 @@
  * <!--RP1--><!--RP1End-->
  *
  * @since 11
- * @version 1.0
  */
 
 /**
@@ -47,7 +46,6 @@
  * @kit CameraKit
  * @syscap SystemCapability.Multimedia.Camera.Core
  * @since 11
- * @version 1.0
  */
 
 #ifndef NATIVE_INCLUDE_CAMERA_CAMERA_SESSION_H
@@ -1808,6 +1806,21 @@ Camera_ErrorCode OH_CaptureSession_RegisterCameraDeviceSwitchRequestCallback(con
  */
 Camera_ErrorCode OH_CaptureSession_UnregisterCameraDeviceSwitchRequestCallback(const Camera_CaptureSession *session,
     void *context, OH_CaptureSession_OnCameraDeviceSwitchRequest callback);
+
+/**
+ * @brief 获取SceneDetection对象。该对象被CaptureSession持有，调用者无需释放。
+ *
+ * @param session [in] 指向{@link Camera_CaptureSession} 实例的指针。
+ * @param sceneDetection [out] 指向{@link OH_Camera_SceneDetection} 实例的二级指针。
+ * @return <ul>
+ *         <li>{@link CAMERA_OK}: 操作成功。 </li>
+ *         <li>{@link CAMERA_INVALID_ARGUMENT}: 缺少参数或参数类型不正确。</li>
+ *         <li>{@link CAMERA_ERROR_CAPABILITY_NOT_SUPPORTED}: 特性不支持。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+Camera_ErrorCode OH_Camera_CaptureSession_GetSceneDetection(const Camera_CaptureSession *session,
+    OH_Camera_SceneDetection **sceneDetection);
 
 #ifdef __cplusplus
 }
