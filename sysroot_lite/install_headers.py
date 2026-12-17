@@ -24,6 +24,8 @@ def main():
         "global/resource_management_lite": "global",
         "arkui/jsi_lite": "jsi",
     }
+    if sys.argv[3:] == ["hilog"]:
+        groups["PerformanceAnalysisKit/hilog_lite"] = "hilog"
     for source, destination in groups.items():
         target = include / destination
         target.mkdir(parents=True, exist_ok=True)
