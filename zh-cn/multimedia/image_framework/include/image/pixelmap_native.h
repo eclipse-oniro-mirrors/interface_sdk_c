@@ -1097,7 +1097,6 @@ Image_ErrorCode OH_PixelmapNative_ApplyScaleWithAntiAliasing(OH_PixelmapNative *
  *     <br>IMAGE_BAD_PARAMETER：参数错误。可能的原因：pixelmap为空指针或已释放。
  *     <br>IMAGE_TOO_LARGE：图片过大。
  *     <br>IMAGE_ALLOC_FAILED：内存申请失败。
- *     <br>IMAGE_UNKNOWN_ERROR：pixelmap已经被释放。
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixelmap, float scaleX, float scaleY,
@@ -1186,6 +1185,8 @@ Image_ErrorCode OH_PixelmapNative_Clone(OH_PixelmapNative *srcPixelmap, OH_Pixel
  *     此时通过dstPixelmap返回的Pixelmap已裁剪但未经缩放，其尺寸与region指定的裁剪区域相同；其他错误码只在缩放之前的步骤失败时返回。
  *     <br>IMAGE_BAD_PARAMETER：参数无效。可能的原因：1. srcPixelmap、region、scale或dstPixelmap为空指针，或srcPixelmap已释放。
  *     2. region不是源Pixelmap内可裁剪的有效区域。
+ *     3. 源Pixelmap被锁定。
+ *     4. 裁剪操作失败，例如内存分配或像素格式转换失败。
  *     <br>IMAGE_UNSUPPORTED_DATA_FORMAT：像素格式不支持。
  *     <br>IMAGE_TOO_LARGE：源Pixelmap的尺寸过大。
  *     <br>IMAGE_INIT_FAILED：目标Pixelmap初始化失败。
@@ -1325,7 +1326,7 @@ Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative *pixelmap, bool shouldF
  *     2. Pixelmap格式不支持。3. ASTC格式下，指定的区域无效或超出范围。
  *     <br>IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。
  *     <br>IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。
- *     <br>IMAGE_INVALID_REGION：指定的区域无效或超出当前Pixelmap的范围。
+ *     <br>IMAGE_INVALID_REGION：非ASTC格式下，指定的区域无效或超出当前Pixelmap的范围。
  *     <br>IMAGE_INVALID_PARAMETER：无效参数。可能的原因：pixelmap或region为空指针。
  *     <br>IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 处理像素数据失败。2. 系统内存不足。
  * @since 26.0.0
