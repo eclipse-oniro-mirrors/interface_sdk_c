@@ -17,19 +17,14 @@
  * @addtogroup AssetApi
  * @{
  *
- * @brief Provides APIs for storing and managing short sensitive data of users, including adding, deleting, updating,
- * and querying the data.
- * The short sensitive data refers to sensitive data shorter than 1024 bytes, including the user passwords
- * (accounts/passwords), token data (application credentials), and critical data in plaintext (bank card numbers).
- *
+ * @brief Provides secure storage and management of short sensitive data, including adding, deleting, updating, and
+ * querying. Short sensitive data refers to sensitive data with a length of less than 1024 bytes, including user
+ * passwords(accounts and passwords), token data(application credentials), and key plaintext data(such as bank card
+ * numbers).
  * @since 11
  */
-
 /**
- * @file asset_api.h
- *
- * @brief Declares the APIs for accessing assets.
- *
+ * @file asset_api.h   @brief Declare the interface used to access critical assets.
  * @library libasset_ndk.z.so
  * @kit AssetStoreKit
  * @syscap SystemCapability.Security.Asset
@@ -152,6 +147,7 @@ int32_t OH_Asset_Update(const Asset_Attr *query, uint32_t queryCnt,
  *     {@link ASSET_ACCESS_TOKEN_ERROR} 24000013 - Calling the Access Token service failed.
  *     {@link ASSET_LIMIT_EXCEEDED} 24000016 - The cache exceeds the limit.
  *     {@link ASSET_UNSUPPORTED} 24000017 - The capability is not supported.
+ * @release OH_Asset_FreeBlob {challenge}
  * @since 11
  */
 int32_t OH_Asset_PreQuery(const Asset_Attr *query, uint32_t queryCnt, Asset_Blob *challenge);
@@ -180,6 +176,7 @@ int32_t OH_Asset_PreQuery(const Asset_Attr *query, uint32_t queryCnt, Asset_Blob
  *     {@link ASSET_ACCOUNT_ERROR} 24000012 - Calling the OS Account service failed.
  *     {@link ASSET_ACCESS_TOKEN_ERROR} 24000013 - Calling the Access Token service failed.
  *     {@link ASSET_UNSUPPORTED} 24000017 - The capability is not supported.
+ * @release OH_Asset_FreeResultSet {resultSet}
  * @since 11
  */
 int32_t OH_Asset_Query(const Asset_Attr *query, uint32_t queryCnt, Asset_ResultSet *resultSet);
