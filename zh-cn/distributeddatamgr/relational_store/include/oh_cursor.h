@@ -60,7 +60,7 @@ typedef struct OH_Cursor OH_Cursor;
  *
  * @since 10
  */
-typedef struct OH_Cursor {
+struct OH_Cursor {
     /**
      * OH_Cursor结构体的唯一标识符。
      */
@@ -219,7 +219,7 @@ typedef struct OH_Cursor {
     int (*destroy)(OH_Cursor *cursor);
 
     /**
-     * @brief 函数指针，以资产的形式获取当前行中指定列的值。
+     * @brief 函数指针，以{@link Data_Asset}资产的形式获取当前行中指定列的值。
      *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。
      * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
@@ -231,7 +231,7 @@ typedef struct OH_Cursor {
     int (*getAsset)(OH_Cursor *cursor, int32_t columnIndex, Data_Asset *value);
 
     /**
-     * @brief 函数指针，以资产数组的形式获取当前行中指定列的值。
+     * @brief 函数指针，以{@link Data_Asset}资产数组的形式获取当前行中指定列的值。
      *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。
      * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
@@ -248,23 +248,23 @@ typedef struct OH_Cursor {
 /**
  * @brief 获取当前行中指定列的浮点数数组大小。
  *
- * @param cursor 表示指向{@link OH_Cursor}实例的指针。
+ * @param cursor 表示指向OH_Cursor实例的指针。
  * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
  * @param length 该参数是输出参数，结果集中指定列的浮点数数组大小会写入该变量。
  * @return 返回执行结果。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_ERROR表示数据库常见错误。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_SQLITE_CORRUPT表示数据库损坏。
- *     <br>返回RDB_E_STEP_RESULT_CLOSED表示查询到的结果集已经关闭。
- *     <br>返回RDB_E_ALREADY_CLOSED表示数据库已经关闭。
- *     <br>返回RDB_E_SQLITE_PERM表示SQLite错误：访问权限被拒绝。
- *     <br>返回RDB_E_SQLITE_BUSY表示SQLite错误：数据库文件被锁定。
- *     <br>返回RDB_E_SQLITE_LOCKED表示SQLite错误码：数据库中的表被锁定。
- *     <br>返回RDB_E_SQLITE_NOMEM表示SQLite错误：数据库内存不足。
- *     <br>返回RDB_E_SQLITE_IOERR表示SQLite错误：磁盘I/O错误。
- *     <br>返回RDB_E_SQLITE_TOO_BIG表示SQLite错误码：TEXT或BLOB超出大小限制。
- *     <br>返回RDB_E_SQLITE_MISMATCH表示SQLite错误码：数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_ERROR}表示数据库常见错误。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_SQLITE_CORRUPT}表示数据库损坏。
+ *     <br>返回{@link RDB_E_STEP_RESULT_CLOSED}表示查询到的结果集已经关闭。
+ *     <br>返回{@link RDB_E_ALREADY_CLOSED}表示数据库已经关闭。
+ *     <br>返回{@link RDB_E_SQLITE_PERM}表示SQLite错误：访问权限被拒绝。
+ *     <br>返回{@link RDB_E_SQLITE_BUSY}表示SQLite错误：数据库文件被锁定。
+ *     <br>返回{@link RDB_E_SQLITE_LOCKED}表示SQLite错误码：数据库中的表被锁定。
+ *     <br>返回{@link RDB_E_SQLITE_NOMEM}表示SQLite错误：数据库内存不足。
+ *     <br>返回{@link RDB_E_SQLITE_IOERR}表示SQLite错误：磁盘I/O错误。
+ *     <br>返回{@link RDB_E_SQLITE_TOO_BIG}表示SQLite错误码：TEXT或BLOB超出大小限制。
+ *     <br>返回{@link RDB_E_SQLITE_MISMATCH}表示SQLite错误码：数据类型不匹配。
  * @since 18
  */
 int OH_Cursor_GetFloatVectorCount(OH_Cursor *cursor, int32_t columnIndex, size_t *length);
@@ -272,25 +272,25 @@ int OH_Cursor_GetFloatVectorCount(OH_Cursor *cursor, int32_t columnIndex, size_t
 /**
  * @brief 以浮点数数组的形式获取当前行中指定列的值。
  *
- * @param cursor 表示指向{@link OH_Cursor}实例的指针。
+ * @param cursor 表示指向OH_Cursor实例的指针。
  * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
  * @param val 该参数是输出参数，结果集中指定列的值会以浮点数数组形式写入该变量，调用者需要申请数组内存。
  * @param inLen 表示申请的浮点数数组大小。
  * @param outLen 该参数是输出参数，表示实际浮点数数组的大小。
  * @return 返回执行结果。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_ERROR表示数据库常见错误。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_SQLITE_CORRUPT表示数据库损坏。
- *     <br>返回RDB_E_STEP_RESULT_CLOSED表示查询到的结果集已经关闭。
- *     <br>返回RDB_E_ALREADY_CLOSED表示数据库已经关闭。
- *     <br>返回RDB_E_SQLITE_PERM表示SQLite错误：访问权限被拒绝。
- *     <br>返回RDB_E_SQLITE_BUSY表示SQLite错误：数据库文件被锁定。
- *     <br>返回RDB_E_SQLITE_LOCKED表示SQLite错误码：数据库中的表被锁定。
- *     <br>返回RDB_E_SQLITE_NOMEM表示SQLite错误：数据库内存不足。
- *     <br>返回RDB_E_SQLITE_IOERR表示SQLite错误: 磁盘I/O错误。
- *     <br>返回RDB_E_SQLITE_TOO_BIG表示SQLite错误码：TEXT或BLOB超出大小限制。
- *     <br>返回RDB_E_SQLITE_MISMATCH表示SQLite错误码：数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_ERROR}表示数据库常见错误。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_SQLITE_CORRUPT}表示数据库损坏。
+ *     <br>返回{@link RDB_E_STEP_RESULT_CLOSED}表示查询到的结果集已经关闭。
+ *     <br>返回{@link RDB_E_ALREADY_CLOSED}表示数据库已经关闭。
+ *     <br>返回{@link RDB_E_SQLITE_PERM}表示SQLite错误：访问权限被拒绝。
+ *     <br>返回{@link RDB_E_SQLITE_BUSY}表示SQLite错误：数据库文件被锁定。
+ *     <br>返回{@link RDB_E_SQLITE_LOCKED}表示SQLite错误码：数据库中的表被锁定。
+ *     <br>返回{@link RDB_E_SQLITE_NOMEM}表示SQLite错误：数据库内存不足。
+ *     <br>返回{@link RDB_E_SQLITE_IOERR}表示SQLite错误: 磁盘I/O错误。
+ *     <br>返回{@link RDB_E_SQLITE_TOO_BIG}表示SQLite错误码：TEXT或BLOB超出大小限制。
+ *     <br>返回{@link RDB_E_SQLITE_MISMATCH}表示SQLite错误码：数据类型不匹配。
  * @see OH_Cursor_GetFloatVectorCount.
  * @since 18
  */
