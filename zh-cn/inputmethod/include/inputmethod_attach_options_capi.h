@@ -31,14 +31,14 @@
  *     <br>
  *     <br>生命周期管理：本模块遵循严格的创建/销毁配对原则和绑定/解绑配对原则：
  *     <br>
- *     <br>- 绑定/解绑配对：OH_InputMethodController_Attach必须与OH_InputMethodController_Detach配对调用，未解绑会导致输入法
+ *     <br>- 绑定/解绑配对：{@link OH_InputMethodController_Attach}必须与{@link OH_InputMethodController_Detach}配对调用，未解绑会导致输入法
  * 资源泄漏。
  *     <br>- 创建/销毁配对：所有Create函数创建的对象必须通过对应的Destroy函数销毁，否则会导致内存泄漏。
  *     <br>- 调用顺序：先创建依赖对象（TextEditorProxy、AttachOptions），再执行Attach绑定，绑定成功后使用InputMethodProxy交
  * 互，最后Detach解绑并销毁所有创建的对象。
  *     <br>
  *     <br>线程安全：本模块的API非线程安全，建议在主线程调用。TextEditorProxy的回调执行线程可通过
- * OH_TextEditorProxy_SetCallbackInMainThread配置。
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}配置。
  *
  *     <br>模块架构: 本模块由9个头文件组成，按职责分为四层：
  *     <br>
@@ -73,7 +73,7 @@
  * 如是否显示键盘（showKeyboard）和请求键盘的原因（requestKeyboardReason），是调用Attach时的必要参数。Create/Destroy必须配对。
  *     <br>
  *     <br>功能：创建和管理InputMethod_AttachOptions实例，支持配置绑定时是否显示键盘（showKeyboard）以及触发输入法拉起的场景原
- * 因（requestKeyboardReason）。AttachOptions是调用OH_InputMethodController_Attach时的必要参数，用于控制绑定输入法服务时的初
+ * 因（requestKeyboardReason）。AttachOptions是调用{@link OH_InputMethodController_Attach}时的必要参数，用于控制绑定输入法服务时的初
  * 始行为。
  *     <br>
  *     <br>使用场景：在应用绑定输入法服务前，创建AttachOptions配置绑定行为：
@@ -104,7 +104,7 @@ extern "C" {
  * @brief 输入法绑定选项，用于在绑定输入法时携带相关配置。这是一个不透明类型（opaque type），调用者不可直接访问其成员变量，只能通
  * 过本头文件提供的函数操作。
  *     <br>
- *     <br>用途：作为OH_InputMethodController_Attach和OH_InputMethodController_AttachWithUIContext的必要参数，用于配置绑定
+ *     <br>用途：作为{@link OH_InputMethodController_Attach}和{@link OH_InputMethodController_AttachWithUIContext}的必要参数，用于配置绑定
  * 输入法时的行为选项，包括：
  *     <br>- 是否在绑定时自动显示键盘（showKeyboard）：控制绑定完成后键盘是否立即弹出。
  *     <br>- 请求键盘的原因（requestKeyboardReason）：标识触发输入法拉起的场景原因（如触摸点击、鼠标点击或应用主动调用），帮助系
@@ -117,11 +117,11 @@ extern "C" {
  *     <br>- requestKeyboardReason：适用于需要向系统说明触发输入法的场景原因，帮助系统选择合适的输入策略。
  *     <br>
  *     <br>与其他结构体的关系：
- *     <br>- InputMethod_AttachOptions是OH_InputMethodController_Attach和OH_InputMethodController_AttachWithUIContext的
+ *     <br>- InputMethod_AttachOptions是{@link OH_InputMethodController_Attach}和{@link OH_InputMethodController_AttachWithUIContext}的
  * 必要参数之一。Attach函数同时需要InputMethod_TextEditorProxy和InputMethod_AttachOptions两个参数。
  *     <br>- InputMethod_AttachOptions中的requestKeyboardReason使用InputMethod_RequestKeyboardReason枚举类型，该枚举定义在
  * [inputmethod_types_capi.h](capi-inputmethod-types-capi-h.md)中。
- *     <br>- OH_InputMethodProxy_ShowTextInput函数也接受InputMethod_AttachOptions作为参数，用于在已绑定的状态下重新请求显示
+ *     <br>- {@link OH_InputMethodProxy_ShowTextInput}函数也接受InputMethod_AttachOptions作为参数，用于在已绑定的状态下重新请求显示
  * 键盘并指定请求原因。
  *     <br>
  *     <br>句柄与所有权：仅可使用本API创建的有效句柄或框架提供的借用句柄；仅可销毁独立创建的对象。
@@ -136,11 +136,10 @@ typedef struct InputMethod_AttachOptions InputMethod_AttachOptions;
 
 /**
  * @brief 创建一个{@link InputMethod_AttachOptions}实例，适用于仅需控制键盘显示状态的简单场景。
- * 如需同时指定触发输入法拉起的场景原因，建议使用[OH_AttachOptions_CreateWithRequestKeyboardReason]
- *(#oh_attachoptions_createwithrequestkeyboardreason)。
+ * 如需同时指定触发输入法拉起的场景原因，建议使用{@link OH_AttachOptions_CreateWithRequestKeyboardReason}
  *     <br>
- *     <br>配对调用：必须与[OH_AttachOptions_Destroy](#oh_attachoptions_destroy)配对调用，OH_AttachOptions_Create创建的对象
- * 必须通过OH_AttachOptions_Destroy销毁，否则会导致内存泄漏。
+ *     <br>配对调用：必须与{@link OH_AttachOptions_Destroy}配对调用，{@link OH_AttachOptions_Create}创建的对象
+ * 必须通过{@link OH_AttachOptions_Destroy}销毁，否则会导致内存泄漏。
  *     <br>
  *     <br>生命周期管理：
  *     <br>- 创建后可多次读取（IsShowKeyboard）。
@@ -152,7 +151,7 @@ typedef struct InputMethod_AttachOptions InputMethod_AttachOptions;
  *     <br>**使用场景：** true适用于输入框获得焦点后需要立即输入的场景（如文本编辑框）；false适用于先建立交互通道但暂不需要键盘的
  * 场景（如搜索框，等用户主动点击后再拉起键盘）。
  *     <br>**使用后效果：** showKeyboard=true时，绑定成功后键盘将自动弹出；showKeyboard=false时，绑定成功后键盘不弹出，
- *     需后续通过OH_InputMethodProxy_ShowKeyboard主动拉起。
+ *     需后续通过{@link OH_InputMethodProxy_ShowKeyboard}主动拉起。
  *     <br>**取值范围：** true或false。
  *     <br>**默认值：** 无默认值，调用者必须显式指定。
  *     <br>**取值原则：** 根据业务场景决定。需要立即输入的场景设为true；需要延迟拉起键盘的场景设为false，后续通过ShowKeyboard主
@@ -161,7 +160,7 @@ typedef struct InputMethod_AttachOptions InputMethod_AttachOptions;
  *     <br>**创建成功：** 返回一个指向新创建的InputMethod_AttachOptions实例的指针，该指针有效且可用于后续操作。
  *     <br>**创建失败：** 返回NULL，可能的失败原因包括应用地址空间满（内存不足）。
  *     <br>**NULL判断：** 调用者必须在使用返回值前检查是否为NULL，若为NULL则不可使用该指针，应排查内存状况或稍后重试。
- *     <br>**内存管理：** 返回的指针由Create函数内部分配内存，调用者需通过OH_AttachOptions_Destroy释放，不可使用free()或其他方
+ *     <br>**内存管理：** 返回的指针由Create函数内部分配内存，调用者需通过{@link OH_AttachOptions_Destroy}释放，不可使用free()或其他方
  * 式释放。
  * @since 12
  */
@@ -170,13 +169,13 @@ InputMethod_AttachOptions *OH_AttachOptions_Create(bool showKeyboard);
  * @brief 创建一个{@link InputMethod_AttachOptions}实例，同时指定键盘显示状态和请求键盘的原因。
  * requestKeyboardReason参数用于标识触发输入法拉起的场景原因，帮助系统识别输入场景以提供更好的用户体验。
  *     <br>
- *     <br>配对调用：必须与[OH_AttachOptions_Destroy](#oh_attachoptions_destroy)配对调用，Create创建的对象必须通过
- * OH_AttachOptions_Destroy销毁。
+ *     <br>配对调用：必须与{@link OH_AttachOptions_Destroy}配对调用，Create创建的对象必须通过
+ * {@link OH_AttachOptions_Destroy}销毁。
  *     <br>
- *     <br>生命周期管理：与OH_AttachOptions_Create一致。创建后可多次读取，Attach完成后可立即销毁。
+ *     <br>生命周期管理：与{@link OH_AttachOptions_Create}一致。创建后可多次读取，Attach完成后可立即销毁。
  *
  * @param showKeyboard 输入参数，表示绑定时是否显示键盘。含义/功能、使用场景、使用后效果、取值范围、取值原则与
- * OH_AttachOptions_Create中的showKeyboard参数一致。
+ * {@link OH_AttachOptions_Create}中的showKeyboard参数一致。
  * @param requestKeyboardReason 输入参数，表示请求键盘输入的原因。
  *     <br>**含义/功能：** 标识触发输入法拉起的场景原因，用于帮助系统识别输入场景并优化用户体验。
  *     <br>**使用场景：** 当应用需要告知系统为何拉起键盘时使用，例如区分用户通过鼠标点击、触摸事件还是应用主动调用API触发输入法。
@@ -194,44 +193,44 @@ InputMethod_AttachOptions *OH_AttachOptions_Create(bool showKeyboard);
  *     <br>**创建成功：** 返回一个指向新创建的InputMethod_AttachOptions实例的指针。
  *     <br>**创建失败：** 返回NULL，可能的失败原因有应用地址空间满（内存不足）。
  *     <br>**NULL判断：** 调用者必须在使用返回值前检查是否为NULL，若为NULL则不可使用该指针。
- *     <br>**内存管理：** 返回的指针由Create函数内部分配内存，调用者需通过OH_AttachOptions_Destroy释放，不可使用free()或其他方
+ *     <br>**内存管理：** 返回的指针由Create函数内部分配内存，调用者需通过{@link OH_AttachOptions_Destroy}释放，不可使用free()或其他方
  * 式释放。
  * @since 15
  */
 InputMethod_AttachOptions *OH_AttachOptions_CreateWithRequestKeyboardReason(
     bool showKeyboard, InputMethod_RequestKeyboardReason requestKeyboardReason);
 /**
- * @brief 销毁一个{@link InputMethod_AttachOptions}实例，释放由OH_AttachOptions_Create函数分配的内存资源。
- * 该方法与OH_AttachOptions_Create和OH_AttachOptions_CreateWithRequestKeyboardReason配对使用。
+ * @brief 销毁一个{@link InputMethod_AttachOptions}实例，释放由{@link OH_AttachOptions_Create}函数分配的内存资源。
+ * 该方法与{@link OH_AttachOptions_Create}和{@link OH_AttachOptions_CreateWithRequestKeyboardReason}配对使用。
  *     <br>
- *     <br>配对调用：必须与OH_AttachOptions_Create或OH_AttachOptions_CreateWithRequestKeyboardReason配对调用。每个
- * OH_AttachOptions_Create创建的实例必须且只能调用一次OH_AttachOptions_Destroy。
+ *     <br>配对调用：必须与{@link OH_AttachOptions_Create}或{@link OH_AttachOptions_CreateWithRequestKeyboardReason}配对调用。每个
+ * {@link OH_AttachOptions_Create}创建的实例必须且只能调用一次{@link OH_AttachOptions_Destroy}。
  *     <br>
  *     <br>生命周期管理：
- *     <br>- OH_AttachOptions_Destroy后，options指针不再有效，不可继续使用。
- *     <br>- 不可对同一个options指针调用两次OH_AttachOptions_Destroy，否则会导致重复释放（double-free）。
- *     <br>- 建议在Attach成功后立即调用OH_AttachOptions_Destroy，因为Attach已读取完配置信息。
+ *     <br>- {@link OH_AttachOptions_Destroy}后，options指针不再有效，不可继续使用。
+ *     <br>- 不可对同一个options指针调用两次{@link OH_AttachOptions_Destroy}，否则会导致重复释放（double-free）。
+ *     <br>- 建议在Attach成功后立即调用{@link OH_AttachOptions_Destroy}，因为Attach已读取完配置信息。
  *
  * @param options 输入指针，表示即将被销毁的InputMethod_AttachOptions实例。
- *     <br>**含义/功能：** 指定要销毁的AttachOptions实例，OH_AttachOptions_Destroy将释放该实例占用的内存资源。
+ *     <br>**含义/功能：** 指定要销毁的AttachOptions实例，{@link OH_AttachOptions_Destroy}将释放该实例占用的内存资源。
  *     <br>**使用场景：** 在AttachOptions不再需要时调用，典型时机为Attach绑定完成后。
  *     <br>**使用后效果：** options指向的内存被释放，该指针不再有效。
- *     <br>**NULL指针处理：** 若options为NULL，OH_AttachOptions_Destroy函数不做任何操作（安全处理），不会导致崩溃。但建议调用
+ *     <br>**NULL指针处理：** 若options为NULL，{@link OH_AttachOptions_Destroy}函数不做任何操作（安全处理），不会导致崩溃。但建议调用
  * 者避免传入NULL，
- *     因为这意味着OH_AttachOptions_Create失败未被正确处理。
- *     <br>**内存释放责任：** 由调用者负责在适当时机调用OH_AttachOptions_Destroy释放内存。
+ *     因为这意味着{@link OH_AttachOptions_Create}失败未被正确处理。
+ *     <br>**内存释放责任：** 由调用者负责在适当时机调用{@link OH_AttachOptions_Destroy}释放内存。
  * @since 12
  */
 void OH_AttachOptions_Destroy(InputMethod_AttachOptions *options);
 /**
  * @brief 从{@link InputMethod_AttachOptions}中获取是否显示键盘的值。
  *     <br>
- *     <br>前置条件：options必须是通过OH_AttachOptions_Create函数创建的有效实例，showKeyboard必须指向有效的bool变量。
+ *     <br>前置条件：options必须是通过{@link OH_AttachOptions_Create}函数创建的有效实例，showKeyboard必须指向有效的bool变量。
  *
  * @param options 输入指针，表示被读取值的InputMethod_AttachOptions实例。
  *     <br>**含义/功能：** 指定要从哪个AttachOptions实例中读取showKeyboard属性。
  *     <br>**NULL指针处理：** 不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。
- *     <br>**前提条件：** 必须通过OH_AttachOptions_Create函数创建的有效实例。
+ *     <br>**前提条件：** 必须通过{@link OH_AttachOptions_Create}函数创建的有效实例。
  * @param showKeyboard 输出指针，表示从InputMethod_AttachOptions中获取的是否显示键盘的值。
  *     <br>**含义/功能：** 用于接收showKeyboard属性的值。true表示绑定完成时需要显示键盘；false表示绑定完成时不需要显示键盘。
  *     <br>**使用场景：** 需要查询AttachOptions的键盘显示配置时使用，如Attach前确认配置、调试时验证配置等。
@@ -253,14 +252,14 @@ InputMethod_ErrorCode OH_AttachOptions_IsShowKeyboard(InputMethod_AttachOptions 
 /**
  * @brief 从{@link InputMethod_AttachOptions}中获取请求键盘输入的原因。
  *     <br>
- *     <br>前置条件：options必须是通过OH_AttachOptions_CreateWithRequestKeyboardReason创建的实例
- * （通过OH_AttachOptions_Create创建的实例的requestKeyboardReason默认值为IME_REQUEST_REASON_NONE）。
+ *     <br>前置条件：options必须是通过{@link OH_AttachOptions_CreateWithRequestKeyboardReason}创建的实例
+ * （通过{@link OH_AttachOptions_Create}创建的实例的requestKeyboardReason默认值为IME_REQUEST_REASON_NONE）。
  *     requestKeyboardReason必须指向有效的InputMethod_RequestKeyboardReason变量。
  *
  * @param options 输入指针，表示被读取值的InputMethod_AttachOptions实例。
  *     <br>**含义/功能：** 指定要从哪个AttachOptions实例中读取requestKeyboardReason属性。
  *     <br>**NULL指针处理：** 不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。
- *     <br>**前提条件：** 必须通过OH_AttachOptions_Create函数创建的有效实例。若实例通过OH_AttachOptions_Create
+ *     <br>**前提条件：** 必须通过{@link OH_AttachOptions_Create}函数创建的有效实例。若实例通过{@link OH_AttachOptions_Create}
  * （而非CreateWithRequestKeyboardReason）创建，读取的requestKeyboardReason默认值为IME_REQUEST_REASON_NONE。
  * @param requestKeyboardReason 输出指针，表示请求键盘输入的原因。
  *     <br>**含义/功能：** 输出参数，用于获取触发输入法拉起的场景原因枚举值。
