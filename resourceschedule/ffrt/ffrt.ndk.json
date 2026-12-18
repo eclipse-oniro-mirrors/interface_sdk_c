@@ -149,5 +149,9 @@
     { "name": "ffrt_task_attr_get_queue_priority" },
     { "name": "ffrt_this_task_get_qos" },
     { "name": "ffrt_timer_start" },
-    { "name": "ffrt_timer_stop" }
+    { "name": "ffrt_timer_stop" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "ffrt_timer_stop_async"
+    }
 ]
