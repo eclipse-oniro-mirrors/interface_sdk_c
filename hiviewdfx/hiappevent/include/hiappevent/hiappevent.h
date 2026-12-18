@@ -272,6 +272,7 @@ typedef void (*OH_HiAppEvent_OnTake)(const char *const *events, uint32_t eventLe
  * no longer used, destroy it by calling {@link OH_HiAppEvent_DestroyParamList}.
  *
  * @return Pointer to the parameter list object.
+ * @release OH_HiAppEvent_DestroyParamList {return}
  * @since 8
  */
 ParamList OH_HiAppEvent_CreateParamList(void);
@@ -533,6 +534,7 @@ bool OH_HiAppEvent_Configure(const char *name, const char *value);
  * @param name [in] Pointer to the watcher name.
  * @return Pointer to the new watcher if the API is called successfully; **NULL** if the **name** parameter is
  *     invalid.
+ * @release OH_HiAppEvent_DestroyWatcher {return}
  * @since 12
  */
 HiAppEvent_Watcher *OH_HiAppEvent_CreateWatcher(const char *name);
@@ -638,7 +640,8 @@ int OH_HiAppEvent_SetWatcherOnReceive(HiAppEvent_Watcher *watcher, OH_HiAppEvent
  *     are obtained.
  * @param onTake [in] Pointer to the callback. The event information is returned through this callback.
  * @return **0** if the API is called successfully; **-5** if the pointer to an input parameter is null; **-6** if
- *     {@link OH_HiAppEvent_AddWatcher} has not been called to add a watcher.
+ *     {@link OH_HiAppEvent_AddWatcher} has not been called to add a watcher; **-100** if a system call exception
+ *     occurs.
  * @since 12
  */
 int OH_HiAppEvent_TakeWatcherData(HiAppEvent_Watcher *watcher, uint32_t eventNum, OH_HiAppEvent_OnTake onTake);
@@ -697,6 +700,7 @@ void OH_HiAppEvent_ClearData();
  *     It cannot start with a digit and cannot exceed 256 characters.
  * @return Pointer to the new processor if the API is called successfully; **NULL** if the **name** parameter is
  *     invalid.
+ * @release OH_HiAppEvent_DestroyProcessor {return}
  * @since 18
  */
 HiAppEvent_Processor *OH_HiAppEvent_CreateProcessor(const char *name);
@@ -923,6 +927,7 @@ int OH_HiAppEvent_RemoveProcessor(int64_t processorId);
  * used, destroy it by calling {@link OH_HiAppEvent_DestroyConfig}.
  *
  * @return Pointer to the configuration object that sets the conditions for triggering system events.
+ * @release OH_HiAppEvent_DestroyConfig {return}
  * @since 15
  */
 HiAppEvent_Config *OH_HiAppEvent_CreateConfig(void);
