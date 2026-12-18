@@ -144,7 +144,7 @@ bool OH_AudioStreamManager_IsFastRecordingSupported(
  * @return <ul>
  *         <li>AUDIOCOMMON_RESULT_SUCCESS：查询成功。</li>
  *         <li>AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：streamManager, streamInfo, supported参数为空指针
- * 或usage参数无效。</li>
+ *             或usage参数无效。</li>
  *         <li>AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED：音频服务进程异常退出。</li>
  *         </ul>
  * @since 26.1.0
@@ -161,9 +161,9 @@ OH_AudioCommon_Result OH_AudioStreamManager_IsUltraFastPlaybackSupported(
  * @param supported [out] 指向接收是否支持超低时延录音结果的变量。仅当函数返回
  *     {@link AUDIOCOMMON_RESULT_SUCCESS}时，该值有效，true表示支持，false表示不支持。
  * @return <ul>
- *         <li>AUDIOCOMMON_RESULT_SUCCESS：查询成功。
+ *         <li>AUDIOCOMMON_RESULT_SUCCESS：查询成功。</li>
  *         <li>AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：streamManager, streamInfo, supported参数为空指针
- * 或source参数无效。</li>
+ *             或source参数无效。</li>
  *         <li>AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED：音频服务进程异常退出。</li>
  *         </ul>
  * @since 26.1.0
