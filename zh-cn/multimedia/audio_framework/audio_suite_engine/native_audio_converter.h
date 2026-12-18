@@ -156,7 +156,7 @@ typedef struct OH_AudioSuite_ConverterOutputInfo {
      */
     void *data;
     /**
-     * @brief 输出缓冲区容量，单位为字节（byte），必须大于0。
+     * @brief 输出缓冲区容量，单位为字节（Byte），必须大于0。
      *
      * @since 26.1.0
      */
@@ -401,8 +401,8 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
  *     不能为NULL，调用期间必须保持有效。
- * @param inputMinSize [出参] 返回最小输入字节数，单位为字节（byte）。inputMinSize不能为NULL，inputMinSize指向的变量无需初始化；调用失败时不会写入内容。
- * @param outputMinSize [出参] 返回对应最小输出字节数，单位为字节（byte）。outputMinSize不能为NULL，outputMinSize指向的变量无需初始化；调用失败时不会写入内容。
+ * @param inputMinSize [出参] 返回最小输入字节数，单位为字节（Byte）。inputMinSize不能为NULL，inputMinSize指向的变量无需初始化；调用失败时不会写入内容。
+ * @param outputMinSize [出参] 返回对应最小输出字节数，单位为字节（Byte）。outputMinSize不能为NULL，outputMinSize指向的变量无需初始化；调用失败时不会写入内容。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
@@ -467,7 +467,7 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
  *     不能为NULL，调用期间必须保持有效。
- * @param delaySize [出参] 返回首次输出数据前面填充的静音数据字节数，单位为字节（byte）。
+ * @param delaySize [出参] 返回首次输出数据前面填充的静音数据字节数，单位为字节（Byte）。
  *     不能为NULL，无需初始化；调用失败时不会写入内容。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
