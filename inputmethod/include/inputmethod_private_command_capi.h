@@ -50,49 +50,53 @@ extern "C" {
  *     instructions, extended capability parameters, and specific scenario data, improving the scalability and
  *     compatibility of the input method function. Each PrivateCommand instance contains a key (identifier string) and a
  *     value. (Boolean, integer, or string. You can select only one of the three types.), the data type of the value is
- *     identified by {@link InputMethod_CommandValueType}. <br> <br> Purpose: Transfers private data between the input method
+ *     identified by InputMethod_CommandValueType. <br> <br> Purpose: Transfers private data between the input method
  *     application and the edit box client to implement customized communication between the two parties. The input
  *     method application sends a private instruction to the edit box client through the
- *     {@link OH_InputMethodProxy_SendPrivateCommand}. The edit box client receives private instructions from the input method
- *     application through the {@link OH_TextEditorProxy_ReceivePrivateCommandFunc} callback. Each PrivateCommand instance
+ *     OH_InputMethodProxy_SendPrivateCommand. The edit box client receives private instructions from the input method
+ *     application through the OH_TextEditorProxy_ReceivePrivateCommandFunc callback. Each PrivateCommand instance
  *     carries a key-value private data record. A maximum of five private data instances can be sent at the same time.
  *     The total size of all private data and key values sent at a time is limited to 32 KB. <br><br>Application
  *     scenario: <br>-An input method application sends a private instruction to the edit box: An input method
  *     application creates a PrivateCommand instance, sets the key and value, and sends the private instruction to the
- *     edit box client through {@link OH_InputMethodProxy_SendPrivateCommand}. <br>- The edit box client receives private instructions: The edit box
- *     client receives the private command instance array in the {@link OH_TextEditorProxy_ReceivePrivateCommandFunc}
+ *     edit box client through [OH_InputMethodProxy_SendPrivateCommand](capi-inputmethod-inputmethod-proxy-capi-h.
+ *     md#oh_inputmethodproxy_sendprivatecommand). <br>- The edit box client receives private instructions: The edit box
+ *     client receives the private command instance array in the [OH_TextEditorProxy_ReceivePrivateCommandFunc]
+ *     (capi-inputmethod-text-editor-proxy-capi-h. md#oh_texteditorproxy_receiveprivatecommandfunc) callback, traverses
  *     the array, and parses the key and value of each instance. <br> <br> Related functions: <br> | Function |
  *     Description | | --- | --- | |
- *     {@link OH_PrivateCommand_Create} | Creates an
+ *     [OH_PrivateCommand_Create](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_create) | Creates an
  *     InputMethod_PrivateCommand instance. | |
- *     {@link OH_PrivateCommand_Destroy} | Destroys the
+ *     [OH_PrivateCommand_Destroy](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_destroy) | Destroys the
  *     InputMethod_PrivateCommand instance. | |
- *     {@link OH_PrivateCommand_SetKey} | Sets the key
+ *     [OH_PrivateCommand_SetKey](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setkey) | Sets the key
  *     value. | |
- *     {@link OH_PrivateCommand_SetBoolValue} |
+ *     [OH_PrivateCommand_SetBoolValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_setboolvalue) |
  *     Sets the value of the Boolean type. | |
- *     {@link OH_PrivateCommand_SetIntValue} | Sets
+ *     [OH_PrivateCommand_SetIntValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_setintvalue) | Sets
  *     the value of the integer type. | |
- *     {@link OH_PrivateCommand_SetStrValue} | Sets
+ *     [OH_PrivateCommand_SetStrValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_setstrvalue) | Sets
  *     the value of the string type. | |
- *     {@link OH_PrivateCommand_GetKey} | Obtains the key
+ *     [OH_PrivateCommand_GetKey](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getkey) | Obtains the key
  *     value. | |
- *     {@link OH_PrivateCommand_GetValueType} |
+ *     [OH_PrivateCommand_GetValueType](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getvaluetype) |
  *     Obtains the data type of the value. | |
- *     {@link OH_PrivateCommand_GetBoolValue} |
+ *     [OH_PrivateCommand_GetBoolValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getboolvalue) |
  *     Obtains the value of the Boolean type. | |
- *     {@link OH_PrivateCommand_GetIntValue} |
+ *     [OH_PrivateCommand_GetIntValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getintvalue) |
  *     Obtains the value of the integer type. | |
- *     {@link OH_PrivateCommand_GetStrValue} |
+ *     [OH_PrivateCommand_GetStrValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getstrvalue) |
  *     Obtains the value of the character string type. | <br> <br> Related interfaces: <br> | Interface | Description
- *     The | | --- | --- | | {@link OH_InputMethodProxy_SendPrivateCommand} | input method application sends a private instruction to the edit box
+ *     The | | --- | --- | | [OH_InputMethodProxy_SendPrivateCommand](capi-inputmethod-inputmethod-proxy-capi-h.
+ *     md#oh_inputmethodproxy_sendprivatecommand) | input method application sends a private instruction to the edit box
  *     client. The PrivateCommand instance array is transferred as a parameter. A maximum of five instances are
  *     supported, and the total data size is limited to 32 KB. Callback function for the | |
- *     {@link OH_TextEditorProxy_ReceivePrivateCommandFunc} | edit box client to receive private instructions. The
+ *     [OH_TextEditorProxy_ReceivePrivateCommandFunc](capi-inputmethod-text-editor-proxy-capi-h.
+ *     md#oh_texteditorproxy_receiveprivatecommandfunc) | edit box client to receive private instructions. The
  *     PrivateCommand instance array is transferred as a parameter. The instance memory is released after the callback
  *     is returned. | <br> <br> Related enumerations: <br> | Enumeration | Describes the enumeration of the data type
  *     (NONE, STRING, BOOL, and INT32) of the value in | | --- | --- | |
- *     {@link InputMethod_CommandValueType} | PrivateCommand.
+ *     [InputMethod_CommandValueType](capi-inputmethod-types-capi-h. md#inputmethod_commandvaluetype) | PrivateCommand.
  *     | <br> <br> Handle and Ownership: Only valid handles created by this API or borrowed handles provided by the
  *     framework can be used. Only independently created objects can be destroyed. The object provided by the callback
  *     and the child object view of TextConfig are borrowed objects. The provider returns IME_ERR_PARAMCHECK for an
@@ -121,13 +125,13 @@ InputMethod_PrivateCommand *OH_PrivateCommand_Create(char key[], size_t keyLengt
  * instance, including the internal memory occupied by the key value and value value(string type value). <br> <br> Usage
  * scenario: When a PrivateCommand instance is no longer used, this function is called to destroy the instance. Must be
  * called after the Create function returns successfully and the instance is no longer referenced by any other object.
- * Note: After the original instance is sent through {@link OH_InputMethodProxy_SendPrivateCommand}, the original instance needs
+ * Note: After the original instance is sent through OH_InputMethodProxy_SendPrivateCommand, the original instance needs
  * to be destroyed by the sender. The life cycle of an instance received through the ReceivePrivateCommandFunc callback
  * is managed during the callback. After the callback is returned, the memory of the instance is released and cannot be
- * destroyed or accessed. <br> <br>Life cycle management: {@link OH_PrivateCommand_Create} and {@link OH_PrivateCommand_Destroy} must be
+ * destroyed or accessed. <br> <br>Life cycle management: OH_PrivateCommand_Create and OH_PrivateCommand_Destroy must be
  * used together. Each instance created by Create must have a corresponding Destroy call. Otherwise, memory leakage
  * occurs. After Destroy is called, the original pointer becomes invalid and cannot be used any more. <br> <br>
- * Prerequisites: The command parameter must be a non-null pointer returned by {@link OH_PrivateCommand_Create}. <br>Only
+ * Prerequisites: The command parameter must be a non-null pointer returned by OH_PrivateCommand_Create. <br>Only
  * independently created objects can be destroyed. Framework callbacks provide borrowed objects that cannot be destroyed
  * even during callback execution. Destroy requests for borrowed or unregistered objects are rejected and logged. <br>
  * <br> Effect: The memory pointed to by the command is released, including the memory of the key and value strings
@@ -142,7 +146,7 @@ void OH_PrivateCommand_Destroy(InputMethod_PrivateCommand *command);
  * which is used by the receiver to distinguish private data with different meanings. <br> <br> Usage scenario: This
  * function is invoked to change the key value of an existing PrivateCommand instance. Generally, the initial key value
  * has been set during the creation. To update the key, call this function again. <br> <br> Prerequisites: The command
- * parameter must be a non-null pointer returned by {@link OH_PrivateCommand_Create} successfully, or a valid non-null borrowing
+ * parameter must be a non-null pointer returned by OH_PrivateCommand_Create successfully, or a valid non-null borrowing
  * object provided by the framework callback. The key parameter must be a non-null pointer. keyLength must be greater
  * than 0.
  * @param command Pointer to the {@link InputMethod_PrivateCommand} instance to be set.
@@ -163,7 +167,7 @@ InputMethod_ErrorCode OH_PrivateCommand_SetKey(InputMethod_PrivateCommand *comma
  * the PrivateCommand instance changes to IME_COMMAND_VALUE_TYPE_BOOL, and the value type(int32_t or string) that has
  * been set is overwritten. <br> <br>Application scenario: This function is invoked when the value of a private command
  * needs to transfer Boolean data, such as the switch status and whether to enable a function. <br> <br> Prerequisites:
- * The command parameter must be a non-null pointer returned by {@link OH_PrivateCommand_Create} successfully, or a valid
+ * The command parameter must be a non-null pointer returned by OH_PrivateCommand_Create successfully, or a valid
  * non-null borrow object provided by the framework callback. <br> <br>Value type rule: A PrivateCommand instance can
  * have only one type of value. After SetBoolValue is called, the value type changes to IME_COMMAND_VALUE_TYPE_BOOL. The
  * value set by SetIntValue or SetStrValue is overwritten. IME_ERR_QUERY_FAILED is returned when a value is obtained
@@ -199,7 +203,7 @@ InputMethod_ErrorCode OH_PrivateCommand_SetIntValue(InputMethod_PrivateCommand *
  * type of the PrivateCommand instance changes to IME_COMMAND_VALUE_TYPE_STRING, and other values(bool or int32_t) that
  * have been set are overwritten. <br> <br>Application scenario: This function is invoked when the value of a private
  * command needs to transfer string data, such as text configuration, URL, and JSON parameter. <br> <br> Prerequisites:
- * The command parameter must be a non-null pointer returned by {@link OH_PrivateCommand_Create} successfully, or a valid
+ * The command parameter must be a non-null pointer returned by OH_PrivateCommand_Create successfully, or a valid
  * non-null borrowing object provided by the framework callback. The value parameter must be a non-null pointer.
  * valueLength must be greater than 0. <br> <br>Value type rule: A PrivateCommand instance can have only one type of
  * value. After SetStrValue is called, the value type changes to IME_COMMAND_VALUE_TYPE_STRING. The value set by
@@ -273,7 +277,7 @@ InputMethod_ErrorCode OH_PrivateCommand_GetValueType(
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. The command or value parameter is NULL. </li>
  *     <li>{@link IME_ERR_QUERY_FAILED} - Query failed. There is no Boolean value in the command. That is, the current
  *     value type is not IME_COMMAND_VALUE_TYPE_BOOL.
- *     Match). You are advised to call {@link OH_PrivateCommand_GetValueType} to confirm the type. </li>
+ *     Match). You are advised to call OH_PrivateCommand_GetValueType to confirm the type. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
  * @since 12
@@ -292,7 +296,7 @@ InputMethod_ErrorCode OH_PrivateCommand_GetBoolValue(InputMethod_PrivateCommand 
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. The command or value parameter is NULL. </li>
  *     <li>{@link IME_ERR_QUERY_FAILED} - Query failed. The command does not contain an integer value. That is, the
  *     current value type is not IME_COMMAND_VALUE_TYPE_INT32(type).
- *     Doesn't match). You are advised to call {@link OH_PrivateCommand_GetValueType} to confirm the type. </li>
+ *     Doesn't match). You are advised to call OH_PrivateCommand_GetValueType to confirm the type. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
  * @since 12
@@ -314,7 +318,7 @@ InputMethod_ErrorCode OH_PrivateCommand_GetIntValue(InputMethod_PrivateCommand *
  *     </li>
  *     <li>{@link IME_ERR_QUERY_FAILED} - Query failed. The command does not contain a string value, that is, the
  *     current value type is not IME_COMMAND_VALUE_TYPE_STRING(class
- *     type mismatch). You are advised to call {@link OH_PrivateCommand_GetValueType} to confirm the type. </li>
+ *     type mismatch). You are advised to call OH_PrivateCommand_GetValueType to confirm the type. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
  * @since 12

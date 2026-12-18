@@ -377,8 +377,9 @@ typedef int32_t (*OH_TextEditorProxy_SetPreviewTextFunc)(
  * the range from start to end and rendered according to the style specified by the style parameter,
  * The return value is also fed back to the input method.
  * <br>
- * <br>Prerequisite: The {@link OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc} must be passed.
- * {@link OH_InputMethodController_Attach} completes
+ * <br>Prerequisite: The [OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc] must be passed.
+ * (#oh_inputmethod_texteditorproxy_setsetpreviewtextwithstylefunc) Set this callback into TextEditorProxy and use the
+ * [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach) completes
  * registration.
  *
  * <br>**Note: * *

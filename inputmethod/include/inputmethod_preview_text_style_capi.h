@@ -28,7 +28,7 @@
  * PreviewTextStyle describes the underline style and color for preview text, used when the input method
  * sets preview text with style. Create/Destroy must be paired.
  * <br>
- * <br>Function: Creates and manages {@link OH_InputMethod_PreviewTextStyle} instances, describing the underline style
+ * <br>Function: Creates and manages OH_InputMethod_PreviewTextStyle instances, describing the underline style
  * (none/solid/wavy/dashed) and color of preview text. The color format is 0xRRGGBB; the alpha channel (AA)
  * is invalid and will be ignored by the editor.
  * <br>
@@ -52,7 +52,7 @@ extern "C" {
 #endif /* __cplusplus */
 
 /**
- * @brief {@link OH_InputMethod_PreviewTextStyle} is an opaque type of the pre-screen text style, and is used to describe the
+ * @brief OH_InputMethod_PreviewTextStyle is an opaque type of the pre-screen text style, and is used to describe the
  * underline style and color information of the pre-screen text.
  * The caller cannot directly access its internal members. The caller can perform operations only through the function
  * interfaces provided in this header file.
@@ -68,15 +68,15 @@ extern "C" {
  * applied.
  * <br>
  * <br>Lifecycle Management:
- * <br>-Creation mode: The {@link OH_InputMethod_PreviewTextStyle_Create} function is
+ * <br>-Creation mode: The [OH_InputMethod_PreviewTextStyle_Create](#oh_inputmethod_previewtextstyle_create) function is
  * used to create a file. One is returned.
- * Pointer to the new {@link OH_InputMethod_PreviewTextStyle} instance. If the creation fails, NULL is returned. The possible
+ * Pointer to the new OH_InputMethod_PreviewTextStyle instance. If the creation fails, NULL is returned. The possible
  * cause is that the memory is insufficient.
  * <br>- Destruction mode: Destroy by using the
- * {@link OH_InputMethod_PreviewTextStyle_Destroy} function.
+ * [OH_InputMethod_PreviewTextStyle_Destroy](#oh_inputmethod_previewtextstyle_destroy) function.
  * Pointer to the instance to be destroyed. The pointer cannot be used after being destroyed. You are advised to set the
  * pointer to NULL to avoid misuse.
- * <br>-Pairing relationship: {@link OH_InputMethod_PreviewTextStyle_Create} and {@link OH_InputMethod_PreviewTextStyle_Destroy} must be
+ * <br>-Pairing relationship: OH_InputMethod_PreviewTextStyle_Create and OH_InputMethod_PreviewTextStyle_Destroy must be
  * used in pairs.
  * The memory must be released through Destroy. Otherwise, memory leakage occurs.
  *
@@ -91,7 +91,7 @@ typedef struct OH_InputMethod_PreviewTextStyle OH_InputMethod_PreviewTextStyle;
  * <br>Application scenario: This function is called when you need to construct a pre-screen text style object.
  * <br>
  * <br>Lifecycle management: The returned object must pass the
- * {@link OH_InputMethod_PreviewTextStyle_Destroy}.
+ * [OH_InputMethod_PreviewTextStyle_Destroy](#oh_inputmethod_previewtextstyle_destroy).
  * Destroy. Create and Destroy must be used in pairs. If the memory is not destroyed, a memory leak occurs.
  *
  * @returnIf the creation is successful, a pointer to the newly created {@link OH_InputMethod_PreviewTextStyle}
