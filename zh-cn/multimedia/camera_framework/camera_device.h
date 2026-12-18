@@ -14,7 +14,7 @@
  */
 
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief 为相机模块提供C接口的定义。

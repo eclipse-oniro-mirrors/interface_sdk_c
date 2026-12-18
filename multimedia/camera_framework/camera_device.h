@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief Provide the definition of the C interface for the camera module.

@@ -15,7 +15,7 @@
 
 /**
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief 为相机模块提供C接口的定义。
@@ -36,7 +36,6 @@
  * <!--RP1--><!--RP1End-->
  *
  * @since 26.0.0
- * @version 1.0
  */
 
 /**
@@ -48,7 +47,6 @@
  * @kit CameraKit
  * @syscap SystemCapability.Multimedia.Camera.Core
  * @since 26.0.0
- * @version 1.0
  */
 
 #ifndef NATIVE_INCLUDE_METADATA_OBJECT_EXT_H
