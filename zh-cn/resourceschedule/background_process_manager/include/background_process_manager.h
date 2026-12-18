@@ -16,7 +16,7 @@
  * @addtogroup BackgroundProcessManager
  * @{
  *
- * @brief 提供后台子进程调度策略管控C接口。
+ * @brief 管控后台子进程
  *
  * @since 17
  */
