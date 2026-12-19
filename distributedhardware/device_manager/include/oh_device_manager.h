@@ -36,10 +36,10 @@
  *
  * @brief Provides APIs to obtain information about trusted devices and local devices.
  *
- * @include <distributedhardware/device_manager/oh_device_manager.h>
- * @kit DistributedServiceKit
- * @library libdevicemanager_ndk.so
  * @syscap SystemCapability.DistributedHardware.DeviceManager
+ * @include <distributedhardware/device_manager/oh_device_manager.h>
+ * @library libdevicemanager_ndk.so
+ * @kit DistributedServiceKit
  *
  * @since 20
  */
@@ -66,13 +66,15 @@ extern "C" {
   *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default
   *     device name is returned.
   * @param len [out] indicates the length of the display name of the local device, in bytes.
-  * @return Error code. For details about the error code definitions, see {@link DeviceManager_ErrorCode}.
-  *     <br>Returns {@link ERR_OK} is returned if the execution is successful.
-  *     <br>Returns {@link DM_ERR_FAILED} is returned if the function fails to be executed.
-  *     <br>Returns {@link DM_ERR_OBTAIN_SERVICE} is returned if the device management service fails to be obtained.
-  *     <br>Returns {@link DM_ERR_OBTAIN_BUNDLE_NAME} is returned if the bundle name fails to be obtained.
-  *     <br>Returns {@link ERR_INVALID_PARAMETER} is returned if the localDeviceName is nullptr or
-  *     *localDeviceName is not nullptr.
+  * @return Return the execution error code. For details about the definition of error codes, see
+  *     {@link DeviceManager_ErrorCode}.<ul>
+  *         <li>{@link ERR_OK}: indicates that the operation is successful. </li>
+  *         <li>{@link DM_ERR_FAILED}: indicates that the function fails to be executed. </li>
+  *         <li>{@link DM_ERR_OBTAIN_SERVICE}: indicates that the device management service fails to be obtained. </li>
+  *         <li>{@link DM_ERR_OBTAIN_BUNDLE_NAME}: indicates that the bundle name fails to be obtained. </li>
+  *         <li>{@link ERR_INVALID_PARAMETER}: indicates that the localDeviceName parameter is a null pointer or
+  *         *localDeviceName is a non-null pointer. </li>
+  *         </ul>
   * @since 20
   * @deprecated since 26.0.0
   * @useinstead OH_DeviceManager_GetLocalDeviceNameC
@@ -91,13 +93,15 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
   *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default
   *     device name is returned.
   * @param len [out] Pointer to the address of the display name of the local device, in bytes.
-  * @return Error code. For details about the error code definitions, see {@link DeviceManager_ErrorCode}.
-  *     <br>Returns {@link ERR_OK} is returned if the execution is successful.
-  *     <br>Returns {@link DM_ERR_FAILED} is returned if the function fails to be executed.
-  *     <br>Returns {@link DM_ERR_OBTAIN_SERVICE} is returned if the device management service fails to be obtained.
-  *     <br>Returns {@link DM_ERR_OBTAIN_BUNDLE_NAME} is returned if the bundle name fails to be obtained.
-  *     <br>Returns {@link ERR_INVALID_PARAMETER} is returned if the localDeviceName is nullptr or
-  *     *localDeviceName is not nullptr or len is nullptr.
+  * @return Return the execution error code. For details about the definition of error codes, see
+  *     {@link DeviceManager_ErrorCode}.<ul>
+  *         <li>{@link ERR_OK}: indicates that the operation is successful. </li>
+  *         <li>{@link DM_ERR_FAILED}: indicates that the function fails to be executed. </li>
+  *         <li>{@link DM_ERR_OBTAIN_SERVICE}: indicates that the device management service fails to be obtained. </li>
+  *         <li>{@link DM_ERR_OBTAIN_BUNDLE_NAME}: indicates that the bundle name fails to be obtained. </li>
+  *         <li>{@link ERR_INVALID_PARAMETER}: indicates that the localDeviceName parameter is a null pointer,
+  *         *localDeviceName is a non-null pointer, or len is a null pointer. </li>
+  *         </ul>
   * @since 26.0.0
   */
 int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned int *len);
