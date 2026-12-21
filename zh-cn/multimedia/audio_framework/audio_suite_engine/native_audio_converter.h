@@ -131,7 +131,8 @@ typedef struct OH_AudioSuite_ConverterInputInfo {
      */
     const void *data;
     /**
-     * @brief 输入音频数据字节数，即本次传入的有效数据长度。必须大于0，且必须是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
+     * @brief 输入音频数据字节数，即本次传入的有效数据长度。必须大于0，
+     * 且必须是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
      *
      * @since 26.1.0
      */
@@ -369,7 +370,8 @@ OH_AudioConverter_Result OH_AudioConverter_Process(
 void OH_AudioConverter_Destroy(OH_AudioConverter* converter);
 
 /**
- * @brief 创建支持扩展格式的音频转换器。支持不通过{@link OH_AudioConverter_SetInputCallback}设置数据读取回调函数，通过直接传入数据的方式进行处理。
+ * @brief 创建支持扩展格式的音频转换器。
+ * 支持不通过{@link OH_AudioConverter_SetInputCallback}设置数据读取回调函数，通过直接传入数据的方式进行处理。
  *
  * @systemapi
  * @param inputFormat [入参] 指向输入音频格式的指针。不可为NULL，且调用者须保证其在本次调用返回前始终有效。
@@ -401,8 +403,10 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(
  * @systemapi
  * @param converter [入参] 由{@link OH_AudioSuite_ConverterCreateEx}或{@link OH_AudioConverter_Create}创建的转换器实例。
  *     不能为NULL，调用期间必须保持有效。
- * @param inputMinSize [出参] 返回最小输入字节数，单位为字节（Byte）。inputMinSize不能为NULL，inputMinSize指向的变量无需初始化；调用失败时不会写入内容。
- * @param outputMinSize [出参] 返回对应最小输出字节数，单位为字节（Byte）。outputMinSize不能为NULL，outputMinSize指向的变量无需初始化；调用失败时不会写入内容。
+ * @param inputMinSize [出参] 返回最小输入字节数，单位为字节（Byte）。
+ *     inputMinSize不能为NULL，inputMinSize指向的变量无需初始化；调用失败时不会写入内容。
+ * @param outputMinSize [出参] 返回对应最小输出字节数，单位为字节（Byte）。
+ *     outputMinSize不能为NULL，outputMinSize指向的变量无需初始化；调用失败时不会写入内容。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
@@ -420,7 +424,8 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
  * @brief 执行音频格式转换，输入数据由调用者直接传入。
  *
  * 该接口处理由调用者直接传入的输入数据，每次调用最多可输入1000毫秒的音频数据。
- * 同一转换器实例同一时刻只能选用一种数据传入方式：通过{@link OH_AudioConverter_SetInputCallback}设置输入回调，或通过本接口传入数据。
+ * 同一转换器实例同一时刻只能选用一种数据传入方式：
+ * 通过{@link OH_AudioConverter_SetInputCallback}设置输入回调，或通过本接口传入数据。
  * 输入与输出采样率不同时，首次调用，以及每次调用{@link OH_AudioSuite_ConverterFlush}之后的首次调用，
  * 输出数据前都会填充一段静音数据；采样率相同时不填充。
  * 所填充静音数据的字节数可通过{@link OH_AudioSuite_ConverterGetDelaySize}获取。
