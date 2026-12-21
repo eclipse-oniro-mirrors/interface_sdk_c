@@ -57,7 +57,6 @@ extern "C" {
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_MEMORY_ERROR} 内存分配失败，请检查内存大小和有效性。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_Init(void);
 
@@ -66,7 +65,6 @@ int32_t OH_Usb_Init(void);
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @since 10
- * @version 1.0
  */
 void OH_Usb_Release(void);
 
@@ -78,7 +76,6 @@ void OH_Usb_Release(void);
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
  * @since 18
- * @version 1.0
  */
 int32_t OH_Usb_ReleaseResource(void);
 
@@ -93,7 +90,6 @@ int32_t OH_Usb_ReleaseResource(void);
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
  *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参desc为空指针，请检查参数有效性。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_GetDeviceDescriptor(uint64_t deviceId, struct UsbDeviceDescriptor *desc);
 
@@ -111,19 +107,17 @@ int32_t OH_Usb_GetDeviceDescriptor(uint64_t deviceId, struct UsbDeviceDescriptor
  *     <br>{@link USB_DDK_IO_FAILED} 数据I/O异常，请检查参数和设备规格。
  *     <br>{@link USB_DDK_MEMORY_ERROR} 内存分配失败，请检查内存大小和有效性。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_GetConfigDescriptor(
-    uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor ** const config);
+    uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor **const config);
 
 /**
  * @brief 释放配置描述符。使用完配置描述符后必须调用此接口释放，否则会造成内存泄漏。
  *
  * @param config 配置描述符，通过{@link OH_Usb_GetConfigDescriptor}获得的配置描述符。
  * @since 10
- * @version 1.0
  */
-void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor * const config);
+void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor *const config);
 
 /**
  * @brief 声明USB接口，申请USB接口的独占使用权。调用此方法声明接口后，在使用完毕后必须调用{@link OH_Usb_ReleaseInterface}释放接口，否则会导致接口资源无法释放。
@@ -138,7 +132,6 @@ void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor * const config);
  *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参interfaceHandle为空指针，请检查参数有效性。
  *     <br>{@link USB_DDK_MEMORY_ERROR} 内存超出限制，请检查内存大小和有效性。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_t *interfaceHandle);
 
@@ -152,7 +145,6 @@ int32_t OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
  *     <br>{@link USB_DDK_INVALID_PARAMETER} 参数错误，请检查参数有效性。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_ReleaseInterface(uint64_t interfaceHandle);
 
@@ -167,7 +159,6 @@ int32_t OH_Usb_ReleaseInterface(uint64_t interfaceHandle);
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
  *     <br>{@link USB_DDK_INVALID_PARAMETER} 参数错误，请检查参数有效性。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_SelectInterfaceSetting(uint64_t interfaceHandle, uint8_t settingIndex);
 
@@ -182,7 +173,6 @@ int32_t OH_Usb_SelectInterfaceSetting(uint64_t interfaceHandle, uint8_t settingI
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
  *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参settingIndex为空指针，请检查参数有效性。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_GetCurrentInterfaceSetting(uint64_t interfaceHandle, uint8_t *settingIndex);
 
@@ -203,7 +193,6 @@ int32_t OH_Usb_GetCurrentInterfaceSetting(uint64_t interfaceHandle, uint8_t *set
  *     <br>{@link USB_DDK_IO_FAILED} 数据I/O异常，请检查参数和设备规格。
  *     <br>{@link USB_DDK_TIMEOUT} 接口调用超时，请检查传输参数和设备状态。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_SendControlReadRequest(uint64_t interfaceHandle, const struct UsbControlRequestSetup *setup,
     uint32_t timeout, uint8_t *data, uint32_t *dataLen);
@@ -225,7 +214,6 @@ int32_t OH_Usb_SendControlReadRequest(uint64_t interfaceHandle, const struct Usb
  *     <br>{@link USB_DDK_IO_FAILED} 数据I/O异常，请检查参数和设备规格。
  *     <br>{@link USB_DDK_TIMEOUT} 接口调用超时，请检查传输参数和设备状态。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_SendControlWriteRequest(uint64_t interfaceHandle, const struct UsbControlRequestSetup *setup,
     uint32_t timeout, const uint8_t *data, uint32_t dataLen);
@@ -244,7 +232,6 @@ int32_t OH_Usb_SendControlWriteRequest(uint64_t interfaceHandle, const struct Us
  *     <br>{@link USB_DDK_IO_FAILED} 数据I/O异常，请检查传输参数和设备状态。
  *     <br>{@link USB_DDK_TIMEOUT} 接口超时，请检查传输参数和设备状态。
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_SendPipeRequest(const struct UsbRequestPipe *pipe, UsbDeviceMemMap *devMmap);
 
@@ -278,7 +265,6 @@ int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_
  *     <br>{@link USB_DDK_MEMORY_ERROR} 内存映射失败或devMmap的内存分配失败，请检查内存大小和有效性。
  * @release OH_Usb_DestroyDeviceMemMap {devMmap}
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMap **devMmap);
 
@@ -287,7 +273,6 @@ int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMa
  *
  * @param devMmap 销毁由{@link OH_Usb_CreateDeviceMemMap}创建的缓冲区。
  * @since 10
- * @version 1.0
  */
 void OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap);
 

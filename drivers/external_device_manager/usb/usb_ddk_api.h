@@ -64,7 +64,6 @@ extern "C" {
  *     **ohos.permission.ACCESS_DDK_USB** permission.
  *     <br>{@link USB_DDK_MEMORY_ERROR}: The memory allocation fails. Check the memory size and validity.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_Init(void);
 
@@ -74,7 +73,6 @@ int32_t OH_Usb_Init(void);
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @since 10
- * @version 1.0
  */
 void OH_Usb_Release(void);
 
@@ -90,7 +88,6 @@ void OH_Usb_Release(void);
  *     <br>{@link USB_DDK_INVALID_OPERATION}: The USB DDK service connection fails. Call {@link OH_Usb_Init} to
  *     complete initialization first.
  * @since 18
- * @version 1.0
  */
 int32_t OH_Usb_ReleaseResource(void);
 
@@ -109,7 +106,6 @@ int32_t OH_Usb_ReleaseResource(void);
  *     complete initialization first.
  *     <br>{@link USB_DDK_INVALID_PARAMETER}: The input **desc** is a null pointer. Check the parameter validity.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_GetDeviceDescriptor(uint64_t deviceId, struct UsbDeviceDescriptor *desc);
 
@@ -134,10 +130,9 @@ int32_t OH_Usb_GetDeviceDescriptor(uint64_t deviceId, struct UsbDeviceDescriptor
  *     <br>{@link USB_DDK_IO_FAILED}: An I/O exception occurs. Check the parameters and device specifications.
  *     <br>{@link USB_DDK_MEMORY_ERROR}: The memory allocation fails. Check the memory size and validity.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_GetConfigDescriptor(
-    uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor ** const config);
+    uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor **const config);
 
 /**
  * @brief Releases the configuration descriptor. To prevent memory leak, use this API to release the configuration
@@ -145,9 +140,8 @@ int32_t OH_Usb_GetConfigDescriptor(
  *
  * @param config Configuration descriptor obtained by calling {@link OH_Usb_GetConfigDescriptor}.
  * @since 10
- * @version 1.0
  */
-void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor * const config);
+void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor *const config);
 
 /**
  * @brief Claims a USB interface exclusively. After calling this method, you must call {@link OH_Usb_ReleaseInterface}
@@ -169,7 +163,6 @@ void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor * const config);
  *     <br>{@link USB_DDK_MEMORY_ERROR}: The memory to be allocated exceeds the limit. Check the memory size and
  *     validity.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_t *interfaceHandle);
 
@@ -186,7 +179,6 @@ int32_t OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_
  *     complete initialization first.
  *     <br>{@link USB_DDK_INVALID_PARAMETER}: One or more parameters are invalid. Check the parameter validity.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_ReleaseInterface(uint64_t interfaceHandle);
 
@@ -205,7 +197,6 @@ int32_t OH_Usb_ReleaseInterface(uint64_t interfaceHandle);
  *     complete initialization first.
  *     <br>{@link USB_DDK_INVALID_PARAMETER}: One or more parameters are invalid. Check the parameter validity.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_SelectInterfaceSetting(uint64_t interfaceHandle, uint8_t settingIndex);
 
@@ -224,7 +215,6 @@ int32_t OH_Usb_SelectInterfaceSetting(uint64_t interfaceHandle, uint8_t settingI
  *     <br>{@link USB_DDK_INVALID_PARAMETER}: The input **settingIndex** is a null pointer. Check the parameter
  *     validity.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_GetCurrentInterfaceSetting(uint64_t interfaceHandle, uint8_t *settingIndex);
 
@@ -252,7 +242,6 @@ int32_t OH_Usb_GetCurrentInterfaceSetting(uint64_t interfaceHandle, uint8_t *set
  *     <br>{@link USB_DDK_IO_FAILED}: An I/O exception occurs. Check the parameters and device specifications.
  *     <br>{@link USB_DDK_TIMEOUT}: The operation times out. Check the transmission parameters and device status.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_SendControlReadRequest(uint64_t interfaceHandle, const struct UsbControlRequestSetup *setup,
     uint32_t timeout, uint8_t *data, uint32_t *dataLen);
@@ -280,7 +269,6 @@ int32_t OH_Usb_SendControlReadRequest(uint64_t interfaceHandle, const struct Usb
  *     <br>{@link USB_DDK_IO_FAILED}: An I/O exception occurs. Check the parameters and device specifications.
  *     <br>{@link USB_DDK_TIMEOUT}: The operation times out. Check the transmission parameters and device status.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_SendControlWriteRequest(uint64_t interfaceHandle, const struct UsbControlRequestSetup *setup,
     uint32_t timeout, const uint8_t *data, uint32_t dataLen);
@@ -304,7 +292,6 @@ int32_t OH_Usb_SendControlWriteRequest(uint64_t interfaceHandle, const struct Us
  *     <br>{@link USB_DDK_IO_FAILED}: An I/O exception occurs. Check the parameters and device specifications.
  *     <br>{@link USB_DDK_TIMEOUT}: The operation times out. Check the transmission parameters and device status.
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_SendPipeRequest(const struct UsbRequestPipe *pipe, UsbDeviceMemMap *devMmap);
 
@@ -348,7 +335,6 @@ int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_
  *     the memory size and validity.
  * @release OH_Usb_DestroyDeviceMemMap {devMmap}
  * @since 10
- * @version 1.0
  */
 int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMap **devMmap);
 
@@ -357,7 +343,6 @@ int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMa
  *
  * @param devMmap Destroys the buffer created by {@link OH_Usb_CreateDeviceMemMap}.
  * @since 10
- * @version 1.0
  */
 void OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap);
 
@@ -436,9 +421,10 @@ int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub);
  * @return {@link USB_DDK_SUCCESS} The API is successfully called.
  *     <br>{@link USB_DDK_NO_PERM} Permission check failed. Check whether the app has obtained the
  *     ohos.permission.ACCESS_DDK_USB permission.
- *     <br>{@link USB_DDK_INVALID_OPERATION} Failed to connect to the USB DDK service or the device driver is invalid. Call
- *     <br>{@link OH_Usb_Init} to complete initialization and check the device status corresponding to **deviceId**.
- *     <br>{@link USB_DDK_INVALID_PARAMETER}The input parameter **buffer** is a null pointer. Check the parameter validity.
+ *     <br>{@link USB_DDK_INVALID_OPERATION} Failed to connect to the USB DDK service or the device driver is invalid.
+ *     Call {@link OH_Usb_Init} to complete initialization and check the device status corresponding to **deviceId**.
+ *     <br>{@link USB_DDK_INVALID_PARAMETER}The input parameter **buffer** is a null pointer. Check the parameter
+ *     validity.
  *     <br>{@link USB_DDK_MEMORY_ERROR} Memory allocation failed. Check the memory size and validity.
  * @release OH_Usb_DestroyDeviceMemBuffer {buffer}
  * @since 26.1.0
@@ -459,8 +445,8 @@ UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uin
 UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t **buffer);
  
 /**
- * @brief Send a pipe write request. This interface operates in synchronous mode and is suitable for interrupt transfers
- * and bulk transfers.
+ * @brief Send a pipe write request. This interface operates in synchronous mode and is suitable for interrupt
+ * transfers and bulk transfers.
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param pipe [in] Pipe used to transfer data.
@@ -474,10 +460,10 @@ UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t **buffer);
  * @return {@link USB_DDK_SUCCESS} The API is successfully called.
  *     <br>{@link USB_DDK_NO_PERM} Permission check failed. Check whether the app has obtained the
  *     ohos.permission.ACCESS_DDK_USB permission.
- *     <br>{@link USB_DDK_INVALID_OPERATION} Failed to connect to the USB DDK service. Call {@link OH_Usb_Init} to complete
- *     initialization.
- *     <br>{@link USB_DDK_INVALID_PARAMETER} Parameter verification failed. Check the parameter validity. Possible causes:
- *     1. **pipe**, **buffer**, or **transferredLength** is a null pointer.
+ *     <br>{@link USB_DDK_INVALID_OPERATION} Failed to connect to the USB DDK service. Call {@link OH_Usb_Init} to
+ *     complete initialization.
+ *     <br>{@link USB_DDK_INVALID_PARAMETER} Parameter verification failed. Check the parameter validity. Possible
+ *     causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer.
  *     <br>2. **offset** is greater than **bufferSize** or the sum of **offset** and **writeLength** is greater than
  *     **bufferSize**. 3. The direction of the endpoint in **pipe** is incorrect.
  *     <br>{@link USB_DDK_MEMORY_ERROR} Failed to copy the memory for storing write data. Check the memory size and
@@ -505,13 +491,14 @@ UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffe
  * @return {@link USB_DDK_SUCCESS} The API is successfully called.
  *     <br>{@link USB_DDK_NO_PERM} Permission check failed. Check whether the app has obtained the
  *     ohos.permission.ACCESS_DDK_USB permission.
- *     <br>{@link USB_DDK_INVALID_OPERATION} Failed to connect to the USB DDK service. Call {@link OH_Usb_Init} to complete
- *     initialization.
- *     <br>{@link USB_DDK_INVALID_PARAMETER} Parameter verification failed. Check the parameter validity. Possible causes:
- *     1. **pipe**, **buffer**, or **transferredLength** is a null pointer.
+ *     <br>{@link USB_DDK_INVALID_OPERATION} Failed to connect to the USB DDK service. Call {@link OH_Usb_Init} to
+ *     complete initialization.
+ *     <br>{@link USB_DDK_INVALID_PARAMETER} Parameter verification failed. Check the parameter validity. Possible
+ *     causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer.
  *     <br>2. **offset** is greater than **bufferSize** or the sum of **offset** and **readLength** is greater than
  *     **bufferSize**. 3. The direction of the endpoint in **pipe** is incorrect.
- *     <br>{@link USB_DDK_MEMORY_ERROR} Failed to copy the memory for storing read data. Check the memory size and validity.
+ *     <br>{@link USB_DDK_MEMORY_ERROR} Failed to copy the memory for storing read data. Check the memory size and
+ *     validity.
  *     <br>{@link USB_DDK_IO_FAILED} Data I/O error. Check parameters and device specifications.
  *     <br>{@link USB_DDK_TIMEOUT} Operation timed out. Check the transmission parameters and device status.
  * @since 26.1.0
