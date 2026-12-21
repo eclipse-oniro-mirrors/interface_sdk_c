@@ -434,7 +434,7 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
  *     若**inData->size**为最小输入字节数的k倍，则**outData->size**不得小于最小输出字节数的k倍，
  *     最小输入字节数与最小输出字节数由{@link OH_AudioSuite_ConverterGetMinInOutSizes}获取。
  *     <br>转换结果写入**outData->data**，实际写入的字节数通过**outData->writeSize**回传。
- *     <br>调用失败时，不会向**outData->data**写入任何内容。。
+ *     <br>调用失败时，不会向**outData->data**写入任何内容。
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} 执行成功。</li>
  *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
