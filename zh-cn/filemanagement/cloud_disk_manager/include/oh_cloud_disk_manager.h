@@ -1011,7 +1011,7 @@ CloudDisk_ErrorCode OH_CloudDisk_CreatePlaceholder(const CloudDisk_SyncFolderPat
  * @param syncFolderPath 已注册同步根路径。
  * @param relativePathInfo 同步根内相对路径。
  * @param isPlaceholder 输出参数。仅当返回值为{@link CLOUD_DISK_OK}时有效。
- * 如果文件是占位符文件，则返回true；否则返回false；返回非{@link CLOUD_DISK_NOT_SUPPORTED}的错误码时置false，返回{@link CLOUD_DISK_NOT_SUPPORTED}时该值不被修改。
+ * 如果文件是占位符文件，则返回true；否则返回false；返回{@link CLOUD_DISK_NOT_SUPPORTED}时该值保持不变，返回其他错误码时置false。
  * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
  * <br>如果当前设备不支持此功能，则返回{@link CLOUD_DISK_NOT_SUPPORTED}；
  * <br>否则返回{@link CloudDisk_ErrorCode}。
