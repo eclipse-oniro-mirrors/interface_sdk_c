@@ -907,6 +907,7 @@ Input_Result OH_Input_GetKeyEventId(const struct Input_KeyEvent* keyEvent, int32
 /**
  * @brief 添加一个按键事件拦截钩子函数。
  * <br>添加后可以通过{@link OH_Input_RemoveKeyEventHook}接口移除。一个进程仅支持设置一个钩子，一个应用支持多个钩子函数，后添加的生效优先级更高。
+ * <!--RP1--><!--RP1End-->
  *
  * @permission ohos.permission.HOOK_KEY_EVENT
  * @param callback [in] 钩子函数，用于拦截待分发的所有按键事件。
@@ -1895,6 +1896,7 @@ Input_Result OH_Input_GetAxisEventGlobalY(const Input_AxisEvent* axisEvent, int3
  * @param callback [in] 回调函数，用于接收按键事件。
  * @return 若添加按键事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
  *     <br>若callback为空，则返回{@link INPUT_PARAMETER_ERROR}；若服务异常，则返回{@link INPUT_SERVICE_EXCEPTION}。
+ * <!--RP2--><!--RP2End-->
  * @since 12
  */
 Input_Result OH_Input_AddKeyEventMonitor(Input_KeyEventCallback callback);
