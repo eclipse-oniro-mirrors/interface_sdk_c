@@ -95,8 +95,8 @@ OH_AVErrCode OH_AVMuxer_SetFormat(OH_AVMuxer *muxer, OH_AVFormat *format);
  *
  * @param muxer Pointer to an OH_AVMuxer instance.
  * @param trackIndex Pointer to the index of the media track. The index will be used in the
- *     {@link OH_AVMuxer_WriteSample} function. If the media track is added, the index value is greater than or equal
- *     to 0; otherwise, the value is less than 0.
+ *     {@link OH_AVMuxer_WriteSampleBuffer} function. If the media track is added, the index value is greater than or
+ *     equal to 0; otherwise, the value is less than 0.
  * @param trackFormat Pointer to an OH_AVFormat instance.
  * @return {@link AV_ERR_OK}: The operation is successful.
  *     <br>{@link AV_ERR_INVALID_VAL}: The muxer pointer is null, or the track index or track format is invalid.
@@ -110,7 +110,7 @@ OH_AVErrCode OH_AVMuxer_AddTrack(OH_AVMuxer *muxer, int32_t *trackIndex, OH_AVFo
 
 /**
  * @brief Starts a muxer. This function must be called after {@link OH_AVMuxer_AddTrack} and before
- * {@link OH_AVMuxer_WriteSample}.
+ * {@link OH_AVMuxer_WriteSampleBuffer}.
  *
  * @param muxer Pointer to an OH_AVMuxer instance.
  * @return {@link AV_ERR_OK}: The operation is successful.

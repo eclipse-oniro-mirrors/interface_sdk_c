@@ -94,7 +94,7 @@ OH_AVErrCode OH_AVMuxer_SetFormat(OH_AVMuxer *muxer, OH_AVFormat *format);
  * @brief 向封装器添加音视频轨。每调用一次本接口可以在封装器中添加一个音视频轨。该接口必须在{@link OH_AVMuxer_Start}前调用。
  *
  * @param muxer 指向OH_AVMuxer实例的指针。
- * @param trackIndex 用于获取该轨的索引，该值在{@link OH_AVMuxer_WriteSample}接口中使用。如果媒体轨添加成功，该值大于或等于0，否则小于0。
+ * @param trackIndex 用于获取该轨的索引，该值在{@link OH_AVMuxer_WriteSampleBuffer}接口中使用。如果媒体轨添加成功，该值大于或等于0，否则小于0。
  * @param trackFormat 指向OH_AVFormat实例的指针。
  * @return {@link AV_ERR_OK：执行成功}。
  *     <br>{@link AV_ERR_INVALID_VAL}：muxer为空指针，或trackIndex无效，或trackFormat无效。
@@ -107,7 +107,7 @@ OH_AVErrCode OH_AVMuxer_SetFormat(OH_AVMuxer *muxer, OH_AVFormat *format);
 OH_AVErrCode OH_AVMuxer_AddTrack(OH_AVMuxer *muxer, int32_t *trackIndex, OH_AVFormat *trackFormat);
 
 /**
- * @brief 开始封装。该接口必须在{@link OH_AVMuxer_AddTrack}后，{@link OH_AVMuxer_WriteSample}前调用。
+ * @brief 开始封装。该接口必须在{@link OH_AVMuxer_AddTrack}后，{@link OH_AVMuxer_WriteSampleBuffer}前调用。
  *
  * @param muxer 指向OH_AVMuxer实例的指针。
  * @return {@link AV_ERR_OK：执行成功}。

@@ -114,8 +114,8 @@ OH_AVErrCode OH_AVDemuxer_Destroy(OH_AVDemuxer *demuxer);
  *
  * You can select multiple tracks by calling this API multiple times, with a different track index passed in each time.
  *
- * When {@link OH_AVDemuxer_ReadSample} is called, only the data in the selected track is read. If the same track is
- * selected multiple times, {@link AV_ERR_OK} is returned and the API call takes effect only once.
+ * When {@link OH_AVDemuxer_ReadSampleBuffer} is called, only the data in the selected track is read. If the same track
+ * is selected multiple times, {@link AV_ERR_OK} is returned and the API call takes effect only once.
  *
  * @param demuxer Pointer to an OH_AVDemuxer instance.
  * @param trackIndex Index of the track.
