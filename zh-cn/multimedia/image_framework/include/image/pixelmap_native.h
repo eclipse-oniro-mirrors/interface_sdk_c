@@ -1186,11 +1186,11 @@ Image_ErrorCode OH_PixelmapNative_Clone(OH_PixelmapNative *srcPixelmap, OH_Pixel
  *     <br>IMAGE_BAD_PARAMETER：参数无效。可能的原因：1. srcPixelmap、region、scale或dstPixelmap为空指针，或srcPixelmap已释放。
  *     2. region不是源Pixelmap内可裁剪的有效区域。
  *     3. 源Pixelmap被锁定。
- *     4. 裁剪操作失败，例如内存分配或像素格式转换失败。
+ *     4. 裁剪操作失败，例如裁剪时申请内存失败或像素格式转换失败。
  *     <br>IMAGE_UNSUPPORTED_DATA_FORMAT：像素格式不支持。
  *     <br>IMAGE_TOO_LARGE：源Pixelmap的尺寸过大。
  *     <br>IMAGE_INIT_FAILED：目标Pixelmap初始化失败。
- *     <br>IMAGE_ALLOC_FAILED：内存申请或数据复制失败。
+ *     <br>IMAGE_ALLOC_FAILED：创建源Pixelmap的副本时，内存申请或数据复制失败。
  * @since 22
  */
 Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNative *srcPixelmap, Image_Region *region,
