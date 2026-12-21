@@ -52,7 +52,7 @@ extern "C" {
  * @return 如果创建成功返回指向OH_AVTranscoder_Config实例的指针，否则返回空指针。
  * @since 20
  */
-OH_AVTranscoder_Config *OH_AVTranscoderConfig_Create();
+OH_AVTranscoder_Config *OH_AVTranscoderConfig_Create(void);
 
 /**
  * @brief 释放转码配置参数资源。<br>

@@ -47,12 +47,13 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an instance of the transcoding configuration parameters.
- * 
- * @return Pointer to the OH_AVTranscoder_Config instance created. If the operation fails, nullptr is returned.
+ * @brief Create a transcoding parameter instance.
+ *
+ * @return If the creation is successful, a pointer to the OH_AVTranscoder_Config instance is returned. Otherwise, a
+ * null pointer is returned.
  * @since 20
  */
-OH_AVTranscoder_Config *OH_AVTranscoderConfig_Create();
+OH_AVTranscoder_Config *OH_AVTranscoderConfig_Create(void);
 
 /**
  * @brief Releases the resources of the transcoding configuration parameters.
@@ -158,18 +159,26 @@ OH_AVErrCode OH_AVTranscoderConfig_SetDstAudioBitrate(OH_AVTranscoder_Config *co
 OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoBitrate(OH_AVTranscoder_Config *config, int32_t bitrate);
 
 /**
- * @brief Sets the resolution of the output video for transcoding, in px, where **width** is the width of the output
- * video frame and **height** is the height of the output video frame.
- * This function must be called before {@link OH_AVTranscoder_Prepare}.
- * 
- * @param config Pointer to an OH_AVTranscoder_Config instance
- * @param width Destination for video width, in px.
- * @param height Destination for video height, in px.
- * @return {@link AV_ERR_OK}: The setting is successful.
- * {@link AV_ERR_INVALID_VAL}: The input parameter **config** is nullptr, or the value of **width** or **height** is
- * invalid.
- * @since 20
- */
+* @brief Sets the resolution of the output video for transcoding, in px, where **width** is the width of the output
+* video frame and **height** is the height of the output video frame.
+* This function must be called before {@link OH_AVTranscoder_Prepare}.
+*
+* @param config Pointer to an OH_AVTranscoder_Config instance, which is created by running.
+* @param width Width of the output video frame.<br>
+* In versions earlier than API 26.0.1, the value range is [240, 3840].<br>
+* In API version 26.0.1 or later, the value range is [240, maximum encoding width of the device].<br>
+* Default is the width of the source video frame.
+* @param height Height of the output video frame.<br>
+* In versions earlier than API version 26.0.1, the value range is [240, 2160].<br>
+* In API version 26.0.1 and later, the value range is [240, maximum encoding height of the device].<br>
+
+* The default setting is the height of the source video frame.
+
+* @return {@link AV_ERR_OK}: The setting is successful.
+* {@link AV_ERR_INVALID_VAL}: The input parameter **config** is nullptr, or the value of **width** or **height** is
+* invalid.
+* @since 20
+*/
 OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoResolution(OH_AVTranscoder_Config *config, int32_t width, int32_t height);
 
 /**
