@@ -1036,7 +1036,8 @@ CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderState(const CloudDisk_SyncFolderP
     const CloudDisk_PathInfo relativePathInfo, OH_CloudDisk_PlaceholderState *state);
 
 /**
- * @brief 将占位符文件转换为0字节普通文件。
+ * @brief 将占位符文件转换为0字节普通文件，转换后原占位符内容将被丢弃。若目标文件存在未上传的本地修改，
+ * 转换将导致修改丢失，调用前应确认本地修改已上传。
  *
  * @param syncFolderPath 已注册同步根路径。
  * @param relativePathInfo 同步根内相对路径。
@@ -1077,7 +1078,7 @@ CloudDisk_ErrorCode OH_CloudDisk_UnmarkPlaceholderFile(const CloudDisk_SyncFolde
 
 /**
  * @brief 更新同步根路径下文件的元数据，仅支持占位符文件（不支持普通文件）。更新会清空本地已水合数据，
- * 占位符回到未水合状态。
+ * 占位符回到未水合状态。若已水合数据中存在未上传的本地修改，清空将导致修改丢失，调用前应确认本地修改已上传。
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param relativePathInfo [in] 同步根内相对路径。
@@ -1170,6 +1171,7 @@ CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPa
 /**
  * @brief 对完全或部分水合的占位符文件执行脱水。对于部分水合的占位符，已水合的数据将被丢弃；
  * 对未水合的占位符调用直接返回成功，无实际动作。目标不能处于水合进行中。
+ * 若目标文件存在未上传的本地修改，脱水将导致修改丢失，应用应在确认本地修改已上传后再允许脱水。
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param filePath [in] 同步根内相对路径。
