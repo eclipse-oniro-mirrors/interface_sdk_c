@@ -1153,7 +1153,8 @@ CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqH
                                          OH_CloudDisk_CallbackResponse rsp);
 
 /**
- * @brief 主动水合占位符文件或取消水合。取消水合时，已收到的部分数据保留在文件中。
+ * @brief 主动水合占位符文件或取消水合。取消水合时，已收到的部分数据保留在文件中，
+ * 文件处于部分水合状态，后续可再次调用本接口重新发起水合。
  * 该函数在任务提交后返回，不等待回调或文件水合完成。
  *
  * @param syncFolderPath [in] 已注册同步根路径。
