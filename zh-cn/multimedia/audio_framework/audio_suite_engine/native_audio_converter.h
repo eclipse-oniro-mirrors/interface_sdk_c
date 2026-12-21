@@ -81,7 +81,7 @@ typedef struct OH_AudioConverter_Format {
  */
 typedef struct OH_AudioSuite_ConverterFormatEx {
     /**
-     * @brief 音频编码格式。取值为{@link OH_Audio_EncodingType}中的枚举值
+     * @brief 音频编码格式。取值为{@link OH_Audio_EncodingType}中的枚举值。
      *
      * @since 26.1.0
      */
@@ -96,19 +96,19 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
     /**
      * @brief 音频声道布局。
      * 取值范围如下：
-     * 1声道：{@link OH_AudioChannelLayout.CH_LAYOUT_MONO}
-     * 2声道：{@link OH_AudioChannelLayout.CH_LAYOUT_STEREO}、{@link OH_AudioChannelLayout.CH_LAYOUT_STEREO_DOWNMIX}
-     * 3声道：{@link OH_AudioChannelLayout.CH_LAYOUT_2POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_3POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_SURROUND}
-     * 4声道：{@link OH_AudioChannelLayout.CH_LAYOUT_3POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_4POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_QUAD}、{@link OH_AudioChannelLayout.CH_LAYOUT_QUAD_SIDE}、{@link OH_AudioChannelLayout.CH_LAYOUT_2POINT0POINT2}
-     * 5声道：{@link OH_AudioChannelLayout.CH_LAYOUT_4POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT0_BACK}、{@link OH_AudioChannelLayout.CH_LAYOUT_2POINT1POINT2}、{@link OH_AudioChannelLayout.CH_LAYOUT_3POINT0POINT2}
-     * 6声道：{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT1_BACK}、{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_3POINT1POINT2}、{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT0_FRONT}、{@link OH_AudioChannelLayout.CH_LAYOUT_HEXAGONAL}
-     * 7声道：{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT1_BACK}、{@link OH_AudioChannelLayout.CH_LAYOUT_6POINT1_FRONT}、{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT0}、{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT0_FRONT}
-     * 8声道：{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT1}、{@link OH_AudioChannelLayout.CH_LAYOUT_OCTAGONAL}、{@link OH_AudioChannelLayout.CH_LAYOUT_5POINT1POINT2}、{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT1_WIDE}、{@link OH_AudioChannelLayout.CH_LAYOUT_7POINT1_WIDE_BACK}
+     * 1声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_MONO
+     * 2声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO、{@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO_DOWNMIX
+     * 3声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_SURROUND
+     * 4声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD、{@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD_SIDE、{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT0POINT2
+     * 5声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0POINT2
+     * 6声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0_FRONT、{@link OH_AudioChannelLayout}.CH_LAYOUT_HEXAGONAL
+     * 7声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_FRONT、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0_FRONT
+     * 8声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK
      * @since 26.1.0
      */
     OH_AudioChannelLayout channelLayout;
     /**
-     * @brief 音频采样格式。取值为{@link OH_Audio_SampleFormat}中的枚举值
+     * @brief 音频采样格式。取值为{@link OH_Audio_SampleFormat}中的枚举值。
      *
      * @since 26.1.0
      */
@@ -261,14 +261,6 @@ OH_AudioConverter_Result OH_AudioConverter_Create(
     OH_AudioConverter** converter);
 
 /**
- * @brief 销毁音频格式转换器。
- *
- * @param converter 由{@link OH_AudioConverter_Create}函数创建的转换器。
- * @since 26.0.0
- */
-void OH_AudioConverter_Destroy(OH_AudioConverter* converter);
-
-/**
  * @brief 定义回调函数{@link OH_AudioConverter_RequestDataCallback}提供的输入音频数据的状态。
  * 转换器使用此状态来确定如何处理后续的转换逻辑。例如，继续提取数据，暂停或清除缓存数据。
  * <br>**注意：**即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用OH_AudioConverter_Process，
@@ -367,6 +359,14 @@ OH_AudioConverter_Result OH_AudioConverter_Process(
     int32_t outputCapacity,
     int32_t* outputSize
 );
+
+/**
+ * @brief 销毁音频格式转换器。
+ *
+ * @param converter 由{@link OH_AudioConverter_Create}函数创建的转换器。
+ * @since 26.0.0
+ */
+void OH_AudioConverter_Destroy(OH_AudioConverter* converter);
 
 /**
  * @brief 创建支持扩展格式的音频转换器。支持不通过{@link OH_AudioConverter_SetInputCallback}设置数据读取回调函数，通过直接传入数据的方式进行处理。
