@@ -1111,7 +1111,7 @@ CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderCustomInfo(const CloudDisk_SyncFo
 /**
  * @brief 注册用于水合和脱水请求的回调表。不同回调类型的处理方式如下：
  * - FETCH_DATA：异步通知，应用必须在回调返回前深拷贝请求，并在稍后调用OH_CloudDisk_Execute响应。
- * - CANCEL_FETCH_DATA：异步通知，应用必须停止对应的取数任务，无需调用OH_CloudDisk_Execute作为确认。
+ * - CANCEL_FETCH_DATA：异步通知，应用可停止对应的取数任务，或调用OH_CloudDisk_Execute取消（无需携带响应数据）。
  * - DEHYDRATE：同步通知，在回调返回前完成处理。
  * 回调请求中的所有指针均为借用指针，仅在回调返回前有效。
  *
@@ -1138,7 +1138,7 @@ CloudDisk_ErrorCode OH_CloudDisk_UnregisterCallbackTable(const CloudDisk_SyncFol
 /**
  * @brief 响应回调请求，将获取的数据块写入活跃的占位符水合任务。单个数据块不能超过128KiB。
  * 函数在返回前会拷贝所有输入字段和数据。水合总量以首次回传的fetchData.totalSize为准，
- * 后续回传需保持一致。
+ * 后续回传需保持一致。取消取数回调类型调用本接口时无需在rsp中携带响应数据，本接口将直接取消对应的水合任务。
  *
  * @param reqHead [in] 回调请求头。
  * @param reqContext [in] 回调请求上下文。
