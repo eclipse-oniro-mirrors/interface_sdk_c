@@ -299,7 +299,7 @@ typedef enum {
  *         <li>{@link #AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} Failed to create the memory allocation for
  *         the audio format converter.</li>
  *         <li>{@link #AUDIOCONVERTER_ERROR_SYSTEM} System error. Check whether the destroyed audio format
- *         converter is used forformat conversion.</li>
+ *         converter is used for format conversion.</li>
  *         </ul>
  * @release OH_AudioConverter_Destroy {converter}
  * @since 26.0.0
