@@ -16,14 +16,14 @@
  * @addtogroup CloudDisk
  * @{
  *
- * @brief Provides APIs and error code for managing cloud disks.
+ * @brief 提供网盘管理的API和错误码。
  * @since 21
  * @version 1.0
  */
 /**
  * @file cloud_disk_error_code.h
  *
- * @brief 提供云盘管理模块的错误码定义。
+ * @brief 提供网盘管理模块的错误码定义。
  *
  * @library libohclouddiskmanager.so
  * @kit CoreFileKit
@@ -40,7 +40,7 @@ extern "C" {
 #endif
 
 /**
- * @brief 定义云盘管理模块的错误码。
+ * @brief 定义网盘管理模块的错误码。
  *
  * @since 21
  */
