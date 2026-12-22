@@ -26,7 +26,10 @@
 /**
  * @file native_dialog.h
  *
- * @brief Defines a set of custom dialog box APIs of ArkUI on the native side.
+ * @brief Defines a set of custom dialog box APIs of ArkUI on the native side, supporting creation, display,
+ * update, and closure of custom dialog boxes, as well as setting dialog box styles, background, border, shadow,
+ * and other attributes, and registering dialog box lifecycle event listeners. It is applicable to scenarios
+ * where flexible dialog box interactions need to be implemented on the native side.
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -187,7 +190,14 @@ typedef enum {
 typedef bool (*ArkUI_OnWillDismissEvent)(int32_t reason);
 
 /**
- * @brief Defines a struct for a dialog box dismiss event.
+ * @brief Defines a struct for a dialog box dismiss event. This event object is used to notify the developer
+ * when the dialog box is being closed. It is applicable to scenarios where the dialog close event needs to be
+ * listened for. The event object uses a callback mechanism. When the dialog box triggers a close operation,
+ * the system creates and passes this event object to the developer's registered callback function. Through
+ * this object, the developer can obtain the close reason, set whether to block the close, or pass custom data.
+ * This event object does not expose internal members. Use the corresponding APIs (such as
+ * {@link OH_ArkUI_DialogDismissEvent_SetShouldBlockDismiss}, {@link OH_ArkUI_DialogDismissEvent_GetUserData},
+ * and {@link OH_ArkUI_DialogDismissEvent_GetDismissReason}) to get or set related information.
  *
  * @since 12
  */
