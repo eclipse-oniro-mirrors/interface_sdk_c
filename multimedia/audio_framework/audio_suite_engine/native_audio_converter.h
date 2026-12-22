@@ -289,16 +289,17 @@ typedef enum {
  * @param outputFormat Pointer to the output audio format configuration.
  * @param converter Pointer to a variable that receives the created audio converter instance.
  * @return <ul>
- *         <li>{@link #AUDIOCONVERTER_SUCCESS} The audio format converter is successfully created and the subsequent process can
- *         be executed properly.</li>
+ *         <li>{@link #AUDIOCONVERTER_SUCCESS} The audio format converter is successfully created and
+ *         the subsequent process can be executed properly.</li>
  *         <li>{@link #AUDIOCONVERTER_ERROR_INVALID_PARAM} The input parameter of the function is invalid.
  *         Check whether the input pointer of the audio format converter is a null pointer.</li>
- *         <li>{@link #AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} The audio input/output format combination is not supported.
- *         The input or output format is out of the allowed range. You need to check the configured audio format.</li>
- *         <li>{@link #AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} Failed to create the memory allocation for the audio format
- *         converter.</li>
- *         <li>{@link #AUDIOCONVERTER_ERROR_SYSTEM} System error. Check whether the destroyed audio format converter is used for
- *         format conversion.</li>
+ *         <li>{@link #AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} The audio input/output format combination
+ *         is not supported.The input or output format is out of the allowed range.
+ *         You need to check the configured audio format.</li>
+ *         <li>{@link #AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} Failed to create the memory allocation for
+ *         the audio format converter.</li>
+ *         <li>{@link #AUDIOCONVERTER_ERROR_SYSTEM} System error. Check whether the destroyed audio format
+ *         converter is used forformat conversion.</li>
  *         </ul>
  * @release OH_AudioConverter_Destroy {converter}
  * @since 26.0.0
