@@ -53,7 +53,6 @@ extern "C" {
  * @brief Setup data for control transfer. It corresponds to <b>Setup Data</b> in the USB protocol.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbControlRequestSetup {
     /**
@@ -84,7 +83,6 @@ typedef struct UsbControlRequestSetup {
  * @brief Defines standard device descriptors, which correspond to **Standard Device Descriptor** in the USB protocol.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDeviceDescriptor {
     /**
@@ -151,7 +149,6 @@ typedef struct UsbDeviceDescriptor {
  * USB protocol.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbConfigDescriptor {
     /**
@@ -194,7 +191,6 @@ typedef struct UsbConfigDescriptor {
  * protocol.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbInterfaceDescriptor {
     /**
@@ -241,7 +237,6 @@ typedef struct UsbInterfaceDescriptor {
  * protocol.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbEndpointDescriptor {
     /**
@@ -282,7 +277,6 @@ typedef struct UsbEndpointDescriptor {
  * @brief Defines endpoint descriptors, including standard endpoint descriptors and descriptors that are not parsed.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkEndpointDescriptor {
     /**
@@ -303,7 +297,6 @@ typedef struct UsbDdkEndpointDescriptor {
  * @brief Defines interface descriptors, including standard interface descriptors and endpoint descriptors.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkInterfaceDescriptor {
     /**
@@ -329,7 +322,6 @@ typedef struct UsbDdkInterfaceDescriptor {
  * @brief Defines a USB DDK API, which is a collection of alternate settings for a particular USB interface.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkInterface {
     /**
@@ -347,7 +339,6 @@ typedef struct UsbDdkInterface {
  * @brief Defines configuration descriptors, including standard configuration descriptors and interface descriptors.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkConfigDescriptor {
     /**
@@ -374,7 +365,6 @@ typedef struct UsbDdkConfigDescriptor {
  * applies to scenarios where USB data transfer is required.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbRequestPipe {
     /**
@@ -399,7 +389,6 @@ typedef struct UsbRequestPipe {
  * memory map can provide better data transfer performance.
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDeviceMemMap {
     /**
@@ -431,7 +420,6 @@ typedef struct UsbDeviceMemMap {
  * @brief Enumerates the USB DDK error code definitions.
  *
  * @since 10
- * @version 1.0
  */
 typedef enum {
     /**
