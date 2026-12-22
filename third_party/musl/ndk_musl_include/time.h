@@ -118,6 +118,28 @@ extern char *tzname[2];
 
 #if defined(_XOPEN_SOURCE) || defined(_BSD_SOURCE) || defined(_GNU_SOURCE)
 char *strptime (const char *__restrict, const char *__restrict, struct tm *__restrict);
+
+/**
+ * @brief Converts a string to a broken-down time using a specified locale.
+ *
+ * This is the locale-aware version of strptime(). It converts the character string s to a
+ * broken-down time according to format, using loc for the locale-dependent conversion
+ * specifiers. Fields set by the conversion are stored into tm; fields not specified are left
+ * unchanged.
+ *
+ * @param s [in] NUL-terminated string to be parsed. Cannot be NULL.
+ * @param format [in] NUL-terminated format string. Cannot be NULL.
+ * @param tm [out] Receives the parsed broken-down time. Cannot be NULL.
+ * @param loc [in] Locale handle returned by newlocale(). Passing LC_GLOBAL_LOCALE is not
+ *     supported and results in undefined behavior; use strptime() instead.
+ * @return <ul>
+ *     <li>A pointer to the first character in s not consumed by the conversion if successful.</li>
+ *     <li>NULL if the input does not match the format. errno is not used to report parse failures;
+ *     however, internal calls may modify errno, so callers must not rely on errno being unchanged.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+char *strptime_l (const char *__restrict s, const char *__restrict format, struct tm *__restrict tm, locale_t loc);
 extern int daylight;
 extern long timezone;
 extern int getdate_err;

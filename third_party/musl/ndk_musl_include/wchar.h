@@ -101,7 +101,109 @@ unsigned long wcstoul (const wchar_t *__restrict, wchar_t **__restrict, int);
 long long wcstoll (const wchar_t *__restrict, wchar_t **__restrict, int);
 unsigned long long wcstoull (const wchar_t *__restrict, wchar_t **__restrict, int);
 
+/**
+ * @brief Converts a wide string to long with C23 binary-prefix support.
+ *
+ * Define _OHOS_ISOC23_CONVERSION_SOURCE before including any header to enable
+ * redirection of the ordinary names in this header to the C23 entry points.
+ * Defining it as 0 also enables redirection. Without it, ordinary names keep
+ * their legacy behavior. _GNU_SOURCE, _ALL_SOURCE, _ISOC23_SOURCE,
+ * _ISOC2X_SOURCE and C2x/C23 language modes do not enable this redirection.
+ * Explicit __isoc23_* calls do not require this macro.
+ *
+ * Skips leading whitespace and accepts an optional sign. Base 0 detects decimal,
+ * leading-zero octal, and 0x/0X hexadecimal input. Base 16 also accepts 0x/0X.
+ * Base 0 or 2 also accepts 0b/0B followed by a binary digit. Conversion stops at
+ * the first character outside the selected base. An incomplete prefix such as
+ * 0b converts the leading zero and leaves the prefix letter unconsumed.
+ *
+ * @param nptr [in] Readable, null-terminated wide input string. Must not be NULL.
+ * @param endptr [out] May be NULL. Otherwise, points to writable pointer storage that
+ *     receives the first unconverted character, or nptr if no conversion is performed.
+ * @param base [in] Numeric base: 0 for automatic detection, or an integer from 2 to 36.
+ * @return <ul>
+ *     <li>The converted value on success. Successful conversions leave errno unchanged.</li>
+ *     <li>0 if no initial digit can be converted. errno is set to EINVAL.</li>
+ *     <li>LONG_MIN or LONG_MAX, according to the sign, on overflow. errno is set to ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+long __isoc23_wcstol (const wchar_t *__restrict nptr, wchar_t **__restrict endptr, int base);
 
+/**
+ * @brief Converts a wide string to unsigned long with C23 binary-prefix support.
+ *
+ * Skips leading whitespace and accepts an optional sign. Base 0 detects decimal,
+ * leading-zero octal, and 0x/0X hexadecimal input. Base 16 also accepts 0x/0X.
+ * Base 0 or 2 also accepts 0b/0B followed by a binary digit. Conversion stops at
+ * the first character outside the selected base. An incomplete prefix such as
+ * 0b converts the leading zero and leaves the prefix letter unconsumed.
+ * A leading minus sign negates a representable magnitude in unsigned arithmetic.
+ *
+ * @param nptr [in] Readable, null-terminated wide input string. Must not be NULL.
+ * @param endptr [out] May be NULL. Otherwise, points to writable pointer storage that
+ *     receives the first unconverted character, or nptr if no conversion is performed.
+ * @param base [in] Numeric base: 0 for automatic detection, or an integer from 2 to 36.
+ * @return <ul>
+ *     <li>The converted value on success. Successful conversions leave errno unchanged.</li>
+ *     <li>0 if no initial digit can be converted. errno is set to EINVAL.</li>
+ *     <li>ULONG_MAX on overflow. errno is set to ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+unsigned long __isoc23_wcstoul (const wchar_t *__restrict nptr, wchar_t **__restrict endptr, int base);
+
+/**
+ * @brief Converts a wide string to long long with C23 binary-prefix support.
+ *
+ * Skips leading whitespace and accepts an optional sign. Base 0 detects decimal,
+ * leading-zero octal, and 0x/0X hexadecimal input. Base 16 also accepts 0x/0X.
+ * Base 0 or 2 also accepts 0b/0B followed by a binary digit. Conversion stops at
+ * the first character outside the selected base. An incomplete prefix such as
+ * 0b converts the leading zero and leaves the prefix letter unconsumed.
+ *
+ * @param nptr [in] Readable, null-terminated wide input string. Must not be NULL.
+ * @param endptr [out] May be NULL. Otherwise, points to writable pointer storage that
+ *     receives the first unconverted character, or nptr if no conversion is performed.
+ * @param base [in] Numeric base: 0 for automatic detection, or an integer from 2 to 36.
+ * @return <ul>
+ *     <li>The converted value on success. Successful conversions leave errno unchanged.</li>
+ *     <li>0 if no initial digit can be converted. errno is set to EINVAL.</li>
+ *     <li>LLONG_MIN or LLONG_MAX, according to the sign, on overflow. errno is set to ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+long long __isoc23_wcstoll (const wchar_t *__restrict nptr, wchar_t **__restrict endptr, int base);
+
+/**
+ * @brief Converts a wide string to unsigned long long with C23 binary-prefix support.
+ *
+ * Skips leading whitespace and accepts an optional sign. Base 0 detects decimal,
+ * leading-zero octal, and 0x/0X hexadecimal input. Base 16 also accepts 0x/0X.
+ * Base 0 or 2 also accepts 0b/0B followed by a binary digit. Conversion stops at
+ * the first character outside the selected base. An incomplete prefix such as
+ * 0b converts the leading zero and leaves the prefix letter unconsumed.
+ * A leading minus sign negates a representable magnitude in unsigned arithmetic.
+ *
+ * @param nptr [in] Readable, null-terminated wide input string. Must not be NULL.
+ * @param endptr [out] May be NULL. Otherwise, points to writable pointer storage that
+ *     receives the first unconverted character, or nptr if no conversion is performed.
+ * @param base [in] Numeric base: 0 for automatic detection, or an integer from 2 to 36.
+ * @return <ul>
+ *     <li>The converted value on success. Successful conversions leave errno unchanged.</li>
+ *     <li>0 if no initial digit can be converted. errno is set to EINVAL.</li>
+ *     <li>ULLONG_MAX on overflow. errno is set to ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+unsigned long long __isoc23_wcstoull (const wchar_t *__restrict nptr, wchar_t **__restrict endptr, int base);
+
+#ifdef _OHOS_ISOC23_CONVERSION_SOURCE
+__REDIR(wcstol, __isoc23_wcstol);
+__REDIR(wcstoul, __isoc23_wcstoul);
+__REDIR(wcstoll, __isoc23_wcstoll);
+__REDIR(wcstoull, __isoc23_wcstoull);
+#endif
 
 int fwide (FILE *, int);
 
@@ -117,6 +219,41 @@ int vswprintf (wchar_t *__restrict, size_t, const wchar_t *__restrict, __isoc_va
 int wscanf (const wchar_t *__restrict, ...);
 int fwscanf (FILE *__restrict, const wchar_t *__restrict, ...);
 int swscanf (const wchar_t *__restrict, const wchar_t *__restrict, ...);
+
+/**
+ * @brief Reads formatted input from a wide string with C23 scanning extensions.
+ *
+ * Supports binary input with %b and 0b/0B prefixes with %i, plus the wN and wfN
+ * length modifiers for integer conversions and %n, where N is 8, 16, 32, or 64.
+ * Use the matching integer type from <stdint.h> for each destination. A field
+ * width must fit in int. Assignment suppression and %n do not increase the return count.
+ * The m modifier allocates output for c, s, or [; release assigned buffers with free().
+ * Field widths and %n count wide input characters. Without l, c, s, and [ convert
+ * to multibyte output; the field width does not bound its size in bytes.
+ * Earlier assignments remain valid on a later failure; an encoding error may leave
+ * partial output. Destination values must be representable in their requested types.
+ *
+ * @param s [in] Readable, null-terminated wide input string. Must not be NULL.
+ * @param format [in] Readable, null-terminated wide format string. Must not be NULL.
+ * @param ... [out] Destination pointers required by format. Each must be non-NULL,
+ *     correctly typed, and point to enough writable storage, including any required
+ *     terminator. For m conversions, provide the appropriate pointer-to-pointer.
+ * @return <ul>
+ *     <li>The number of counted assignments, possibly 0 for a matching failure. A positive
+ *     count does not imply that errno is unchanged or that every conversion succeeded.</li>
+ *     <li>EOF for input exhaustion or an input-processing failure before any counted assignment.</li>
+ *     <li>The count so far if invalid wN/wfN usage or an excessive field width occurs; errno is
+ *     set to EINVAL. Encoding and allocation failures can set EILSEQ and ENOMEM; numeric range
+ *     errors can set ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int __isoc23_swscanf (const wchar_t *__restrict s, const wchar_t *__restrict format, ...);
+
+/** wscanf, fwscanf and all v-prefixed wide scanning functions retain legacy behavior. */
+#ifdef _OHOS_ISOC23_CONVERSION_SOURCE
+__REDIR(swscanf, __isoc23_swscanf);
+#endif
 
 int vwscanf (const wchar_t *__restrict, __isoc_va_list);
 int vfwscanf (FILE *__restrict, const wchar_t *__restrict, __isoc_va_list);

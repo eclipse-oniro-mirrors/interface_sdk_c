@@ -28,6 +28,26 @@ int __openat_chk(int, const char*, int);
 #if defined(_LARGEFILE64_SOURCE) || defined(_GNU_SOURCE)
 int __open64_chk(const char*, int);
 int __openat64_chk(int, const char*, int);
+/**
+ * @brief Fortify-checked entry point for the three-argument form of openat64().
+ *
+ * This function is a FORTIFY runtime entry point for the three-argument form of openat64().
+ * The current SDK fortify inline uses __openat64_chk/__openat_chk; this entry point is
+ * retained for ABI compatibility and should not be called directly by application code.
+ * It checks whether the flags include O_CREAT or O_TMPFILE. If either flag is
+ * present, a mode argument is required; in that case the process is terminated via abort().
+ * Otherwise it calls the real openat64() system call with a mode of 0 and returns its result.
+ *
+ * @param fd [in] File descriptor of the directory relative to which pathname is interpreted.
+ * @param pathname [in] Path of the file to open. Cannot be NULL.
+ * @param flags [in] Open flags, such as O_RDONLY, O_WRONLY, O_RDWR, O_CREAT, and O_TMPFILE.
+ * @return <ul>
+ *     <li>A nonnegative file descriptor on success.</li>
+ *     <li>-1 on failure, and errno is set to indicate the error.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int __openat64_2(int fd, const char *pathname, int flags);
 #endif
 /*
  * Even in musl FORTIFY, the following is the easiest way to call a real open.

@@ -71,6 +71,26 @@ int posix_spawn_file_actions_addopen(posix_spawn_file_actions_t *__restrict, int
 int posix_spawn_file_actions_addclose(posix_spawn_file_actions_t *, int);
 int posix_spawn_file_actions_adddup2(posix_spawn_file_actions_t *, int, int);
 
+#if defined(_BSD_SOURCE) || defined(_GNU_SOURCE)
+/**
+ * @brief Adds a closefrom action to a spawn file actions object.
+ *
+ * When the file actions object is used with posix_spawn() or posix_spawnp(), all file
+ * descriptors greater than or equal to from are closed in the child process after the clone
+ * but before the new program is executed.
+ *
+ * @param file_actions [in,out] File actions object initialized with posix_spawn_file_actions_init().
+ * @param from [in] First file descriptor to close, inclusive. Must be non-negative.
+ * @return <ul>
+ *     <li>0 if the operation is successful.</li>
+ *     <li>EBADF if from is negative.</li>
+ *     <li>ENOMEM if memory is insufficient to record the action.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int posix_spawn_file_actions_addclosefrom_np(posix_spawn_file_actions_t *file_actions, int from);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

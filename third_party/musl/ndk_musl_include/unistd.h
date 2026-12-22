@@ -112,6 +112,43 @@ int setuid(uid_t);
 int seteuid(uid_t);
 int setgid(gid_t);
 int setegid(gid_t);
+/**
+ * @brief Returns the application user identifier of the calling process.
+ *
+ * This function returns the application user identifier (app uid) of the calling process.
+ * When musl_extended_function support is enabled, getappuid() returns the app uid managed by
+ * the access token framework. When musl_extended_function support is disabled, getappuid()
+ * is equivalent to getuid() and returns the user id of the calling process. When
+ * musl_extended_function support is enabled, getappuid() returns the value most recently set
+ * by setappuid(). If setappuid() has never been called, the return value is unspecified.
+ * When musl_extended_function is enabled and the access token query fails, falls back
+ * to getuid() and sets errno to ENOTSUP. On success, errno is left unchanged.
+ *
+ * @return The application user identifier. When musl_extended_function is disabled, returns
+ *     the same value as getuid().
+ * @since 26.1.0
+ */
+uid_t getappuid(void);
+/**
+ * @brief Sets the application user identifier of the calling process.
+ *
+ * This function sets the application user identifier (app uid) of the calling process to
+ * the value specified by uid. When musl_extended_function support is enabled, setappuid()
+ * applies the app uid change to all threads of the process. When musl_extended_function
+ * support is disabled, setappuid() is equivalent to setuid(uid) and sets the user id of
+ * the calling process. When musl_extended_function is enabled and all threads fail the
+ * ioctl, falls back to setuid(uid) and sets errno to ENOTSUP. If the ioctl succeeds on
+ * some threads but fails on others, the process is terminated with SIGKILL and this
+ * function does not return.
+ *
+ * @param uid [in] Application user identifier to set.
+ * @return <ul>
+ *     <li>0 on success.</li>
+ *     <li>The result of setuid(uid) when musl_extended_function is disabled or the ioctl fails.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int setappuid(uid_t uid);
 
 char *getlogin(void);
 int getlogin_r(char *, size_t);
@@ -169,6 +206,16 @@ void *sbrk(intptr_t);
 pid_t vfork(void);
 int chroot(const char *);
 int getpagesize(void);
+/**
+ * @brief Returns the page size of the system.
+ *
+ * This function returns the number of bytes in a memory page. The result is a compile-time or
+ * runtime constant depending on the architecture.
+ *
+ * @return The page size in bytes.
+ * @since 26.1.0
+ */
+int __getpagesize(void);
 int getdtablesize(void);
 int sethostname(const char *, size_t);
 int getdomainname(char *, size_t);
@@ -204,6 +251,53 @@ int syncfs(int);
 int eaccess(const char *, int);
 ssize_t copy_file_range(int, off_t *, int, off_t *, size_t, unsigned);
 pid_t gettid(void);
+/**
+ * @brief Checks whether the calling process is a member of the specified group.
+ *
+ * This function returns 1 if the calling process is a member of the group identified by gid,
+ * and 0 otherwise. It checks the supplementary group list.
+ *
+ * @param gid [in] Group ID to check.
+ * @return <ul>
+ *     <li>1 if the calling process is a member of the group.</li>
+ *     <li>0 if the calling process is not a member of the group.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int group_member(gid_t gid);
+#endif
+
+#if defined(_GNU_SOURCE) || defined(_BSD_SOURCE)
+/**
+ * @brief Closes all file descriptors in a range.
+ *
+ * This function closes all open file descriptors greater than or equal to first up to and
+ * including last. Different device forms have different seccomp policies.
+ * This function may be blocked by the system seccomp policy.
+ *
+ * @param first [in] Lower bound of the range of file descriptors to close.
+ * @param last [in] Upper bound of the range of file descriptors to close.
+ * @param flags [in] Bitwise OR of close-range flags. Pass 0 for plain close.
+ * @return <ul>
+ *     <li>0 on success.</li>
+ *     <li>-1 on failure, and errno is set to indicate the error.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int close_range(unsigned int first, unsigned int last, int flags);
+/**
+ * @brief Closes all open file descriptors starting from the given descriptor.
+ *
+ * This function closes all open file descriptors greater than or equal to lowfd. If lowfd
+ * is negative, it is treated as 0. It is equivalent to close_range(max(lowfd,0), ~0U, 0)
+ * but may be implemented more efficiently by the kernel. Different device forms have different seccomp policies.
+ * This function may be blocked by the system seccomp policy.
+ *
+ * @param lowfd [in] Lower bound of the file descriptors to close.
+ * @return No return value.
+ * @since 26.1.0
+ */
+void closefrom(int lowfd);
 #endif
 
 #if defined(_LARGEFILE64_SOURCE) || defined(_GNU_SOURCE)
