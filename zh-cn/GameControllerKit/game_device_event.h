@@ -17,7 +17,7 @@
  * @addtogroup GameController
  * @{
  *
- * @brief Provides APIs for game controller capability.
+ * @brief 提供游戏控制器功能的API接口，支持游戏适配控制器外设，帮助实现游戏外设的上下线和按键及轴事件监听等功能。
  *
  * @since 21
  */
@@ -25,10 +25,10 @@
 /**
  * @file game_device_event.h
  * @brief 定义游戏设备事件的接口。
- *
- * @kit GameControllerKit
- * @library libohgame_controller.z.so
  * @syscap SystemCapability.Game.GameController
+ * @include <GameControllerKit/game_device_event.h>
+ * @library libohgame_controller.z.so
+ * @kit GameControllerKit
  * @since 21
  */
 
@@ -131,6 +131,7 @@ GameController_ErrorCode OH_GameDevice_DeviceEvent_GetChangedType(
  * @param deviceInfo 输出参数，二级指针指向设备信息。
  * @return <ul><li>如果执行成功，返回{@link GAME_CONTROLLER_SUCCESS}。</li>     <li>如果参数deviceEvent为null，返回
  *     {@link GAME_CONTROLLER_PARAM_ERROR}。</li></ul>
+ * @release OH_GameDevice_DestroyDeviceInfo {deviceInfo}
  * @since 21
  * @see {@link OH_GameDevice_DestroyDeviceInfo} 销毁设备信息实例。
  */
@@ -188,9 +189,9 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetProduct(const struct GameDe
  * @brief 从设备信息中获取厂商信息。
  *
  * @param deviceInfo [in]指向{@link GameDevice_DeviceInfo}实例的指针。指针不能为空。
- * @param vendor [out]输出参数。供应商信息。
+ * @param vendor [out]输出参数。厂商信息。
  * @return <ul><li>如果操作成功，则返回{@link GAME_CONTROLLER_SUCCESS}。</li>
- *     <li>如果deviceInfo或vendor参数为空，返回{@link GAME_CONTROLLER_PARAM_ERROR}。</li></ul>
+ *     <li>如果参数deviceInfo或vendor为null，返回{@link GAME_CONTROLLER_PARAM_ERROR}。</li></ul>
  * @since 26.0.1
  */
 GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVendor(const struct GameDevice_DeviceInfo* deviceInfo,
@@ -201,7 +202,7 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVendor(const struct GameDev
  *
  * @param deviceInfo 指针指向{@link GameDevice_DeviceInfo}实例，不能为空。
  * @param version 输出参数，版本信息。
- * @return <ul><li>如果执行成功，返回{@link GAME_CONTROLLER_SUCCESS}。</li>     <li>如果参数deviceInfo为null，返回
+ * @return <ul><li>如果执行成功，返回{@link GAME_CONTROLLER_SUCCESS}。</li>     <li>如果参数deviceInfo或version为null，返回
  *     {@link GAME_CONTROLLER_PARAM_ERROR}。</li></ul>
  * @since 21
  */

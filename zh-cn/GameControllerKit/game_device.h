@@ -17,7 +17,7 @@
  * @addtogroup GameController
  * @{
  *
- * @brief Provides APIs for game controller capability.
+ * @brief 提供游戏控制器功能的API接口，支持游戏适配控制器外设，帮助实现游戏外设的上下线和按键及轴事件监听等功能。
  *
  * @since 21
  */
@@ -25,10 +25,10 @@
 /**
  * @file game_device.h
  * @brief 定义游戏设备的接口。
- *
- * @kit GameControllerKit
- * @library libohgame_controller.z.so
  * @syscap SystemCapability.Game.GameController
+ * @include <GameControllerKit/game_device.h>
+ * @library libohgame_controller.z.so
+ * @kit GameControllerKit
  * @since 21
  */
 
@@ -58,6 +58,7 @@ typedef struct GameDevice_AllDeviceInfos GameDevice_AllDeviceInfos;
  * @return <ul><li>如果执行成功，返回{@link GAME_CONTROLLER_SUCCESS}。</li>     <li>如果参数allDeviceInfos为null，返回
  *     {@link GAME_CONTROLLER_PARAM_ERROR}。</li>     <li>如果查询多模输入中所有设备信息失败，返回
  *     {@link GAME_CONTROLLER_MULTIMODAL_INPUT_ERROR}。</li></ul>
+ * @release OH_GameDevice_DestroyAllDeviceInfos {allDeviceInfos}
  * @since 21
  * @see {@link OH_GameDevice_DestroyAllDeviceInfos} 销毁所有设备信息实例。
  */
@@ -114,6 +115,7 @@ GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetCount(
  * @param deviceInfo 输出参数，二级指针指向设备信息。
  * @return <ul><li>如果执行成功，返回{@link GAME_CONTROLLER_SUCCESS}。</li>     <li>如果参数allDeviceInfos为null，或index小于0或大于等于设备总数，
  *     返回{@link GAME_CONTROLLER_PARAM_ERROR}。</li></ul>
+ * @release OH_GameDevice_DestroyDeviceInfo {deviceInfo}
  * @since 21
  */
 GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetDeviceInfo(
