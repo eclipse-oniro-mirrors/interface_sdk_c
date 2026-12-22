@@ -297,7 +297,7 @@ typedef enum {
  *         The input or output format is out of the allowed range. You need to check the configured audio format.</li>
  *         <li>{@link #AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} Failed to create the memory allocation for the audio format
  *         converter.</li>
- *         <li>{@link #AUDIOCONVERTER_ERROR_SYSTEM}  System error. Check whether the destroyed audio format converter is used for
+ *         <li>{@link #AUDIOCONVERTER_ERROR_SYSTEM} System error. Check whether the destroyed audio format converter is used for
  *         format conversion.</li>
  *         </ul>
  * @release OH_AudioConverter_Destroy {converter}
