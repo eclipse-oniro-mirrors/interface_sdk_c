@@ -49,11 +49,11 @@ extern "C" {
 #endif /* __cplusplus */
 
 /**
- * @brief 初始化USB DDK。必须在调用其他所有USB DDK方法之前调用此方法。请在使用完DDK后调用{@link OH_Usb_Release}或{@link OH_Usb_ReleaseResource}释放资源。
+ * @brief 初始化USB DDK。必须在调用其他所有USB DDK方法之前调用此方法。请在使用完USB DDK后调用{@link OH_Usb_Release}或{@link OH_Usb_ReleaseResource}释放资源。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
- *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败或内部错误。
+ *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败或内部错误，请检查USB DDK服务状态后重试。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_MEMORY_ERROR} 内存分配失败，请检查内存大小和有效性。
  * @since 10
@@ -62,7 +62,7 @@ extern "C" {
 int32_t OH_Usb_Init(void);
 
 /**
- * @brief 释放USB DDK。在不再使用USB DDK功能时使用以正确释放资源，需在调用{@link OH_Usb_Init}完成初始化后使用。
+ * @brief 释放USB DDK。在不再使用USB DDK功能时调用此接口释放资源，需在调用{@link OH_Usb_Init}完成初始化后使用。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @since 10
@@ -71,7 +71,7 @@ int32_t OH_Usb_Init(void);
 void OH_Usb_Release(void);
 
 /**
- * @brief 释放USB DDK。在不再使用USB DDK功能时使用以正确释放资源，需在调用{@link OH_Usb_Init}完成初始化后使用。该接口返回一个整数值，可用于判断执行结果。
+ * @brief 释放USB DDK。在不再使用USB DDK功能时调用此接口释放资源，需在调用{@link OH_Usb_Init}完成初始化后使用。该接口返回一个整数值，可用于判断执行结果。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
@@ -98,7 +98,7 @@ int32_t OH_Usb_ReleaseResource(void);
 int32_t OH_Usb_GetDeviceDescriptor(uint64_t deviceId, struct UsbDeviceDescriptor *desc);
 
 /**
- * @brief 获取配置描述符。请在描述符使用完后调用{@link OH_Usb_FreeConfigDescriptor}释放描述符，否则会造成内存泄漏。
+ * @brief 获取配置描述符。**注意**：请在描述符使用完后调用{@link OH_Usb_FreeConfigDescriptor}释放描述符，否则会造成内存泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param deviceId 设备ID，可通过{@link OH_Usb_GetDevices}获取，代表要获取配置描述符的设备。
@@ -117,7 +117,7 @@ int32_t OH_Usb_GetConfigDescriptor(
     uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor ** const config);
 
 /**
- * @brief 释放配置描述符。使用完配置描述符后必须调用此接口释放，否则会造成内存泄漏。
+ * @brief 释放配置描述符。**注意**：使用完配置描述符后必须调用此接口释放，否则会造成内存泄漏。
  *
  * @param config 配置描述符，通过{@link OH_Usb_GetConfigDescriptor}获得的配置描述符。
  * @since 10
@@ -126,7 +126,7 @@ int32_t OH_Usb_GetConfigDescriptor(
 void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor * const config);
 
 /**
- * @brief 声明USB接口，申请USB接口的独占使用权。调用此方法声明接口后，在使用完毕后必须调用{@link OH_Usb_ReleaseInterface}释放接口，否则会导致接口资源无法释放。
+ * @brief 声明USB接口，申请USB接口的独占使用权。**注意**：声明接口后，接口使用完毕时必须调用{@link OH_Usb_ReleaseInterface}释放接口，否则会导致接口资源无法释放。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param deviceId 设备ID，可通过{@link OH_Usb_GetDevices}获取，代表要操作的设备。
@@ -143,7 +143,7 @@ void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor * const config);
 int32_t OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_t *interfaceHandle);
 
 /**
- * @brief 释放USB接口，用于释放对USB设备接口的独占使用权。需要先调用{@link OH_Usb_ClaimInterface}声明接口获取interfaceHandle后，在使用完毕后才能调用此方法释放接口。
+ * @brief 释放USB接口的独占使用权。需先调用{@link OH_Usb_ClaimInterface}获取interfaceHandle，接口使用完毕时调用此方法释放。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param interfaceHandle 接口操作句柄，代表要释放的接口，需通过{@link OH_Usb_ClaimInterface}获取。
@@ -191,10 +191,10 @@ int32_t OH_Usb_GetCurrentInterfaceSetting(uint64_t interfaceHandle, uint8_t *set
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param interfaceHandle 接口操作句柄，代表要操作的接口，需通过{@link OH_Usb_ClaimInterface}获取。
- * @param setup 请求相关的参数，详细定义请参考{@link UsbControlRequestSetup}。
+ * @param setup 控制传输请求的参数，对应USB协议中的Setup Data，详细定义请参考{@link UsbControlRequestSetup}。
  * @param timeout 超时时间（单位：毫秒），表示未收到响应时等待的最大时间，设置为0表示无限制等待。
  * @param data 要读取的数据缓冲区，用于存放从设备读取到的数据。
- * @param dataLen 表示data的数据长度，取值应不小于setup包中wLength字段指定的数据长度。在函数返回后，表示实际读取到的数据的长度。
+ * @param dataLen 表示data的数据长度（单位：Byte），取值应不小于setup包中wLength字段指定的数据长度。在函数返回后，表示实际读取到的数据的长度。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
@@ -213,10 +213,10 @@ int32_t OH_Usb_SendControlReadRequest(uint64_t interfaceHandle, const struct Usb
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param interfaceHandle 接口操作句柄，代表要操作的接口，需通过{@link OH_Usb_ClaimInterface}获取。
- * @param setup 请求相关的参数，详细定义请参考{@link UsbControlRequestSetup}。
+ * @param setup 控制传输请求的参数，对应USB协议中的Setup Data，详细定义请参考{@link UsbControlRequestSetup}。
  * @param timeout 超时时间（单位：毫秒），表示未收到响应时等待的最大时间，设置为0表示无限制等待。
  * @param data 要写入的数据缓冲区，指向要往设备发送的数据。
- * @param dataLen 表示data数据长度，取值应与setup包中的wLength字段一致，且最大不超过1024。
+ * @param dataLen 表示data数据长度（单位：Byte），取值应与setup包中的wLength字段一致，且最大不超过1024。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
@@ -266,7 +266,7 @@ int32_t OH_Usb_SendPipeRequest(const struct UsbRequestPipe *pipe, UsbDeviceMemMa
 int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_Ashmem *ashmem);
 
 /**
- * @brief 创建缓冲区。请在缓冲区使用完后，调用{@link OH_Usb_DestroyDeviceMemMap}销毁缓冲区，否则会造成资源泄漏。
+ * @brief 创建缓冲区。**注意**：请在缓冲区使用完后，调用{@link OH_Usb_DestroyDeviceMemMap}销毁缓冲区，否则会造成资源泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param deviceId 设备ID，可通过{@link OH_Usb_GetDevices}获取，代表要创建缓冲区的设备。
@@ -274,7 +274,8 @@ int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_
  * @param devMmap 输出参数，创建的缓冲区指针通过该参数返回给调用者。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
- *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参devMmap为空指针或*devMmap为空指针，请检查参数有效性。
+ *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
+ *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参devMmap为空指针，请检查参数有效性。
  *     <br>{@link USB_DDK_MEMORY_ERROR} 内存映射失败或devMmap的内存分配失败，请检查内存大小和有效性。
  * @release OH_Usb_DestroyDeviceMemMap {devMmap}
  * @since 10
@@ -283,7 +284,7 @@ int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_
 int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMap **devMmap);
 
 /**
- * @brief 销毁缓冲区。使用完缓冲区后必须调用此接口销毁，否则会造成资源泄漏。
+ * @brief 销毁缓冲区。**注意**：使用完缓冲区后必须调用此接口销毁，否则会造成资源泄漏。
  *
  * @param devMmap 销毁由{@link OH_Usb_CreateDeviceMemMap}创建的缓冲区。
  * @since 10
@@ -292,7 +293,7 @@ int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMa
 void OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap);
 
 /**
- * @brief 获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。获取到的USB设备ID，
+ * @brief 获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。**注意**：在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。获取到的USB设备ID，
  * 已通过驱动配置信息中的vid进行筛选过滤。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
@@ -311,12 +312,13 @@ int32_t OH_Usb_GetDevices(struct Usb_DeviceArray *devices);
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param deviceID 设备ID，可通过{@link OH_Usb_GetDevices}获取，代表要进行通信的设备。
  * @param setupPacket 控制传输请求的setup包配置参数，包含了传输方向、传输数据长度等信息。
- * @param data 已申请好的缓冲区，用于存放输入或输出数据。缓冲区大小应与setup包中的wLength字段一致，且最大不超过1024，否则会被截断。
+ * @param data 已申请好的缓冲区，用于存放输入或输出数据。缓冲区大小应与setup包中的wLength字段一致，且最大不超过1024，否则超出部分将被截断。
  * @param timeout 超时时间（单位：毫秒），在未收到响应时等待的最大时间。设置为0表示无限制等待。
  * @return 成功时返回实际传输的字节数（非负数）。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
  *     <br>{@link USB_DDK_INVALID_PARAMETER} setupPacket或data为空指针，请检查参数有效性。
+ *     <br>{@link USB_DDK_MEMORY_ERROR} 拷贝传输数据的内存失败，请检查内存大小和有效性。
  *     <br>{@link USB_DDK_TIMEOUT} 控制传输超时，请检查传输参数和设备状态。
  *     <br>{@link USB_DDK_IO_FAILED} 控制传输请求I/O异常，请检查参数和设备规格。
  * @since 26.0.0
@@ -325,11 +327,11 @@ int32_t OH_Usb_ControlTransfer(uint64_t deviceID, const struct UsbControlRequest
     uint32_t timeout);
 
 /**
- * @brief 查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
+ * @brief 查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。**注意**：在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param nonRootHub 已申请好的非根集线器内存地址，用于存放查询到的非根集线器ID列表及数量。在使用完毕后，需释放成员内存，否则会造成资源泄漏。
- * @return {@link USB_DDK_SUCCESS} 查询操作成功。
+ * @return {@link USB_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
  *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参nonRootHub为空指针，请检查参数有效性。
@@ -338,12 +340,12 @@ int32_t OH_Usb_ControlTransfer(uint64_t deviceID, const struct UsbControlRequest
 int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub);
 
 /**
- * @brief 创建设备内存缓冲区。为避免资源泄漏，请在缓冲区使用完成后调用{@link OH_Usb_DestroyDeviceMemBuffer}销毁缓冲区。
+ * @brief 创建设备内存缓冲区。**注意**：为避免资源泄漏，请在缓冲区使用完成后调用{@link OH_Usb_DestroyDeviceMemBuffer}销毁缓冲区。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
- * @param deviceId [in] 设备ID。
+ * @param deviceId [in] 设备ID，可通过{@link OH_Usb_GetDevices}获取，代表要创建缓冲区的设备。
  * @param size [in] 缓冲区大小，单位：Byte。
- * @param buffer [out] 数据缓冲区，通过该参数将创建的缓冲区返回给调用者。
+ * @param buffer [out] 输出参数，通过该参数将创建的缓冲区返回给调用者。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败或设备驱动无效，请先调用{@link OH_Usb_Init}完成初始化，并检查**deviceId**对应的设备状态。
@@ -355,24 +357,24 @@ int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub);
 UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uint8_t **buffer);
  
 /**
- * @brief 销毁设备内存缓冲区。为防止资源泄漏，请在使用完成后及时销毁缓冲区。
+ * @brief 销毁通过{@link OH_Usb_CreateDeviceMemBuffer}创建的设备内存缓冲区。**注意**：为防止资源泄漏，请在缓冲区使用完毕后及时销毁。
  *
  * @param buffer [in,out] 销毁通过{@link OH_Usb_CreateDeviceMemBuffer}创建的缓冲区。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
- *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参**buffer**或***buffer**为空指针，或***buffer**无效，请检查参数有效性。
+ *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参**buffer**为空指针，或\***buffer**指向的缓冲区非{@link OH_Usb_CreateDeviceMemBuffer}创建，请检查参数有效性。
  *     <br>{@link USB_DDK_MEMORY_ERROR} 解除内存映射失败，请检查缓冲区和设备状态。
  * @since 26.1.0
  */
 UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t **buffer);
  
 /**
- * @brief 发送管道写请求。该接口以同步方式工作，适用于中断传输和批量传输。
+ * @brief 发送管道写请求。该接口为同步接口，适用于中断传输和批量传输。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
- * @param pipe [in] 用于传输数据的管道。
- * @param buffer [in] 数据缓冲区，即设备内存映射缓冲区。
- * @param bufferSize [in] 缓冲区大小，单位：Byte。
- * @param offset [in] 缓冲区中数据的起始位置，单位：Byte。
+ * @param pipe [in] 用于传输数据的管道，其中端点的方向须为OUT（写）。
+ * @param buffer [in] 数据缓冲区，即设备内存缓冲区，须通过{@link OH_Usb_CreateDeviceMemBuffer}创建。
+ * @param bufferSize [in] 缓冲区大小，单位：Byte，须与创建缓冲区时指定的size一致。
+ * @param offset [in] 缓冲区中数据的起始位置，单位：Byte。offset与writeLength之和不大于bufferSize。
  * @param writeLength [in] 待使用的缓冲区长度，表示从offset位置开始写入的数据长度，单位：Byte。
  * @param transferredLength [out] 输出参数，表示实际传输的数据长度，单位：Byte。仅当函数返回0时有效。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
@@ -389,13 +391,13 @@ UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffe
     uint32_t offset, uint32_t writeLength, uint32_t *transferredLength);
  
 /**
- * @brief 发送管道读请求。该接口以同步方式工作，适用于中断传输和批量传输。
+ * @brief 发送管道读请求。该接口为同步接口，适用于中断传输和批量传输。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
- * @param pipe [in] 用于传输数据的管道。
- * @param buffer [in] 数据缓冲区，即设备内存映射缓冲区。
- * @param bufferSize [in] 缓冲区大小，单位：Byte。
- * @param offset [in] 缓冲区中数据的起始位置，单位：Byte。
+ * @param pipe [in] 用于传输数据的管道，其中端点的方向须为IN（读）。
+ * @param buffer [in] 数据缓冲区，即设备内存缓冲区，须通过{@link OH_Usb_CreateDeviceMemBuffer}创建。
+ * @param bufferSize [in] 缓冲区大小，单位：Byte，须与创建缓冲区时指定的size一致。
+ * @param offset [in] 缓冲区中数据的起始位置，单位：Byte。offset与readLength之和不大于bufferSize。
  * @param readLength [in] 待使用的缓冲区长度，表示从offset位置开始读取的数据长度，单位：Byte。
  * @param transferredLength [out] 输出参数，表示实际传输的数据长度，单位：Byte。仅当函数返回0时有效。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
