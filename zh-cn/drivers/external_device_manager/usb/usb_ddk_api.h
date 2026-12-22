@@ -98,10 +98,7 @@ int32_t OH_Usb_ReleaseResource(void);
 int32_t OH_Usb_GetDeviceDescriptor(uint64_t deviceId, struct UsbDeviceDescriptor *desc);
 
 /**
- * @brief 获取配置描述符。
- *
- * > **注意：**
- * > 请在描述符使用完后调用{@link OH_Usb_FreeConfigDescriptor}释放描述符，否则会造成内存泄漏。
+ * @brief 获取配置描述符。请在描述符使用完后调用{@link OH_Usb_FreeConfigDescriptor}释放描述符，否则会造成内存泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param deviceId 设备ID，可通过{@link OH_Usb_GetDevices}获取，代表要获取配置描述符的设备。
@@ -120,10 +117,7 @@ int32_t OH_Usb_GetConfigDescriptor(
     uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor ** const config);
 
 /**
- * @brief 释放配置描述符。
- *
- * > **注意：**
- * > 使用完配置描述符后必须调用此接口释放，否则会造成内存泄漏。
+ * @brief 释放配置描述符。使用完配置描述符后必须调用此接口释放，否则会造成内存泄漏。
  *
  * @param config 配置描述符，通过{@link OH_Usb_GetConfigDescriptor}获得的配置描述符。
  * @since 10
@@ -132,10 +126,7 @@ int32_t OH_Usb_GetConfigDescriptor(
 void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor * const config);
 
 /**
- * @brief 声明USB接口，申请USB接口的独占使用权。
- *
- * > **注意：**
- * > 声明接口后，接口使用完毕时必须调用{@link OH_Usb_ReleaseInterface}释放接口，否则会导致接口资源无法释放。
+ * @brief 声明USB接口，申请USB接口的独占使用权。声明接口后，接口使用完毕时必须调用{@link OH_Usb_ReleaseInterface}释放接口，否则会导致接口资源无法释放。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param deviceId 设备ID，可通过{@link OH_Usb_GetDevices}获取，代表要操作的设备。
@@ -275,10 +266,7 @@ int32_t OH_Usb_SendPipeRequest(const struct UsbRequestPipe *pipe, UsbDeviceMemMa
 int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_Ashmem *ashmem);
 
 /**
- * @brief 创建缓冲区。
- *
- * > **注意：**
- * > 请在缓冲区使用完后，调用{@link OH_Usb_DestroyDeviceMemMap}销毁缓冲区，否则会造成资源泄漏。
+ * @brief 创建缓冲区。请在缓冲区使用完后，调用{@link OH_Usb_DestroyDeviceMemMap}销毁缓冲区，否则会造成资源泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param deviceId 设备ID，可通过{@link OH_Usb_GetDevices}获取，代表要创建缓冲区的设备。
@@ -296,10 +284,7 @@ int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_
 int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMap **devMmap);
 
 /**
- * @brief 销毁缓冲区。
- *
- * > **注意：**
- * > 使用完缓冲区后必须调用此接口销毁，否则会造成资源泄漏。
+ * @brief 销毁缓冲区。使用完缓冲区后必须调用此接口销毁，否则会造成资源泄漏。
  *
  * @param devMmap 销毁由{@link OH_Usb_CreateDeviceMemMap}创建的缓冲区。
  * @since 10
@@ -309,10 +294,7 @@ void OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap);
 
 /**
  * @brief 获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。获取到的USB设备ID，
- * 已通过驱动配置信息中的vid进行筛选过滤。
- *
- * > **注意：**
- * > 在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
+ * 已通过驱动配置信息中的vid进行筛选过滤。在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param devices 已申请好的设备内存地址，用于存放获取到的设备ID列表及数量。在使用完毕后，需释放成员内存，否则会造成资源泄漏。
@@ -345,10 +327,7 @@ int32_t OH_Usb_ControlTransfer(uint64_t deviceID, const struct UsbControlRequest
     uint32_t timeout);
 
 /**
- * @brief 查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。
- *
- * > **注意：**
- * > 在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
+ * @brief 查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param nonRootHub 已申请好的非根集线器内存地址，用于存放查询到的非根集线器ID列表及数量。在使用完毕后，需释放成员内存，否则会造成资源泄漏。
@@ -361,10 +340,7 @@ int32_t OH_Usb_ControlTransfer(uint64_t deviceID, const struct UsbControlRequest
 int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub);
 
 /**
- * @brief 创建设备内存缓冲区。
- *
- * > **注意：**
- * > 为避免资源泄漏，请在缓冲区使用完成后调用{@link OH_Usb_DestroyDeviceMemBuffer}销毁缓冲区。
+ * @brief 创建设备内存缓冲区。为避免资源泄漏，请在缓冲区使用完成后调用{@link OH_Usb_DestroyDeviceMemBuffer}销毁缓冲区。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param deviceId [in] 设备ID，可通过{@link OH_Usb_GetDevices}获取，代表要创建缓冲区的设备。
@@ -381,10 +357,7 @@ int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub);
 UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uint8_t **buffer);
  
 /**
- * @brief 销毁通过{@link OH_Usb_CreateDeviceMemBuffer}创建的设备内存缓冲区。
- *
- * > **注意：**
- * > 为防止资源泄漏，请在缓冲区使用完毕后及时销毁。
+ * @brief 销毁通过{@link OH_Usb_CreateDeviceMemBuffer}创建的设备内存缓冲区。为防止资源泄漏，请在缓冲区使用完毕后及时销毁。
  *
  * @param buffer [in,out] 销毁通过{@link OH_Usb_CreateDeviceMemBuffer}创建的缓冲区。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
