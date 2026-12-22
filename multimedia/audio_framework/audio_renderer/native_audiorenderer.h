@@ -42,6 +42,7 @@
 
 #include <stdbool.h>
 #include <time.h>
+#include <sys/types.h>
 #include "native_audiostream_base.h"
 #include "native_audio_device_base.h"
 #include "multimedia/native_audio_channel_layout.h"
@@ -721,6 +722,62 @@ OH_AudioStream_Result OH_AudioRenderer_SetIndependentAudioSessionStrategy(
  * @since 26.1.0
  */
 OH_AudioStream_Result OH_AudioRenderer_Standby(OH_AudioRenderer* renderer, bool on);
+
+/**
+ * @brief Enables or disables the system fade-in effect in audio focus recovery scenarios. When the audio stream is
+ * paused due to focus preemption and resumes playback after focus is restored, the system fade in effect causes the
+ * volume to gradient from 0 to the target volume. The default value is true. After the application process is
+ * restarted, the status is reset to the default value. This API must be invoked before {@link OH_AudioRenderer_Start}.
+ * This MPI takes effect only when the audio stream is interrupted. It is used to control the fade-in effect of the
+ * audio stream. After this MPI is disabled, the fade-in effect does not occur when the audio stream is resumed. If this
+ * interface and OH_AudioSessionManager_SetSystemFadeInEnabled are invoked at the same time, the settings of this
+ * interface take effect first. If the application has called {@link OH_AudioRenderer_SetVolumeWithRamp}, the system
+ * fade-in effect is automatically disabled regardless of the value of this setting. Whether the fade-in feature is
+ * supported is determined by the system. In scenarios not supported by the system, this feature cannot be enabled even
+ * if enabled is set to true.
+ * @param renderer [in] Point to the audio playback stream created through OH_AudioStreamBuilder_GenerateRenderer.
+ * @param enabled [in] Whether to enable the system fade-in effect. The value true indicates that the function is
+ *     enabled, and the value false indicates that the function is disabled. The default value is true.
+ * @return <ul>
+ *     <li>AUDIOSTREAM_SUCCESS: The interface is successfully invoked. </li>
+ *     <li>AUDIOFLOW_ERROR_INVALID_PARAM: The renderer parameter is a null pointer. </li>
+ *     <li>AUDIOFLOW_ERROR_ELLEGAL_STATE: This parameter cannot be set in the current system status.
+ *     Possible causes:
+ *     1. The current audio stream is running.
+ *     2. The current stream type does not support the fade-in effect. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_AudioStream_Result OH_AudioRenderer_SetSystemFadeInEnabled(
+    OH_AudioRenderer* renderer, bool enabled);
+
+/**
+ * @brief Enables or disables the system fade-out effect when the system audio focus is interrupted. When the audio
+ * focus is interrupted, the system fade effect causes the volume to fade from the current value to 0. The default value
+ * is true. After the application process is restarted, the status is reset to the default value. This API must be
+ * invoked before {@link OH_AudioRenderer_Start}. This API is used to control the fade-out effect of the interrupted
+ * party. It takes effect only when the current audio stream is interrupted. If this API is disabled, the fade-out
+ * effect is not generated on the interrupted party. If this interface and
+ * OH_AudioSessionManager_SetSystemFadeOutEnabled are invoked at the same time, the settings of this interface take
+ * effect first. If the application has called {@link OH_AudioRenderer_SetVolumeWithRamp}, the system fade-out effect is
+ * automatically disabled regardless of the value of this setting. Whether to support the fade-out feature is determined
+ * by the system. In scenarios not supported by the system, this feature cannot be enabled even if enabled is set to
+ * true.
+ * @param renderer [in] Point to the audio playback stream created through OH_AudioStreamBuilder_GenerateRenderer.
+ * @param enabled [in] Indicates whether to enable the system fade-out effect. The value true indicates that the
+ *     function is enabled, and the value false indicates that the function is disabled. The default value is true.
+ * @return <ul>
+ *     <li>AUDIOSTREAM_SUCCESS: The interface is successfully invoked. </li>
+ *     <li>AUDIOFLOW_ERROR_INVALID_PARAM: The renderer parameter is a null pointer. </li>
+ *     <li>AUDIOFLOW_ERROR_ELLEGAL_STATE: This parameter cannot be set in the current system status.
+ *     Possible causes:
+ *     1. The current audio stream is running.
+ *     2. The current stream type does not support the fade-out effect. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_AudioStream_Result OH_AudioRenderer_SetSystemFadeOutEnabled(
+    OH_AudioRenderer* renderer, bool enabled);
 
 #ifdef __cplusplus
 }
