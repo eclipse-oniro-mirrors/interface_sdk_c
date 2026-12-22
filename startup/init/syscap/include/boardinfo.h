@@ -16,13 +16,13 @@
  * @addtogroup BoardInfo
  * @{
  *
- * @brief Provides APIs for query hardware device information.
+ * @brief Provides APIs for querying hardware device information.
  * 
  * @since 26.1.0
  */
 /*
  * @file boardinfo.h
- * @brief Declares the APIs for query hardware device information.
+ * @brief Declares the APIs for querying hardware device information.
  * @syscap SystemCapability.Startup.BoardInfo
  * @include <boardinfo.h>
  * @library libboardinfo.so
@@ -42,25 +42,25 @@ extern "C" {
 #endif
 
 /**
- * @brief Obtains the device CPUID.
+ * @brief Obtains the CPU ID of the device.
  *
- * @return Returns a device CPUID. The value is of the string type.
+ * @return Pointer to the CPU ID of the device. The value is of the string type.
  * @since 26.1.0
  */
 const char *OH_BoardInfo_GetCpuId(void);
  
 /**
- * @brief The value of Sn.value len of the obtained device is 16. The size of the parameter buffer cannot be less than
- * 17 bytes(including the terminator). 
+ * @brief Obtains the device serial number. The value length is 16. The buffer capacity cannot be less than 17 bytes (including the terminator).
+ *
  * ** Required Permissions **:ohos.permission.ACCESS_BOARD_INFO
  *
- * @param boardSn [out] Serial number of the board. The buffer size cannot be less than 17 bytes(including the
- *     terminator).
+ * @param boardSn [out] Board serial number The buffer capacity cannot be less than 17 bytes (including the terminator).
+ *
  * @return <ul>
- *             <li>0 if the operation is successful.</li>
- *             <li>201 if the caller does not have ohos.permission.ACCESS_BOARD_INFO.</li>
- *             <li>401 If the caller passes null or invalid parameters.</li>
- *             </ul>
+ *         <li>**0**if the operation is successful. </li>
+ *         <li>**201** If the caller does not have the **ohos.permission.ACCESS_BOARD_INFO** permission. </li>
+ *         <li>**401** If the input parameter passed by the caller is null or invalid. </li>
+ *         </ul>
  * @permission ohos.permission.ACCESS_BOARD_INFO
  * @since 26.1.0
  */
