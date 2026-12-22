@@ -17,7 +17,7 @@
  * @addtogroup GameController
  * @{
  *
- * @brief Provides APIs for game controller capability.
+ * @brief 提供游戏控制器功能的API接口，支持游戏适配控制器外设，帮助实现游戏外设的上下线和按键及轴事件监听等功能。
  *
  * @since 21
  */
@@ -25,10 +25,10 @@
 /**
  * @file game_pad_event.h
  * @brief 定义游戏手柄事件的接口。
- *
- * @kit GameControllerKit
- * @library libohgame_controller.z.so
  * @syscap SystemCapability.Game.GameController
+ * @include <GameControllerKit/game_pad_event.h>
+ * @library libohgame_controller.z.so
+ * @kit GameControllerKit
  * @since 21
  */
 
@@ -76,7 +76,7 @@ typedef enum GamePad_AxisSourceType {
      * 轴事件来源于RightTrigger。
      * @since 21
      */
-    RIGHT_TRIGGER = 4,
+    RIGHT_TRIGGER = 4
 } GamePad_AxisSourceType;
 
 /**
@@ -87,15 +87,15 @@ typedef enum GamePad_AxisSourceType {
 typedef enum GamePad_Button_ActionType {
     /**
      * 按键按下。
-	 * @since 21
+     * @since 21
      */
     DOWN = 0,
 
     /**
      * 按键抬起。
-	 * @since 21
+     * @since 21
      */
-    UP = 1,
+    UP = 1
 } GamePad_Button_ActionType;
 
 /**
@@ -223,6 +223,7 @@ GameController_ErrorCode OH_GamePad_PressedButtons_GetCount(const struct GamePad
  * @param pressedButton 输出参数，二级指针指向按下的按键。
  * @return <ul><li>如果执行成功，返回{@link GAME_CONTROLLER_SUCCESS}。</li>     <li>如果参数buttonEvent为null，或index小于0或大于等于按键总数，返回
  *     {@link GAME_CONTROLLER_PARAM_ERROR}。</li></ul>
+ * @release OH_GamePad_DestroyPressedButton {pressedButton}
  * @since 21
  * @see {@link OH_GamePad_DestroyPressedButton} 销毁按下的按键实例。
  */
