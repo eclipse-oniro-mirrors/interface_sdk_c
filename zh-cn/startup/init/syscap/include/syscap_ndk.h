@@ -59,5 +59,5 @@ bool canIUse(const char *cap);
 }
 #endif // #if __cplusplus
 #endif // #ifdef __cplusplus
-#endif
+#endif //SYSCAP_NDK_H
 /** @} */

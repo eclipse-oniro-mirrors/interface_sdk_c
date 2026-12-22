@@ -49,7 +49,7 @@ extern "C" {
  * <br>A system capability (SystemCapability, or SysCap for short) refers to each relatively independent feature in the operating system. Different devices have different system capability sets, and each system capability corresponds to one or more APIs. You can determine whether an API can be used based on the system capability.
  * @param cap Pointer to the SysCap to check.
  * @return Checks whether a SysCap is supported.
- * <br>A system capability (SystemCapability, or SysCap for short) refers to each relatively independent feature in the operating system. Different devices have different system capability sets, and each system capability corresponds to one or more APIs. You can determine whether an API can be used by checking SysCap support.
+ *     <br>A system capability (SystemCapability, or SysCap for short) refers to each relatively independent feature in the operating system. Different devices have different system capability sets, and each system capability corresponds to one or more APIs. You can determine whether an API can be used by checking SysCap support.
  * @since 8
  */
 bool canIUse(const char *cap);
@@ -59,5 +59,5 @@ bool canIUse(const char *cap);
 }
 #endif // #if __cplusplus
 #endif // #ifdef __cplusplus
-#endif
+#endif //SYSCAP_NDK_H
 /** @} */

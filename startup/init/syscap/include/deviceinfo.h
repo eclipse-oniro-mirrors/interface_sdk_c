@@ -177,11 +177,10 @@ const char *OH_GetIncrementalVersion(void);
 /**
  * @brief Obtains the OS release type. This API returns a predefined OS release type in the form of a string.
  * @return OS release type. The options include **Release**, **Beta**, and **Canary**.
- *    <br>A specific release type can be **release** or **Beta1**.
- *    <br>-&nbsp;**Canary**: Preliminary release open only to specific developers. This release does
- *    not promise API stability and may require tolerance of instability.
- *    <br>-&nbsp;**Beta**: Release open to all developers. This release does not promise API stability and may require tolerance of instability.
- *    <br>-&nbsp;**Release**: Official release open to all developers. This release promises that all APIs are stable.
+ *         <br> A specific release type can be **release** or **Beta1**.
+ *         <br>-&nbsp;**Canary**: Preliminary release open only to specific developers. This release does not promise API stability and may require tolerance of instability.
+ *         <br>-&nbsp;**Beta**: Release open to all developers. This release does not promise API stability and may require tolerance of instability.
+ *         <br>-&nbsp;**Release**: Official release open to all developers. This release promises that all APIs are stable.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -199,7 +198,7 @@ const char *OH_GetOSFullName(void);
 /**
  * @brief Obtains the SDK API version.
  *
- * @return SDK API version. The value is an integer. Common values include **12**.
+ * @return SDK API version. The value must be an integer. Common values include **12**.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -307,7 +306,7 @@ const char *OH_GetDistributionOSName(void);
  * @brief Obtains the ISV distribution OS version.
  *
  * @return ISV distribution OS version.
- *    <br>If no ISV is specified, the value of {@link OH_GetOSFullName} is returned.
+ *     <br>If no ISV is specified, the value of {@link OH_GetOSFullName} is returned.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -336,10 +335,10 @@ const char *OH_GetDistributionOSReleaseType(void);
 /**
  * @brief Obtains the disk serial number. The buffer capacity must not be less than 65 bytes.
  *
- * @param diskSn [out] Disk serial number. the disk. The buffer capacity must not be less than 65 bytes.
+ * @param diskSn [out] Disk serial number. The buffer capacity must not be less than 65 bytes.
  * @return <ul>
  *             <li>**0**if the operation is successful. </li>
- *             <li>**201**If the caller does not have **ohos.permission.ACCESS_DISK_PHY_INFO** permission. </li>
+ *             <li>**201** If the caller does not have **ohos.permission.ACCESS_DISK_PHY_INFO** permission. </li>
  *             <li>**401** If the input parameter passed by the caller is invalid. </li>
  *             </ul>
  * @permission ohos.permission.ACCESS_DISK_PHY_INFO

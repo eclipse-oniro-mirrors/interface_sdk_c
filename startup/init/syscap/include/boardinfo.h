@@ -22,7 +22,7 @@
  */
 /*
  * @file boardinfo.h
- * @brief Declares the APIs for querying hardware device information.
+ * @brief Declares APIs for querying hardware device information.
  * @syscap SystemCapability.Startup.BoardInfo
  * @include <boardinfo.h>
  * @library libboardinfo.so
@@ -51,8 +51,8 @@ const char *OH_BoardInfo_GetCpuId(void);
  
 /**
  * @brief Obtains the device serial number. The value length is 16. The buffer capacity cannot be less than 17 bytes (including the terminator).
- *
- * ** Required Permissions **:ohos.permission.ACCESS_BOARD_INFO
+ * 
+ * ** Required permissions **:ohos.permission.ACCESS_BOARD_INFO
  *
  * @param boardSn [out] Board serial number The buffer capacity cannot be less than 17 bytes (including the terminator).
  *
