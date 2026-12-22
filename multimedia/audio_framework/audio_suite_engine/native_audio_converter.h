@@ -290,8 +290,8 @@ typedef enum {
  * @param converter Pointer to a variable that receives the created audio converter instance.
  * @return <ul>
  *         <li>{@link #AUDIOCONVERTER_SUCCESS} if execution succeeds.</li>
- *         <li>{@link #AUDIOCONVERTER_ERROR_INVALID_PARAM} The input parameter of the function is invalid. Check whether the input
- *         pointer of the audio format converter is a null pointer.</li>
+ *         <li>{@link #AUDIOCONVERTER_ERROR_INVALID_PARAM} The input parameter of the function is invalid.
+ *         Check whether the input pointer of the audio format converter is a null pointer.</li>
  *         <li>{@link #AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT}
  *             if the specified input/output format combination is unsupported</li>
  *         <li>{@link #AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} if memory allocation failed</li>
