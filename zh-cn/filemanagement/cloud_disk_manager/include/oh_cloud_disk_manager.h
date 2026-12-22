@@ -1170,7 +1170,7 @@ CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPa
                                                     OH_CloudDisk_HydratePriority priority);
 
 /**
- * @brief 在应用授权后对完全或部分水合的占位符文件执行脱水。对于部分水合的占位符，已水合的数据将被丢弃；
+ * @brief 在应用授权后对完全或部分水合的占位符文件执行脱水操作。对于部分水合的占位符，已水合的数据将被丢弃；
  * 对未水合的占位符调用直接返回成功，无实际动作。目标不能处于水合进行中。
  * 若目标文件存在未上传的本地修改，脱水将导致修改丢失，应用应在确认本地修改已上传后再允许脱水。
  *
