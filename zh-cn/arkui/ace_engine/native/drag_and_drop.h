@@ -472,7 +472,7 @@ float OH_ArkUI_DragEvent_GetVelocityX(ArkUI_DragEvent* event);
 float OH_ArkUI_DragEvent_GetVelocityY(ArkUI_DragEvent* event);
 
 /**
- * @brief 获取当前拖拽的主方向拖动速度。
+ * @brief 获取当前拖拽的主轴方向拖动速度。
  *
  * @param event ArkUI_DragEvent事件指针。
  * @return float 返回当前拖拽移动速度，单位为px/s，传入参数无效时返回默认值0。
