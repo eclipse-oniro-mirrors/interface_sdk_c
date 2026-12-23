@@ -18,7 +18,7 @@ update only the links in this index.
 | C API declaration-comment and user-facing API rules | writing or validating Doxygen/API documentation | [user_guide.md](./docs/user_guide.md) |
 | Adding C API build targets and NDK version metadata | adding a library/header target or determining introduction version | [howto_add.md](./docs/howto_add.md) |
 | C API / NDK build pipeline internals | working on `build/ohos/ndk` scripts, header processing, syscap/ANI cleanup, or Native SDK artifact layout | [AGENTS-build-pipeline.md](./docs/AGENTS-build-pipeline.md) |
-| API common contract integration | generating, validating, or consuming cross-language API contracts or `counterpart` fields | Prerequisite: `ohos-design-api-common-contract` skill → [AGENTS-api-common-contract.md](./docs/AGENTS-api-common-contract.md) |
+| API common contract integration | every API design or validation task | Prerequisite: `ohos-design-api-common-contract` skill → [AGENTS-api-common-contract.md](./docs/AGENTS-api-common-contract.md) |
 
 The C metadata guide dynamically links to:
 
@@ -29,10 +29,11 @@ Consumers must resolve those artifacts through
 [AGENTS-api-metadata.md](./docs/AGENTS-api-metadata.md), not by hardcoding their
 paths.
 
-For API contract generation, the metadata-format entry is mandatory; also load
-the naming/comment/build entries that apply to the task. A deterministic
-repository rule must be used directly and cited as the evidence source; do not
-ask the developer to reconfirm a fact already resolved by this knowledge index.
+For API contract generation, load the API common contract skill first for shared
+version, availability, and device-difference semantics; then load the mandatory
+metadata-format entry and the naming/comment/build entries that apply to the task.
+A deterministic shared rule must be used directly and cited as the evidence source;
+do not ask the developer to reconfirm a fact already resolved by that rule.
 
 The C API / NDK build pipeline knowledge (target registration, subsystem BUILD
 templates, header processing, syscap/ANI cleanup, archive packaging) is indexed
