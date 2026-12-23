@@ -28,7 +28,7 @@
 /**
  * @file oh_value_object.h
  *
- * @brief Provides numeric type conversion functions.
+ * @brief Provides type conversion functions.
  *
  * @kit ArkData
  * @library libnative_rdb_ndk.z.so
