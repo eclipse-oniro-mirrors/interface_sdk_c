@@ -361,7 +361,7 @@ OH_CryptoPrivKey *OH_CryptoKeyPair_GetPrivKey(OH_CryptoKeyPair *keyCtx);
  * @brief 对公钥进行编码。
  * @param key [in] 公钥。不能为NULL。
  * @param type [in] 编码类型。
- * @param encodingStandard [in] 编码标准，支持"X509"或"PKCS1"。"PKCS1"仅支持RSA公钥，自API version 26.0.0起支持。
+ * @param encodingStandard [in] 编码标准，支持"X509"或"PKCS1"。"PKCS1"仅支持RSA公钥，自API版本26.0.0起支持。
  *     对于PEM编码类型，该参数不能为NULL。对于DER编码类型，该参数可以为NULL，此时使用默认编码标准。
  *     对于ECC密钥且编码类型为DER，若该参数不为NULL，取值必须为"X509|COMPRESSED"或"X509|UNCOMPRESSED"。
  * @param out [out] 指向用于存储编码结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。

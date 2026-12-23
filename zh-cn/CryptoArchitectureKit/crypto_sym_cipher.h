@@ -132,8 +132,8 @@ void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
  *     示例："SM4_128|CBC|PKCS7"、"SM4_128|GCM|NoPadding"。
  *     - 从API版本20开始支持DES系列：DES64算法，ECB、CBC、OFB、CFB模式，填充为NoPadding、PKCS5、PKCS7。
  *     示例："DES64|CBC|PKCS5"。
- *     - 从API版本22开始支持AES128_WRAP、AES192_WRAP、AES256_WRAP算法。示例："AES128_WRAP"、"AES192_WRAP"、
- *     "AES256_WRAP"。
+ *     - 从API版本22开始支持AES128-WRAP、AES192-WRAP、AES256-WRAP算法。示例："AES128-WRAP"、"AES192-WRAP"、
+ *     "AES256-WRAP"。
  *     - 从API版本22开始支持"ChaCha20"、"ChaCha20|Poly1305"。示例："ChaCha20|Poly1305"、"ChaCha20"。
  *     - 从API版本26.0.0开始支持AES算法，XTS模式。示例："AES128|XTS"、"AES256|XTS"。注意不支持AES192。
  *     - 从API版本26.0.0开始支持RC2算法，ECB、CBC、OFB、CFB模式，填充为NoPadding、PKCS5、PKCS7。示例："RC2|CBC|PKCS5"。
@@ -167,7 +167,7 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCi
  * @param ctx [in] 对称密钥加解密上下文。不能为NULL。
  * @param mod [in] 加解密模式，加密或解密。
  * @param key [in] 对称密钥。不能为NULL。
- * @param params [in] 算法参数，例如IV。ECB模式和RC4必须为NULL；AES WRAP算法可以为NULL，
+ * @param params [in] 算法参数，例如IV。AES WRAP算法可以为NULL，
  *     也可以传入8字节IV；需要IV/nonce的模式不能为NULL：CBC、CTR、OFB、CFB、CFB128、GCM、CCM、XTS、ChaCha20。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>

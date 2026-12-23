@@ -135,8 +135,8 @@ void OH_CryptoSymCipherParams_Destroy(OH_CryptoSymCipherParams *params);
  *     NoPadding or PKCS7. Examples: "SM4_128|CBC|PKCS7", "SM4_128|GCM|NoPadding".
  *     - DES series since API version 20: DES64 algorithm, ECB, CBC, OFB, CFB modes, NoPadding,
  *     PKCS5, or PKCS7. Example: "DES64|CBC|PKCS5".
- *     - AES WRAP algorithms since API version 22: AES128_WRAP, AES192_WRAP, AES256_WRAP.
- *     Examples: "AES128_WRAP", "AES192_WRAP", "AES256_WRAP".
+ *     - AES WRAP algorithms since API version 22: AES128-WRAP, AES192-WRAP, AES256-WRAP.
+ *     Examples: "AES128-WRAP", "AES192-WRAP", "AES256-WRAP".
  *     - ChaCha20 since API version 22: "ChaCha20", "ChaCha20|Poly1305".
  *     Examples: "ChaCha20|Poly1305", "ChaCha20".
  *     - AES XTS mode since API version 26.0.0: "AES128|XTS", "AES256|XTS". AES192 is not supported.
@@ -176,7 +176,7 @@ OH_Crypto_ErrCode OH_CryptoSymCipher_Create(const char *algoName, OH_CryptoSymCi
  * @param ctx [in] Symmetric cipher context. Cannot be NULL.
  * @param mod [in] Cipher mode, encryption or decryption.
  * @param key [in] Symmetric key. Cannot be NULL.
- * @param params [in] Algorithm parameters, e.g. IV. Must be NULL for ECB mode and RC4; may be NULL for
+ * @param params [in] Algorithm parameters, e.g. IV. may be NULL for
  *     AES WRAP algorithms (optional 8-byte IV); cannot be NULL for modes requiring an IV/nonce: CBC,
  *     CTR, OFB, CFB, CFB128, GCM, CCM, XTS, ChaCha20.
  * @return <ul>
