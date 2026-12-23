@@ -264,43 +264,46 @@ typedef enum {
 } OH_AudioConverter_Result;
 
 /**
- * @brief Request to create the audio converter.
- *
- * The converter instance created by this function must be explicitly destroyed via {@link OH_AudioConverter_Destroy}.
- * Supported audio format specifications (valid for Input/Output)
- * The converter only supports PCM (Pulse Code Modulation) audio formats.
- * Sample rate supports 8000 Hz, 11025 Hz, 12000 Hz, 16000 Hz, 22050 Hz, 24000 Hz, 32000 Hz, 44100 Hz, 48000 Hz,
- * 64000 Hz, 88200 Hz, 96000 Hz, 176400 Hz and 192000 Hz.
- * Channel layout supports {@link CH_LAYOUT_MONO}, {@link CH_LAYOUT_STEREO}, {@link CH_LAYOUT_STEREO_DOWNMIX},
- * {@link CH_LAYOUT_2POINT1}, {@link CH_LAYOUT_3POINT0}, {@link CH_LAYOUT_SURROUND}, {@link CH_LAYOUT_3POINT1},
- * {@link CH_LAYOUT_4POINT0}, {@link CH_LAYOUT_QUAD_SIDE}, {@link CH_LAYOUT_QUAD}, {@link CH_LAYOUT_2POINT0POINT2},
- * {@link CH_LAYOUT_4POINT1}, {@link CH_LAYOUT_5POINT0}, {@link CH_LAYOUT_5POINT0_BACK},
- * {@link CH_LAYOUT_2POINT1POINT2}, {@link CH_LAYOUT_3POINT0POINT2}, {@link CH_LAYOUT_5POINT1},
- * {@link CH_LAYOUT_5POINT1_BACK}, {@link CH_LAYOUT_6POINT0}, {@link CH_LAYOUT_3POINT1POINT2},
- * {@link CH_LAYOUT_6POINT0_FRONT}, {@link CH_LAYOUT_HEXAGONAL}, {@link CH_LAYOUT_6POINT1},
- * {@link CH_LAYOUT_6POINT1_BACK}, {@link CH_LAYOUT_6POINT1_FRONT}, {@link CH_LAYOUT_7POINT0},
- * {@link CH_LAYOUT_7POINT0_FRONT}, {@link CH_LAYOUT_7POINT1}, {@link CH_LAYOUT_OCTAGONAL},
- * {@link CH_LAYOUT_5POINT1POINT2}, {@link CH_LAYOUT_7POINT1_WIDE} and {@link CH_LAYOUT_7POINT1_WIDE_BACK}.
- * Sample format (bit depth) supports SAMPLE_U8 (8-bit unsigned PCM),
- * SAMPLE_S16LE (16-bit short little-endian PCM), SAMPLE_S24LE (24-bit short little-endian PCM),
- * SAMPLE_S32LE (32-bit short little-endian PCM), and SAMPLE_F32LE (32-bit float little-endian PCM).
- *
- * @param inputFormat Pointer to the input audio format configuration.
- * @param outputFormat Pointer to the output audio format configuration.
- * @param converter Pointer to a variable that receives the created audio converter instance.
- * @return AUDIOCONVERTER_SUCCESS: The audio format converter is successfully created and the subsequent process can
- *     be executed properly.
- *     <br>AUDIOCONVERTER_ERROR_INVALID_PARAM: The input parameter of the function is invalid. Check whether the input
- *     pointer of the audio format converter is a null pointer.
- *     <br>AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT: The audio input/output format combination is not supported. The
- *     input or output format is out of the allowed range. You need to check the configured audio format.
- *     <br>AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED: Failed to create the memory allocation for the audio format
- *     converter.
- *     <br>AUDIOCONVERTER_ERROR_SYSTEM: System error. Check whether the destroyed audio format converter is used for
- *     format conversion.
- * @release OH_AudioConverter_Destroy {converter}
- * @since 26.0.0
- */
+* @brief Request to create the audio converter.
+*
+* The converter instance created by this function must be explicitly destroyed via {@link OH_AudioConverter_Destroy}.
+* Supported audio format specifications (valid for Input/Output)
+* The converter only supports PCM (Pulse Code Modulation) audio formats.
+* Sample rate supports 8000 Hz, 11025 Hz, 12000 Hz, 16000 Hz, 22050 Hz, 24000 Hz, 32000 Hz, 44100 Hz, 48000 Hz,
+* 64000 Hz, 88200 Hz, 96000 Hz, 176400 Hz and 192000 Hz.
+* Channel layout supports {@link CH_LAYOUT_MONO}, {@link CH_LAYOUT_STEREO}, {@link CH_LAYOUT_STEREO_DOWNMIX},
+* {@link CH_LAYOUT_2POINT1}, {@link CH_LAYOUT_3POINT0}, {@link CH_LAYOUT_SURROUND}, {@link CH_LAYOUT_3POINT1},
+* {@link CH_LAYOUT_4POINT0}, {@link CH_LAYOUT_QUAD_SIDE}, {@link CH_LAYOUT_QUAD}, {@link CH_LAYOUT_2POINT0POINT2},
+* {@link CH_LAYOUT_4POINT1}, {@link CH_LAYOUT_5POINT0}, {@link CH_LAYOUT_5POINT0_BACK},
+* {@link CH_LAYOUT_2POINT1POINT2}, {@link CH_LAYOUT_3POINT0POINT2}, {@link CH_LAYOUT_5POINT1},
+* {@link CH_LAYOUT_5POINT1_BACK}, {@link CH_LAYOUT_6POINT0}, {@link CH_LAYOUT_3POINT1POINT2},
+* {@link CH_LAYOUT_6POINT0_FRONT}, {@link CH_LAYOUT_HEXAGONAL}, {@link CH_LAYOUT_6POINT1},
+* {@link CH_LAYOUT_6POINT1_BACK}, {@link CH_LAYOUT_6POINT1_FRONT}, {@link CH_LAYOUT_7POINT0},
+* {@link CH_LAYOUT_7POINT0_FRONT}, {@link CH_LAYOUT_7POINT1}, {@link CH_LAYOUT_OCTAGONAL},
+* {@link CH_LAYOUT_5POINT1POINT2}, {@link CH_LAYOUT_7POINT1_WIDE} and {@link CH_LAYOUT_7POINT1_WIDE_BACK}.
+* Sample format (bit depth) supports SAMPLE_U8 (8-bit unsigned PCM),
+* SAMPLE_S16LE (16-bit short little-endian PCM), SAMPLE_S24LE (24-bit short little-endian PCM),
+* SAMPLE_S32LE (32-bit short little-endian PCM), and SAMPLE_F32LE (32-bit float little-endian PCM).
+*
+* @param inputFormat Pointer to the input audio format configuration.
+* @param outputFormat Pointer to the output audio format configuration.
+* @param converter Pointer to a variable that receives the created audio converter instance.
+* @return <ul>
+*     <li>{@link AUDIOCONVERTER_SUCCESS} The audio format converter is successfully created and the subsequent process
+*     can be executed normally. </li>
+*     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The input parameter of the function is invalid. Check whether the
+*     input audio format converter pointer is a null pointer. </li>
+*     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} The audio input/output format combination is not supported.
+*     The input or output format is out of the allowed range,
+*     Check the configured audio format. </li>
+*     <li>{@link AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} Failed to create memory allocation for the audio format
+*     converter. </li>
+*     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} System error. Check whether the format conversion is performed using the
+*     destroyed audio format converter. </li>
+*     </ul>
+* @release OH_AudioConverter_Destroy {converter}
+* @since 26.0.0
+*/
 OH_AudioConverter_Result OH_AudioConverter_Create(
     const OH_AudioConverter_Format* inputFormat,
     const OH_AudioConverter_Format* outputFormat,
