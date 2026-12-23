@@ -112,7 +112,8 @@ const char *OH_GetProductSeries(void);
 const char *OH_GetProductModel(void);
 
 /**
- * @brief Obtains the software model. When the same software version is used on different hardware models, this field is used to distinguish different software branches.
+ * @brief Obtains the software model.
+ * When the same software version is used on different hardware models, this field is used to distinguish different software branches.
  *
  * @return Returns a software model. The value is of the string type.
  * @syscap SystemCapability.Startup.SystemInfo
