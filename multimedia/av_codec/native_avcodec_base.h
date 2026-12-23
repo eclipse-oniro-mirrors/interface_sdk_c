@@ -4,7 +4,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *     http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -22,7 +22,6 @@
  *
  * @since 9
  */
-
 /**
  * @file native_avcodec_base.h
  *
@@ -34,16 +33,18 @@
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 9
  */
+
 #ifndef NATIVE_AVCODEC_BASE_H
 #define NATIVE_AVCODEC_BASE_H
+
 #include <stdint.h>
 #include <stdio.h>
 #include "native_avbuffer.h"
 #include "native_avmemory.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
 /**
  * @brief Describes a native object for the graphics interface.
  *
@@ -102,7 +103,7 @@ typedef void (*OH_AVCodecOnStreamChanged)(OH_AVCodec *codec, OH_AVFormat *format
  * @param index Index of the new input buffer.
  * @param data Pointer to the data to fill in the new input buffer.
  * @param userData Pointer to the data on which the caller depends when executing the callback.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVCodecOnNeedInputBuffer
  * @since 9
  */
@@ -119,7 +120,7 @@ typedef void (*OH_AVCodecOnNeedInputData)(OH_AVCodec *codec, uint32_t index, OH_
  * @param data Pointer to the data filled in the new output buffer.
  * @param attr Pointer to the description information about the new output buffer.
  * @param userData Pointer to the data on which the caller depends when executing the callback.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVCodecOnNewOutputBuffer
  * @since 9
  */
@@ -159,7 +160,7 @@ typedef void (*OH_AVCodecOnNewOutputBuffer)(OH_AVCodec *codec, uint32_t index, O
  * @param onStreamChanged Monitor codec stream information, refer to {@link OH_AVCodecOnStreamChanged}
  * @param onNeedInputData Monitoring codec requires input data, refer to {@link OH_AVCodecOnNeedInputData}
  * @param onNeedOutputData Monitor codec to generate output data, refer to {@link OH_AVCodecOnNewOutputData}
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVCodecCallback
  * @since 9
  */
@@ -253,13 +254,6 @@ typedef struct OH_AVDataSourceExt {
 } OH_AVDataSourceExt;
 
 /**
- * @brief Pointer to the key that describes the MIME type of the AVC (H.264) video codec.
- *
- * @since 9
- */
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-
-/**
  * @brief Pointer to the key that describes the MIME type of the AAC audio codec.
  *
  * @since 9
@@ -286,48 +280,6 @@ extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VORBIS;
  * @since 10
  */
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_MPEG;
-
-/**
- * @brief Pointer to the key that describes the MIME type of the HEVC (H.265) video codec.
- *
- * @since 10
- */
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_HEVC;
-
-/**
- * @brief Pointer to the key that describes the MIME type of the MPEG4 video encoder, which is used only for
- * multiplexing MPEG4 video streams.
- *
- * @deprecated 11
- * @useinstead OH_AVCODEC_MIMETYPE_VIDEO_MPEG4_PART2
- * @since 10
- */
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MPEG4;
-
-/**
- * @brief Pointer to the key that describes the MIME type of the JPG image encoder, which is used only for multiplexing
- * JPG covers.
- *
- * @since 10
- */
-extern const char *OH_AVCODEC_MIMETYPE_IMAGE_JPG;
-
-/**
- * @brief Pointer to the key that describes the MIME type of the PNG image encoder, which is used only for multiplexing
- * PNG covers.
- *
- * @since 10
- */
-extern const char *OH_AVCODEC_MIMETYPE_IMAGE_PNG;
-
-/**
- * @brief Pointer to the key that describes the MIME type of the BMP image encoder, which is used only for multiplexing
- * BMP covers.
- *
- * @since 10
- */
-extern const char *OH_AVCODEC_MIMETYPE_IMAGE_BMP;
-
 /**
  * @brief Pointer to the key that describes the MIME type of the Audio Vivid audio codec.
  *
@@ -336,7 +288,7 @@ extern const char *OH_AVCODEC_MIMETYPE_IMAGE_BMP;
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VIVID;
 
 /**
- * @brief Pointer to the key that describes the MIME type of the AMR-NB audio codec.
+ * @brief Pointer to the MIME type of the AMR_NB audio codec.
  *
  * @since 11
  */
@@ -369,28 +321,6 @@ extern const char *OH_AVCODEC_MIMETYPE_AUDIO_G711MU;
  * @since 12
  */
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_APE;
-
-/**
- * @brief Pointer to the key that describes the MIME type of the VVC (H.266) video codec.
- *
- * @since 12
- */
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_VVC;
-
-/**
- * @brief Pointer to the key that describes the MIME type of the SRT subtitle demuxer.
- *
- * @since 12
- */
-extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_SRT;
-
-/**
- * @brief Pointer to the key that describes the MIME type of the WEBVTT subtitle demuxer.
- *
- * @since 12
- */
-extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_WEBVTT;
-
 /**
  * @brief Pointer to the key that describes the MIME type of raw audio streams.
  *
@@ -446,18 +376,6 @@ extern const char *OH_AVCODEC_MIMETYPE_AUDIO_WMAV2;
  * @since 22
  */
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_WMAPRO;
-
-/**
- * @brief Size of the audio data block, in bytes. The value type is int32_t. This key is used only for WMA (V1, V2, and
- * PRO) decoders.
- *
- * The allowed MIME types include **OH_AVCODEC_MIMETYPE_AUDIO_WMAV1**, **OH_AVCODEC_MIMETYPE_AUDIO_WMAV2**, and **
- * OH_AVCODEC_MIMETYPE_AUDIO_WMAPRO**.
- *
- * @since 22
- */
-extern const char *OH_MD_KEY_BLOCK_ALIGN;
-
 /**
  * @brief Pointer to the key that describes the MIME type of the Global System for Mobile Communications (GSM) audio
  * decoder.
@@ -524,12 +442,41 @@ extern const char *OH_AVCODEC_MIMETYPE_AUDIO_COOK;
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_DSD;
 
 /**
+ * @brief Pointer to the key that describes the MIME type of the AVC (H.264) video codec.
+ *
+ * @since 9
+ */
+extern const char *OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+/**
+ * @brief Pointer to the key that describes the MIME type of the HEVC (H.265) video codec.
+ *
+ * @since 10
+ */
+extern const char *OH_AVCODEC_MIMETYPE_VIDEO_HEVC;
+
+/**
+ * @brief Pointer to the key that describes the MIME type of the MPEG4 video encoder, which is used only for
+ * multiplexing MPEG4 video streams.
+ *
+ * @deprecated since 11
+ * @useinstead OH_AVCODEC_MIMETYPE_VIDEO_MPEG4_PART2
+ * @since 10
+ */
+extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MPEG4;
+
+/**
+ * @brief Pointer to the key that describes the MIME type of the VVC (H.266) video codec.
+ *
+ * @since 12
+ */
+extern const char *OH_AVCODEC_MIMETYPE_VIDEO_VVC;
+
+/**
  * @brief Pointer to the key that describes the MIME type of the MPEG2 video codec.
  *
  * @since 17
  */
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MPEG2;
-
 /**
  * @brief Pointer to the key that describes the MIME type of the MPEG4 Part2 video codec.
  *
@@ -634,7 +581,6 @@ extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MSVIDEO1;
  * @since 26.1.0
  */
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_WMV1;
-
 /**
  * @brief Pointer to the key that describes the MIME type of the WMV3 video codec.
  *
@@ -650,28 +596,199 @@ extern const char *OH_AVCODEC_MIMETYPE_VIDEO_WMV3;
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MJPEG;
 
 /**
- * @brief Pointer to the key that describes the surface buffer timestamp. The value is of the int64_t type.
+ * @brief Pointer to the MIME type of the JPG image encoder, which is used only for multiplexing JPG covers.
  *
- * @deprecated 14
- * @since 9
+ * @since 10
  */
-extern const char *OH_ED_KEY_TIME_STAMP;
+extern const char *OH_AVCODEC_MIMETYPE_IMAGE_JPG;
+/**
+ * @brief Pointer to the key that describes the MIME type of the PNG image encoder, which is used only for multiplexing
+ * PNG covers.
+ *
+ * @since 10
+ */
+extern const char *OH_AVCODEC_MIMETYPE_IMAGE_PNG;
+/**
+ * @brief Pointer to the key that describes the MIME type of the BMP image encoder, which is used only for multiplexing
+ * BMP covers.
+ *
+ * @since 10
+ */
+extern const char *OH_AVCODEC_MIMETYPE_IMAGE_BMP;
 
 /**
- * @brief Pointer to the key that describes the end of stream for the surface buffer. The value type is int32_t.
+ * @brief Pointer to the MIME type of the SRT subtitle demuxer.
  *
- * @deprecated 14
- * @since 9
+ * @since 12
  */
-extern const char *OH_ED_KEY_EOS;
+extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_SRT;
 
 /**
- * @brief Pointer to the key that describes the track type in a media file. The value type is int32_t. For details, see
+ * @brief Pointer to the key that describes the MIME type of the WEBVTT subtitle demuxer.
+ *
+ * @since 12
+ */
+extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_WEBVTT;
+
+/**
+ * @brief Pointer to the key that describes the media type of a track. The value type is int32_t. For details, see
  * {@link OH_MediaType}.
  *
  * @since 9
  */
 extern const char *OH_MD_KEY_TRACK_TYPE;
+/**
+ * @brief Pointer to the key that describes the duration in a media file, in microseconds. The value type is int64_t.
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_DURATION;
+/**
+ * @brief Pointer to the key that describes the title of a media file . The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_TITLE;
+/**
+ * @brief Pointer to the key that describes the artist in a media file. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_ARTIST;
+/**
+ * @brief Pointer to the key that describes the album in a media file. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_ALBUM;
+/**
+ * @brief Pointer to the key that describes the album artist of the input media. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_ALBUM_ARTIST;
+
+/**
+ * @brief Pointer to the key that describes the date in a media file, for example, 2024. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_DATE;
+/**
+ * @brief Pointer to the key that describes the comment in a media file. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_COMMENT;
+/**
+ * @brief Pointer to the key that describes the genre in a media file. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_GENRE;
+/**
+ * @brief Pointer to the key that describes the copyright of a media file. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_COPYRIGHT;
+/**
+ * @brief Pointer to the key that describes language of a media file. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_LANGUAGE;
+/**
+ * @brief Pointer to the key that describes the description of a media file. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_DESCRIPTION;
+/**
+ * @brief Pointer to the key that describes the lyrics in a media file. The value type is char *.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_LYRICS;
+/**
+ * @brief Pointer to the key that describes the number of tracks in a media file. The value type is int32_t.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_TRACK_COUNT;
+/**
+ * @brief Pointer to the key that describes the start time of the first frame in a media file, measured in microseconds.
+ * The value type is int64_t.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_START_TIME;
+/**
+ * @brief Pointer to the key that describes the start time of the track, measured in microseconds. The value type is
+ * int64_t.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_TRACK_START_TIME;
+/**
+ * @brief Pointer to the key that describes the media file creation time. The value type is char *. The value must be
+ * in the UTC time format complying with ISO 8601. Time format example: 2024-12-28T00:00:00.000000Z
+ *
+ * @since 14
+ */
+extern const char *OH_MD_KEY_CREATION_TIME;
+/**
+ * @brief Pointer to the key that specifies whether the moov metadata should be at the front of a media file. The value
+ * type is int32_t. The value **1** indicates that the moov metadata should be at the front of a media file, and **0**
+ * indicates that the moov metadata should not be at the front of a media file. The default value is **0**.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_ENABLE_MOOV_FRONT;
+/**
+ * @brief Pointer to the key that describes the reference relationship between media file tracks. The value type is
+ * int32_t*.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_REFERENCE_TRACK_IDS;
+/**
+ * @brief Pointer to the key that describes the auxiliary track type of a media file. The value type is char *.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_TRACK_REFERENCE_TYPE;
+/**
+ * @brief Pointer to the key that describes the auxiliary track description of a media file. The value type is char *.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_TRACK_DESCRIPTION;
+
+/**
+ * @brief Key for latitude, value type is float, The range is [-90.0, 90.0].
+ *
+ * Represents the latitude of the geographic location.
+ *
+ * @since 24
+ */
+extern const char *OH_MD_KEY_LATITUDE;
+
+/**
+ * @brief Longitude key. The value is of the float type, and the value range is [-180.0, 180.0]. It indicates the
+ * longitude in geographic location information.
+ *
+ * @since 24
+ */
+extern const char *OH_MD_KEY_LONGITUDE;
+
+/**
+ * @brief Altitude key. The value is of the float type. This key is optional. It indicates the altitude in geographic
+ * location information.
+ *
+ * @since 24
+ */
+extern const char *OH_MD_KEY_ALTITUDE;
 
 /**
  * @brief Pointer to the key that describes the MIME type of the codec. The value type is char *.
@@ -681,26 +798,304 @@ extern const char *OH_MD_KEY_TRACK_TYPE;
 extern const char *OH_MD_KEY_CODEC_MIME;
 
 /**
- * @brief Pointer to the key that describes the duration in a media file, in microseconds. The value type is int64_t.
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_DURATION;
-
-/**
  * @brief Pointer to the key that describes the bit rate, in bps. The value type is int64_t.
  * You can call {@link OH_AVCapability_GetEncoderBitrateRange} to obtain the value range.
  *
  * @since 9
  */
 extern const char *OH_MD_KEY_BITRATE;
-
 /**
  * @brief Pointer to the key that describes the maximum size of an input stream to decode. The value type is int32_t.
  *
  * @since 9
  */
 extern const char *OH_MD_KEY_MAX_INPUT_SIZE;
+/**
+ * @brief Pointer to the key that describes the encoding grading. The value type is int32_t. For details,
+ * see {@link OH_AVCProfile}, {@link OH_HEVCProfile}, and {@link OH_AACProfile}.
+ * You can call {@link OH_AVCapability_GetSupportedProfiles} to obtain the supported profiles.
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_PROFILE;
+/**
+ * @brief Pointer to the key that describes the codec-specific data. In the case of video, data carried in **SPS/PPS**
+ * is transferred. In the case of audio, data carried in **extraData** is transferred. The value type is uint8_t\*.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_CODEC_CONFIG;
+/**
+ * @brief Pointer to the key that describes the maximum number of input buffers. The value type is int32_t.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_MAX_INPUT_BUFFER_COUNT;
+/**
+ * @brief Pointer to the key that describes the maximum number of output buffers. The value type is int32_t.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_MAX_OUTPUT_BUFFER_COUNT;
+/**
+ * @brief Pointer to the key that describes the decoding timestamp corresponding to the audio, video, or subtitle
+ * sample carried in AVBuffer, in microseconds. The value type is int64_t.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_DECODING_TIMESTAMP;
+/**
+ * @brief Pointer to the key that describes the duration corresponding to the audio, video, or subtitle sample carried
+ * in AVBuffer, in microseconds. The value type is int64_t.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_BUFFER_DURATION;
+/**
+ * @brief Pointer to the key that describes the enabled status of audio/video codec synchronization. The value type is
+ * int32_t. **1** if enabled, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero value,
+ * the value **1** is used. This key is optional.
+ *
+ * If this feature is enabled, pay attention to the following:
+ * 1. The codec cannot have a callback function.
+ * 2. You must use the buffer query API instead of the callback function.
+ * 3. The key can be used only in the configuration phase.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_ENABLE_SYNC_MODE;
+
+/**
+ * @brief Pointer to the key that describes the size of the audio data block, in bytes. The value type is int32_t. This
+ * key is used only for WMA(V1, V2, and PRO) decoders.
+ *
+ * Supported MIME types: {@link OH_AVCODEC_MIMETYPE_AUDIO_WMAV1}, {@link OH_AVCODEC_MIMETYPE_AUDIO_WMAV2},
+ * and {@link OH_AVCODEC_MIMETYPE_AUDIO_WMAPRO}.
+ *
+ * @since 22
+ */
+extern const char *OH_MD_KEY_BLOCK_ALIGN;
+
+/**
+ * @brief Pointer to the key that describes the original audio format. The value type is int32_t.
+ * For details, see {@link OH_BitsPerSample}.
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_AUDIO_SAMPLE_FORMAT;
+/**
+ * @brief Pointer to the key that describes the number of audio channels. The value type is int32_t.
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_AUD_CHANNEL_COUNT;
+/**
+ * @brief Pointer to the key that describes the audio sampling rate. The value type is int32_t.
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_AUD_SAMPLE_RATE;
+/**
+ * @brief Pointer to the key that describes the required encoding channel layout. The value type is int64_t. This key
+ * applies only to encoders. For details, see {@link OH_AudioChannelLayout}.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_CHANNEL_LAYOUT;
+/**
+ * @brief Pointer to the key that describes the number of bits per sample. The value type is int32_t.
+ * This key is optional.
+ *
+ * In versions earlier than API version 20, this parameter must be set to **1** for FLAC encoding. Otherwise,
+ * {@link OH_AudioCodec_Configure} returns the error code {@link AV_ERR_INVALID_VAL}. However, this parameter has no
+ * actual effect and does not affect the encoding result.
+ *
+ * Starting from API version 20, you do not need to set it anymore.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_BITS_PER_CODED_SAMPLE;
+/**
+ * @brief Pointer to the key that describes the AAC format, which can be ADTS or LATM. The value type is int32_t. The
+ * value **0** means the LATM format, and **1** means the ADTS format. This key is supported by AAC decoders.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_AAC_IS_ADTS;
+/**
+ * @brief Pointer to the key that describes the AAC SBR format. The value type is int32_t. This key applies to AAC
+ * encoders.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_SBR;
+/**
+ * @brief Pointer to the key that describes the FLAC compliance level. The value type is int32_t. This key is used only
+ * for audio encoding.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_COMPLIANCE_LEVEL;
+/**
+ * @brief Pointer to the key that describes the vorbis identification header. The value type is uint8_t*. This key
+ * applies only to Vorbis decoders.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_IDENTIFICATION_HEADER;
+/**
+ * @brief Pointer to the key that describes the vorbis setup header. The value type is uint8_t*. This key applies only
+ * to Vorbis decoders.
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_SETUP_HEADER;
+/**
+ * @brief Pointer to the key that describes the audio codec compression level. The value type is int32_t type. This key
+ * is used only for audio encoding.
+ *
+ * @since 11
+ */
+extern const char *OH_MD_KEY_AUDIO_COMPRESSION_LEVEL;
+/**
+ * @brief Pointer to the key that describes the number of audio objects. The value type is int32_t. This key is used
+ * for Audio Vivid.
+ *
+ * @since 11
+ */
+extern const char *OH_MD_KEY_AUDIO_OBJECT_NUMBER;
+/**
+ * @brief Pointer to the key that describes the Audio Vivid metadata. The value type is uint8_t*. This key is used
+ * for Audio Vivid.
+ *
+ * @since 11
+ */
+extern const char *OH_MD_KEY_AUDIO_VIVID_METADATA;
+/**
+ * @brief Key for setting the Audio Vivid signal input format.
+ *
+ * Required for Audio Vivid encoder. Specifies the signal format of input data.
+ * The value should be from {@link OH_AudioVividSignalFormat}.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_VIVID_SIGNAL_FORMAT;
+/**
+ * @brief Key for setting or querying the maximum input buffer size of the audio encoder. The value type is int32_t. The
+ * unit is byte. This key is used to configure or obtain the maximum value of the input buffer of the audio encoder. The
+ * actual buffer size is restricted by the encoder implementation. If the value exceeds the upper limit, the buffer size
+ * is set to the upper limit(10 MB). This parameter is optional. If this parameter is not set, the encoder uses the
+ * default buffer size.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_MAX_INPUT_BUFFER_SIZE;
+/**
+ * @brief Key for configuring the PTS output mode of the audio encoder.
+ *
+ * Sets the PTS output behavior mode. The value type is int32_t from {@link OH_AudioEncoderPTSMode}.
+ * Optional. Defaults to {@link OH_AUDIO_ENCODER_PTS_MODE_DEFAULT} if not set.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_ENCODER_PTS_MODE;
+/**
+ * @brief Key for enabling sample format conversion in the audio encoder.
+ * Optional. The value type is int32_t (0 or 1). 1 is enabled, 0 is disabled. Defaults to 0.
+ *
+ * The audio encoder supports only a limited number of sample formats. After this configuration is enabled, if
+ * an unsupported sampling format is used, the audio encoder will convert the sample format to an supported one for
+ * encoding. The supported sample formats before conversion are as follows: {@link SAMPLE_U8}, {@link SAMPLE_S16LE},
+ * {@link SAMPLE_S24LE}, {@link SAMPLE_S32LE}, {@link SAMPLE_F32LE}.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_ENCODER_ENABLE_SAMPLE_FORMAT_CONVERT;
+
+/**
+ * @brief Key for setting the soundbed channel layout.
+ *
+ * Configures the channel layout for soundbed. The value should be from {@link OH_AudioChannelLayout}.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_SOUNDBED_LAYOUT;
+
+/**
+ * @brief Key for setting the soundbed bitrate in bits per second.
+ *
+ * Configures the bitrate for soundbed channels. The actual bitrate may be adjusted by the encoder
+ * based on codec capabilities and constraints.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_SOUNDBED_BITRATE;
+
+/**
+ * @brief Key for setting the audio object bitrate in bits per second. The value type is int64_t.
+ *
+ * Configures the bitrate for audio objects. The actual bitrate may be adjusted by the encoder
+ * based on codec capabilities and constraints.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_OBJECT_BITRATE;
+
+/**
+ * @brief Pointer to the key carried in the OH_AVBuffer used to skip part of the decoded audio data. It is measured in
+ * sample points, with a value type of uint8_t*. This key is supported when using MP3, Vorbis, or OPUS decoders.
+ *
+ * It is carried only by the first and last frames of an audio stream and is optional. Method 1: Obtain the information
+ * during demultiplexing and set it to the input OH_AVBuffer used for decoding.
+ *
+ * 1. Obtain the OH_AVBuffer used for decoding from the callback function {@link OH_AVCodecOnNeedInputBuffer} of
+ * {@link OH_AVCodecCallback}.
+ *
+ * 2. Call {@link OH_AVDemuxer_ReadSampleBuffer} to read audio data. This function automatically sets **
+ * OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO** when needed.
+ *
+ * 3. Call {@link OH_AudioCodec_PushInputBuffer} to push the input OH_AVBuffer for decoding.
+ *
+ * Method 2: Construct the data required by the key and set it to the input OH_AVBuffer used for decoding.
+ *
+ * Create a 10-byte uint8_t[] array with the structure as follows:
+ *
+ * 1. Bytes 0-3 (uint32_t, little-endian): number of samples to skip from the beginning of this frame.
+ *
+ * 2. Bytes 4-7 (uint32_t, little-endian): number of samples to skip from the end of this frame (must not exceed the
+ * frame's total sample count).
+ *
+ * 3. Bytes 8-9: reserved; set to **0**.
+ *
+ * @since 23
+ */
+extern const char *OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO;
+
+/**
+ * @brief Pointer to the key for enabling {@link OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO} in the audio decoder.
+ * The value type is int32_t. **1** to enable, **0** otherwise. The default value is **0**.
+ * If this parameter is set to a value other than **1**, the value **0** is used.
+ *
+ * This key is optional. It is for the audio decoder only.
+ *
+ * @since 24
+ */
+extern const char *OH_MD_KEY_ENABLE_BUFFER_SKIP_SAMPLES;
+
+/**
+ * @brief Pointer to the key that describes the surface buffer timestamp. The value is of the int64_t type.
+ *
+ * @deprecated since 14
+ * @since 9
+ */
+extern const char *OH_ED_KEY_TIME_STAMP;
+/**
+ * @brief Pointer to the key that describes the end of stream for the surface buffer. The value type is int32_t.
+ *
+ * @deprecated since 14
+ * @since 9
+ */
+extern const char *OH_ED_KEY_EOS;
 
 /**
  * @brief Pointer to the key that describes the video width. The value type is int32_t.
@@ -737,21 +1132,12 @@ extern const char *OH_MD_KEY_HEIGHT;
 extern const char *OH_MD_KEY_PIXEL_FORMAT;
 
 /**
- * @brief Pointer to the key that describes the original audio format. The value type is int32_t.
- * For details, see {@link OH_BitsPerSample}.
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_AUDIO_SAMPLE_FORMAT;
-
-/**
  * @brief Pointer to the key that describes the video frame rate. The value type is double. The value must be greater
  * than **0**. You can call {@link OH_AVCapability_GetVideoFrameRateRange} to obtain the value range.
  *
  * @since 9
  */
 extern const char *OH_MD_KEY_FRAME_RATE;
-
 /**
  * @brief Pointer to the key that describes the video encoding bit rate mode. The value type is int32_t. For details,
  * see {@link OH_BitrateMode}.
@@ -759,29 +1145,6 @@ extern const char *OH_MD_KEY_FRAME_RATE;
  * @since 9
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE;
-
-/**
- * @brief Pointer to the key that describes the encoding grading. The value type is int32_t. For details,
- * see {@link OH_AVCProfile}, {@link OH_HEVCProfile}, and {@link OH_AACProfile}.
- * You can call {@link OH_AVCapability_GetSupportedProfiles} to obtain the supported profiles.
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_PROFILE;
-
-/**
- * @brief Pointer to the key that describes the number of audio channels. The value type is int32_t.
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_AUD_CHANNEL_COUNT;
-
-/**
- * @brief Pointer to the key that describes the audio sampling rate. The value type is int32_t.
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_AUD_SAMPLE_RATE;
 
 /**
  * @brief Pointer to the key that describes the key frame interval, in milliseconds. The value type is int32_t. This
@@ -793,33 +1156,6 @@ extern const char *OH_MD_KEY_AUD_SAMPLE_RATE;
  * @since 9
  */
 extern const char *OH_MD_KEY_I_FRAME_INTERVAL;
-
-/**
- * @brief Key for video transform type, value type is int32_t, see {@link OH_NativeBuffer_TransformType}.
- *
- * This key is used to set the surface transform for video decoders (surface mode).
- * If not specified, the default value is 0 ({@link NATIVEBUFFER_ROTATE_NONE}).
- *
- * This key and {@link OH_MD_KEY_ROTATION} are mutually exclusive. If both are provided,
- * OH_MD_KEY_VIDEO_TRANSFORM_TYPE takes precedence.
- *
- * Note that the degrees specified in {@link OH_NativeBuffer_TransformType} represent counter-clockwise rotation,
- * which are opposite to the direction of rotation defined by {@link OH_MD_KEY_ROTATION}.
- *
- * The correspondence is:
- *
- * - {@link NATIVEBUFFER_ROTATE_NONE}  => same as OH_MD_KEY_ROTATION = 0
- *
- * - {@link NATIVEBUFFER_ROTATE_90}    => same as OH_MD_KEY_ROTATION = 270
- *
- * - {@link NATIVEBUFFER_ROTATE_180}   => same as OH_MD_KEY_ROTATION = 180
- *
- * - {@link NATIVEBUFFER_ROTATE_270}   => same as OH_MD_KEY_ROTATION = 90
- *
- * @since 22
- */
-extern const char *OH_MD_KEY_VIDEO_TRANSFORM_TYPE;
-
 /**
  * @brief Pointer to the key that describes the rotation angle of the surface, with a clockwise direction. The value
  * type is int32_t, and the value range is {0, 90, 180, 270}. The default value is 0.
@@ -834,6 +1170,32 @@ extern const char *OH_MD_KEY_VIDEO_TRANSFORM_TYPE;
 extern const char *OH_MD_KEY_ROTATION;
 
 /**
+ * @brief Key for video transform type, value type is int32_t, see {@link OH_NativeBuffer_TransformType}.
+ *
+ * This key is used to set the surface transform for video decoders (surface mode).
+ * If not specified, the default value is 0 ({@link NATIVEBUFFER_ROTATE_NONE}).
+ *
+ * This key and {@link OH_MD_KEY_ROTATION} are mutually exclusive. If both are provided,
+ * OH_MD_KEY_VIDEO_TRANSFORM_TYPE takes precedence.
+ *
+ * Note that the degrees specified in {@link OH_NativeBuffer_TransformType} represent counter-clockwise rotation,
+ * which are opposite to the direction of rotation defined by {@link OH_MD_KEY_ROTATION}.
+ *
+ *The correspondence is:
+ *
+ * - {@link NATIVEBUFFER_ROTATE_NONE}  => same as OH_MD_KEY_ROTATION = 0
+ *
+ * - {@link NATIVEBUFFER_ROTATE_90}    => same as OH_MD_KEY_ROTATION = 270
+ *
+ * - {@link NATIVEBUFFER_ROTATE_180}   => same as OH_MD_KEY_ROTATION = 180
+ *
+ * - {@link NATIVEBUFFER_ROTATE_270}   => same as OH_MD_KEY_ROTATION = 90
+ *
+ * @since 22
+ */
+extern const char *OH_MD_KEY_VIDEO_TRANSFORM_TYPE;
+
+/**
  * @brief Pointer to the key that describes the video YUV value range flag. The value type is int32_t. The value **1**
  * means a full range, and **0** means a limited range. The default value is **0**. If this parameter is set to a non-
  * zero value, the value **1** is used.
@@ -841,7 +1203,6 @@ extern const char *OH_MD_KEY_ROTATION;
  * @since 10
  */
 extern const char *OH_MD_KEY_RANGE_FLAG;
-
 /**
  * @brief Pointer to the key that describes the video primary colors. The value type is int32_t. The default value is
  * **COLOR_PRIMARY_UNSPECIFIED**. For details, see {@link OH_ColorPrimary}. The value complies with Table 2 in H.273.
@@ -849,7 +1210,6 @@ extern const char *OH_MD_KEY_RANGE_FLAG;
  * @since 10
  */
 extern const char *OH_MD_KEY_COLOR_PRIMARIES;
-
 /**
  * @brief Pointer to the key that describes the video transfer characteristics. The value type is int32_t. The default
  * value is **TRANSFER_CHARACTERISTIC_UNSPECIFIED**. For details, see {@link OH_TransferCharacteristic}. The value
@@ -858,7 +1218,6 @@ extern const char *OH_MD_KEY_COLOR_PRIMARIES;
  * @since 10
  */
 extern const char *OH_MD_KEY_TRANSFER_CHARACTERISTICS;
-
 /**
  * @brief Pointer to the key that describes the video matrix coefficients. The value type is int32_t. The default value
  * is **MATRIX_COEFFICIENT_UNSPECIFIED**. For details, see {@link OH_MatrixCoefficient}. The value must comply with
@@ -867,7 +1226,6 @@ extern const char *OH_MD_KEY_TRANSFER_CHARACTERISTICS;
  * @since 10
  */
 extern const char *OH_MD_KEY_MATRIX_COEFFICIENTS;
-
 /**
  * @brief Pointer to the key that describes the request for immediate encoding of I-frames. The value type is int32_t.
  * This key is used in {@link OH_VideoEncoder_SetParameter} or takes effect immediately with each frame.
@@ -875,7 +1233,6 @@ extern const char *OH_MD_KEY_MATRIX_COEFFICIENTS;
  * @since 10
  */
 extern const char *OH_MD_KEY_REQUEST_I_FRAME;
-
 /**
  * @brief Pointer to the key that describes the required encoding quality. The value type is int32_t. The default value
  * is **50**. In H.264 and H.265 encoding scenarios, the value range can be obtained by calling
@@ -886,193 +1243,17 @@ extern const char *OH_MD_KEY_REQUEST_I_FRAME;
 extern const char *OH_MD_KEY_QUALITY;
 
 /**
- * @brief Pointer to the key that describes the codec-specific data. In the case of video, data carried in **SPS/PPS**
- * is transferred. In the case of audio, data carried in **extraData** is transferred. The value type is uint8_t\*.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_CODEC_CONFIG;
-
-/**
- * @brief Pointer to the key that describes the title of a media file . The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_TITLE;
-
-/**
- * @brief Pointer to the key that describes the artist in a media file. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_ARTIST;
-
-/**
- * @brief Pointer to the key that describes the album in a media file. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_ALBUM;
-
-/**
- * @brief Pointer to the key that describes the album artist of the input media. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_ALBUM_ARTIST;
-
-/**
- * @brief Pointer to the key that describes the date in a media file, for example, 2024. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_DATE;
-
-/**
- * @brief Pointer to the key that describes the comment in a media file. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_COMMENT;
-
-/**
- * @brief Pointer to the key that describes the genre in a media file. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_GENRE;
-
-/**
- * @brief Pointer to the key that describes the copyright of a media file. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_COPYRIGHT;
-
-/**
- * @brief Pointer to the key that describes language of a media file. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_LANGUAGE;
-
-/**
- * @brief Pointer to the key that describes the description of a media file. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_DESCRIPTION;
-
-/**
- * @brief Pointer to the key that describes the lyrics in a media file. The value type is char *.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_LYRICS;
-
-/**
- * @brief Pointer to the key that describes the number of tracks in a media file. The value type is int32_t.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_TRACK_COUNT;
-
-/**
- * @brief Pointer to the key that describes the required encoding channel layout. The value type is int64_t. This key
- * applies only to encoders. For details, see {@link OH_AudioChannelLayout}.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_CHANNEL_LAYOUT;
-
-/**
- * @brief Pointer to the key that describes the number of bits per sample. The value type is int32_t.
- * This key is optional.
- *
- * In versions earlier than API version 20, this parameter must be set to **1** for FLAC encoding. Otherwise,
- * {@link OH_AudioCodec_Configure} returns the error code {@link AV_ERR_INVALID_VAL}. However, this parameter has no
- * actual effect and does not affect the encoding result.
- *
- * Starting from API version 20, you do not need to set it anymore.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_BITS_PER_CODED_SAMPLE;
-
-/**
- * @brief Pointer to the key that describes the AAC format, which can be ADTS or LATM. The value type is int32_t. The
- * value **0** means the LATM format, and **1** means the ADTS format. This key is supported by AAC decoders.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_AAC_IS_ADTS;
-
-/**
- * @brief Pointer to the key that describes the AAC SBR format. The value type is int32_t. This key applies to AAC
- * encoders.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_SBR;
-
-/**
- * @brief Pointer to the key that describes the FLAC compliance level. The value type is int32_t. This key is used only
- * for audio encoding.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_COMPLIANCE_LEVEL;
-
-/**
- * @brief Pointer to the key that describes the vorbis identification header. The value type is uint8_t*. This key
- * applies only to Vorbis decoders.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_IDENTIFICATION_HEADER;
-
-/**
- * @brief Pointer to the key that describes the vorbis setup header. The value type is uint8_t*. This key applies only
- * to Vorbis decoders.
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_SETUP_HEADER;
-
-/**
  * @brief Pointer to the key that describes the video scaling mode. The value type is int32_t.
  * For details, see {@link OH_ScalingMode}.
  *
  * You are advised to set the scaling mode by calling {@link OH_NativeWindow_NativeWindowSetScalingModeV2}. This key is
  * optional and is used only for video decoding in surface mode.
  *
- * @deprecated 14
+ * @deprecated since 14
  * @useinstead OH_NativeWindow_NativeWindowSetScalingModeV2
  * @since 10
  */
 extern const char *OH_MD_KEY_SCALING_MODE;
-
-/**
- * @brief Pointer to the key that describes the maximum number of input buffers. The value type is int32_t.
- *
- * @since 10
- */
-extern const char *OH_MD_MAX_INPUT_BUFFER_COUNT;
-
-/**
- * @brief Pointer to the key that describes the maximum number of output buffers. The value type is int32_t.
- *
- * @since 10
- */
-extern const char *OH_MD_MAX_OUTPUT_BUFFER_COUNT;
-
-/**
- * @brief Pointer to the key that describes the audio codec compression level. The value type is int32_t type. This key
- * is used only for audio encoding.
- *
- * @since 11
- */
-extern const char *OH_MD_KEY_AUDIO_COMPRESSION_LEVEL;
 
 /**
  * @brief Pointer to the key that specifies whether the video track in a media file is HDR Vivid. The value type is
@@ -1085,22 +1266,6 @@ extern const char *OH_MD_KEY_AUDIO_COMPRESSION_LEVEL;
 extern const char *OH_MD_KEY_VIDEO_IS_HDR_VIVID;
 
 /**
- * @brief Pointer to the key that describes the number of audio objects. The value type is int32_t. This key is used
- * for Audio Vivid.
- *
- * @since 11
- */
-extern const char *OH_MD_KEY_AUDIO_OBJECT_NUMBER;
-
-/**
- * @brief Pointer to the key that describes the Audio Vivid metadata. The value type is uint8_t*. This key is used
- * for Audio Vivid.
- *
- * @since 11
- */
-extern const char *OH_MD_KEY_AUDIO_VIVID_METADATA;
-
-/**
  * @brief Pointer to the key that describes the maximum number of long-term reference (LTR) frames obtained during
  * video encoding. The value type is int32_t.
  *
@@ -1110,7 +1275,6 @@ extern const char *OH_MD_KEY_AUDIO_VIVID_METADATA;
  * @since 12
  */
 extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT;
-
 /**
  * @brief Pointer to the key that describes the enabled status of temporal scalability. The value type is int32_t. **1**
  * if enabled, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero value, the value **
@@ -1127,7 +1291,6 @@ extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT;
  * @since 12
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY;
-
 /**
  * @brief Pointer to the key that describes the size of a temporal image group. The value type is int32_t. This key is
  * valid only when temporal scalability is enabled.
@@ -1137,7 +1300,6 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY;
  * @since 12
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_SIZE;
-
 /**
  * @brief Pointer to the key that describes the reference mode in a temporal image group. The value type is int32_t.
  * For details, see {@link OH_TemporalGopReferenceMode}. This key is valid only when temporal scalability is enabled.
@@ -1147,7 +1309,6 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_SIZE;
  * @since 12
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE;
-
 /**
  * @brief Pointer to the key that describes the temporal layer ID in a group of pictures (GOP).
  * The value type is int32_t.
@@ -1166,6 +1327,485 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE;
  * @since 26.0.0
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_LAYER_ID;
+/**
+ * @brief Pointer to the key that describes the number of LTR frames. The value type is int32_t. The value must be
+ * within the supported value range.
+ *
+ * Before using this key, you can use the API {@link OH_AVCapability_GetFeatureProperties} and the enumerated value
+ * **VIDEO_ENCODER_LONG_TERM_REFERENCE** in {@link OH_AVCapabilityFeature} to query the number of supported LTR frames.
+ * This key is optional and used only in the configuration phase of video encoding.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
+
+/**
+ * @brief Pointer to the key that specifies whether the current frame is marked as an LTR frame. The value type is
+ * int32_t. **1** if marked, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero value,
+ * the value **1** is used.
+ *
+ * This key takes effect only after the number of LTR frames is configured.
+ *
+ * This key is optional and is used only for video encoding input rotation. The configuration takes effect immediately.
+ *
+ * For details, see {@link Temporally Scalable Video Coding}.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_MARK_LTR;
+
+/**
+ * @brief Pointer to the key that describes the POC number of the LTR frame referenced by the current frame. The value
+ * type is int32_t.
+ *
+ * This key is optional and is used only for video encoding input rotation. The configuration takes effect immediately.
+ *
+ * For details, see {@link Temporally Scalable Video Coding}.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_USE_LTR;
+
+/**
+ * @brief Pointer to the key that specifies whether the frame corresponding to the stream output from the current
+ * OH_AVBuffer is marked as an LTR frame. The value type is int32_t. **1** if marked, **0** otherwise. The default
+ * value is **0**. If this parameter is set to a non-zero value, the value **1** is used.
+ *
+ * This key is optional and is used only for video encoding output rotation.
+ *
+ * It indicates the attribute of a frame.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_PER_FRAME_IS_LTR;
+
+/**
+ * @brief Pointer to the key that describes the POC of the frame. The value type is int32_t.
+ *
+ * This key is optional and is used only for video encoding output rotation.
+ *
+ * It indicates the attribute of a frame.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_PER_FRAME_POC;
+/**
+ * @brief Pointer to the key that describes the top coordinate (y) of the cropped rectangle. The value type is int32_t.
+ *
+ * The row at the top of the cropped rectangle is contained, and the row index starts from 0.
+ *
+ * This key is used only for video decoding.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_CROP_TOP;
+/**
+ * @brief Pointer to the key that describes the bottom coordinate (y) of the cropped rectangle. The value type is
+ * int32_t.
+ *
+ * The row at the bottom of the cropped rectangle is contained, and the row index starts from 0.
+ *
+ * This key is used only for video decoding.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_CROP_BOTTOM;
+/**
+ * @brief Pointer to the key that describes the left coordinate (x) of the cropped rectangle. The value type is int32_t.
+ *
+ * The leftmost column of the cropped rectangle is contained, and the column index starts from 0.
+ *
+ * This key is used only for video decoding.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_CROP_LEFT;
+/**
+ * @brief Pointer to the key that describes the right coordinate (x) of the cropped rectangle. The value type is
+ * int32_t.
+ *
+ * The rightmost column of the cropped rectangle is contained, and the column index starts from 0.
+ *
+ * This key is used only for video decoding.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_CROP_RIGHT;
+/**
+ * @brief Pointer to the key that describes the stride of the video frame. The value type is int32_t.
+ *
+ * Stride indicates the byte distance between the start positions of two consecutive rows in memory.
+ * Due to hardware alignment requirements, the stride is typically greater than or equal to the image's active width.
+ * When the stride equals the width, there is no horizontal padding. You should always obtain the actual stride through
+ * {@link OH_VideoEncoder_GetInputDescription} (for encoding),
+ * {@link OH_VideoDecoder_GetOutputDescription} (for decoding), or **OH_AVFormat** in
+ * the {@link OH_AVCodecOnStreamChanged} callback, instead of assuming a fixed value.
+ * For details about the example, see step 8 in [video encoding](../../../media/avcodec/video-encoding.md#buffer-mode)
+ * in buffer mode or step 11 in [video decoding](../../../media/avcodec/video-decoding.md#buffer-mode) in buffer mode.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_STRIDE;
+/**
+ * @brief Pointer to the key that describes the height of the video frame. The value type is int32_t.
+ *
+ * Height indicates the total number of rows allocated in the memory for a single plane. Due to hardware alignment
+ * requirements, **sliceHeight** is typically greater than or equal to the image's active height.
+ * The offset of the start address of the U plane relative to the origin of the Y plane is **sliceHeight** x **stride**.
+ * You should always obtain the actual height through {@link OH_VideoEncoder_GetInputDescription} (for encoding),
+ * {@link OH_VideoDecoder_GetOutputDescription} (for decoding), or **OH_AVFormat** in
+ * the {@link OH_AVCodecOnStreamChanged} callback, instead of assuming a fixed value.
+ * For details about the example, see step 8 in [video encoding](../../../media/avcodec/video-encoding.md#buffer-mode)
+ * in buffer mode or step 11 in [video decoding](../../../media/avcodec/video-decoding.md#buffer-mode) in buffer mode.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_SLICE_HEIGHT;
+/**
+ * @brief Pointer to the key that describes the actual active width of a decoded video frame. The value type is int32_t.
+ * This key is read-only and used only for video decoding.
+ *
+ * You can obtain the width from the returned **OH_AVFormat** instance when {@link OH_VideoDecoder_GetOutputDescription}
+ * is called or decoded output stream changes are detected through the {@link OH_AVCodecOnStreamChanged}
+ * callback. This value indicates the visible width after cropping, which is different from **OH_MD_KEY_WIDTH** set in
+ * the configuration phase. The latter is a configuration hint used for pre-allocating buffers. When cropping is
+ * applied, this value (rather than the stride) should be used as the actual width for displaying or saving the image.
+ * For details about the image layout and usage example, see step 8 in
+ * [video encoding](../../../media/avcodec/video-encoding.md#buffer-mode) in buffer mode or
+ * step 11 in [video decoding](../../../media/avcodec/video-decoding.md#buffer-mode) in buffer mode.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_PIC_WIDTH;
+/**
+ * @brief Pointer to the key that describes the actual active height of a decoded video frame.
+ * The value type is int32_t. This key is read-only and used only for video decoding.
+ *
+ * You can obtain the height from the returned **OH_AVFormat** instance when
+ * {@link OH_VideoDecoder_GetOutputDescription} is called or decoded output bitstream changes are detected through
+ * the {@link OH_AVCodecOnStreamChanged} callback. This value indicates the visible height after cropping,
+ * which is different from **OH_MD_KEY_HEIGHT** set in the configuration phase. The latter is a configuration hint used
+ * for pre-allocating buffers. When cropping is applied, this value (rather than **sliceHeight**) should be used as the
+ * actual height for displaying or saving the image.
+ * For details about the image layout and usage example, see step 8
+ * in [video encoding](../../../media/avcodec/video-encoding.md#buffer-mode) in buffer mode or
+ * step 11 in [video decoding](../../../media/avcodec/video-decoding.md#buffer-mode) in buffer mode.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_PIC_HEIGHT;
+/**
+ * @brief Pointer to the key that describes the enabled status of low-latency video decoding. The value type is int32_t.
+ * **1** if enabled, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero value, the
+ * value **1** is used.
+ *
+ * This key is optional and used only in the configuration phase.
+ * If enabled, the input and output data held by the video decoder does not exceed the amount required by the decoder
+ * standard.
+ * You can call {@link OH_AVCapability_IsFeatureSupported} to check whether a specific decoder supports low-latency
+ * decoding. If supported, the video decoder outputs frames in the decoding sequence when low-latency video codec is
+ * enabled.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_ENABLE_LOW_LATENCY;
+/**
+ * @brief Pointer to the key that describes the maximum Quantization Parameter (QP) allowed by the video encoder. The
+ * value type is int32_t.
+ *
+ * This key is used in the configuration or parameter setting phase or takes effect immediately with each
+ * frame.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_MAX;
+/**
+ * @brief Pointer to the key that describes the minimum QP allowed by the video encoder. The value type is int32_t.
+ *
+ * This key is used in the configuration or parameter setting phase or takes effect immediately with each
+ * frame.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_MIN;
+/**
+ * @brief Pointer to the key that describes the average QP of video frames. The value type is int32_t.
+ *
+ * Pointer to the key that describes the average QP value of the current frame encoding block.
+ * It is output with {@link OH_AVBuffer}.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_AVERAGE;
+/**
+ * @brief Pointer to the key that describes the Mean Squared Error (MSE) of video frames. The value type is double.
+ *
+ * Pointer to the key that describes the average MSE value of the current frame encoding block.
+ * It is output with {@link OH_AVBuffer}.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_MSE;
+
+/**
+ * @brief Pointer to the key that describes the aspect ratio of the sample. The value type is double.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_SAR;
+
+/**
+ * @brief Pointer to the key that describes the output color space of the video decoder. The value type is int32_t.
+ *
+ * The supported value is **OH_COLORSPACE_BT709_LIMIT**. For details, see {@link OH_NativeBuffer_ColorSpace}.
+ *
+ * It is used in {@link OH_VideoDecoder_Configure}.
+ *
+ * Before calling {@link OH_VideoDecoder_Start}, you must call {@link OH_VideoDecoder_Prepare}.
+ *
+ * If Color Space Conversion (CSC) is supported and this key is configured, the video decoder automatically transcodes
+ * the HDR Vivid video to the specified color space.
+ *
+ * If CSC is not supported, the error code **AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION** in {@link OH_AVErrCode}
+ * is returned when {@link OH_VideoDecoder_Configure} is called. If the input video is not an HDR Vivid video,
+ * the callback function {@link OH_AVCodecOnError} is invoked to report the error code
+ * **AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION** in {@link OH_AVErrCode}.
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE;
+/**
+ * @brief Pointer to the key that specifies whether the decoder enables the video variable frame rate feature. The
+ * value type is int32_t.
+ * **1** if enabled, **0** otherwise.
+ *
+ * @since 15
+ */
+extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_ENABLE_VRR;
+/**
+ * @brief Pointer to the key that describes the duration (in milliseconds) for which the last frame will be resubmitted
+ * repeatedly, if no new frame is available after the previous frame is submitted to the encoder. The value type is
+ * int32_t.
+ *
+ * This key is used only in the configuration phase of video encoding in surface mode.
+ *
+ * Configured value:
+ *
+ * - If the value is less than or equal to 0, the request is intercepted in the configuration phase and {@link ERROR
+ * AV_ERR_INVALID_VAL} is returned.
+ *
+ * - If the value is greater than 0, the last frame will be resubmitted repeatedly in the specified duration, measured
+ * in milliseconds.
+ *
+ * @since 18
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER;
+/**
+ * @brief Pointer to the key that describes the maximum number of times the encoder can repeat encoding the previous
+ * frame when no new frame is available. The value type is int32_t.
+ *
+ * This key takes effect only when **OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER** is available and is used
+ * only in the configuration phase.
+ *
+ * Configured value.
+ *
+ * - If the value is equal to 0, the request is intercepted in the configuration phase and **ERROR AV_ERR_INVALID_VAL**
+ * is returned.
+ *
+ * - If the value is less than 0 and no new frame is available, the encoder repeatedly encodes the previous frame until
+ * the upper limit of the system is reached.
+ *
+ * - If the value is greater than 0 and no new frame is available, the encoder repeatedly encodes the previous frame
+ * until the maximum number specified is reached.
+ *
+ * @since 18
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT;
+/**
+ * @brief Pointer to the key that describes the enabled status of B-frame encoding. The value type is int32_t (**0** or
+ * **1**). **1** if enabled, **0** otherwise. This key is optional and used only for video encoding. The default value
+ * is **0**.
+ *
+ * If enabled, the video encoder uses B-frames, resulting in a different decoding order from the display order.
+ *
+ * If the platform does not support this feature, the configuration of this key does not take effect.
+ *
+ * To check whether the platform supports B-frame encoding, use the {@link OH_AVCapability_IsFeatureSupported} API and
+ * the enumerated value {@link OH_AVCapabilityFeature} VIDEO_ENCODER_B_FRAME.
+ *
+ * This key is used only in the configuration phase.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME;
+/**
+ * @brief Pointer to the key that describes the maximum number of consecutive B-frames supported by the video encoder.
+ * The value type is int32_t. Note: This key is used only to query the encoder capability.
+ *
+ * The usage specifications are as follows:
+ *
+ * 1. To check whether the platform supports B-frame encoding, use the {@link OH_AVCapability_IsFeatureSupported} API
+ * and the enumerated value {@link OH_AVCapabilityFeature} VIDEO_ENCODER_B_FRAME.
+ *
+ * 2. Obtain the OH_AVFormat pointer through the {@link OH_AVCapability_GetFeatureProperties} API and
+ * the enumerated value {@link OH_AVCapabilityFeature} VIDEO_ENCODER_B_FRAME.
+ *
+ * 3. Obtain the maximum number of B-frames through the {@link OH_AVFormat_GetIntValue} API and this key.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_MAX_B_FRAMES;
+
+/**
+ * @brief Key to set the region of interest(ROI) parameters. Value type is string in the format
+ * "Top1,Left1-Bottom1,Right1[=Params1];Top2,Left2-Bottom2,Right2[=Params2];".
+ *
+ * Each "Top,Left-Bottom,Right" represents the coordinate information of one ROI.
+ * The "[=Params]" is optional.
+ * The format of "[=Params]" varies by version:
+ * 1. Prior to version 26.0.0: Only a single int32_t value representing the
+ * quantization parameter offset is supported (e.g., "=Offset").
+ * 2. Since version 26.0.0: A Key-Value format is additionally supported and recommended.
+ * It uses comma-separated key-value pairs (e.g., "=dqp:-6,slb:1").
+ * Supported keys:
+ * - "dqp": Quantization parameter offset.
+ * - "slb": Semantic label. The value must correspond to {@link OH_VideoMetadataRoiSemanticLabel}.
+ *
+ * If "=Params" is omitted entirely, like "Top1,Left1-Bottom1,Right1;Top2,Left2-Bottom2,Right2=dqp:-6;",
+ * the encoder will use the default parameters to perform the ROI encoding on the first ROI and
+ * use the specified parameters on the second ROI.
+ * Note that the number of ROIs that can be applied simultaneously does not exceed six, and the total area must
+ * not exceed one-fifth of the total image area.
+ *
+ * This is an optional key that applies only to video encoder.
+ * It is used in running process and is set with each frame.
+ * In surface mode, it is used in {@link OH_VideoEncoder_OnNeedInputParameter}.
+ * In buffer mode, it is configured via {@link OH_AVBuffer_SetParameter}.
+ *
+ * @note Since version 26.0.0, it is highly recommended to use {@link OH_VideoMetadata_AppendRoiString} to format
+ *     and append ROI configurations safely instead of concatenating the string manually.
+ * @since 20
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS;
+
+/**
+ * @brief Pointer to the key that describes the quality parameter in SQR mode. Only H.265 (HEVC) is supported.
+ * The value range is [0, 51] (same as the QP value in encoding). A smaller value indicates a higher output bit rate
+ * and better quality.
+ *
+ * It is used in the configuration or parameter setting phase.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_SQR_FACTOR;
+/**
+ * @brief Pointer to the key that describes the maximum bit rate in SQR mode. Only H.265 (HEVC) is supported.
+ * The value range can be obtained by calling {@link OH_AVCapability_GetEncoderBitrateRange} and is the same as that of
+ * **OH_MD_KEY_BITRATE**. The unit is bit/s. The value type is int64_t.
+ *
+ * It is used in the configuration or parameter setting phase.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_MAX_BITRATE;
+
+/**
+ * @brief Pointer to the key that describes the enabled status of the PTS-based bit rate control mode. The value type
+ * is int32_t. **1** if enabled, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero
+ * value, the value **1** is used.
+ *
+ * This key is optional and is used only for video encoding.
+ *
+ * If this feature is enabled, each video frame must contain PTS information and be sent to the encoder. In surface
+ * mode, the PTS is set by calling {@link OH_NativeWindow_NativeWindowHandleOpt}, in units of nanosecond (ns).
+ * In buffer mode, the PTS is set by calling {@link OH_AVBuffer_SetBufferAttr}, in units of microsecond (us).
+ *
+ * It is used in the configuration phase.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_PTS_BASED_RATECONTROL;
+
+/**
+ * @brief Pointer to the key that specifies whether to output blank frames when the video decoder is disabled. The
+ * value type is int32_t. **1** to output, **0** otherwise. The default value is **0**. If this parameter is set to a
+ * non-zero value, the value **1** is used. This key is optional and is used only for video decoding in surface mode.
+ *
+ * After this function is enabled, the video decoder outputs a blank frame (usually black) when the
+ * {@link OH_VideoDecoder_Stop} or {@link OH_VideoDecoder_Destroy} API is called.
+ * This mechanism prevents frozen frames caused by sudden termination of the decoder.
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_VIDEO_DECODER_BLANK_FRAME_ON_SHUTDOWN;
+/**
+ * @brief Pointer to the key that is used to query the native buffer pixel format in video encoding and decoding. The
+ * value type is int32_t.
+ *
+ * For details, see the pixel formats defined in {@link OH_NativeBuffer_Format}. This key is used in the following
+ * scenarios:
+ *
+ * 1. Video decoding: Call {@link OH_VideoDecoder_GetOutputDescription} or {@link OH_AVCodecOnStreamChanged} to obtain
+ * the current output format from the returned OH_AVFormat object.
+ *
+ * 2. Video encoding: Call {@link OH_VideoEncoder_GetInputDescription} to obtain the current input format from the
+ * returned OH_AVFormat object.
+ *
+ * @since 22
+ */
+extern const char *OH_MD_KEY_VIDEO_NATIVE_BUFFER_FORMAT;
+
+/**
+ * @brief Pointer to the key that describes the number of pending frames in the video encoder.
+ * The value type is int32_t.
+ *
+ * This key is read-only and used to query the current number of frames that are pending for encoding.
+ * It can be obtained through {@link OH_VideoEncoder_GetInputDescription}.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_NUMBER_OF_PENDING_FRAMES;
+
+/**
+ * @brief Pointer to the key that describes the decoder output mode. The value type is int32_t (0 or 1).
+ * 1 indicates outputting frames in decoding order, and 0 indicates outputting frames in display order (default).
+ *
+ * This is an optional key that applies only to video decoder and is used only in the Configure phase.
+ * The default value is 0, which means the decoder outputs frames in display order.
+ * Before setting this key, you can use {@link OH_AVCapability_IsFeatureSupported} and the enumerated value
+ * **VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER** in {@link OH_AVCapabilityFeature} to check
+ * whether this feature is supported.
+ * If the video decoder does not support this feature, setting this key through {@link OH_VideoDecoder_Configure} return
+ * {@link AV_ERR_INVALID_VAL}.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER;
+
+/**
+ * @brief Pointer to the key that describes the maximum number of frames that the video encoder is allowed to hold
+ * before outputting a compressed frame. The value type is int32_t, and the value range is [1, 5].
+ *
+ * This is an optional key that applies only to video encoder and is used only in the Configure phase.
+ * If the value is within [1, 5], it takes effect normally.
+ * If the value is out of range (<1 or >5), {@link OH_VideoEncoder_Configure} returns {@link AV_ERR_INVALID_VAL}.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_MAX_FRAME_DELAY_COUNT;
+
+/**
+ * @brief Pointer to the key that describes whether to repeat headers before sync frames. The value type is
+ * int32_t (0 or 1): 1 is enabled, 0 disabled.
+ *
+ * This is an optional key that applies only to video encoder and is used only in the Configure phase.
+ * The default value is 0, which means this feature is disabled by default.
+ * When enabled, the encoder inserts codec-specific configuration data (such as SPS/PPS for H.264/H.265) before each
+ * sync frame.
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_HEADER_BEFORE_SYNC_FRAMES;
 
 /**
  * @brief Pointer to the key that describes the target width for downsampling in video encoding pre-processing.
@@ -1182,7 +1822,6 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_LAYER_ID;
  *
  * @since 26.0.0
  */
-
 extern const char *OH_MD_KEY_VIDEO_ENCODER_PREPROC_DOWNSAMPLING_WIDTH;
 
 /**
@@ -1296,712 +1935,6 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_BOTTOM;
  * @since 26.0.0
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_PREPROC_DROP_TO_FRAME_RATE;
-
-/**
- * @brief Pointer to the key that describes the number of LTR frames. The value type is int32_t. The value must be
- * within the supported value range.
- *
- * Before using this key, you can use the API {@link OH_AVCapability_GetFeatureProperties} and the enumerated value
- * **VIDEO_ENCODER_LONG_TERM_REFERENCE** in {@link OH_AVCapabilityFeature} to query the number of supported LTR frames.
- * This key is optional and used only in the configuration phase of video encoding.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
-
-/**
- * @brief Key for querying the maximum number of ROIs supported by a video encoder. The value type is int32_t. This key
- * value can only be queried but cannot be set. Use {@link OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS} to configure the ROI. To
- * obtain the key value, perform the following steps: 1. Run {@link OH_AVCapability_IsFeatureSupported} to query
- * {@link VIDEO_ENCODER_ROI}. If true is returned, ROI encoding is supported. Go to step 2. If false is returned, the
- * query is complete. 2. Use {@link VIDEO_ENCODER_ROI} as the input parameter and use
- * {@link OH_AVCapability_GetFeatureProperties} to obtain {@link OH_AVFormat}. 3. Use {@link OH_AVFormat_GetIntValue} to
- * read the key value. If true is returned, the key value is obtained successfully. Write the maximum number of ROIs to
- * the output parameter. If false is returned, the query fails and the output parameter is not modified. You are advised
- * to initialize the output parameter to 0.
- *
- * @since 26.1.0
- */
-extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_ROI_COUNT;
-
-/**
- * @brief Pointer to the key that specifies whether the current frame is marked as an LTR frame. The value type is
- * int32_t. **1** if marked, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero value,
- * the value **1** is used.
- *
- * This key takes effect only after the number of LTR frames is configured.
- *
- * This key is optional and is used only for video encoding input rotation. The configuration takes effect immediately.
- *
- * For details, see {@link Temporally Scalable Video Coding}.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_MARK_LTR;
-
-/**
- * @brief Pointer to the key that describes the POC number of the LTR frame referenced by the current frame. The value
- * type is int32_t.
- *
- * This key is optional and is used only for video encoding input rotation. The configuration takes effect immediately.
- *
- * For details, see {@link Temporally Scalable Video Coding}.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_USE_LTR;
-
-/**
- * @brief Pointer to the key that specifies whether the frame corresponding to the stream output from the current
- * OH_AVBuffer is marked as an LTR frame. The value type is int32_t. **1** if marked, **0** otherwise. The default
- * value is **0**. If this parameter is set to a non-zero value, the value **1** is used.
- *
- * This key is optional and is used only for video encoding output rotation.
- *
- * It indicates the attribute of a frame.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_PER_FRAME_IS_LTR;
-
-/**
- * @brief Pointer to the key that describes the POC of the frame. The value type is int32_t.
- *
- * This key is optional and is used only for video encoding output rotation.
- *
- * It indicates the attribute of a frame.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_PER_FRAME_POC;
-
-/**
- * @brief Pointer to the key that describes the top coordinate (y) of the cropped rectangle. The value type is int32_t.
- *
- * The row at the top of the cropped rectangle is contained, and the row index starts from 0.
- *
- * This key is used only for video decoding.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_CROP_TOP;
-
-/**
- * @brief Pointer to the key that describes the bottom coordinate (y) of the cropped rectangle. The value type is
- * int32_t.
- *
- * The row at the bottom of the cropped rectangle is contained, and the row index starts from 0.
- *
- * This key is used only for video decoding.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_CROP_BOTTOM;
-
-/**
- * @brief Pointer to the key that describes the left coordinate (x) of the cropped rectangle. The value type is int32_t.
- *
- * The leftmost column of the cropped rectangle is contained, and the column index starts from 0.
- *
- * This key is used only for video decoding.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_CROP_LEFT;
-
-/**
- * @brief Pointer to the key that describes the right coordinate (x) of the cropped rectangle. The value type is
- * int32_t.
- *
- * The rightmost column of the cropped rectangle is contained, and the column index starts from 0.
- *
- * This key is used only for video decoding.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_CROP_RIGHT;
-
-/**
- * @brief Pointer to the key that describes the stride of the video frame. The value type is int32_t.
- *
- * Stride indicates the byte distance between the start positions of two consecutive rows in memory.
- * Due to hardware alignment requirements, the stride is typically greater than or equal to the image's active width.
- * When the stride equals the width, there is no horizontal padding. You should always obtain the actual stride through
- * {@link OH_VideoEncoder_GetInputDescription} (for encoding),
- * {@link OH_VideoDecoder_GetOutputDescription} (for decoding), or **OH_AVFormat** in
- * the {@link OH_AVCodecOnStreamChanged} callback, instead of assuming a fixed value.
- * For details about the example, see step 8 in [video encoding](../../../media/avcodec/video-encoding.md#buffer-mode)
- * in buffer mode or step 11 in [video decoding](../../../media/avcodec/video-decoding.md#buffer-mode) in buffer mode.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_STRIDE;
-
-/**
- * @brief Pointer to the key that describes the height of the video frame. The value type is int32_t.
- *
- * Height indicates the total number of rows allocated in the memory for a single plane. Due to hardware alignment
- * requirements, **sliceHeight** is typically greater than or equal to the image's active height.
- * The offset of the start address of the U plane relative to the origin of the Y plane is **sliceHeight** x **stride**.
- * You should always obtain the actual height through {@link OH_VideoEncoder_GetInputDescription} (for encoding),
- * {@link OH_VideoDecoder_GetOutputDescription} (for decoding), or **OH_AVFormat** in
- * the {@link OH_AVCodecOnStreamChanged} callback, instead of assuming a fixed value.
- * For details about the example, see step 8 in [video encoding](../../../media/avcodec/video-encoding.md#buffer-mode)
- * in buffer mode or step 11 in [video decoding](../../../media/avcodec/video-decoding.md#buffer-mode) in buffer mode.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_SLICE_HEIGHT;
-
-/**
- * @brief Pointer to the key that describes the actual active width of a decoded video frame. The value type is int32_t.
- * This key is read-only and used only for video decoding.
- *
- * You can obtain the width from the returned **OH_AVFormat** instance when {@link OH_VideoDecoder_GetOutputDescription}
- * is called or decoded output stream changes are detected through the {@link OH_AVCodecOnStreamChanged}
- * callback. This value indicates the visible width after cropping, which is different from **OH_MD_KEY_WIDTH** set in
- * the configuration phase. The latter is a configuration hint used for pre-allocating buffers. When cropping is
- * applied, this value (rather than the stride) should be used as the actual width for displaying or saving the image.
- * For details about the image layout and usage example, see step 8 in
- * [video encoding](../../../media/avcodec/video-encoding.md#buffer-mode) in buffer mode or
- * step 11 in [video decoding](../../../media/avcodec/video-decoding.md#buffer-mode) in buffer mode.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_PIC_WIDTH;
-
-/**
- * @brief Pointer to the key that describes the actual active height of a decoded video frame.
- * The value type is int32_t. This key is read-only and used only for video decoding.
- *
- * You can obtain the height from the returned **OH_AVFormat** instance when
- * {@link OH_VideoDecoder_GetOutputDescription} is called or decoded output bitstream changes are detected through
- * the {@link OH_AVCodecOnStreamChanged} callback. This value indicates the visible height after cropping,
- * which is different from **OH_MD_KEY_HEIGHT** set in the configuration phase. The latter is a configuration hint used
- * for pre-allocating buffers. When cropping is applied, this value (rather than **sliceHeight**) should be used as the
- * actual height for displaying or saving the image.
- * For details about the image layout and usage example, see step 8
- * in [video encoding](../../../media/avcodec/video-encoding.md#buffer-mode) in buffer mode or
- * step 11 in [video decoding](../../../media/avcodec/video-decoding.md#buffer-mode) in buffer mode.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_PIC_HEIGHT;
-
-/**
- * @brief Pointer to the key that describes the enabled status of low-latency video decoding. The value type is int32_t.
- * **1** if enabled, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero value, the
- * value **1** is used.
- *
- * This key is optional and used only in the configuration phase.
- *
- * If enabled, the input and output data held by the video decoder does not exceed the amount required by the decoder
- * standard.
- *
- * You can call {@link OH_AVCapability_IsFeatureSupported} to check whether a specific decoder supports low-latency
- * decoding. If supported, the video decoder outputs frames in the decoding sequence when low-latency video codec is
- * enabled.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_ENABLE_LOW_LATENCY;
-
-/**
- * @brief Pointer to the key that describes the maximum Quantization Parameter (QP) allowed by the video encoder. The
- * value type is int32_t.
- *
- * This key is used in the configuration or parameter setting phase or takes effect immediately with each
- * frame.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_MAX;
-
-/**
- * @brief Pointer to the key that describes the minimum QP allowed by the video encoder. The value type is int32_t.
- *
- * This key is used in the configuration or parameter setting phase or takes effect immediately with each
- * frame.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_MIN;
-
-/**
- * @brief Pointer to the key that describes the average QP of video frames. The value type is int32_t.
- *
- * Pointer to the key that describes the average QP value of the current frame encoding block.
- * It is output with {@link OH_AVBuffer}.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_AVERAGE;
-
-/**
- * @brief Pointer to the key that describes the Mean Squared Error (MSE) of video frames. The value type is double.
- *
- * Pointer to the key that describes the average MSE value of the current frame encoding block.
- * It is output with {@link OH_AVBuffer}.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_MSE;
-
-/**
- * @brief Pointer to the key that describes the decoding timestamp corresponding to the audio, video, or subtitle
- * sample carried in AVBuffer, in microseconds. The value type is int64_t.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_DECODING_TIMESTAMP;
-
-/**
- * @brief Pointer to the key that describes the duration corresponding to the audio, video, or subtitle sample carried
- * in AVBuffer, in microseconds. The value type is int64_t.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_BUFFER_DURATION;
-
-/**
- * @brief Pointer to the key that describes the aspect ratio of the sample. The value type is double.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_SAR;
-
-/**
- * @brief Pointer to the key that describes the start time of the first frame in a media file, measured in microseconds.
- * The value type is int64_t.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_START_TIME;
-
-/**
- * @brief Pointer to the key that describes the start time of the track, measured in microseconds. The value type is
- * int64_t.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_TRACK_START_TIME;
-
-/**
- * @brief Pointer to the key that describes the output color space of the video decoder. The value type is int32_t.
- *
- * The supported value is **OH_COLORSPACE_BT709_LIMIT**. For details, see {@link OH_NativeBuffer_ColorSpace}.
- *
- * It is used in {@link OH_VideoDecoder_Configure}.
- *
- * Before calling {@link OH_VideoDecoder_Start}, you must call {@link OH_VideoDecoder_Prepare}.
- *
- * If Color Space Conversion (CSC) is supported and this key is configured, the video decoder automatically transcodes
- * the HDR Vivid video to the specified color space.
- *
- * If CSC is not supported, the error code **AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION** in {@link OH_AVErrCode}
- * is returned when {@link OH_VideoDecoder_Configure} is called. If the input video is not an HDR Vivid video,
- * the callback function {@link OH_AVCodecOnError} is invoked to report the error code
- * **AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION** in {@link OH_AVErrCode}.
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE;
-
-/**
- * @brief Pointer to the key that specifies whether the decoder enables the video variable frame rate feature. The
- * value type is int32_t.
- * **1** if enabled, **0** otherwise.
- *
- * @since 15
- */
-extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_ENABLE_VRR;
-
-/**
- * @brief Pointer to the key that describes the media file creation time. The value type is char *. The value must be
- * in the UTC time format complying with ISO 8601. Time format example: 2024-12-28T00:00:00.000000Z
- *
- * @since 14
- */
-extern const char *OH_MD_KEY_CREATION_TIME;
-
-/**
- * @brief Pointer to the key that describes the duration (in milliseconds) for which the last frame will be resubmitted
- * repeatedly, if no new frame is available after the previous frame is submitted to the encoder. The value type is
- * int32_t.
- *
- * This key is used only in the configuration phase of video encoding in surface mode.
- *
- * Configured value:
- *
- * - If the value is less than or equal to 0, the request is intercepted in the configuration phase and {@link ERROR
- * AV_ERR_INVALID_VAL} is returned.
- *
- * - If the value is greater than 0, the last frame will be resubmitted repeatedly in the specified duration, measured
- * in milliseconds.
- *
- * @since 18
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER;
-
-/**
- * @brief Pointer to the key that describes the maximum number of times the encoder can repeat encoding the previous
- * frame when no new frame is available. The value type is int32_t.
- *
- * This key takes effect only when **OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER** is available and is used
- * only in the configuration phase.
- *
- * Configured value.
- *
- * - If the value is equal to 0, the request is intercepted in the configuration phase and **ERROR AV_ERR_INVALID_VAL**
- * is returned.
- *
- * - If the value is less than 0 and no new frame is available, the encoder repeatedly encodes the previous frame until
- * the upper limit of the system is reached.
- *
- * - If the value is greater than 0 and no new frame is available, the encoder repeatedly encodes the previous frame
- * until the maximum number specified is reached.
- *
- * @since 18
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT;
-
-/**
- * @brief Pointer to the key that describes the enabled status of B-frame encoding. The value type is int32_t (**0** or
- * **1**). **1** if enabled, **0** otherwise. This key is optional and used only for video encoding. The default value
- * is **0**.
- *
- * If enabled, the video encoder uses B-frames, resulting in a different decoding order from the display order.
- *
- * If the platform does not support this feature, the configuration of this key does not take effect.
- *
- * To check whether the platform supports B-frame encoding, use the {@link OH_AVCapability_IsFeatureSupported} API and
- * the enumerated value {@link OH_AVCapabilityFeature} VIDEO_ENCODER_B_FRAME.
- *
- * This key is used only in the configuration phase.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME;
-
-/**
- * @brief Pointer to the key that describes the maximum number of consecutive B-frames supported by the video encoder.
- * The value type is int32_t. Note: This key is used only to query the encoder capability.
- *
- * The usage specifications are as follows:
- *
- * 1. To check whether the platform supports B-frame encoding, use the {@link OH_AVCapability_IsFeatureSupported} API
- * and the enumerated value {@link OH_AVCapabilityFeature} VIDEO_ENCODER_B_FRAME.
- *
- * 2. Obtain the OH_AVFormat pointer through the {@link OH_AVCapability_GetFeatureProperties} API and
- * the enumerated value {@link OH_AVCapabilityFeature} VIDEO_ENCODER_B_FRAME.
- *
- * 3. Obtain the maximum number of B-frames through the {@link OH_AVFormat_GetIntValue} API and this key.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_MAX_B_FRAMES;
-
-/**
- * @brief Key to set the region of interest(ROI) parameters. Value type is string in the format
- * "Top1,Left1-Bottom1,Right1[=Params1];Top2,Left2-Bottom2,Right2[=Params2];".
- *
- * Each "Top,Left-Bottom,Right" represents the coordinate information of one ROI.
- * The "[=Params]" is optional.
- * The format of "[=Params]" varies by version:
- * 1. Prior to version 26.0.0: Only a single int32_t value representing the
- * quantization parameter offset is supported (e.g., "=Offset").
- * 2. Since version 26.0.0: A Key-Value format is additionally supported and recommended.
- * It uses comma-separated key-value pairs (e.g., "=dqp:-6,slb:1").
- * Supported keys:
- * - "dqp": Quantization parameter offset.
- * - "slb": Semantic label. The value must correspond to {@link OH_VideoMetadataRoiSemanticLabel}.
- *
- * If "=Params" is omitted entirely, like "Top1,Left1-Bottom1,Right1;Top2,Left2-Bottom2,Right2=dqp:-6;",
- * the encoder will use the default parameters to perform the ROI encoding on the first ROI and
- * use the specified parameters on the second ROI.
- * Note that the number of ROIs that can be applied simultaneously does not exceed six, and the total area must
- * not exceed one-fifth of the total image area.
- *
- * This is an optional key that applies only to video encoder.
- * It is used in running process and is set with each frame.
- * In surface mode, it is used in {@link OH_VideoEncoder_OnNeedInputParameter}.
- * In buffer mode, it is configured via {@link OH_AVBuffer_SetParameter}.
- *
- * @note Since version 26.0.0, it is highly recommended to use {@link OH_VideoMetadata_AppendRoiString} to format
- *     and append ROI configurations safely instead of concatenating the string manually.
- * @since 20
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS;
-
-/**
- * @brief Pointer to the key that specifies whether the moov metadata should be at the front of a media file. The value
- * type is int32_t. The value **1** indicates that the moov metadata should be at the front of a media file, and **0**
- * indicates that the moov metadata should not be at the front of a media file. The default value is **0**.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_ENABLE_MOOV_FRONT;
-
-/**
- * @brief Pointer to the key that describes the quality parameter in SQR mode. Only H.265 (HEVC) is supported.
- * The value range is [0, 51] (same as the QP value in encoding). A smaller value indicates a higher output bit rate
- * and better quality.
- *
- * It is used in the configuration or parameter setting phase.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_SQR_FACTOR;
-
-/**
- * @brief Pointer to the key that describes the maximum bit rate in SQR mode. Only H.265 (HEVC) is supported.
- * The value range can be obtained by calling {@link OH_AVCapability_GetEncoderBitrateRange} and is the same as that of
- * **OH_MD_KEY_BITRATE**. The unit is bit/s. The value type is int64_t.
- *
- * It is used in the configuration or parameter setting phase.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_MAX_BITRATE;
-
-/**
- * @brief Pointer to the key that describes the reference relationship between media file tracks. The value type is
- * int32_t*.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_REFERENCE_TRACK_IDS;
-
-/**
- * @brief Pointer to the key that describes the auxiliary track type of a media file. The value type is char *.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_TRACK_REFERENCE_TYPE;
-
-/**
- * @brief Pointer to the key that describes the auxiliary track description of a media file. The value type is char *.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_TRACK_DESCRIPTION;
-
-/**
- * @brief Pointer to the key that describes the enabled status of the PTS-based bit rate control mode. The value type
- * is int32_t. **1** if enabled, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero
- * value, the value **1** is used.
- *
- * This key is optional and is used only for video encoding.
- *
- * If this feature is enabled, each video frame must contain PTS information and be sent to the encoder. In surface
- * mode, the PTS is set by calling {@link OH_NativeWindow_NativeWindowHandleOpt}, in units of nanosecond (ns).
- * In buffer mode, the PTS is set by calling {@link OH_AVBuffer_SetBufferAttr}, in units of microsecond (us).
- *
- * It is used in the configuration phase.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_PTS_BASED_RATECONTROL;
-
-/**
- * @brief Pointer to the key that describes the enabled status of audio/video codec synchronization. The value type is
- * int32_t. **1** if enabled, **0** otherwise. The default value is **0**. If this parameter is set to a non-zero value,
- * the value **1** is used. This key is optional.
- *
- * If this feature is enabled, pay attention to the following:
- * 1. The codec cannot have a callback function.
- * 2. You must use the buffer query API instead of the callback function.
- * 3. The key can be used only in the configuration phase.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_ENABLE_SYNC_MODE;
-
-/**
- * @brief Pointer to the key that specifies whether to output blank frames when the video decoder is disabled. The
- * value type is int32_t. **1** to output, **0** otherwise. The default value is **0**. If this parameter is set to a
- * non-zero value, the value **1** is used. This key is optional and is used only for video decoding in surface mode.
- *
- * After this function is enabled, the video decoder outputs a blank frame (usually black) when the
- * {@link OH_VideoDecoder_Stop} or {@link OH_VideoDecoder_Destroy} API is called.
- * This mechanism prevents frozen frames caused by sudden termination of the decoder.
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_VIDEO_DECODER_BLANK_FRAME_ON_SHUTDOWN;
-
-/**
- * @brief Pointer to the key that is used to query the native buffer pixel format in video encoding and decoding. The
- * value type is int32_t.
- *
- * For details, see the pixel formats defined in {@link OH_NativeBuffer_Format}. This key is used in the following
- * scenarios:
- *
- * 1. Video decoding: Call {@link OH_VideoDecoder_GetOutputDescription} or {@link OH_AVCodecOnStreamChanged} to obtain
- * the current output format from the returned OH_AVFormat object.
- *
- * 2. Video encoding: Call {@link OH_VideoEncoder_GetInputDescription} to obtain the current input format from the
- * returned OH_AVFormat object.
- *
- * @since 22
- */
-extern const char *OH_MD_KEY_VIDEO_NATIVE_BUFFER_FORMAT;
-
-/**
- * @brief Pointer to the key carried in the OH_AVBuffer used to skip part of the decoded audio data. It is measured in
- * sample points, with a value type of uint8_t*. This key is supported when using MP3, Vorbis, or OPUS decoders.
- *
- * It is carried only by the first and last frames of an audio stream and is optional. Method 1: Obtain the information
- * during demultiplexing and set it to the input OH_AVBuffer used for decoding.
- *
- * 1. Obtain the OH_AVBuffer used for decoding from the callback function {@link OH_AVCodecOnNeedInputBuffer} of
- * {@link OH_AVCodecCallback}.
- *
- * 2. Call {@link OH_AVDemuxer_ReadSampleBuffer} to read audio data. This function automatically sets **
- * OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO** when needed.
- *
- * 3. Call {@link OH_AudioCodec_PushInputBuffer} to push the input OH_AVBuffer for decoding.
- *
- * Method 2: Construct the data required by the key and set it to the input OH_AVBuffer used for decoding.
- *
- * Create a 10-byte uint8_t[] array with the structure as follows:
- *
- * 1. Bytes 0-3 (uint32_t, little-endian): number of samples to skip from the beginning of this frame.
- *
- * 2. Bytes 4-7 (uint32_t, little-endian): number of samples to skip from the end of this frame (must not exceed the
- * frame's total sample count).
- *
- * 3. Bytes 8-9: reserved; set to **0**.
- *
- * @since 23
- */
-extern const char *OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO;
-
-/**
- * @brief Pointer to the key for enabling {@link OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO} in the audio decoder.
- * The value type is int32_t. **1** to enable, **0** otherwise. The default value is **0**.
- * If this parameter is set to a value other than **1**, the value **0** is used.
- *
- * This key is optional. It is for the audio decoder only.
- *
- * @since 24
- */
-extern const char *OH_MD_KEY_ENABLE_BUFFER_SKIP_SAMPLES;
-
-/**
- * @brief Key for latitude, value type is float, The range is [-90.0, 90.0].
- *
- * Represents the latitude of the geographic location.
- *
- * @since 24
- */
-extern const char *OH_MD_KEY_LATITUDE;
-
-/**
- * @brief Longitude key. The value is of the float type, and the value range is [-180.0, 180.0]. It indicates the
- * longitude in geographic location information.
- *
- * @since 24
- */
-extern const char *OH_MD_KEY_LONGITUDE;
-
-/**
- * @brief Altitude key. The value is of the float type. This key is optional. It indicates the altitude in geographic
- * location information.
- *
- * @since 24
- */
-extern const char *OH_MD_KEY_ALTITUDE;
-
-/**
- * @brief Pointer to the key that describes the number of pending frames in the video encoder.
- * The value type is int32_t.
- *
- * This key is read-only and used to query the current number of frames that are pending for encoding.
- * It can be obtained through {@link OH_VideoEncoder_GetInputDescription}.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_NUMBER_OF_PENDING_FRAMES;
-
-/**
- * @brief Pointer to the key that describes the decoder output mode. The value type is int32_t (0 or 1).
- * 1 indicates outputting frames in decoding order, and 0 indicates outputting frames in display order (default).
- *
- * This is an optional key that applies only to video decoder and is used only in the Configure phase.
- * The default value is 0, which means the decoder outputs frames in display order.
- * Before setting this key, you can use {@link OH_AVCapability_IsFeatureSupported} and the enumerated value
- * **VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER** in {@link OH_AVCapabilityFeature} to check
- * whether this feature is supported.
- * If the video decoder does not support this feature, setting this key through {@link OH_VideoDecoder_Configure} return
- * {@link AV_ERR_INVALID_VAL}.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER;
-
-/**
- * @brief Pointer to the key that describes the maximum number of frames that the video encoder is allowed to hold
- * before outputting a compressed frame. The value type is int32_t, and the value range is [1, 5].
- *
- * This is an optional key that applies only to video encoder and is used only in the Configure phase.
- * If the value is within [1, 5], it takes effect normally.
- * If the value is out of range (<1 or >5), {@link OH_VideoEncoder_Configure} returns {@link AV_ERR_INVALID_VAL}.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_MAX_FRAME_DELAY_COUNT;
-
-/**
- * @brief Pointer to the key that describes whether to enable the parameter set before the sync frame in the
- * bitstream. The value type is int32_t, with the value being either **0** or **1**. **1** means to enable,
- * and **0** means to disable. The default value is **0**. This key is optional and applies only to video
- * encoding. It can be configured only during the configuration phase. When enabled, the encoder inserts
- * parameter set data (such as SPS and PPS for H.264/H.265 formats) before each sync frame.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_HEADER_BEFORE_SYNC_FRAMES;
-
-/**
- * @brief Key for setting the Audio Vivid signal input format. The value type is int32_t.
- *
- * Required for Audio Vivid encoder. Specifies the signal format of input data.
- * The value should be from {@link OH_AudioVividSignalFormat}.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_VIVID_SIGNAL_FORMAT;
-
-/**
- * @brief Key for setting the soundbed channel layout. The value type is int64_t.
- *
- * Configures the channel layout for soundbed. The value should be from {@link OH_AudioChannelLayout}.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_SOUNDBED_LAYOUT;
-
-/**
- * @brief Key for setting the soundbed bitrate in bits per second. The value type is int64_t.
- *
- * Configures the bitrate for soundbed channels. The actual bitrate may be adjusted by the encoder
- * based on codec capabilities and constraints.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_SOUNDBED_BITRATE;
-
-/**
- * @brief Key for setting the audio object bitrate in bits per second. The value type is int64_t.
- *
- * Configures the bitrate for audio objects. The actual bitrate may be adjusted by the encoder
- * based on codec capabilities and constraints.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_OBJECT_BITRATE;
-
 /**
  * @brief Key for setting the video decoding frame retention mode. The value type is int32_t.
  *
@@ -2015,76 +1948,35 @@ extern const char *OH_MD_KEY_AUDIO_OBJECT_BITRATE;
 extern const char *OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE;
 
 /**
- * @brief Pointer to the key that describes the frame retention ratio of video decoding. The value type is double.
- * This key takes effect if **OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE** is set to
- * **OH_FRAME_RETENTION_MODE_UNIFORM** or the retention mode is not configured (even logic is implicitly used
- * by default).
+ * @brief Key for setting the video decoding frame retention ratio. The value type is double.
  *
- * This key is ignored only when the retention mode is explicitly set to **OH_FRAME_RETENTION_MODE_ADAPTIVE**
- * or **OH_FRAME_RETENTION_MODE_FULL**.
- *
- * The valid range is [0.01, 1.0] (where **1.0** indicates that all frames are retained, and **0.01** is the
- * minimum limit). Any value beyond this range is considered invalid and ignored.
- *
- * You can configure this key through {@link OH_VideoDecoder_Configure} and
- * {@link OH_VideoDecoder_SetParameter}. For details about each mode and its behavior, see the enumeration
- * definition of {@link OH_FrameRetentionMode}.
+ * This parameter takes effect when {@link OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE} is set to
+ * {@link OH_FrameRetentionMode#OH_FRAME_RETENTION_MODE_UNIFORM}, or when the retention mode is not
+ * configured (implicitly defaulting to uniform behavior). This configuration is ignored ONLY when
+ * the retention mode is explicitly set to {@link OH_FrameRetentionMode#OH_FRAME_RETENTION_MODE_ADAPTIVE}
+ * or {@link OH_FrameRetentionMode#OH_FRAME_RETENTION_MODE_FULL}.
+ * The valid range is [0.01, 1.0] (where 1.0 means all frames retained and 0.01 is the minimum limit);
+ * any value outside this range is considered invalid and will be ignored. This key can be configured
+ * via the {@link OH_VideoDecoder_Configure} and {@link OH_VideoDecoder_SetParameter} interfaces.
  *
  * @since 26.0.0
  */
 extern const char *OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_RATIO;
 
 /**
- * @brief Pointer to the key that describes the playback speed of the video decoder. The value type is double.
+ * @brief Key for configuring the video decoder playback speed. The value type is double.
  *
- * This key is used to specify the target playback speed of the video. It is recommended that this key be used together
- * with the **OH_FRAME_RETENTION_MODE_ADAPTIVE** mode to assist the perceptual adaptive algorithm in accurately
- * evaluating the impact of frame loss on visual perception.
- *
- * The value must be strictly greater than 0.0. The recommended standard values include 0.5, 0.75, 1.0 (normal speed),
- * 1.25, 1.5, 2.0, and 3.0. Any value less than or equal to 0.0 is considered invalid.
- *
- * You can configure this key through {@link OH_VideoDecoder_Configure} and {@link OH_VideoDecoder_SetParameter}. For
- * details about each mode and its behavior, see the enumeration definition of {@link OH_FrameRetentionMode}.
+ * This key specifies the target playback speed of the video. It is primarily recommended
+ * for use in conjunction with {@link OH_FrameRetentionMode#OH_FRAME_RETENTION_MODE_ADAPTIVE}
+ * to assist the adaptive algorithm in accurately evaluating the perceptual impact of frame
+ * drops. The value must be strictly greater than 0.0, with recommended standard values
+ * including 0.5, 0.75, 1.0 (normal speed), 1.25, 1.5, 2.0, and 3.0; any value less than
+ * or equal to 0.0 is considered invalid. This key can be configured via the
+ * {@link OH_VideoDecoder_Configure} and {@link OH_VideoDecoder_SetParameter} interfaces.
  *
  * @since 26.0.0
  */
 extern const char *OH_MD_KEY_VIDEO_DECODER_SPEED;
-
-/**
- * @brief Key for setting or querying the maximum input buffer size (in bytes) for audio encoder, value type is int32_t.
- *
- * This key is used to configure or retrieve the maximum size of the input buffer for audio encoder.
- * The actual buffer size is limited by the encoder implementation. Setting a value larger than the
- * encoder's maximum supported size can not take effect.
- * This configuration is optional. If not set, the encoder will use its default buffer size.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_MAX_INPUT_BUFFER_SIZE;
-
-/**
- * @brief Key for configuring the PTS output mode of the audio encoder.
- *
- * Sets the PTS output behavior mode. The value type is int32_t from {@link OH_AudioEncoderPTSMode}.
- * Optional. Defaults to {@link OH_AUDIO_ENCODER_PTS_MODE_DEFAULT} if not set.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_ENCODER_PTS_MODE;
-
-/**
- * @brief Key for enabling sample format conversion in the audio encoder.
- * Optional. The value type is int32_t (0 or 1). 1 is enabled, 0 is disabled. Defaults to 0.
- *
- * The audio encoder supports only a limited number of sample formats. After this configuration is enabled, if
- * an unsupported sampling format is used, the audio encoder will convert the sample format to an supported one for
- * encoding. The supported sample formats before conversion are as follows: {@link SAMPLE_U8}, {@link SAMPLE_S16LE},
- * {@link SAMPLE_S24LE}, {@link SAMPLE_S32LE}, {@link SAMPLE_F32LE}.
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_ENCODER_ENABLE_SAMPLE_FORMAT_CONVERT;
 
 /**
  * @brief Defines the pointer to the key for setting the suffix of the video codec DMABUF name. The value is a string.
@@ -2106,6 +1998,25 @@ extern const char *OH_MD_KEY_AUDIO_ENCODER_ENABLE_SAMPLE_FORMAT_CONVERT;
 extern const char *OH_MD_KEY_VIDEO_SET_DMABUF_NAME_SUFFIX;
 
 /**
+ * @brief Pointer to the key for querying the maximum number of ROIs supported by a video encoder. The value type is
+ * int32_t.
+ * This key can only be queried and cannot be set. To configure the ROI, use {@link OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS}.
+ *
+ * To obtain the key value, perform the following steps:
+ * 1. Call {@link OH_AVCapability_IsFeatureSupported} to query {@link VIDEO_ENCODER_ROI}.
+ * If **true** is returned, ROI encoding is supported. Go to step 2. If **false** is returned, ROI encoding is not
+ * supported. The query ends.
+ * 2. Use {@link VIDEO_ENCODER_ROI} as the input parameter and call {@link OH_AVCapability_GetFeatureProperties} to
+ * obtain {@link OH_AVFormat}.
+ * 3. Call {@link OH_AVFormat_GetIntValue} to read the key value.
+ * If **true** is returned, the operation is successful and the maximum number of ROIs is written to the output
+ * parameter. If **false** is returned, the operation fails and the output parameter is not modified. You are advised to
+ * initialize the output parameter to 0.
+ *
+ * @since 26.1.0
+ */
+extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_ROI_COUNT;
+/**
  * @brief Enumerates the media types.
  *
  * @since 9
@@ -2117,28 +2028,24 @@ typedef enum OH_MediaType {
      * @since 9
      */
     MEDIA_TYPE_AUD = 0,
-
     /**
      * @brief Video track.
      *
      * @since 9
      */
     MEDIA_TYPE_VID = 1,
-
     /**
      * @brief Subtitle track.
      *
      * @since 12
      */
     MEDIA_TYPE_SUBTITLE = 2,
-
     /**
      * @brief Timed metadata track.
      *
      * @since 20
      */
     MEDIA_TYPE_TIMED_METADATA = 5,
-
     /**
      * @brief Auxiliary track.
      *
@@ -2159,7 +2066,6 @@ typedef enum OH_AACProfile {
      * @since 9
      */
     AAC_PROFILE_LC = 0,
-
     /**
      * @brief AAC profile of the high efficiency level. Audio object types AAC LC and SBR are included.
      *
@@ -2186,14 +2092,12 @@ typedef enum OH_AVCProfile {
      * @since 9
      */
     AVC_PROFILE_BASELINE = 0,
-
     /**
      * @brief AVC high profile.
      *
      * @since 9
      */
     AVC_PROFILE_HIGH = 4,
-
     /**
      * @brief AVC main profile.
      *
@@ -2214,25 +2118,22 @@ typedef enum OH_HEVCProfile {
      * @since 10
      */
     HEVC_PROFILE_MAIN = 0,
-
     /**
      * @brief HEVC profile of the 10-bit main level.
      *
      * @since 10
      */
     HEVC_PROFILE_MAIN_10 = 1,
-
     /**
      * @brief HEVC profile of the main still picture level.
      *
      * @since 10
      */
     HEVC_PROFILE_MAIN_STILL = 2,
-
     /**
      * @brief HEVC profile of the main 10 HDR10 level.
      *
-     * @deprecated 14
+     * @deprecated since 14
      *
      * @since 10
      */
@@ -2240,7 +2141,7 @@ typedef enum OH_HEVCProfile {
     /**
      * @brief HEVC profile of the main 10 HDR10+ level.
      *
-     * @deprecated 14
+     * @deprecated since 14
      *
      * @since 10
      */
@@ -2723,7 +2624,7 @@ typedef enum OH_AVSeekMode {
 /**
  * @brief Enumerates the scaling modes. This enum is used only in surface mode.
  *
- * @deprecated 14
+ * @deprecated since 14
  * @useinstead OHScalingModeV2
  * @since 10
  */
@@ -2731,7 +2632,7 @@ typedef enum OH_ScalingMode {
     /**
      * @brief Scales the image based on the window size.
      *
-     * @deprecated 14
+     * @deprecated since 14
      * @useinstead OH_SCALING_MODE_SCALE_TO_WINDOW_V2
      *
      * @since 10
@@ -2740,7 +2641,7 @@ typedef enum OH_ScalingMode {
     /**
      * @brief Crops the image based on the window size.
      *
-     * @deprecated 14
+     * @deprecated since 14
      * @useinstead OH_SCALING_MODE_SCALE_CROP_V2
      *
      * @since 10
@@ -3699,14 +3600,12 @@ typedef enum OH_AV1Level {
      * @since 23
      */
     AV1_LEVEL_43 = 11,
-
     /**
      * @brief Level 5.0.
      *
      * @since 23
      */
     AV1_LEVEL_50 = 12,
-
     /**
      * @brief Level 5.1.
      *
@@ -4029,7 +3928,6 @@ typedef enum OH_FrameRetentionMode {
      */
     OH_FRAME_RETENTION_MODE_UNIFORM = 2
 } OH_FrameRetentionMode;
-
 /**
  * @brief The PTS mode of audio encoder.
  *
@@ -4058,6 +3956,6 @@ typedef enum OH_AudioEncoderPTSMode {
 #ifdef __cplusplus
 }
 #endif
-#endif // NATIVE_AVCODEC_BASE_H
 
+#endif // NATIVE_AVCODEC_BASE_H
 /** @} */

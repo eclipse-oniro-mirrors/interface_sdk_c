@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 /**
  * @addtogroup CodecBase
  * @{
@@ -26,7 +27,6 @@
  * @brief 声明用于基础视频编解码功能以及视频特定配置和参数的Native API。
  *
  * @kit AVCodecKit
- * @include <multimedia/player_framework/native_avcodec_videobase.h>
  * @library libnative_media_codecbase.so
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 26.0.0
@@ -120,15 +120,16 @@ extern const char *OH_MD_KEY_VIDEO_METADATA_ROI_SEM_LABEL;
 extern const char *OH_MD_KEY_VIDEO_ENCODER_WITH_LOWPOWER_CAMERA;
 
 /**
- * @brief 开启 openGOP 编码的KEY，值类型为 int32_t (0 或 1)：
- * - **1**： 为 openGOP（关键帧允许为CRA(H.265)，后续帧可跨 GOP 引用），
- * - **0** 为 closedGOP（关键帧为 IDR，后续帧不可跨 GOP 引用）。
- * 该 KEY 为可选 KEY，仅用于视频编码器，默认值为 0（closed GOP）。
- * openGOP在具备B 帧编码{@link OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME}能力的平台才有效。
- * 不支持的平台配置该 KEY，将返回 {@link AV_ERR_INVALID_VAL}，建议开发者重新配置编码参数；或者先通过{@link OH_AVCapability_IsFeatureSupported} 配合
- * {@link OH_AVCapabilityFeature::VIDEO_ENCODER_OPEN_GOP} 查询，确定平台能力支持后在进行编码器配置。
+ * @brief 开启Open GOP（Open Group of Pictures，开放图像组）编码的键，该键是可选的。值类型为int32_t，支持的取值为0或1，默认值为0。
  *
- * 该KEY是H.265编码可选配置，仅在配置{@link OH_VideoEncoder_Configure}阶段生效。
+ * - 1表示开启Open GOP，关键帧允许为CRA（H.265），后续帧可跨GOP引用。
+ *
+ * - 0表示Closed GOP，关键帧为IDR，后续帧不可跨GOP引用。
+ *
+ * 该键仅对H.265编码，且支持B帧编码的平台生效，在{@link OH_VideoEncoder_Configure}阶段配置。
+ *
+ * 平台不支持Open GOP能力时，设置该参数会返回AV_ERR_INVALID_VAL，建议开发者先通过{@link OH_AVCapability_IsFeatureSupported}配合
+ * {@link OH_AVCapabilityFeature}::VIDEO_ENCODER_OPEN_GOP查询平台能力，确认支持后再配置编码器。
  *
  * @since 26.1.0
  */
@@ -148,6 +149,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_OPEN_GOP;
  * 阶段。
  * @since 26.1.0
  */
+extern const char *OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME;
 
 /**
  * @brief 视频编码中感兴趣区域（ROI）的语义标签。
@@ -168,7 +170,6 @@ typedef enum OH_VideoMetadataRoiSemanticLabel {
      */
     OH_VIDEO_METADATA_ROI_SEM_LABEL_FACE = 1
 } OH_VideoMetadataRoiSemanticLabel;
-
 /**
  * @brief 将OH_AVFormat句柄中的感兴趣区域（ROI）配置转化为字符串，并将其追加到目标字符串中。
  *
@@ -182,16 +183,17 @@ typedef enum OH_VideoMetadataRoiSemanticLabel {
  *     并将指针设置为NULL以防止重复释放。
  *
  * @param roiStrInOut 指向目标字符串的双重指针。指针本身不能为NULL。如果*roiStrInOut为NULL，则分配一个新字符串。
+ *     追加后ROI字符串的总长度不得超过256字节，包括所有分号，不包括末尾的空字符。
+ *     如果追加字符串长度超出该上限，*roiStrInOut的值和未追加前的字符串的内容一致。
  * @param format 包含要追加的ROI参数的OH_AVFormat句柄，不能为NULL。
  * @return
  *     AV_ERR_OK：表示字符串成功格式化并追加。
  *     <br>AV_ERR_INVALID_VAL：表示roiStrInOut指针或format句柄为NULL，或者格式缺少必需的ROI键。
- *     <br>AV_ERR_NO_MEMORY：表示内部内存分配或重新分配失败。
+ *     <br>AV_ERR_NO_MEMORY：表示ROI字符串的总长度将超过256字节，或内部内存分配或重新分配失败。
  * @release free {roiStrInOut}
  * @since 26.0.0
  */
 OH_AVErrCode OH_VideoMetadata_AppendRoiString(char **roiStrInOut, OH_AVFormat *format);
-
 /**
  * @brief 预解析ROI字符串，以获取其中包含的有效ROI区域数量。
  *
@@ -205,7 +207,6 @@ OH_AVErrCode OH_VideoMetadata_AppendRoiString(char **roiStrInOut, OH_AVFormat *f
  * @since 26.0.0
  */
 OH_AVErrCode OH_VideoMetadata_GetRoiCount(const char *roiStr, uint32_t *outCount);
-
 /**
  * @brief 解析ROI字符串并填充调用者提供的OH_AVFormat数组。
  *

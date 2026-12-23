@@ -21,15 +21,12 @@
  *
  * @since 10
  */
-
-
 /**
  * @file native_avdemuxer.h
  *
  * @brief 声明用于音视频媒体数据解析的接口。
  *
  * @kit AVCodecKit
- * @include <multimedia/player_framework/native_avdemuxer.h>
  * @library libnative_media_avdemuxer.so
  * @syscap SystemCapability.Multimedia.Media.Spliter
  * @since 10
@@ -64,7 +61,7 @@ typedef struct DRM_MediaKeySystemInfo DRM_MediaKeySystemInfo;
  *
  * 需要使用{@link OH_AVDemuxer_SetMediaKeySystemInfoCallback}接口将其设置为回调。
  *
- * @deprecated 14
+ * @deprecated since 14
  * @useinstead Demuxer_MediaKeySystemInfoCallback
  * @since 11
  */
@@ -164,7 +161,7 @@ OH_AVErrCode OH_AVDemuxer_UnselectTrackByID(OH_AVDemuxer *demuxer, uint32_t trac
  *     <br>2. demuxer没有正确的初始化。
  *     <br>AV_ERR_NO_MEMORY：sample容量不足以存储所有帧数据。
  *     <br>AV_ERR_UNKNOWN：无法从文件中读取或解析帧。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVDemuxer_ReadSampleBuffer
  * @since 10
  */
@@ -218,13 +215,13 @@ OH_AVErrCode OH_AVDemuxer_SeekToTime(OH_AVDemuxer *demuxer, int64_t millisecond,
 /**
  * @brief  设置DRM信息回调函数。
  *
- * @deprecated 14
- * @useinstead OH_AVDemuxer_SetDemuxerMediaKeySystemInfoCallback
  * @param demuxer 指向OH_AVDemuxer实例的指针。
  * @param callback 回调函数。
  * @return AV_ERR_OK：操作成功。
  *     <br>AV_ERR_OPERATE_NOT_PERMIT：demuxer没有正确的初始化。
  *     <br>AV_ERR_INVALID_VAL：输入的demuxer指针为空或为非解封装器实例。
+ * @deprecated since 14
+ * @useinstead OH_AVDemuxer_SetDemuxerMediaKeySystemInfoCallback
  * @since 11
  */
 OH_AVErrCode OH_AVDemuxer_SetMediaKeySystemInfoCallback(OH_AVDemuxer *demuxer,

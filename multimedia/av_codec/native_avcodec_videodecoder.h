@@ -4,7 +4,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *     http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 /**
  * @addtogroup VideoDecoder
  * @{
@@ -20,7 +21,6 @@
  *
  * @since 9
  */
-
 /**
  * @file native_avcodec_videodecoder.h
  *
@@ -31,11 +31,14 @@
  * @syscap SystemCapability.Multimedia.Media.VideoDecoder
  * @since 9
  */
+
 #ifndef NATIVE_AVCODEC_VIDEODECODER_H
 #define NATIVE_AVCODEC_VIDEODECODER_H
+
 #include <stdint.h>
 #include <stdio.h>
 #include "native_avcodec_base.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -97,7 +100,7 @@ OH_AVErrCode OH_VideoDecoder_Destroy(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoDecoder_RegisterCallback
  * @since 9
  */
@@ -320,7 +323,7 @@ OH_AVErrCode OH_VideoDecoder_SetParameter(OH_AVCodec *codec, OH_AVFormat *format
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoDecoder_PushInputBuffer
  * @since 9
  */
@@ -343,7 +346,7 @@ OH_AVErrCode OH_VideoDecoder_PushInputData(OH_AVCodec *codec, uint32_t index, OH
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoDecoder_RenderOutputBuffer
  * @since 9
  */
@@ -362,7 +365,7 @@ OH_AVErrCode OH_VideoDecoder_RenderOutputData(OH_AVCodec *codec, uint32_t index)
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current decoder state.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoDecoder_FreeOutputBuffer
  * @since 9
  */
@@ -482,6 +485,42 @@ OH_AVErrCode OH_VideoDecoder_RenderOutputBufferAtTime(OH_AVCodec *codec, uint32_
 OH_AVErrCode OH_VideoDecoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index);
 
 /**
+ * @brief Check whether the current codec instance is valid.
+ *
+ * @param codec Pointer to a video decoder instance.
+ * @param isValid Pointer of the Boolean type. The value indicates the validity of the decoder instance only when the
+ *     function returns {@link AV_ERR_OK}. The value **true** means that the decoder instance is valid,
+ *     and **false** means the opposite. It is recommended that you initialize **isValid** to **false**.
+ * @return {@link AV_ERR_OK}: The operation is successful.
+ *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to a decoder instance.
+ * @since 10
+ */
+OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec *codec, bool *isValid);
+
+/**
+ * @brief Sets the decryption configuration. This function can be called prior to {@link OH_VideoDecoder_Prepare}.
+ *
+ * @param codec Pointer to a video decoder instance.
+ * @param mediaKeySession Pointer to a media key session instance with decryption capabilities.
+ * @param secureVideoPath Whether a secure video channel is used. The value **true** means a secure video channel, and
+ *     **false** means a non-secure video channel.
+ *     In [surface mode](../../../media/avcodec/video-decoding.md#surface-mode),
+ *     both secure and non-secure video channels are supported.
+ *     In [buffer mode](../../../media/avcodec/video-decoding.md#buffer-mode),
+ *     only non-secure video channels are supported.
+ * @return {@link AV_ERR_OK}: The operation is successful.
+ *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}:<br>1. The operation is not allowed.
+ *     <br>2. The decoding service process is abnormal.<br>3.The media key session service is in an error state.
+ *     <br>{@link AV_ERR_INVALID_VAL}:<br>1. The value of **codec** is nullptr or does not point to a decoder instance.
+ *     <br>2. The valueof **mediaKeySession** is nullptr or invalid.
+ *     <br>{@link AV_ERR_NO_MEMORY}: The decoder instance has been destroyed.
+ *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
+ * @since 11
+ */
+OH_AVErrCode OH_VideoDecoder_SetDecryptionConfig(OH_AVCodec *codec, MediaKeySession *mediaKeySession,
+    bool secureVideoPath);
+
+/**
  * @brief Obtains the index of the next available input buffer.
  *
  * After calling this function, you must call {@link OH_VideoDecoder_GetInputBuffer} to obtain the buffer instance and
@@ -559,75 +598,36 @@ OH_AVErrCode OH_VideoDecoder_QueryOutputBuffer(struct OH_AVCodec *codec, uint32_
 OH_AVBuffer *OH_VideoDecoder_GetOutputBuffer(struct OH_AVCodec *codec, uint32_t index);
 
 /**
- * @brief Check whether the current codec instance is valid.
+ * @brief This callback function is triggered when the OH_AVCodec instance is reclaimed by the system due to system
+ * resource limitation(for example, insufficient hardware decoding resources or high memory). After this callback
+ * function is invoked, only [OH_VideoDecoder_Destroy](#oh_videodecoder_destroy) can be invoked and AV_ERR_RECLAIM is
+ * returned for other APIs. After receiving the callback, you need to release the service object in time. To continue
+ * decoding, create a decoding instance again.
  *
- * @param codec Pointer to a video decoder instance.
- * @param isValid Pointer of the Boolean type. The value indicates the validity of the decoder instance only when the
- *     function returns {@link AV_ERR_OK}. The value **true** means that the decoder instance is valid,
- *     and **false** means the opposite. It is recommended that you initialize **isValid** to **false**.
- * @return {@link AV_ERR_OK}: The operation is successful.
- *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to a decoder instance.
- * @since 10
- */
-OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec *codec, bool *isValid);
-
-/**
- * @brief Sets the decryption configuration. This function can be called prior to {@link OH_VideoDecoder_Prepare}.
- *
- * @param codec Pointer to a video decoder instance.
- * @param mediaKeySession Pointer to a media key session instance with decryption capabilities.
- * @param secureVideoPath Whether a secure video channel is used. The value **true** means a secure video channel, and
- *     **false** means a non-secure video channel.
- *     In [surface mode](../../../media/avcodec/video-decoding.md#surface-mode),
- *     both secure and non-secure video channels are supported.
- *     In [buffer mode](../../../media/avcodec/video-decoding.md#buffer-mode),
- *     only non-secure video channels are supported.
- * @return {@link AV_ERR_OK}: The operation is successful.
- *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}:<br>1. The operation is not allowed.
- *     <br>2. The decoding service process is abnormal.<br>3.The media key session service is in an error state.
- *     <br>{@link AV_ERR_INVALID_VAL}:<br>1. The value of **codec** is nullptr or does not point to a decoder instance.
- *     <br>2. The valueof **mediaKeySession** is nullptr or invalid.
- *     <br>{@link AV_ERR_NO_MEMORY}: The decoder instance has been destroyed.
- *     <br>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
- * @since 11
- */
-OH_AVErrCode OH_VideoDecoder_SetDecryptionConfig(OH_AVCodec *codec, MediaKeySession *mediaKeySession,
-    bool secureVideoPath);
-
-/**
- * @brief The OH_AVCodec instance is reclaimed by the system due to resource pressure, for example,
- * high hardware decoding resources or memory usage. The system experience is affected.
- * This function pointer will be invoked.
- * After this callback is invoked, {@link OH_VideoDecoder_Destroy} can be invoked normally,
- * Any other interface calls to the codec return {@link AV_ERR_RECLAIM}.
- * After receiving the callback, the user needs to release the service object in time.
- * If decoding is still required, re-create a decoder instance.
- * @param codec [in] OH_AV codec instance.
- *     The value cannot be NULL. Ensure that the codec is valid during function execution.
- * @param userData [in] Data used by users to execute callbacks,
- *     The value can be NULL.
+ * @param codec [in] OH_AVCodec codec instance. The value cannot be null. Ensure that the codec is valid during
+ *     function execution.
+ * @param userData [in] Data used by the user to perform callback. The value can be NULL.
  * @since 26.1.0
  */
 typedef void (*OH_AVCodecOnReclaim)(OH_AVCodec *codec, void *userData);
 
 /**
- * @brief The video decoder registers the recycling callback function so that the application can receive a notification
- * when the decoding instance is reclaimed by the system.
- * This interface must be called before {@link OH_VideoDecoder_Prepare}. After a successful registration, duplicate
- * registration is not allowed, but re-registration is allowed after a successful {@link OH_VideoDecoder_Reset}.
- * Only instances that have registered recycling callbacks enter the recycling candidate and call back notifications
- * after the instance is reclaimed.
+ * @brief This API is used to register the resource recycling callback function of the video decoding instance. When the
+ * instance is reclaimed by the system, a notification is sent to the application. Registration must be completed by
+ * {@link OH_VideoDecoder_Prepare}. After successful registration, repeated registration is not allowed, but
+ * re-registration is allowed after {@link OH_VideoDecoder_Reset} is successfully invoked. Only instances that have
+ * registered recycling callbacks are included in the recycling candidate range. After being reclaimed, the application
+ * is notified through the callback.
  * @param codec [in] Pointer to the OH_AVCodec instance. NULL is not allowed. The codec must be valid during execution.
- * @param onReclaim [in] Callback function [in]. For details, see {@link OH_AVCodecReclaimCallback}.
- *         The value cannot be NULL.
- * @param userData [in] Data used by the user to execute the callback[in],
- *         The value can be NULL.
+ * @param onReclaim [in] Callback function. For details, see {@link OH_AVCodecReclaimCallback}. The value cannot be
+ *     NULL.
+ * @param userData [in] Data used when the user executes the callback. The value can be NULL.
  * @return If the interface is successfully executed, {@link AV_ERR_OK} is returned,
  *     Otherwise, an error code is returned. For details, see {@link OH_AVErrCode}.
  *     The different return values and their possible causes are as follows:
  *     <ul><li>{@link AV_ERR_RECLAIM}: The instance has been reclaimed by the system.
- *     {@link AV_ERR_INVALID_STATE}: This interface is called in invalid state.
- *     {@link AV_ERR_INVALID_VAL}. Error cause: 1. The input codec pointer is not a decoder instance or is empty.
+ *     {@link AV_ERR_INVALID_STATE}: This interface is invoked in the invalid state.
+ *     {@link AV_ERR_INVALID_VAL}, Error cause: 1. The input codec pointer is not a decoder instance or is empty.
  *     2. The callback value is NULL.
  *     {@link AV_ERR_OPERATE_NOT_PERMIT}: indicates repeated registration. </li></ul>
  * @since 26.1.0
@@ -636,6 +636,6 @@ OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCod
 #ifdef __cplusplus
 }
 #endif
-#endif // NATIVE_AVCODEC_VIDEODECODER_H
 
+#endif // NATIVE_AVCODEC_VIDEODECODER_H
 /** @} */
