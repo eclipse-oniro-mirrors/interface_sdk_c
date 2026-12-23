@@ -53,7 +53,7 @@ extern "C" {
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
- *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败或内部错误，请检查USB DDK服务状态后重试。
+ *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败或内部错误。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_MEMORY_ERROR} 内存分配失败，请检查内存大小和有效性。
  * @since 10
@@ -194,7 +194,7 @@ int32_t OH_Usb_GetCurrentInterfaceSetting(uint64_t interfaceHandle, uint8_t *set
  * @param setup 控制传输请求的参数，对应USB协议中的Setup Data，详细定义请参考{@link UsbControlRequestSetup}。
  * @param timeout 超时时间（单位：毫秒），表示未收到响应时等待的最大时间，设置为0表示无限制等待。
  * @param data 要读取的数据缓冲区，用于存放从设备读取到的数据。
- * @param dataLen 表示data的数据长度（单位：Byte），取值应不小于setup包中wLength字段指定的数据长度。在函数返回后，表示实际读取到的数据的长度。
+ * @param dataLen 表示data的数据长度，取值应不小于setup包中wLength字段指定的数据长度。在函数返回后，表示实际读取到的数据的长度。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
@@ -216,7 +216,7 @@ int32_t OH_Usb_SendControlReadRequest(uint64_t interfaceHandle, const struct Usb
  * @param setup 控制传输请求的参数，对应USB协议中的Setup Data，详细定义请参考{@link UsbControlRequestSetup}。
  * @param timeout 超时时间（单位：毫秒），表示未收到响应时等待的最大时间，设置为0表示无限制等待。
  * @param data 要写入的数据缓冲区，指向要往设备发送的数据。
- * @param dataLen 表示data数据长度（单位：Byte），取值应与setup包中的wLength字段一致，且最大不超过1024。
+ * @param dataLen 表示data数据长度，取值应与setup包中的wLength字段一致，且最大不超过1024。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
@@ -331,7 +331,7 @@ int32_t OH_Usb_ControlTransfer(uint64_t deviceID, const struct UsbControlRequest
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param nonRootHub 已申请好的非根集线器内存地址，用于存放查询到的非根集线器ID列表及数量。在使用完毕后，需释放成员内存，否则会造成资源泄漏。
- * @return {@link USB_DDK_SUCCESS} 调用接口成功。
+ * @return {@link USB_DDK_SUCCESS} 查询操作成功。
  *     <br>{@link USB_DDK_NO_PERM} 权限检查失败，请检查应用已获取了ohos.permission.ACCESS_DDK_USB权限。
  *     <br>{@link USB_DDK_INVALID_OPERATION} 连接USB DDK服务失败，请先调用{@link OH_Usb_Init}完成初始化。
  *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参nonRootHub为空指针，请检查参数有效性。
