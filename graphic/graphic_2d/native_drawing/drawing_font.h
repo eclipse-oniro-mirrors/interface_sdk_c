@@ -307,13 +307,10 @@ uint32_t OH_Drawing_FontTextToGlyphs(const OH_Drawing_Font* font, const void* te
  *        It is used as an output parameter.
  *        Uses {@link OH_Drawing_FontTypefaceFallbackInfoDestroy} to release the array when it is no longer needed.
  * @param infosCount [out] The size of typefaceFallbackInfo array. It is used as an output parameter.
- * @return <ul>
- *         <li>{@link OH_DRAWING_SUCCESS} if the operation is successful.</li>
- *         <li>{@link OH_DRAWING_ERROR_INCORRECT_PARAMETER} if any of font, text, typefaceFallbackInfo and infosCount
- *         is NULL, or byteLength is 0.</li>
- *         <li>{@link OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE} if encoding is not set to
- *         one of the enumerated values.</li>
- *         </ul>
+ * @return If OH_DRAWING_SUCCESS is returned, the execution is successful. If OH_DRAWING_ERROR_INCORRECT_PARAMETER
+ *        is returned, font, text, typefaceFallbackInfo, and infosCount are empty, or byteLength is 0.
+ *        OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE is returned, indicating that encoding is not in the enumerated range. If
+ *        OH_DRAWING_ERROR_ALLOCATION_FAILED is returned, the array memory allocation fails.
  * @release drawing_font/OH_Drawing_FontTypefaceFallbackInfoDestroy {typefaceFallbackInfo}
  * @since 26.0.1
  */
