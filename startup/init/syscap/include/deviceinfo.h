@@ -17,9 +17,12 @@
  * @{
  *
  * @brief Declares the APIs for querying terminal device information.
- * This module provides the capability to obtain basic device information such as the device type, manufacturer, brand, model, and system version.
- * It is applicable to scenarios that require adaptation based on device characteristics, device information statistics, or device management.
- * These APIs obtain device information by reading system properties. The return value is a pointer to a constant string.
+ * This module provides the capability to obtain basic device information such as the device type, manufacturer,
+ * brand, model, and system version.
+ * It is applicable to scenarios that require adaptation based on device characteristics, device information
+ * statistics, or device management.
+ * These APIs obtain device information by reading system properties. The return value is a pointer to a
+ * constant string.
  * The pointer points to the data stored in the system. The caller does not need to release the memory.
  *
  * @since 10
@@ -27,9 +30,12 @@
 /**
  * @file deviceinfo.h
  * @brief Declares the APIs for querying terminal device information.
- * This module provides the capability to obtain basic device information such as the device type, brand, model, system version, security patch level, and unique device identifier.
- * It is applicable to scenarios that require adaptation based on device characteristics, device information statistics, or device management.
- * These APIs obtain device information by reading system properties. The return value is a pointer to a constant string.
+ * This module provides the capability to obtain basic device information such as the device type, brand, model,
+ * system version, security patch level, and unique device identifier.
+ * It is applicable to scenarios that require adaptation based on device characteristics, device information
+ * statistics, or device management.
+ * These APIs obtain device information by reading system properties. The return value is a pointer to a
+ * constant string.
  * The pointer points to the data stored in the system. The caller does not need to release the memory.
  * @include <deviceinfo.h>
  * @library libdeviceinfo_ndk.z.so
@@ -113,7 +119,8 @@ const char *OH_GetProductModel(void);
 
 /**
  * @brief Obtains the software model.
- * When the same software version is used on different hardware models, this field is used to distinguish different software branches.
+ * When the same software version is used on different hardware models, this field is used to distinguish different
+ * software branches.
  *
  * @return Returns a software model. The value is of the string type.
  * @syscap SystemCapability.Startup.SystemInfo
@@ -142,7 +149,8 @@ const char *OH_GetBootloaderVersion(void);
 /**
  * @brief Obtains the application binary interface (ABI) list.
  *
- * @return ABI list supported. The value is of the string type. Multiple values are separated by commas (,). Common values include **arm64-v8a**.
+ * @return ABI list supported. The value is of the string type. Multiple values are separated by commas (,).
+ * Common values include **arm64-v8a**.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -151,7 +159,8 @@ const char *OH_GetAbiList(void);
 /**
  * @brief Obtains the security patch tag.
  *
- * @return Security patch tag. The value is of the string type. The format is *YYYY/MM/DD*, for example, **2023/10/05**, indicating the release date of the security patch.
+ * @return Security patch tag. The value is of the string type. The format is *YYYY/MM/DD*, for example,
+ * **2023/10/05**, indicating the release date of the security patch.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -179,9 +188,12 @@ const char *OH_GetIncrementalVersion(void);
  * @brief Obtains the OS release type. This API returns a predefined OS release type in the form of a string.
  * @return OS release type. The options include **Release**, **Beta**, and **Canary**.
  *         <br> A specific release type can be **release** or **Beta1**.
- *         <br>-&nbsp;**Canary**: Preliminary release open only to specific developers. This release does not promise API stability and may require tolerance of instability.
- *         <br>-&nbsp;**Beta**: Release open to all developers. This release does not promise API stability and may require tolerance of instability.
- *         <br>-&nbsp;**Release**: Official release open to all developers. This release promises that all APIs are stable.
+ *         <br>-&nbsp;**Canary**: Preliminary release open only to specific developers. This release does not promise
+ *         API stability and may require tolerance of instability.
+ *         <br>-&nbsp;**Beta**: Release open to all developers. This release does not promise API stability and
+ *         may require tolerance of instability.
+ *         <br>-&nbsp;**Release**: Official release open to all developers. This release promises that all APIs
+ *         are stable.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -206,24 +218,30 @@ const char *OH_GetOSFullName(void);
 int OH_GetSdkApiVersion(void);
 
 /**
- * @brief Obtains the system minor version number. Starting from API version 26.0.0, to align with semantic versioning, the definition of the minor version number is added, that is,
- * the value of the middle field, which is an integer. The complete version number consists of sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion.
+ * @brief Obtains the system minor version number. Starting from API version 26.0.0, to align with semantic
+ * versioning, the definition of the minor version number is added, that is,
+ * the value of the middle field, which is an integer. The complete version number consists of
+ * sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion.
  *
  * @return <ul>
  *     <li>System minor version number, which is an integer within the range from 0 to 99. </li>
- *     <li>The value **-1** indicates that the system minor version number is not found, or the internal API fails to be called. </li>
+ *     <li>The value **-1** indicates that the system minor version number is not found, or the internal API
+ *     fails to be called. </li>
  *     </ul>
  * @since 26.0.1
  */
 int OH_GetSdkMinorApiVersion(void);
  
 /**
- * @brief Obtains the system patch version number. Starting from API version 26.0.0, to align with semantic versioning, the definition of the patch version number is added,
- * that is, the value of the third field, which is an integer. The complete version number consists of sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion.
+ * @brief Obtains the system patch version number. Starting from API version 26.0.0, to align with semantic
+ * versioning, the definition of the patch version number is added,
+ * that is, the value of the third field, which is an integer. The complete version number consists of
+ * sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion.
  *
  * @return <ul>
  *     <li>System patch version number, which is an integer within the range from 0 to 99. </li>
- *     <li>The value **-1** indicates that the system patch version number is not found, or the internal API fails to be called. </li>
+ *     <li>The value **-1** indicates that the system patch version number is not found, or the internal API
+ *     fails to be called. </li>
  *     </ul>
  * @since 26.0.1
  */
@@ -232,7 +250,8 @@ int OH_GetSdkPatchApiVersion(void);
 /**
  * @brief Obtains the first API version, which is the API version supported by the device when it was first released.
  *
- * @return First API version, which is the API version supported by the device when it was first released. The value is an integer.
+ * @return First API version, which is the API version supported by the device when it was first released.
+ * The value is an integer.
  *         Common values include **3**.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
@@ -278,7 +297,8 @@ const char *OH_GetBuildHost(void);
 /**
  * @brief Obtains the build time.
  *
- * @return Build time, indicating the timestamp when the OS version is built. The value is of the string type. Common values include **1783430505910**.
+ * @return Build time, indicating the timestamp when the OS version is built. The value is of the string type.
+ * Common values include **1783430505910**.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */

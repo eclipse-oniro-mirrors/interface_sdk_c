@@ -50,7 +50,8 @@ extern "C" {
 const char *OH_BoardInfo_GetCpuId(void);
  
 /**
- * @brief Obtains the device serial number. The value length is 16. The buffer capacity cannot be less than 17 bytes (including the terminator).
+ * @brief Obtains the device serial number. The value length is 16. The buffer capacity cannot be less than
+ * 17 bytes (including the terminator).
  * 
  * ** Required permissions **:ohos.permission.ACCESS_BOARD_INFO
  *
