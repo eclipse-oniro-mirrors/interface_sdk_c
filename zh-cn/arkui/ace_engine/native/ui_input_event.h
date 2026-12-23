@@ -18,16 +18,13 @@
  * @{
  *
  * @brief 在Native侧提供ArkUI的UI输入事件能力，用于获取并处理触控、鼠标、轴、按键等UI输入事件，适用于需要在C/C++层直接处理UI输入事件的场景。
- *
  * @since 12
  */
 
 /**
  * @file ui_input_event.h
  *
- * @brief 提供ArkUI在Native侧的输入事件定义，支持触摸、鼠标、轴和按键事件，以及事件属性获取、
- * 事件冒泡控制和事件克隆处理，用于Native组件识别和处理用户输入。
- *
+ * @brief 提供ArkUI在Native侧的输入事件定义，支持触摸、鼠标、轴、按键、表冠和触控板事件，以及事件属性获取、事件冒泡控制和事件克隆处理，用于Native组件识别和处理用户输入。
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
@@ -64,19 +61,17 @@ typedef struct ArkUI_UIInputEvent ArkUI_UIInputEvent;
 typedef struct ArkUI_CoastingAxisEvent ArkUI_CoastingAxisEvent;
 
 /**
- * @brief 定义触摸测试信息，用于设置命中测试策略和结果作用的子组件，并获取各子组件的触摸测试结果。<br>当用户通过{@link registerNodeEvent}注册了
- * {@link NODE_ON_CHILD_TOUCH_TEST}事件时，开发者才能在事件回调中获取此触摸测试信息结构体。<br>该结构体支持设置触摸测试策略（取值原则参见{@link ArkUI_TouchTestStrategy}）
- * 和命中测试过程中需要作用的子组件ID，并可获取包含各子组件详细测试结果的触摸测试信息项数组。
+ * @brief 定义触摸测试信息，用于设置命中测试策略和命中测试过程中需要作用的子组件，并获取各子组件的触摸测试结果。
  *
+ * 当用户通过{@link registerNodeEvent}注册了{@link NODE_ON_CHILD_TOUCH_TEST}事件时，开发者才能在事件回调中获取此触摸测试信息结构体。
+ *
+ * 该结构体支持设置触摸测试策略（取值原则参见{@link ArkUI_TouchTestStrategy}）和命中测试过程中需要作用的子组件ID，并可获取包含各子组件详细测试结果的触摸测试信息项数组。
  * @since 22
  */
 typedef struct ArkUI_TouchTestInfo ArkUI_TouchTestInfo;
 
 /**
- * @brief 定义触摸测试信息项。触摸测试是根据触摸事件坐标判定目标组件的命中测试过程。当用户通过{@link registerNodeEvent}注册了{@link NODE_ON_CHILD_TOUCH_TEST}事件时，
- * 才能在事件回调中获取触摸测试信息项。该信息项包含触摸测试中子组件的信息，适用于获取和识别子组件信息的场景；开发者可通过{@link OH_ArkUI_TouchTestInfoItem_GetXXX系列接口}
- * 获取信息并处理触摸测试结果。
- *
+ * @brief 定义触摸测试信息项句柄，用于表示触摸测试过程中子组件的坐标、区域和组件ID等信息；触摸测试接口请参见{@link ui_input_event.h}。
  * @since 22
  */
 typedef struct ArkUI_TouchTestInfoItem ArkUI_TouchTestInfoItem;
@@ -610,11 +605,6 @@ int32_t OH_ArkUI_UIInputEvent_GetType(const ArkUI_UIInputEvent* event);
 /**
  * @brief 获取输入事件的action类型。action类型为基础事件在不同阶段的类型定义，通常代表了事件的特点，并表征事件的开始与结束，如touch down, touch up。触控事件的action类型为
  * UI_TOUCH_EVENT_ACTION_XXX，鼠标事件的action类型为UI_MOUSE_EVENT_ACTION_XXX。
- *
- * @note
- * 1. 对于轴事件，请使用{@link OH_ArkUI_AxisEvent_GetAxisAction}获取action类型，
- *    返回值为UI_AXIS_EVENT_ACTION_XXX。
- * 2. 对于按键事件，请使用{@link OH_ArkUI_KeyEvent_GetType}获取。
  *
  * @param event 表示指向当前UI输入事件的指针。
  * @return 返回当前UI输入事件的操作类型，如果参数异常则返回-1。

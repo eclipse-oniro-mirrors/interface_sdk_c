@@ -26,8 +26,7 @@
 /**
  * @file native_node.h
  *
- * @brief Provides type definitions for <b>NativeNode</b> APIs.
- *
+ * @brief 提供NativeNode接口的类型定义。
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @include <arkui/native_node.h>
@@ -15106,7 +15105,7 @@ typedef enum {
  * @brief Obtains the type of a component event.
  *
  * @param event Indicates the pointer to the component event.
- * @return Returns the type of the component event.
+ * @return ArkUI_NodeEventType 组件事件类型。
  * @since 12
  */
 ArkUI_NodeEventType OH_ArkUI_NodeEvent_GetEventType(ArkUI_NodeEvent* event);
