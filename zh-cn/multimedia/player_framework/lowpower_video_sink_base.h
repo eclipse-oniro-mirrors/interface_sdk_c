@@ -45,14 +45,14 @@ extern "C" {
 #endif
 
 /**
- * @brief LowPowerVideoSink声明。
+ * @brief OH_LowPowerVideoSink声明。
  * 
  * @since 20
  */
 typedef struct OH_LowPowerVideoSink OH_LowPowerVideoSink;
 
 /**
- * @brief 包含了LowPowerVideoSink回调函数指针的集合。<br> 应用需注册此实例结构体到{@link OH_LowPowerVideoSink}实例中，并对回调上报的信息进行处理，
+ * @brief 包含了OH_LowPowerVideoSink回调函数指针的集合。<br> 应用需注册此实例结构体到{@link OH_LowPowerVideoSink}实例中，并对回调上报的信息进行处理，
  * 保证OH_LowPowerVideoSink的正常运行。
  * 
  * @since 20
