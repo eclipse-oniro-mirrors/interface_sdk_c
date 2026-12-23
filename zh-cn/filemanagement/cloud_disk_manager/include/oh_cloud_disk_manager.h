@@ -913,7 +913,7 @@ CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPat
  *
  * @param syncFolderPath 待查询的同步根路径，参考：{@link CloudDisk_PathInfo}。
  * @param paths 待查询的文件路径数组。
- * @param bufferLength 待查询同步状态的数组的长度，范围：[1, 100]。
+ * @param bufferLength 待查询的文件路径数组的长度，范围：[1, 100]。
  * @param resultLists 输出参数。返回一个查询到的文件同步操作结果，详情可参考：{@link CloudDisk_ResultList}。
  *     <br> 查询结果数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，
  *     <br> 再delete[]释放数组本身；结果数量为0时返回nullptr。
