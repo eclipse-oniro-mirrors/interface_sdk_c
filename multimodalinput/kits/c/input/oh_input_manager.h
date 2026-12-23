@@ -2174,7 +2174,6 @@ Input_Result OH_Input_GetAxisEventGlobalY(const Input_AxisEvent* axisEvent, int3
  *         <li>{@link INPUT_PARAMETER_ERROR} if callback is null.</li>
  *         <li>{@link INPUT_SERVICE_EXCEPTION} if the service is abnormal.</li>
  *         </ul>
- * <!--RP2--><!--RP2End-->
  * @since 12
  */
 Input_Result OH_Input_AddKeyEventMonitor(Input_KeyEventCallback callback);
