@@ -247,12 +247,14 @@ typedef enum {
  * @param inputFormat 指向输入音频格式的指针。
  * @param outputFormat 指向输出音频格式的指针。
  * @param converter 指向可用的音频格式转换器的指针。
- * @return AUDIOCONVERTER_SUCCESS：创建音频格式转换器成功，可以正常执行后续流程。
- *     <br>AUDIOCONVERTER_ERROR_INVALID_PARAM：函数输入参数无效，需要检查传入的音频格式转换器指针是否非空指针。
- *     <br>AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT：音频输入/输出格式组合不支持，输入或输出格式超出允许范围，
- *     需要检查配置的音频格式。
- *     <br>AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED：创建音频格式转换器内存分配失败。
- *     <br>AUDIOCONVERTER_ERROR_SYSTEM：系统错误，需要检查是否使用已销毁的音频格式转换器执行格式转换。
+ * @return <ul>
+ *     <li>{@link AUDIOCONVERTER_SUCCESS} 创建音频格式转换器成功，可以正常执行后续流程。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 函数输入参数无效，需要检查传入的音频格式转换器指针是否非空指针。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} 音频输入/输出格式组合不支持，输入或输出格式超出允许范围，
+ *     需要检查配置的音频格式。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} 创建音频格式转换器内存分配失败。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} 系统错误，需要检查是否使用已销毁的音频格式转换器执行格式转换。</li>
+ *     </ul>
  * @release OH_AudioConverter_Destroy {converter}
  * @since 26.0.0
  */
@@ -344,14 +346,18 @@ OH_AudioConverter_Result OH_AudioConverter_SetInputCallback(
  * @param outputData 指向调用者分配的输出缓冲区的指针。
  * @param outputCapacity 调用者指定的输出缓冲区大小。
  * @param outputSize 系统实际写入输出缓冲区数据的大小。
- * @return AUDIOCONVERTER_SUCCESS：PCM音频数据格式转换成功，可以正常执行后续流程。
- *     <br>AUDIOCONVERTER_ERROR_INVALID_PARAM：函数输入参数无效，需要检查传入的音频格式转换器指针是否非空指针。
- *     <br>AUDIOCONVERTER_ERROR_NOT_INITIALIZED：音频格式转换器未初始化，需要检查当前音频格式转换器是否有效。
- *     <br>AUDIOCONVERTER_ERROR_CALLBACK_INVALID：输入回调函数无效，需要检查输入回调函数返回数据量是否在允许范围内。
- *     <br>AUDIOCONVERTER_ERROR_CALLBACK_NOT_SET：回调函数未设置，需要检查回调函数是否已成功设置并且函数指针是否非空。
- *     <br>AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL：输出缓冲区容量不足，
- *     需要检查设置的存储输出数据的缓冲区容量是否足够存放一帧输出数据。
- *     <br>AUDIOCONVERTER_ERROR_SYSTEM：系统错误，需要检查是否使用已销毁的音频格式转换器执行格式转换。
+ * @return <ul>
+ *     <li>{@link AUDIOCONVERTER_SUCCESS} PCM音频数据格式转换成功，可以正常执行后续流程。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} 函数输入参数无效，需要检查传入的音频格式转换器指针是否非空指针。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_INITIALIZED} 音频格式转换器未初始化，需要检查当前音频格式转换器是否有效。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_CALLBACK_INVALID} 输入回调函数无效，
+ *     需要检查输入回调函数返回数据量是否在允许范围内。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_CALLBACK_NOT_SET} 回调函数未设置，
+ *     需要检查回调函数是否已成功设置并且函数指针是否非空。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL} 输出缓冲区容量不足，
+ *     需要检查设置的存储输出数据的缓冲区容量是否足够存放一帧输出数据。</li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} 系统错误，需要检查是否使用已销毁的音频格式转换器执行格式转换。</li>
+ *     </ul>
  * @since 26.0.0
  */
 OH_AudioConverter_Result OH_AudioConverter_Process(
