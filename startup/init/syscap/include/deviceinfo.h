@@ -305,8 +305,8 @@ const char *OH_GetDistributionOSName(void);
 /**
  * @brief Obtains the ISV distribution OS version.
  *
- * @return ISV distribution OS version.
- *     <br>If no ISV is specified, the value of {@link OH_GetOSFullName} is returned.
+ * @return Returns an ISV distribution OS version.
+ *    <br>If no ISV is specified, the value of {@link OH_GetOSFullName} is returned.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
