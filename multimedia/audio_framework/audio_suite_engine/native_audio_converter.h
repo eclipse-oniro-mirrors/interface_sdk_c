@@ -263,7 +263,7 @@ typedef enum {
     AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION = 6800104,
 } OH_AudioConverter_Result;
 
-/**
+ /**
  * @brief Request to create the audio converter.
  *
  * The converter instance created by this function must be explicitly destroyed via {@link OH_AudioConverter_Destroy}.
@@ -289,12 +289,13 @@ typedef enum {
  * @param outputFormat Pointer to the output audio format configuration.
  * @param converter Pointer to a variable that receives the created audio converter instance.
  * @return <ul>
- *     <li>{@link AUDIOCONVERTER_SUCCESS} Audio format converter created successfully and subsequent processes can be
- *     executed normally. </li>
+ *     <li>{@link AUDIOCONVERTER_SUCCESS} The audio format converter is successfully created and the subsequent process
+ *     can be executed normally. </li>
  *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The input parameter of the function is invalid. Check whether the
  *     input audio format converter pointer is a null pointer. </li>
  *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} The audio input/output format combination is not supported.
- *     The input or output format is out of the allowed range. Check the configured audio format. </li>
+ *     The input or output format is out of the allowed range,
+ *     Check the configured audio format. </li>
  *     <li>{@link AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} Failed to create memory allocation for the audio format
  *     converter. </li>
  *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} System error. Check whether the format conversion is performed using the
