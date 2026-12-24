@@ -1795,13 +1795,11 @@ extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER;
 extern const char *OH_MD_KEY_VIDEO_ENCODER_MAX_FRAME_DELAY_COUNT;
 
 /**
- * @brief Pointer to the key that describes whether to repeat headers before sync frames. The value type is
- * int32_t (0 or 1): 1 is enabled, 0 disabled.
- *
- * This is an optional key that applies only to video encoder and is used only in the Configure phase.
- * The default value is 0, which means this feature is disabled by default.
- * When enabled, the encoder inserts codec-specific configuration data (such as SPS/PPS for H.264/H.265) before each
- * sync frame.
+ * @brief Pointer to the key that describes whether to enable the parameter set before the sync frame in the
+ * bitstream. The value type is int32_t, with the value being either **0** or **1**. **1** means to enable,
+ * and **0** means to disable. The default value is **0**. This key is optional and applies only to video
+ * encoding. It can be configured only during the configuration phase. When enabled, the encoder inserts
+ * parameter set data (such as SPS and PPS for H.264/H.265 formats) before each sync frame.
  *
  * @since 26.0.0
  */
