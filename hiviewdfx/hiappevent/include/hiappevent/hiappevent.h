@@ -244,7 +244,7 @@ typedef void (*OH_HiAppEvent_OnReceive)(
 
 /**
  * @brief Invoked if the event received by the watcher meets the conditions specified by
- * {@link OH_HiAppEvent_SetTriggerCondition}. When the **OH_HiAppEvent_OnReceive** callback is not set in the watcher,
+ * {@link OH_HiAppEvent_SetTriggerCondition}. When the **OH_HiAppEvent_OnReceive()** callback is not set in the watcher,
  * the event received by the watcher will be saved.
  * After the callback is complete, if a newly saved event meets the specified condition, the callback is invoked again.
  *
