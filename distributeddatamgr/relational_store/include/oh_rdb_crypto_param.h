@@ -126,7 +126,8 @@ typedef struct OH_Rdb_CryptoParam OH_Rdb_CryptoParam;
  * @brief Creates an OH_Rdb_CryptoParam instance object.
  *
  * @return Returns a pointer to OH_Rdb_CryptoParam instance when the execution is successful.
- *     <br>Otherwise, NULL is returned. The memory must be released through the OH_Rdb_DestroyCryptoParam interface after the use is complete.
+ *     <br>Otherwise, NULL is returned. The memory must be released through the OH_Rdb_DestroyCryptoParam
+ *     interface after the use is complete.
  * @see OH_Rdb_DestroyCryptoParam.
  * @since 20
  */

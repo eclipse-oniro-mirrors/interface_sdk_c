@@ -58,7 +58,8 @@ typedef struct OH_Data_Values OH_Data_Values;
  * @brief Creates an OH_Data_Values instance object.
  *
  * @return Returns a pointer to OH_Data_Values instance when the execution is successful.
- *     <br>Otherwise, NULL is returned. The memory must be released through the OH_Values_Destroy interface after the use is complete.
+ *     <br>Otherwise, NULL is returned. The memory must be released through the OH_Values_Destroy
+ *     interface after the use is complete.
  * @see OH_Values_Destroy.
  * @since 18
  */

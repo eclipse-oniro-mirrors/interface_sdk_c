@@ -314,7 +314,8 @@ int OH_Data_Asset_GetStatus(Data_Asset *asset, Data_AssetStatus *status);
 /**
  * @brief Creates an {@link Data_Asset} instance.
  *
- * @return If the creation is successful, a pointer to the instance of the @link Data_Asset} structure is returned, otherwise NULL is returned.
+ * @return If the creation is successful, a pointer to the instance of the {@link Data_Asset} structure
+ * is returned, otherwise NULL is returned.
  * @see Data_Asset.
  * @since 11
  */

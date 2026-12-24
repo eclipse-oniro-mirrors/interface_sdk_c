@@ -222,11 +222,12 @@ typedef enum Rdb_Tokenizer {
  * @brief Create OH_Rdb_ConfigV2 which is used to open store
  *
  * @return Returns the newly created OH_Rdb_ConfigV2 object. If NULL is returned, the creation fails.
- *     <br>The possible cause is that the address space of the application is full, As a result, the space cannot be allocated.
+ *     <br>The possible cause is that the address space of the application is full, As a result, the space
+ *     cannot be allocated.
  * @see OH_Rdb_ConfigV2
  * @since 14
  */
-OH_Rdb_ConfigV2 *OH_Rdb_CreateConfig(void);
+OH_Rdb_ConfigV2 *OH_Rdb_CreateConfig();
 
 /**
  * @brief Destroy OH_Rdb_ConfigV2 which is created by OH_Rdb_CreateConfig
@@ -453,26 +454,28 @@ const int *OH_Rdb_GetSupportedDbType(int *typeCount);
 /**
  * @brief Creates an {@link OH_VObject} instance.
  *
- * @return If the creation is successful, a pointer to the instance of the @link OH_VObject} structure is returned, otherwise NULL is returned.
+ * @return If the creation is successful, a pointer to the instance of the {@link OH_VObject} structure
+ * is returned, otherwise NULL is returned.
  * @see OH_VObject.
  * @since 10
  */
-OH_VObject *OH_Rdb_CreateValueObject(void);
+OH_VObject *OH_Rdb_CreateValueObject();
 
 /**
  * @brief Creates an {@link OH_VBucket} object.
  *
- * @return If the creation is successful, a pointer to the instance of the @link OH_VBucket} structure is returned, otherwise NULL is returned.
+ * @return If the creation is successful, a pointer to the instance of the {@link OH_VBucket} structure
+ * is returned, otherwise NULL is returned.
  * @see OH_VBucket.
  * @since 10
  */
-OH_VBucket *OH_Rdb_CreateValuesBucket(void);
+OH_VBucket *OH_Rdb_CreateValuesBucket();
 
 /**
  * @brief Creates an {@link OH_Predicates} instance.
  *
  * @param table Indicates the table name.
- * @return If the creation is successful, a pointer to the instance of the @link OH_Predicates} structure is returned.
+ * @return If the creation is successful, a pointer to the instance of the {@link OH_Predicates} structure is returned.
  *     <br>If the table name is NULL, NULL is returned.
  * @see OH_Predicates.
  * @since 10
@@ -489,7 +492,7 @@ OH_Predicates *OH_Rdb_CreatePredicates(const char *table);
  * Indicates the configuration of the database related to this RDB store.
  * @param errCode This parameter is the output parameter,
  * and the execution status of a function is written to this variable.
- * @return If the creation is successful, a pointer to the instance of the @link OH_Rdb_Store} structure is returned.
+ * @return If the creation is successful, a pointer to the instance of the {@link OH_Rdb_Store} structure is returned.
  *     <br>If the Config is empty, config.size does not match, or errCode is empty.
  *     <br>Get database path failed.Get RDB Store fail. NULL is returned.
  * @see OH_Rdb_Config, OH_Rdb_Store.
@@ -507,7 +510,7 @@ OH_Rdb_Store *OH_Rdb_GetOrOpen(const OH_Rdb_Config *config, int *errCode);
  * Indicates the configuration of the database related to this RDB store.
  * @param errCode This parameter is the output parameter,
  * and the execution status of a function is written to this variable.
- * @return If the creation is successful, a pointer to the instance of the @link OH_Rdb_Store} structure is returned.
+ * @return If the creation is successful, a pointer to the instance of the {@link OH_Rdb_Store} structure is returned.
  *     <br>If the Config is empty, config.size does not match, or errCode is empty.
  *     <br>Get database path failed.Get RDB Store fail. NULL is returned.
  * @see OH_Rdb_ConfigV2, OH_Rdb_Store.
@@ -521,7 +524,8 @@ OH_Rdb_Store *OH_Rdb_CreateOrOpen(const OH_Rdb_ConfigV2 *config, int *errCode);
  * @param store Represents a pointer to an {@link OH_Rdb_Store} instance.
  * @return Returns the status code of the execution. Successful execution returns RDB_OK,
  *     <br>RDB_OK - success.
- *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args. while failure returns a specific error code. Specific error codes can be referenced OH_Rdb_ErrCode.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args. while failure returns a specific
+ *     error code. Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see OH_Rdb_Store, OH_Rdb_ErrCode.
  * @since 10
  */
@@ -534,7 +538,8 @@ int OH_Rdb_CloseStore(OH_Rdb_Store *store);
  * Indicates the configuration of the database related to this RDB store.
  * @return Returns the status code of the execution. Successful execution returns RDB_OK,
  *     <br>RDB_OK - success.
- *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args. while failure returns a specific error code. Specific error codes can be referenced OH_Rdb_ErrCode.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args. while failure returns a specific
+ *     error code. Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see OH_Rdb_ErrCode.
  * @since 10
  */
@@ -547,7 +552,8 @@ int OH_Rdb_DeleteStore(const OH_Rdb_Config *config);
  * Indicates the configuration of the database related to this RDB store.
  * @return Returns the status code of the execution. Successful execution returns RDB_OK,
  *     <br>RDB_OK - success.
- *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args. while failure returns a specific error code. Specific error codes can be referenced OH_Rdb_ErrCode.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args. while failure returns a specific
+ *     error code. Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see OH_Rdb_ErrCode.
  * @since 14
  */
@@ -703,7 +709,7 @@ int OH_Rdb_Delete(OH_Rdb_Store *store, OH_Predicates *predicates);
  * Indicates the specified query condition.
  * @param columnNames Indicates the columns to query. If the value is empty array, the query applies to all columns.
  * @param length Indicates the length of columnNames.
- * @return If the query is successful, a pointer to the instance of the @link OH_Cursor} structure is returned.
+ * @return If the query is successful, a pointer to the instance of the {@link OH_Cursor} structure is returned.
  *     <br>If Get store failed or resultSet is NULL, NULL is returned.
  * @see OH_Rdb_Store, OH_Predicates, OH_Cursor.
  * @since 10
@@ -801,7 +807,7 @@ int OH_Rdb_ExecuteByTrxId(OH_Rdb_Store *store, int64_t trxId, const char *sql);
  *
  * @param store Represents a pointer to an {@link OH_Rdb_Store} instance.
  * @param sql Indicates the SQL statement to execute.
- * @return If the query is successful, a pointer to the instance of the @link OH_Cursor} structure is returned.
+ * @return If the query is successful, a pointer to the instance of the {@link OH_Cursor} structure is returned.
  *     <br>If Get store failed,sql is NULL or resultSet is NULL, NULL is returned.
  * @see OH_Rdb_Store.
  * @since 10
@@ -814,7 +820,7 @@ OH_Cursor *OH_Rdb_ExecuteQuery(OH_Rdb_Store *store, const char *sql);
  * @param store Represents a pointer to an {@link OH_Rdb_Store} instance.
  * @param sql Indicates the SQL statement to execute.
  * @param args Represents a pointer to an instance of OH_Data_Values and  it is the selection arguments.
- * @return If the query is successful, a pointer to the instance of the @link OH_Cursor} structure is returned.
+ * @return If the query is successful, a pointer to the instance of the {@link OH_Cursor} structure is returned.
  *     <br>If sql statement is invalid or the memory allocate failed, NULL is returned.
  * @see OH_Rdb_Store.
  * @since 18
@@ -1013,7 +1019,7 @@ int OH_Rdb_SetDistributedTables(OH_Rdb_Store *store, const char *tables[], uint3
  * If the table has no primary key , please pass in "rowid".
  * @param values Indicates the primary keys of the rows to check.
  * If the table has no primary key , please pass in the row-ids of the rows to check.
- * @return If the operation is successful, a pointer to the instance of the @link OH_Cursor} structure is returned.
+ * @return If the operation is successful, a pointer to the instance of the {@link OH_Cursor} structure is returned.
  *     <br>If Get store failed, NULL is returned.
  *     <br>There are two columns, "data_key" and "timestamp". Otherwise NULL is returned.
  * @see OH_Rdb_Store.
@@ -1227,7 +1233,7 @@ int OH_Rdb_Subscribe(OH_Rdb_Store *store, Rdb_SubscribeType type, const Rdb_Data
  * @param store Represents a pointer to an {@link OH_Rdb_Store} instance.
  * @param type Indicates the subscription type, which is defined in {@link Rdb_SubscribeType}.
  * @param observer The {@link Rdb_DataObserver} of change events in the database.
- * If this is NULL, remove all observers of the type.
+ *     If this is NULL, remove all observers of the type.
  * @return Returns the status code of the execution. See OH_Rdb_ErrCode.
  *     <br>RDB_OK - success.
  *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
@@ -1423,7 +1429,8 @@ typedef struct Rdb_ProgressDetails {
  *
  * @param progress Represents a pointer to an {@link Rdb_ProgressDetails} instance.
  * @param version Indicates the version of current {@link Rdb_ProgressDetails}.
- * @return If the operation is successful, a pointer to the instance of the {@link Rdb_TableDetails} structure is returned.If get details is failed, NULL is returned.
+ * @return If the operation is successful, a pointer to the instance of the {@link Rdb_TableDetails}
+ * structure is returned. If get details is failed, NULL is returned.
  * @see Rdb_ProgressDetails
  * @see Rdb_TableDetails
  * @since 11
@@ -1552,7 +1559,7 @@ int OH_Rdb_UnlockRow(OH_Rdb_Store *store, OH_Predicates *predicates);
  * Indicates the specified query condition.
  * @param columnNames Indicates the columns to query. If the value is empty array, the query applies to all columns.
  * @param length Indicates the length of columnNames.
- * @return If the query is successful, a pointer to the instance of the @link OH_Cursor} structure is returned.
+ * @return If the query is successful, a pointer to the instance of the {@link OH_Cursor} structure is returned.
  *     <br>If Get store failed or resultSet is NULL, NULL is returned.
  * @see OH_Rdb_Store, OH_Predicates, OH_Cursor.
  * @since 12
@@ -1566,8 +1573,8 @@ OH_Cursor *OH_Rdb_QueryLockedRow(
  * @param store Represents a pointer to an instance of OH_Rdb_Store.
  * @param options Represents a pointer to an instance of OH_RDB_TransOptions.
  * @param trans Represents a pointer to OH_Rdb_Transaction instance when the execution is successful.
- * Otherwise, NULL is returned. The memory must be released through the OH_RdbTrans_Destroy
- * interface after the use is complete.
+ *     Otherwise, NULL is returned. The memory must be released through the OH_RdbTrans_Destroy
+ *     interface after the use is complete.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_ERROR database common error.

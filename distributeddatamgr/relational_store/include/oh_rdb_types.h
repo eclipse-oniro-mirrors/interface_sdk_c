@@ -94,7 +94,8 @@ typedef struct OH_RDB_ReturningContext OH_RDB_ReturningContext;
  * @brief Creates an OH_RDB_ReturningContext instance object.
  *
  * @return Returns a pointer to OH_RDB_ReturningContext instance when the execution is successful.
- *     <br>Otherwise, NULL is returned. The memory must be released through the OH_RDB_DestroyReturningContext interface after the use is complete.
+ *     <br>Otherwise, NULL is returned. The memory must be released through the OH_RDB_DestroyReturningContext
+ *     interface after the use is complete.
  * @see OH_RDB_DestroyReturningContext.
  * @since 23
  */

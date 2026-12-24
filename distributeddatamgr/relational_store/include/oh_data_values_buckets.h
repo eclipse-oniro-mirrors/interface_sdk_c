@@ -56,7 +56,8 @@ typedef struct OH_Data_VBuckets OH_Data_VBuckets;
  * @brief Creates an OH_Data_VBuckets instance object.
  *
  * @return Returns a pointer to OH_Data_VBuckets instance when the execution is successful.
- *     <br>Otherwise, NULL is returned. The memory must be released through the OH_VBuckets_Destroy interface after the use is complete.
+ *     <br>Otherwise, NULL is returned. The memory must be released through the OH_VBuckets_Destroy
+ *     interface after the use is complete.
  * @see OH_VBuckets_Destroy.
  * @since 18
  */

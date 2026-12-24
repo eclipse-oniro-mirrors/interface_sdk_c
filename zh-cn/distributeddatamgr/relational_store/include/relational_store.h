@@ -233,7 +233,7 @@ typedef enum Rdb_Tokenizer {
  * @see OH_Rdb_ConfigV2
  * @since 14
  */
-OH_Rdb_ConfigV2 *OH_Rdb_CreateConfig(void);
+OH_Rdb_ConfigV2 *OH_Rdb_CreateConfig();
 
 /**
  * @brief 销毁由OH_Rdb_CreateConfig创建的OH_Rdb_ConfigV2对象。
@@ -463,7 +463,7 @@ const int *OH_Rdb_GetSupportedDbType(int *typeCount);
  * @see OH_VObject.
  * @since 10
  */
-OH_VObject *OH_Rdb_CreateValueObject(void);
+OH_VObject *OH_Rdb_CreateValueObject();
 
 /**
  * @brief 创建OH_VBucket实例。
@@ -472,7 +472,7 @@ OH_VObject *OH_Rdb_CreateValueObject(void);
  * @see OH_VBucket.
  * @since 10
  */
-OH_VBucket *OH_Rdb_CreateValuesBucket(void);
+OH_VBucket *OH_Rdb_CreateValuesBucket();
 
 /**
  * @brief 创建OH_Predicates实例。
