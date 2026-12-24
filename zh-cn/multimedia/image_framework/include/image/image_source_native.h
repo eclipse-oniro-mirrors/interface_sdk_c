@@ -236,6 +236,7 @@ Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info **info);
  * @param width 图片的宽，单位为像素（px）。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info *info, uint32_t *width);
@@ -247,6 +248,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info *info, uint32_t 
  * @param height 图片的高，单位为像素（px）。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info *info, uint32_t *height);
@@ -258,6 +260,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info *info, uint32_t
  * @param isHdr 表示是否为高动态范围（HDR）的信息。true表示是高动态范围的信息，false表示不是高动态范围的信息。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数校验错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info *info, bool *isHdr);
@@ -269,6 +272,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info *info, bo
  * @param mimetype Pointer to the MIME type of the image source.
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：参数错误，INFO或者MIME类型为空。
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_ImageSourceInfo_GetMimeType(OH_ImageSource_Info *info, Image_MimeType *mimetype);
@@ -317,6 +321,7 @@ Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions **options);
  * @param pixelFormat pixel格式{@link PIXEL_FORMAT}，默认值为RGBA_8888。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions *options,
@@ -329,6 +334,7 @@ Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions *options,
  * @param pixelFormat pixel格式{@link PIXEL_FORMAT}，默认值为RGBA_8888。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions *options,
@@ -341,6 +347,7 @@ Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions *options,
  * @param index 解码图片序号，默认值为0。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions *options, uint32_t *index);
@@ -352,6 +359,7 @@ Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions *options, uint32_
  * @param index 解码图片序号，默认值为0。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions *options, uint32_t index);
@@ -363,6 +371,7 @@ Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions *options, uint32_
  * @param rotate 旋转角度，单位为角度（deg），默认值为0。取值范围为[0, 360]。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions *options, float *rotate);
@@ -374,6 +383,7 @@ Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions *options, float 
  * @param rotate 旋转角度，单位为角度（deg），默认值为0。取值范围为[0, 360]。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions *options, float rotate);
@@ -385,6 +395,7 @@ Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions *options, float 
  * @param desiredSize 期望输出大小，默认为原始图片尺寸。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions *options,
@@ -397,6 +408,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions *options,
  * @param desiredSize 期望输出大小，默认为原始图片尺寸。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions *options,
@@ -410,6 +422,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions *options,
  * @param desiredRegion 解码区域，默认为完整图片大小的区域。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions *options,
@@ -423,6 +436,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions *options,
  * @param desiredRegion 解码区域，默认为完整图片大小的区域。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions *options,
@@ -435,6 +449,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions *options,
  * @param desiredDynamicRange 期望的动态范围值{@link IMAGE_DYNAMIC_RANGE}，默认值为SDR。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数校验错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions *options,
@@ -447,6 +462,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions *op
  * @param desiredDynamicRange 期望的动态范围值{@link IMAGE_DYNAMIC_RANGE}，默认值为SDR。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数校验错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *options,
@@ -459,6 +475,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *op
  * @param cropAndScaleStrategy 指向在同时指定desiredSize和desiredRegion时执行裁剪和缩放策略的指针。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：options或者cropAndScaleStrategy为空指针。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_DecodingOptions_GetCropAndScaleStrategy(OH_DecodingOptions *options,
@@ -471,6 +488,7 @@ Image_ErrorCode OH_DecodingOptions_GetCropAndScaleStrategy(OH_DecodingOptions *o
  * @param cropAndScaleStrategy 在同时指定desiredSize和desiredRegion时执行裁剪和缩放的策略。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：options空指针或者cropAndScaleStrategy取值不在Image_CropAndScaleStrategy枚举值定义之中。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *options,
@@ -483,6 +501,7 @@ Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *o
  * @param colorSpace 期望的色彩空间，参考{@link ColorSpaceName}。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：参数错误。options为空，或者传入了不支持的colorSpace。
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *options, int32_t colorSpace);
@@ -520,6 +539,7 @@ Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options,
  * @param colorSpace 解码参数中设置的色彩空间，参考{@link ColorSpaceName}。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：参数错误。options或colorSpace为空。
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_DecodingOptions_GetDesiredColorSpace(OH_DecodingOptions *options, int32_t *colorSpace);
@@ -532,6 +552,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredColorSpace(OH_DecodingOptions *opti
  * @return IMAGE_SUCCESS：操作成功。
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：options或cropRegion为空。
  * @since 19
+ * @concurrency unsafe
  */
 Image_ErrorCode OH_DecodingOptions_SetCropRegion(OH_DecodingOptions *options, Image_Region *cropRegion);
 
@@ -542,6 +563,7 @@ Image_ErrorCode OH_DecodingOptions_SetCropRegion(OH_DecodingOptions *options, Im
  * @param cropRegion 指向要裁剪的目标区域指针。
  * @return IMAGE_SUCCESS：操作成功。
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：options或cropRegion为空。
+ * @concurrency unsafe
  * @since 19
  */
 Image_ErrorCode OH_DecodingOptions_GetCropRegion(OH_DecodingOptions *options, Image_Region *cropRegion);
@@ -636,6 +658,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor *rawFil
  *         <li>{@link OH_IMAGE_ERROR_NOT_SYSTEM_APPLICATION} 非系统应用调用此系统接口。</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} source为空指针。</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.1
  */
 Image_ErrorCode OH_ImageSourceNative_SetSvgResourceLimitLevel(OH_ImageSourceNative *source,
@@ -652,6 +675,7 @@ Image_ErrorCode OH_ImageSourceNative_SetSvgResourceLimitLevel(OH_ImageSourceNati
  *         <li>{@link OH_IMAGE_ERROR_NOT_SYSTEM_APPLICATION} 非系统应用调用此系统接口。</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} source或level为空指针。</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.1
  */
 Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNative *source,
@@ -765,6 +789,7 @@ Image_ErrorCode OH_ImageSourceNative_CreatePictureAtIndex(OH_ImageSourceNative *
  * @param size delayTimeList的大小。用户可以从{@link OH_ImageSourceNative_GetFrameCount}获得大小。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative *source, int32_t *delayTimeList, size_t size);
@@ -777,23 +802,27 @@ Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative *sour
  * @param info 指向获取的图像源信息的OH_ImageSource_Info指针。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_GetImageInfo(OH_ImageSourceNative *source, int32_t index,
     OH_ImageSource_Info *info);
 
 /**
- * @brief 获取图片指定属性键的值。
- * <br>该接口获取到的value.data缺少字符串结束符'\0'，请谨慎使用。
- * 
- * @param source 被操作的OH_ImageSourceNative指针。OH_ImageSourceNative使用完成后需要主动释放，参见{@link OH_ImageSourceNative_Release}。
- * @param key 指向属性的指针。key的取值范围请参考image_common.h的{@link 变量}中定义的OHOS_IMAGE_PROPERTY_XXX系列常量。
- * @param value 指向获取的值的指针（输出参数）。调用本接口前，用户应将value->data置为空指针，并将value->size设为0。接口会为value->data自动分配所需内存，并对value->size赋值。
+ * @brief 获取图片指定属性键的值。该接口获取到的value.data缺少字符串结束符'\0'，请谨慎使用。
+ *
+ * @param source 被操作的OH_ImageSourceNative指针。OH_ImageSourceNative使用完成后需要主动释放，参见{@link OH_ImageSourceNative_Release}.
+ * @param key 指向属性的指针。key的取值范围请参考image_common.h中定义的OHOS_IMAGE_PROPERTY_系列变量。
+ * @param value 指向获取的值的指针（输出参数）。调用本接口前，用户应将value->data置为空指针，并将value->size设为0。
+ *     接口会为value->data自动分配所需内存，并对value->size赋值。
  *     完成对该内存的使用后，用户必须使用C标准库提供的free()函数释放value->data指向的内存，否则会出现内存泄漏。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：source为空，或者key为空，或者value为空。
- *     <br>IMAGE_ALLOC_FAILED：内存分配失败。
- *     <br>IMAGE_COPY_FAILED：内存拷贝失败。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ALLOC_FAILED} 内存分配失败。</li>
+ *         <li>{@link IMAGE_COPY_FAILED} 内存拷贝失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *source, Image_String *key,
@@ -813,6 +842,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *sour
  *     完成对该内存的使用后，用户必须使用C标准库提供的free()函数释放value->data指向的内存，否则可能导致内存泄漏。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为空。
+ * @concurrency unsafe
  * @since 19
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyWithNull(OH_ImageSourceNative *source, Image_String *key,
@@ -830,6 +860,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyWithNull(OH_ImageSourceNati
  * @param value 需要修改的属性值。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *source, Image_String *key,
@@ -842,6 +873,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *s
  * @param frameCount Indicates a pointer to the number of frames obtained.
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative *source, uint32_t *frameCount);
@@ -881,6 +913,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_Create(OH_DecodingOptionsForPicture
  * @param length 期望辅助图长度。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 13
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredAuxiliaryPictures(OH_DecodingOptionsForPicture *options,
@@ -898,6 +931,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredAuxiliaryPictures(OH_Deco
  * @param length 期望辅助图长度。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 13
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredAuxiliaryPictures(OH_DecodingOptionsForPicture *options,
@@ -914,6 +948,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredAuxiliaryPictures(OH_Deco
  *     <br><li>202：非系统应用程序调用该接口则返回此错误码。</li>
  *     <br><li>IMAGE_SOURCE_INVALID_PARAMETER：options或needsDecodeDfxData为空指针。</li>
  *     <br></ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_GetNeedsDecodeDfxData(OH_DecodingOptionsForPicture *options,
@@ -930,6 +965,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetNeedsDecodeDfxData(OH_DecodingOp
  *     <br><li>202：非系统应用程序调用该接口则返回此错误码。</li>
  *     <br><li>IMAGE_SOURCE_INVALID_PARAMETER：options为空指针。</li>
  *     <br></ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_SetNeedsDecodeDfxData(OH_DecodingOptionsForPicture *options,
@@ -946,6 +982,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_SetNeedsDecodeDfxData(OH_DecodingOp
  *     <br><li>202：非系统应用程序调用该接口则返回此错误码。</li>
  *     <br><li>IMAGE_SOURCE_INVALID_PARAMETER：options为空指针。</li>
  *     <br></ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture *options,
@@ -962,6 +999,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredSizeForMainPixelmap(OH_De
  *     <br><li>202：非系统应用程序调用该接口则返回此错误码。</li>
  *     <br><li>IMAGE_SOURCE_INVALID_PARAMETER：options为空指针。</li>
  *     <br></ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture *options,
@@ -978,6 +1016,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredSizeForMainPixelmap(OH_De
  *     <br><li>202：非系统应用程序调用该接口则返回此错误码。</li>
  *     <br><li>IMAGE_SOURCE_INVALID_PARAMETER：options为空指针。</li>
  *     <br></ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredPixelFormat(OH_DecodingOptionsForPicture *options,
@@ -994,6 +1033,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredPixelFormat(OH_DecodingOp
  *     <br><li>202：非系统应用程序调用该接口则返回此错误码。</li>
  *     <br><li>IMAGE_SOURCE_INVALID_PARAMETER：options为空指针。</li>
  *     <br></ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredPixelFormat(OH_DecodingOptionsForPicture *options,
@@ -1017,6 +1057,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_Release(OH_DecodingOptionsForPictur
   * @param length 数组长度。
  * @return IMAGE_SUCCESS：操作成功。
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：参数异常，supportedFormats或length为空。
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_ImageSourceNative_GetSupportedFormats(Image_MimeType** supportedFormats, size_t* length);
@@ -1031,6 +1072,7 @@ Image_ErrorCode OH_ImageSourceNative_GetSupportedFormats(Image_MimeType** suppor
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是短整型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyShort(OH_ImageSourceNative *source,
@@ -1046,6 +1088,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyShort(OH_ImageSourceNative 
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是长整型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyLong(OH_ImageSourceNative *source,
@@ -1061,6 +1104,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyLong(OH_ImageSourceNative *
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是浮点型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDouble(OH_ImageSourceNative *source,
@@ -1081,6 +1125,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDouble(OH_ImageSourceNative
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或size为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是数组或字符串类型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyArraySize(OH_ImageSourceNative *source,
@@ -1097,6 +1142,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyArraySize(OH_ImageSourceNat
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key、value或size为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是字符串类型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyString(OH_ImageSourceNative *source,
@@ -1113,6 +1159,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyString(OH_ImageSourceNative
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key、value或size为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是整型数组类型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyIntArray(OH_ImageSourceNative *source,
@@ -1129,6 +1176,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyIntArray(OH_ImageSourceNati
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key、value或size为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是浮点型数组类型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDoubleArray(OH_ImageSourceNative *source,
@@ -1145,6 +1193,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDoubleArray(OH_ImageSourceN
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key、value或size为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是二进制对象类型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyBlob(OH_ImageSourceNative *source, Image_String *key,
@@ -1160,6 +1209,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyBlob(OH_ImageSourceNative *
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是短整型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyShort(OH_ImageSourceNative *source, Image_String *key,
@@ -1175,6 +1225,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyShort(OH_ImageSourceNati
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是长整型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyLong(OH_ImageSourceNative *source, Image_String *key,
@@ -1190,6 +1241,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyLong(OH_ImageSourceNativ
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是浮点型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDouble(OH_ImageSourceNative *source, Image_String *key,
@@ -1206,6 +1258,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDouble(OH_ImageSourceNat
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是整型数组类型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyIntArray(OH_ImageSourceNative *source, Image_String *key,
@@ -1222,6 +1275,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyIntArray(OH_ImageSourceN
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是浮点型数组类型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDoubleArray(OH_ImageSourceNative *source, Image_String *key,
@@ -1238,6 +1292,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDoubleArray(OH_ImageSour
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：source、key或value为nullptr。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持查询当前mimetype的图像属性。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_METADATA：指定的元数据不存在，或者不是二进制对象类型的值。
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyBlob(OH_ImageSourceNative *source, Image_String *key,
@@ -1261,6 +1316,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyBlob(OH_ImageSourceNativ
  *     <br><li>IMAGE_SOURCE_ALLOC_FAILED：内存分配失败。</li>
  *     <br></ul>
  * @release image_common/OH_PictureMetadatas_Release {outMetadataArray}
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_ImageSourceNative_ReadImageMetadataByType(OH_ImageSourceNative *source, uint32_t index,
@@ -1322,6 +1378,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateImageRawData(const OH_ImageSourceNati
  * @param length Pointer to the length of data obtained.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if the rawData object is invalid.
+ * @concurrency unsafe
  * @since 24
  */
  Image_ErrorCode OH_ImageSourceNative_GetBufferFromRawData(const OH_ImageRawData *rawData,
@@ -1334,6 +1391,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateImageRawData(const OH_ImageSourceNati
  * @param bitsPerPixel 指向所获取的每像素位数的指针。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：rawData对象无效。
+ * @concurrency unsafe
  * @since 24
  */
 Image_ErrorCode OH_ImageSourceNative_GetBitsPerPixelFromRawData(const OH_ImageRawData *rawData, uint8_t *bitsPerPixel);
