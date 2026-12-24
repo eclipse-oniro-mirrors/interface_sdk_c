@@ -110,12 +110,11 @@ OH_AVDemuxer *OH_AVDemuxer_CreateWithSource(OH_AVSource *source);
 OH_AVErrCode OH_AVDemuxer_Destroy(OH_AVDemuxer *demuxer);
 
 /**
- * @brief Selects a track from which the demuxer reads sample data.
- *
- * You can select multiple tracks by calling this API multiple times, with a different track index passed in each time.
- *
- * When {@link OH_AVDemuxer_ReadSampleBuffer} is called, only the data in the selected track is read. If the same track
- * is selected multiple times, {@link AV_ERR_OK} is returned and the API call takes effect only once.
+ * @brief Specifies the track from which the sample is to be read. The decapsulator reads data from the track, but does
+ * not read data from the unspecified track. Note that multiple tracks are selected by calling the interface multiple
+ * times and passing in the index of the different tracks. When {@link OH_AVDemuxer_ReadSampleBuffer} is called, only
+ * the data of the selected track is read. If the same track is selected multiple times, AV_ERR_OK is returned and the
+ * operation takes effect only once.
  *
  * @param demuxer Pointer to an OH_AVDemuxer instance.
  * @param trackIndex Index of the track.
