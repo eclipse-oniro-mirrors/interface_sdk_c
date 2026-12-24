@@ -359,7 +359,7 @@ const char *OH_GetDistributionOSReleaseType(void);
  * @param diskSn [out] Disk serial number. The buffer capacity must not be less than 65 bytes.
  * @return <ul>
  *             <li>**0**if the operation is successful. </li>
- *             <li>**201** If the caller does not have **ohos.permission.ACCESS_DISK_PHY_INFO** permission. </li>
+ *             <li>**201** If the caller does not have the **ohos.permission.ACCESS_DISK_PHY_INFO** permission. </li>
  *             <li>**401** If the input parameter passed by the caller is invalid. </li>
  *             </ul>
  * @permission ohos.permission.ACCESS_DISK_PHY_INFO
