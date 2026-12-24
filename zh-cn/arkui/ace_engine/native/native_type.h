@@ -3640,7 +3640,7 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextShadows(OH_ArkUI_TextEditorT
  * @brief 设置文本样式的文本行高。
  *
  * @param style TextEditor组件文本样式。
- * @param lineHeight 文本行高。
+ * @param lineHeight 文本行高，单位为vp。
  * @return 返回结果码。
  *     <br>若操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     <br>若参数异常，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。
@@ -3652,7 +3652,7 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetLineHeight(OH_ArkUI_TextEditorTe
  * @brief 获取文本样式的文本行高。
  *
  * @param style TextEditor组件文本样式。
- * @param lineHeight 文本行高。
+ * @param lineHeight 文本行高，单位为vp。
  * @return 返回结果码。
  *     <br>若操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     <br>若参数异常，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。
@@ -3664,7 +3664,7 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetLineHeight(OH_ArkUI_TextEditorTe
  * @brief 设置文本样式的字符间距。
  *
  * @param style TextEditor组件文本样式。
- * @param letterSpacing 字符间距。
+ * @param letterSpacing 字符间距，单位为vp。
  * @return 返回结果码。
  *     <br>若操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     <br>若参数异常，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。
@@ -3677,7 +3677,7 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetLetterSpacing(OH_ArkUI_TextEdito
  * @brief 获取文本样式的字符间距。
  *
  * @param style TextEditor组件文本样式。
- * @param letterSpacing 字符间距。
+ * @param letterSpacing 字符间距，单位为vp。
  * @return 返回结果码。
  *     <br>若操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     <br>若参数异常，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。
