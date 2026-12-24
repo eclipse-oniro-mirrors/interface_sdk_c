@@ -224,6 +224,36 @@ typedef enum {
     AUDIO_NOISE_REDUCTION_MODE_STANDARD = 2
 } OH_AudioNoiseReductionMode;
 
+/**
+ * @brief 降噪模式变更原因枚举。
+ * @since 26.1.0
+ */
+typedef enum OH_Audio_NoiseReductionModeChangeReason {
+    /**
+     * @brief 用户通过系统录音控制面板UX界面手动切换导致降噪模式变更。
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER = 0,
+
+    /**
+     * @brief 应用调用OH_AudioCapturer_SetNoiseReductionMode接口设置降噪模式，用户可能并不感知应用有调用设置。
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING = 1,
+
+    /**
+     * @brief 因音频输入设备变更导致降噪模式变更。
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE = 2,
+
+    /**
+     * @brief 因录音流并发冲突导致降噪模式变更。
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_STREAM_CONCURRENCY = 3
+} OH_Audio_NoiseReductionModeChangeReason;
+
 #ifdef __cplusplus
 }
 #endif

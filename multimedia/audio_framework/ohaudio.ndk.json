@@ -756,6 +756,14 @@
         "name": "OH_AudioCapturer_GetSupportedNoiseReductionModes"
     },
     {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback"
+    },
+    {
         "first_introduced": "26.0.0",
         "name": "OH_AudioManager_GetAccessoryManager"
     },
