@@ -101,8 +101,18 @@ typedef struct OH_CryptoSign OH_CryptoSign;
  *     - RSA verify recovery: Format "RSA|PKCS1|Digest|Recover", e.g. "RSA|PKCS1|SHA256|Recover",
  *     "RSA|PKCS1|SHA512|Recover".
  *     Digest supports "NoHash", "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
+ *     - RSA verify only: Format "RSA|PKCS1|Digest|OnlyVerify", e.g. "RSA|PKCS1|SHA256|OnlyVerify".
+ *     Digest supports "NoHash", "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
+ *     (new in API version 26.0.0)
+ *     - RSA PSS verify only: Format "RSA|PSS|Digest|MGF1Digest|OnlyVerify",
+ *     e.g. "RSA|PSS|SHA256|MGF1_SHA256|OnlyVerify".
+ *     Digest supports "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
+ *     MGF1 digest supports "MGF1_MD5", "MGF1_SHA1", "MGF1_SHA224", "MGF1_SHA256", "MGF1_SHA384", "MGF1_SHA512".
+ *     (new in API version 26.0.0)
  *     - ECDSA algorithm: Format "ECC|Digest", e.g. "ECC|SHA256", "ECC|SHA384".
  *     Digest supports "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
+ *     - ECDSA verify only: Format "ECC|Digest|OnlyVerify", e.g. "ECC|SHA256|OnlyVerify".
+ *     Digest supports "SHA1", "SHA224", "SHA256", "SHA384", "SHA512". (new in API version 26.0.0)
  *     - DSA algorithm: Format "DSA|Digest", e.g. "DSA|SHA256", "DSA|SHA384".
  *     Digest supports "NoHash", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
  *     - SM2 algorithm: "SM2|SM3".
@@ -124,6 +134,19 @@ OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify *
 
 /**
  * @brief Initializes the signature verification context using the given public key.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoVerify context. Call order for signature verification: first call OH_CryptoVerify_Create to create a
+ * verification context, then call OH_CryptoVerify_Init to initialize the verification context (once), then call
+ * OH_CryptoVerify_Update to append data to be verified (0 or more times), then call OH_CryptoVerify_Final to perform
+ * verification (once), and finally call OH_CryptoVerify_Destroy to destroy the verification context (once). Call order
+ * for signature recovery: first call OH_CryptoVerify_Create to create a verification context (algorithm name with the
+ * Recover suffix), then call OH_CryptoVerify_Init to initialize the verification context (once), then call
+ * OH_CryptoVerify_Recover to recover signature data (1 or more times), and finally call OH_CryptoVerify_Destroy to
+ * destroy the verification context (once). Call order for verify-only mode (algorithm name with the OnlyVerify suffix):
+ * first call OH_CryptoVerify_Create to create a verification context, then call OH_CryptoVerify_Init to initialize the
+ * verification context (once), then call OH_CryptoVerify_Final to perform verification (in cannot be NULL), and finally
+ * call OH_CryptoVerify_Destroy to destroy the verification context (once). Different OH_CryptoVerify contexts may be
+ * used concurrently, provided they do not share key objects.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param pubKey [in] Public key. Cannot be NULL.
  * @return <ul>
@@ -134,6 +157,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_Create(const char *algoName, OH_CryptoVerify *
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if verify init fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @see OH_CryptoVerify_Update
  * @see OH_CryptoVerify_Final
  * @see OH_CryptoVerify_Recover
@@ -143,6 +167,13 @@ OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx, OH_CryptoPubKey *pu
 
 /**
  * @brief Updates the message data to be verified.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoVerify context. Call order: first call OH_CryptoVerify_Create to create a verification context, then call
+ * OH_CryptoVerify_Init to initialize the verification context (once), then call OH_CryptoVerify_Update to append data
+ * to be verified (0 or more times), then call OH_CryptoVerify_Final to perform verification (once), and finally call
+ * OH_CryptoVerify_Destroy to destroy the verification context (once). This API is not supported for a context created
+ * with the Recover or OnlyVerify algorithm suffix. Different OH_CryptoVerify contexts may be used concurrently,
+ * provided they do not share key objects.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param in [in] Data to be verified. Cannot be NULL.
  * @return <ul>
@@ -154,6 +185,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_Init(OH_CryptoVerify *ctx, OH_CryptoPubKey *pu
  *     (new in API version 26.0.0)</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if verify update fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @see OH_CryptoVerify_Final
  * @since 12
  */
@@ -161,18 +193,34 @@ OH_Crypto_ErrCode OH_CryptoVerify_Update(OH_CryptoVerify *ctx, Crypto_DataBlob *
 
 /**
  * @brief Verifies message data.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoVerify context. Call order: first call OH_CryptoVerify_Create to create a verification context, then call
+ * OH_CryptoVerify_Init to initialize the verification context (once), then call OH_CryptoVerify_Update to append data
+ * to be verified (0 or more times), then call OH_CryptoVerify_Final to perform verification (once), and finally call
+ * OH_CryptoVerify_Destroy to destroy the verification context (once). This API is not supported for a context created
+ * with a Recover algorithm name. For a context created with the OnlyVerify algorithm suffix, in cannot be NULL because
+ * OH_CryptoVerify_Update is not supported. Different OH_CryptoVerify contexts may be used concurrently, provided they
+ * do not share key objects.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param in [in] Data to be verified. Can be NULL if all data has been updated via {@link OH_CryptoVerify_Update}.
  * @param signData [in] Signature data. Cannot be NULL.
  * @return Returns the boolean verification result. Returns true if verification succeeds, false if verification fails.
  *     Possible causes: incorrect public key, corrupted signature data, mismatched hash algorithm,
  *     mismatched padding mode, or the data does not match the original signed data.
+ * @concurrency unsafe
  * @since 12
  */
 bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_DataBlob *signData);
 
 /**
  * @brief Recovers the raw signature data. Only the RSA algorithm is supported.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoVerify context. Call order: first call OH_CryptoVerify_Create to create a verification context (algorithm
+ * name with the Recover suffix), then call OH_CryptoVerify_Init to initialize the verification context (once), then
+ * call OH_CryptoVerify_Recover to recover signature data (1 or more times), and finally call OH_CryptoVerify_Destroy
+ * to destroy the verification context (once). A Recover context does not support OH_CryptoVerify_Update or
+ * OH_CryptoVerify_Final; OH_CryptoVerify_Recover is not supported for a context created without the Recover suffix.
+ * Different OH_CryptoVerify contexts may be used concurrently, provided they do not share key objects.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param signData [in] Signature data. Cannot be NULL.
  * @param rawSignData [out] Pointer to the Crypto_DataBlob structure for storing the raw signature data. Cannot be NULL.
@@ -187,6 +235,7 @@ bool OH_CryptoVerify_Final(OH_CryptoVerify *ctx, Crypto_DataBlob *in, Crypto_Dat
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if recover fails. Possible causes:
  *     signature data length does not match the RSA key modulus size.</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {rawSignData}
  * @since 12
  */
@@ -195,15 +244,24 @@ OH_Crypto_ErrCode OH_CryptoVerify_Recover(OH_CryptoVerify *ctx, Crypto_DataBlob 
 
 /**
  * @brief Obtains the name of the algorithm used for generating the signature verification context.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoVerify context. This API can only be called after OH_CryptoVerify_Create and before
+ * OH_CryptoVerify_Destroy. This API can be called 0 or more times while the context is valid. Different
+ * OH_CryptoVerify contexts may be used concurrently.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @return Returns the verification algorithm name. No need to free by the caller. Invalid after the context is
  *     destroyed.
+ * @concurrency unsafe
  * @since 12
  */
 const char *OH_CryptoVerify_GetAlgoName(OH_CryptoVerify *ctx);
 
 /**
  * @brief Sets parameters of a signature verification context.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoVerify context. This API can only be called after OH_CryptoVerify_Create and before
+ * OH_CryptoVerify_Destroy. This API is optional and can be called 0 or more times before or after
+ * OH_CryptoVerify_Init. Different OH_CryptoVerify contexts may be used concurrently.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param type [in] Signature parameter type.
  * @param value [in] Input data. This function performs a deep copy of the data in value. The caller can release value
@@ -217,6 +275,7 @@ const char *OH_CryptoVerify_GetAlgoName(OH_CryptoVerify *ctx);
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if setting parameter fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @since 12
  */
 OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature_ParamType type,
@@ -224,6 +283,10 @@ OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature
 
 /**
  * @brief Obtains parameters of a signature verification context.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoVerify context. This API can only be called after OH_CryptoVerify_Create and before
+ * OH_CryptoVerify_Destroy. This API can be called 0 or more times while the context is valid. Different
+ * OH_CryptoVerify contexts may be used concurrently.
  * @param ctx [in] Verification context. Cannot be NULL.
  * @param type [in] Signature parameter type.
  * @param value [out] Pointer to the Crypto_DataBlob structure for storing the output data. Cannot be NULL.
@@ -236,6 +299,7 @@ OH_Crypto_ErrCode OH_CryptoVerify_SetParam(OH_CryptoVerify *ctx, CryptoSignature
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation for the output fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if getting parameter fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {value}
  * @since 12
  */
@@ -244,7 +308,11 @@ OH_Crypto_ErrCode OH_CryptoVerify_GetParam(OH_CryptoVerify *ctx, CryptoSignature
 
 /**
  * @brief Destroys the verification context.
+ * This API is not concurrency-safe for the same context. Call this API to release the context when it is no
+ * longer needed. This API can be called only once. After this call, the context is destroyed and must not be used
+ * again.
  * @param ctx [in] Verification context.
+ * @concurrency unsafe
  * @since 12
  */
 void OH_CryptoVerify_Destroy(OH_CryptoVerify *ctx);
@@ -260,8 +328,14 @@ void OH_CryptoVerify_Destroy(OH_CryptoVerify *ctx);
  *     - RSA sign only: Format "RSA|PKCS1|Digest|OnlySign", e.g. "RSA|PKCS1|SHA256|OnlySign",
  *     "RSA|PKCS1|SHA512|OnlySign".
  *     Digest supports "NoHash", "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
+ *     - RSA PSS sign only: Format "RSA|PSS|Digest|MGF1Digest|OnlySign", e.g. "RSA|PSS|SHA256|MGF1_SHA256|OnlySign".
+ *     Digest supports "MD5", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
+ *     MGF1 digest supports "MGF1_MD5", "MGF1_SHA1", "MGF1_SHA224", "MGF1_SHA256", "MGF1_SHA384", "MGF1_SHA512".
+ *     (new in API version 26.0.0)
  *     - ECDSA algorithm: Format "ECC|Digest", e.g. "ECC|SHA256", "ECC|SHA384".
  *     Digest supports "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
+ *     - ECDSA sign only: Format "ECC|Digest|OnlySign", e.g. "ECC|SHA256|OnlySign".
+ *     Digest supports "SHA1", "SHA224", "SHA256", "SHA384", "SHA512". (new in API version 26.0.0)
  *     - DSA algorithm: Format "DSA|Digest", e.g. "DSA|SHA256", "DSA|SHA384".
  *     Digest supports "NoHash", "SHA1", "SHA224", "SHA256", "SHA384", "SHA512".
  *     - SM2 algorithm: "SM2|SM3".
@@ -282,6 +356,15 @@ OH_Crypto_ErrCode OH_CryptoSign_Create(const char *algoName, OH_CryptoSign **sig
 
 /**
  * @brief Initializes the signing context.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoSign context. Call order: first call OH_CryptoSign_Create to create a signing context, then call
+ * OH_CryptoSign_Init to initialize the signing context (once), then call OH_CryptoSign_Update to update data to be
+ * signed (0 or more times), then call OH_CryptoSign_Final to complete signing (once), and finally call
+ * OH_CryptoSign_Destroy to destroy the signing context (once). Call order for sign-only mode (algorithm name with the
+ * OnlySign suffix): first call OH_CryptoSign_Create to create a signing context, then call OH_CryptoSign_Init to
+ * initialize the signing context (once), then call OH_CryptoSign_Final to complete signing (in cannot be NULL), and
+ * finally call OH_CryptoSign_Destroy to destroy the signing context (once). Different OH_CryptoSign contexts may be
+ * used concurrently, provided they do not share key objects.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @param privKey [in] Private key. Cannot be NULL.
  * @return <ul>
@@ -291,6 +374,7 @@ OH_Crypto_ErrCode OH_CryptoSign_Create(const char *algoName, OH_CryptoSign **sig
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if sign init fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @see OH_CryptoSign_Update
  * @see OH_CryptoSign_Final
  * @since 20
@@ -299,6 +383,13 @@ OH_Crypto_ErrCode OH_CryptoSign_Init(OH_CryptoSign *ctx, OH_CryptoPrivKey *privK
 
 /**
  * @brief Updates data to be signed.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoSign context. Call order: first call OH_CryptoSign_Create to create a signing context, then call
+ * OH_CryptoSign_Init to initialize the signing context (once), then call OH_CryptoSign_Update to update data to be
+ * signed (0 or more times), then call OH_CryptoSign_Final to complete signing (once), and finally call
+ * OH_CryptoSign_Destroy to destroy the signing context (once). This API is not supported for a context created with
+ * the OnlySign algorithm suffix. Different OH_CryptoSign contexts may be used concurrently, provided they do not share
+ * key objects.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @param in [in] Data to be signed. Cannot be NULL.
  * @return <ul>
@@ -310,6 +401,7 @@ OH_Crypto_ErrCode OH_CryptoSign_Init(OH_CryptoSign *ctx, OH_CryptoPrivKey *privK
  *     (new in API version 26.0.0)</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if sign update fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @see OH_CryptoSign_Final
  * @since 20
  */
@@ -317,6 +409,13 @@ OH_Crypto_ErrCode OH_CryptoSign_Update(OH_CryptoSign *ctx, const Crypto_DataBlob
 
 /**
  * @brief Finalizes the signing operation.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoSign context. Call order: first call OH_CryptoSign_Create to create a signing context, then call
+ * OH_CryptoSign_Init to initialize the signing context (once), then call OH_CryptoSign_Update to update data to be
+ * signed (0 or more times), then call OH_CryptoSign_Final to complete signing (once), and finally call
+ * OH_CryptoSign_Destroy to destroy the signing context (once). For a context created with the OnlySign algorithm
+ * suffix, in cannot be NULL because OH_CryptoSign_Update is not supported. Different OH_CryptoSign contexts may be
+ * used concurrently, provided they do not share key objects.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @param in [in] Data to be signed. Can be NULL if all data has been updated via {@link OH_CryptoSign_Update}.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the signature result. Cannot be NULL.
@@ -328,6 +427,7 @@ OH_Crypto_ErrCode OH_CryptoSign_Update(OH_CryptoSign *ctx, const Crypto_DataBlob
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if signing fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {out}
  * @since 20
  */
@@ -335,14 +435,23 @@ OH_Crypto_ErrCode OH_CryptoSign_Final(OH_CryptoSign *ctx, const Crypto_DataBlob 
 
 /**
  * @brief Obtains the name of the algorithm used for generating the signing context.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoSign context. This API can only be called after OH_CryptoSign_Create and before OH_CryptoSign_Destroy.
+ * This API can be called 0 or more times while the context is valid. Different OH_CryptoSign contexts may be
+ * used concurrently.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @return Returns the signing algorithm name. No need to free by the caller. Invalid after the context is destroyed.
+ * @concurrency unsafe
  * @since 20
  */
 const char *OH_CryptoSign_GetAlgoName(OH_CryptoSign *ctx);
 
 /**
  * @brief Sets parameters of a signing context.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoSign context. This API can only be called after OH_CryptoSign_Create and before OH_CryptoSign_Destroy.
+ * This API is optional and can be called 0 or more times before or after OH_CryptoSign_Init. Different
+ * OH_CryptoSign contexts may be used concurrently.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @param type [in] Signing parameter type.
  * @param value [in] Input data. This function performs a deep copy of the data in value. The caller
@@ -354,6 +463,7 @@ const char *OH_CryptoSign_GetAlgoName(OH_CryptoSign *ctx);
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @since 20
  */
 OH_Crypto_ErrCode OH_CryptoSign_SetParam(OH_CryptoSign *ctx, CryptoSignature_ParamType type,
@@ -361,6 +471,10 @@ OH_Crypto_ErrCode OH_CryptoSign_SetParam(OH_CryptoSign *ctx, CryptoSignature_Par
 
 /**
  * @brief Obtains parameters of a signing context.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoSign context. This API can only be called after OH_CryptoSign_Create and before OH_CryptoSign_Destroy.
+ * This API can be called 0 or more times while the context is valid. Different OH_CryptoSign contexts may be
+ * used concurrently.
  * @param ctx [in] Signing context. Cannot be NULL.
  * @param type [in] Signing parameter type.
  * @param value [out] Pointer to the Crypto_DataBlob structure for storing the output data. Cannot be NULL. Initialize
@@ -372,6 +486,7 @@ OH_Crypto_ErrCode OH_CryptoSign_SetParam(OH_CryptoSign *ctx, CryptoSignature_Par
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {value}
  * @since 20
  */
@@ -379,7 +494,11 @@ OH_Crypto_ErrCode OH_CryptoSign_GetParam(OH_CryptoSign *ctx, CryptoSignature_Par
 
 /**
  * @brief Destroys the signing context.
+ * This API is not concurrency-safe for the same context. Call this API to release the context when it is no
+ * longer needed. This API can be called only once. After this call, the context is destroyed and must not be used
+ * again.
  * @param ctx [in] Signing context.
+ * @concurrency unsafe
  * @since 20
  */
 void OH_CryptoSign_Destroy(OH_CryptoSign *ctx);
@@ -412,6 +531,10 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Create(Crypto_DataBlob *eccSignature
 
 /**
  * @brief Obtains the **r** and **s** values in ECC signing specifications.
+ * This API is not concurrency-safe for the same object. The caller must serialize calls on the same
+ * OH_CryptoEccSignatureSpec object. This API can only be called after OH_CryptoEccSignatureSpec_Create and before
+ * OH_CryptoEccSignatureSpec_Destroy. This API can be called 0 or more times while the object is valid.
+ * Different OH_CryptoEccSignatureSpec objects may be used concurrently.
  * @param spec [in] ECC signature specification. Cannot be NULL.
  * @param r [out] Pointer to the Crypto_DataBlob structure for storing the r value. Cannot be NULL.
  *     Initialize r to {0} before calling. Do not pre-allocate r->data.
@@ -424,6 +547,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Create(Crypto_DataBlob *eccSignature
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {s}
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {r}
  * @since 20
@@ -433,6 +557,11 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_GetRAndS(OH_CryptoEccSignatureSpec *
 
 /**
  * @brief Sets the **r** and **s** values in ECC signing specifications.
+ * This API is not concurrency-safe for the same object. The caller must serialize calls on the same
+ * OH_CryptoEccSignatureSpec object. This API can only be called after OH_CryptoEccSignatureSpec_Create and before
+ * OH_CryptoEccSignatureSpec_Destroy. This API can be called only once during the object's validity period, and it
+ * is recommended to call it on an empty specification created by OH_CryptoEccSignatureSpec_Create with a NULL
+ * input. Different OH_CryptoEccSignatureSpec objects may be used concurrently.
  * @param spec [in] ECC signature specification. Cannot be NULL.
  * @param r [in] r value. This function performs a deep copy of the data in r and s. The caller can
  *     release r and s immediately after the function returns. Cannot be NULL.
@@ -444,6 +573,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_GetRAndS(OH_CryptoEccSignatureSpec *
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @see OH_CryptoEccSignatureSpec_Encode
  * @since 20
  */
@@ -452,6 +582,10 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_SetRAndS(OH_CryptoEccSignatureSpec *
 
 /**
  * @brief Encodes ECC signing specifications into signing data in DER format.
+ * This API is not concurrency-safe for the same object. The caller must serialize calls on the same
+ * OH_CryptoEccSignatureSpec object. This API can only be called after OH_CryptoEccSignatureSpec_Create and before
+ * OH_CryptoEccSignatureSpec_Destroy. This API can be called 0 or more times while the object is valid.
+ * Different OH_CryptoEccSignatureSpec objects may be used concurrently.
  * @param spec [in] ECC signature specification. Cannot be NULL.
  * @param out [out] Pointer to the Crypto_DataBlob structure for storing the encoded signature. Cannot
  *     be NULL. Initialize out to {0} before calling. Do not pre-allocate out->data.
@@ -463,6 +597,7 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_SetRAndS(OH_CryptoEccSignatureSpec *
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if encoding fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {out}
  * @since 20
  */
@@ -470,7 +605,10 @@ OH_Crypto_ErrCode OH_CryptoEccSignatureSpec_Encode(OH_CryptoEccSignatureSpec *sp
 
 /**
  * @brief Destroys ECC signing specifications.
+ * This API is not concurrency-safe for the same object. Call this API to release the object when it is no longer
+ * needed. This API can be called only once. After this call, the object is destroyed and must not be used again.
  * @param spec [in] ECC signature specification.
+ * @concurrency unsafe
  * @since 20
  */
 void OH_CryptoEccSignatureSpec_Destroy(OH_CryptoEccSignatureSpec *spec);
