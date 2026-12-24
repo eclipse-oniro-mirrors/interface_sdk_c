@@ -10926,6 +10926,30 @@ typedef enum {
     NODE_TEXT_EDITOR_INPUT_FILTER = 22048,
 
     /**
+     * @brief This interface is used to set whether to display the soft keyboard when the TextEditor component
+     * obtains the focus.The interface for setting, resetting, and obtaining attributes is supported.
+     *
+     * **Attribute setting method parameter{@link ArkUI_AttributeItem} format:**
+     * <ul>
+     * <li>.value[0].i32: indicates whether to display the soft keyboard when the focus is obtained.
+     * The value 1 indicates that the soft keyboard is displayed. The value 0 indicates that the soft keyboard is not
+     * displayed. Default value: 1.</li>
+     * </ul>
+     *
+     * **Return value of the attribute obtaining method {@link ArkUI_AttributeItem} Format:**
+     * <ul>
+     * <li>.value[0].i32: indicates whether to display the soft keyboard when the focus is obtained.
+     * The value 1 indicates that the soft keyboard is displayed. The value 0 indicates that the soft keyboard is not
+     * displayed.</li>
+     * </ul>
+     *
+     *
+     * @ingroup Text Editor
+     * @since 26.1.0
+     */
+    NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS = 22049,
+
+    /**
      * @brief Defines the index string array.
      * The attribute can be set, reset, and obtained as required through APIs.
      *
