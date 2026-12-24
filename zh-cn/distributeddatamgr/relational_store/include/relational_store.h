@@ -605,15 +605,16 @@ int OH_Rdb_InsertWithConflictResolution(OH_Rdb_Store *store, const char *table, 
  * @param resolution 表示发生冲突时的解决策略。
  * @param changes 输出参数，表示插入成功的次数。
  * @return 返回执行结果。
- *     <br>返回RDB_OK表示执行成功；当SQL执行失败（如目标表不存在、约束冲突，锁定类错误除外）时，本
- *     接口仍返回RDB_OK并将changes置为-1，须检查changes是否小于0以发现此类失败；如需细粒度错误码，
- *     可使用OH_Rdb_BatchInsertWithReturning。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回RDB_OK表示执行成功，changes为实际插入的行数。
+ *     <br>返回RDB_E_SQLITE_CONSTRAINT表示插入违反约束，changes为实际已插入的行数，可能为0或部分成功
+ *     （取决于冲突解决策略；RDB_CONFLICT_IGNORE跳过冲突行并返回RDB_OK）。
+ *     <br>返回RDB_E_INVALID_ARGS表示无效参数（含超出单次插入的参数数量上限）。
  *     <br>返回RDB_E_ALREADY_CLOSED表示数据库已经关闭。
  *     <br>返回RDB_E_DATABASE_BUSY表示数据库繁忙。
  *     <br>返回RDB_E_SQLITE_BUSY表示SQLite错误：数据库文件被锁定。
  *     <br>返回RDB_E_SQLITE_LOCKED表示SQLite错误：数据库中的表被锁定。
- *     <br>返回RDB_E_ERROR表示数据库常见错误。
+ *     <br>返回RDB_E_ERROR表示其余未单独定义错误码的失败场景（如目标表不存在等SQL错误）。
+ *     <br>除RDB_OK与RDB_E_SQLITE_CONSTRAINT外，返回其余错误码时changes均为-1。
  * @since 18
  */
 int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table,
