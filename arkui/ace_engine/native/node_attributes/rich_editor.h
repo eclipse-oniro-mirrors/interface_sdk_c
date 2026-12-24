@@ -36,6 +36,7 @@
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
+ * @include <arkui/node_attributes/rich_editor.h>
  * @since 24
  */
 
