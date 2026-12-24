@@ -65,7 +65,7 @@ typedef struct DRM_MediaKeySystemInfo DRM_MediaKeySystemInfo;
  * @useinstead Demuxer_MediaKeySystemInfoCallback
  * @since 11
  */
-typedef void (*DRM_MediaKeySystemInfoCallback)(DRM_MediaKeySystemInfo* mediaKeySystemInfo);
+typedef void (*DRM_MediaKeySystemInfoCallback)(DRM_MediaKeySystemInfo *mediaKeySystemInfo);
 
 /**
  * @brief DRM_MediaKeySystemInfo回调函数指针类型，返回解封装器实例，适用于多个解封装器实例场景。

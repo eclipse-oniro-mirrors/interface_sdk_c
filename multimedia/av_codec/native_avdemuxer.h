@@ -66,7 +66,7 @@ typedef struct DRM_MediaKeySystemInfo DRM_MediaKeySystemInfo;
  * @useinstead Demuxer_MediaKeySystemInfoCallback
  * @since 11
  */
-typedef void (*DRM_MediaKeySystemInfoCallback)(DRM_MediaKeySystemInfo* mediaKeySystemInfo);
+typedef void (*DRM_MediaKeySystemInfoCallback)(DRM_MediaKeySystemInfo *mediaKeySystemInfo);
 
 /**
  * @brief Defines a pointer to the callback function for {@link DRM_MediaKeySystemInfo}.
