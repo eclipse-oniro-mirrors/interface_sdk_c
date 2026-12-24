@@ -263,7 +263,7 @@ typedef enum {
     AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION = 6800104,
 } OH_AudioConverter_Result;
 
- /**
+/**
  * @brief Request to create the audio converter.
  *
  * The converter instance created by this function must be explicitly destroyed via {@link OH_AudioConverter_Destroy}.
