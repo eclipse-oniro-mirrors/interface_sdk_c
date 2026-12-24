@@ -1,5 +1,5 @@
 # Illustrative C metadata example based on the Sensor API shape. It is documentation-only and does not change the public header.
-schemaVersion: "1.0.0"
+schemaVersion: "1.1.0"
 language: c
 source:
   repository: interface_sdk_c
@@ -45,6 +45,14 @@ apis:
     description:
       en: Obtains information about all sensors on the device.
       zh: 获取设备上的全部传感器信息。
+    counterpart:
+      status: bound
+      targets:
+        - language: arkts
+          apiId: sensor.getInfos
+          differences:
+            - error-reporting
+            - type-mapping
     parameters:
       - name: infos
         cType:

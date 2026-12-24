@@ -31,8 +31,7 @@ paths.
 
 For API contract generation, load the API common contract skill first for shared version,
 availability, multi-device support and behavior differences, and cross-language
-counterpart relationships; then load the mandatory C API 知识metadata-format
-entry and the naming/comment/build entries that apply to the task.
+counterpart relationships; then load the mandatory C API metadata-format entry and the naming/comment/build entries that apply to the task.
 A deterministic shared rule must be used directly and cited as the evidence source;
 do not ask the developer to reconfirm a fact already resolved by that rule.
 

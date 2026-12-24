@@ -4,11 +4,15 @@
   "description": "",
   "main": "main.py",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "comment-parser": "^1.4.1"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "yaml": "^2.9.1"
   }
 }
