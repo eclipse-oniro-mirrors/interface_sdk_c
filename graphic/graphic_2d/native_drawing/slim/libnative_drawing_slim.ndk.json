@@ -1,0 +1,206 @@
+[
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_CreateHandle"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_DestroyHandle"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_FillStyle_Color"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_StrokeStyle_Color"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetLineWidth"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetLineCap"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetLineJoin"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetMiterLimit"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_BuildRect"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_FillRect"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_StrokeRect"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_ClearRect"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Fill"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Stroke"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_BeginPath"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_ClosePath"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_MoveTo"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_LineTo"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_QuadraticCurveTo"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_BezierCurveTo"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_ArcTo"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Arc"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Scale"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Rotate"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Translate"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Transform"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetTransform"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetFont"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetTextAlign"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_FillText"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_StrokeText"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_MeasureText"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_LoadImagePath"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_DrawImage_Position"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_DrawImage_Size"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_DrawImage_Area"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_CreateImageData"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_FreeImageData"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_GetImageData"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_PutImageData"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_PutImageData_Area"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_ClipRect"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetGlobalAlpha"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetGlobalCompositeOperation"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetWidth"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_GetWidth"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_SetHeight"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_GetHeight"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Save"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Restore"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Canvas_Clear"
+    }
+]
