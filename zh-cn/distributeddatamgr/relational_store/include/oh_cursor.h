@@ -149,6 +149,11 @@ struct OH_Cursor {
     /**
      * @brief 函数指针，以字符串形式获取当前行中指定列的值。
      *
+     * 若指定列为整型、浮点型、NULL或BLOB类型，会将其隐式转换为文本形式。整型转换为十进制文本；浮点型
+     * 转换为其文本表示；NULL和BLOB转换为空字符串。若指定列为TYPE_ASSET、TYPE_ASSETS、
+     * TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT类型，则会返回RDB_E_INVALID_OBJECT_TYPE。当length小于待写
+     * 入数据的实际长度（含字符串结尾符）时，返回RDB_ERR。
+     *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。
      * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
      * @param value 该参数是输出参数，请求列的值以char *形式写入此变量。
@@ -162,6 +167,10 @@ struct OH_Cursor {
     /**
      * @brief 函数指针，以int64_t形式获取当前行中指定列的值。
      *
+     * 若指定列为文本、浮点型、NULL或BLOB类型，会将其隐式转换为整型。文本值按C标准库strtoll的解析规则
+     * 转换，无法解析时返回0；浮点型截断取整；NULL和BLOB返回0。若指定列为TYPE_ASSET、TYPE_ASSETS、
+     * TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT类型，则会返回RDB_E_INVALID_OBJECT_TYPE。
+     *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。
      * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
      * @param value 该参数是输出参数，请求列的值以int64_t形式写入此变量。
@@ -174,6 +183,10 @@ struct OH_Cursor {
     /**
      * @brief 函数指针，以double形式获取当前行中指定列的值。
      *
+     * 若指定列为整型、文本、NULL或BLOB类型，会将其隐式转换为浮点数。整型转换为浮点数；文本值按C标准
+     * 库strtod的解析规则转换，无法解析时返回0.0；NULL和BLOB返回0.0。若指定列为TYPE_ASSET、
+     * TYPE_ASSETS、TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT类型，则会返回RDB_E_INVALID_OBJECT_TYPE。
+     *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。
      * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
      * @param value 该参数是输出参数，请求列的值以double形式写入此变量。
@@ -185,6 +198,11 @@ struct OH_Cursor {
 
     /**
      * @brief 函数指针，以字节数组的形式获取当前行中指定列的值。
+     *
+     * 若指定列为字符串、整型、浮点型、NULL或BLOB类型，会将其隐式转换为字节数组。字符串转换为其字节
+     * 序列；整型、浮点型和NULL转换为空字节数组。若指定列为TYPE_ASSET、TYPE_ASSETS、
+     * TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT类型，则会返回RDB_E_INVALID_OBJECT_TYPE。当length小于待写
+     * 入数据的实际长度时，返回RDB_ERR。
      *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。
      * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。

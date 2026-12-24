@@ -554,7 +554,8 @@ int OH_Rdb_DeleteStoreV2(const OH_Rdb_ConfigV2 *config);
  * @param table 表示指定的目标表名。
  * @param valuesBucket 表示要插入到表中的数据行{@link OH_VBucket}。
  * @return 如果插入成功，返回rowID，否则返回的结果小于0。
- *     <br>RDB_ERR表示插入失败。
+ *     <br>RDB_ERR表示插入失败。该错误码为通用失败错误码：目标表不存在、违反表约束、数据库已关闭等
+ *     多种失败场景均返回该错误码，无法通过返回值区分具体失败原因。
  *     <br>RDB_E_INVALID_ARGS表示无效参数。
  *     <br>具体错误码可以参考OH_Rdb_ErrCode。
  * @see OH_Rdb_Store, OH_VBucket, OH_Rdb_ErrCode.
@@ -604,22 +605,15 @@ int OH_Rdb_InsertWithConflictResolution(OH_Rdb_Store *store, const char *table, 
  * @param resolution 表示发生冲突时的解决策略。
  * @param changes 输出参数，表示插入成功的次数。
  * @return 返回执行结果。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_ERROR表示数据库常见错误。
+ *     <br>返回RDB_OK表示执行成功；当SQL执行失败（如目标表不存在、约束冲突，锁定类错误除外）时，本
+ *     接口仍返回RDB_OK并将changes置为-1，须检查changes是否小于0以发现此类失败；如需细粒度错误码，
+ *     可使用OH_Rdb_BatchInsertWithReturning。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
  *     <br>返回RDB_E_ALREADY_CLOSED表示数据库已经关闭。
- *     <br>返回RDB_E_WAL_SIZE_OVER_LIMIT表示WAL日志文件大小超过默认值。
- *     <br>返回RDB_E_SQLITE_FULL表示SQLite错误码：数据库已满。
- *     <br>返回RDB_E_SQLITE_CORRUPT表示数据库损坏。
- *     <br>返回RDB_E_SQLITE_PERM表示SQLite错误码：访问权限被拒绝。
- *     <br>返回RDB_E_SQLITE_BUSY表示SQLite错误码：数据库文件被锁定。
- *     <br>返回RDB_E_SQLITE_LOCKED表示SQLite错误码：数据库中的表被锁定。
- *     <br>返回RDB_E_SQLITE_NOMEM表示SQLite错误码：数据库内存不足。
- *     <br>返回RDB_E_SQLITE_READONLY表示SQLite错误码：尝试写入只读数据库。
- *     <br>返回RDB_E_SQLITE_IOERR表示SQLite错误码：磁盘I/O错误。
- *     <br>返回RDB_E_SQLITE_TOO_BIG表示SQLite错误码：TEXT或BLOB超出大小限制。
- *     <br>返回RDB_E_SQLITE_MISMATCH表示SQLite错误码：数据类型不匹配。
- *     <br>返回RDB_E_SQLITE_CONSTRAINT表示SQLite错误码：SQLite约束。
+ *     <br>返回RDB_E_DATABASE_BUSY表示数据库繁忙。
+ *     <br>返回RDB_E_SQLITE_BUSY表示SQLite错误：数据库文件被锁定。
+ *     <br>返回RDB_E_SQLITE_LOCKED表示SQLite错误：数据库中的表被锁定。
+ *     <br>返回RDB_E_ERROR表示数据库常见错误。
  * @since 18
  */
 int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table,
@@ -632,7 +626,8 @@ int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table,
  * @param valuesBucket 表示要更新到表中的数据行{@link OH_VBucket}。
  * @param predicates 指向{@link OH_Predicates}实例的指针，指定更新条件。
  * @return 如果更新成功，返回更新的行数，否则返回的结果小于0。
- *     <br>RDB_ERR表示更新失败。
+ *     <br>RDB_ERR表示更新失败。该错误码为通用失败错误码：目标表不存在、违反表约束、数据库已关闭等
+ *     多种失败场景均返回该错误码，无法通过返回值区分具体失败原因。
  *     <br>RDB_E_INVALID_ARGS表示无效参数。
  *     <br>具体错误码可以参考OH_Rdb_ErrCode。
  * @see OH_Rdb_Store, OH_Bucket, OH_Predicates, OH_Rdb_ErrCode.
@@ -676,7 +671,8 @@ int OH_Rdb_UpdateWithConflictResolution(OH_Rdb_Store *store, OH_VBucket *row, OH
  * @param store 指向{@link OH_Rdb_Store}实例的指针。
  * @param predicates 指向{@link OH_Predicates}实例的指针，指定删除条件。
  * @return 如果删除成功，返回删除的行数；如果失败，则返回的结果小于0。
- *     <br>RDB_ERR表示删除失败。
+ *     <br>RDB_ERR表示删除失败。该错误码为通用失败错误码：目标表不存在、数据库已关闭等多种失败场景
+ *     均返回该错误码，无法通过返回值区分具体失败原因。
  *     <br>RDB_E_INVALID_ARGS表示无效参数。
  *     <br>具体错误码可以参考OH_Rdb_ErrCode。
  * @see OH_Rdb_Store, OH_Predicates, OH_Rdb_ErrCode.
@@ -817,6 +813,11 @@ OH_Cursor *OH_Rdb_ExecuteQueryV2(OH_Rdb_Store *store, const char *sql, const OH_
  * @return 返回操作是否成功，出错时返回对应的错误码。
  *     <br>RDB_OK 表示成功。
  *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_E_STEP_RESULT_CLOSED 表示数据库已关闭。
+ *     <br>RDB_E_CON_OVER_LIMIT 表示数据库连接数已用完。
+ *     <br>RDB_E_NOT_SUPPORTED 表示数据库只读或为向量数据库，不支持事务。
+ *     <br>RDB_E_WAL_SIZE_OVER_LIMIT 表示WAL文件大小超过默认限制。
+ *     <br>RDB_E_ERROR 表示数据库常见错误。
  * @see OH_Rdb_Store.
  * @since 10
  */
@@ -829,6 +830,11 @@ int OH_Rdb_BeginTransaction(OH_Rdb_Store *store);
  * @return 返回操作是否成功，出错时返回对应的错误码。
  *     <br>RDB_OK 表示成功。
  *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_E_NO_TRANSACTION_IN_SESSION 表示当前没有开启的事务。
+ *     <br>RDB_E_STEP_RESULT_CLOSED 表示数据库已关闭。
+ *     <br>RDB_E_CON_OVER_LIMIT 表示数据库连接数已用完。
+ *     <br>RDB_E_NOT_SUPPORTED 表示数据库只读或为向量数据库，不支持事务。
+ *     <br>RDB_E_ERROR 表示数据库常见错误。
  * @see OH_Rdb_Store.
  * @since 10
  */
@@ -841,6 +847,10 @@ int OH_Rdb_RollBack(OH_Rdb_Store *store);
  * @return 返回操作是否成功，出错时返回对应的错误码。
  *     <br>RDB_OK 表示成功。
  *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_E_STEP_RESULT_CLOSED 表示数据库已关闭。
+ *     <br>RDB_E_CON_OVER_LIMIT 表示数据库连接数已用完。
+ *     <br>RDB_E_NOT_SUPPORTED 表示数据库只读或为向量数据库，不支持事务。
+ *     <br>RDB_E_ERROR 表示数据库常见错误。
  * @see OH_Rdb_Store.
  * @since 10
  */

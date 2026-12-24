@@ -64,6 +64,9 @@ OH_Data_VBuckets *OH_VBuckets_Create(void);
 /**
  * @brief 销毁OH_Data_VBuckets对象。
  *
+ * 本接口仅销毁OH_Data_VBuckets对象本身，不会销毁已通过OH_VBuckets_PutRow或OH_VBuckets_PutRows
+ * 添加的各行，各行须由调用者自行销毁。
+ *
  * @param buckets 表示指向OH_Data_VBuckets实例的指针。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
@@ -75,8 +78,13 @@ int OH_VBuckets_Destroy(OH_Data_VBuckets *buckets);
 /**
  * @brief 添加OH_VBucket类型数据。
  *
+ * 本接口仅将row的指针添加到OH_Data_VBuckets对象中，不拷贝row中的数据，也不接管row的所有权。row的
+ * 生命周期由调用者管理：row须在所有使用该OH_Data_VBuckets对象的接口（例如OH_Rdb_BatchInsert）
+ * 执行完成前保持有效，之后才可通过row的destroy方法销毁。若row提前被销毁，OH_Data_VBuckets将持有
+ * 悬垂指针，后续接口对其解引用属于未定义行为（use-after-free），可能崩溃或产生不可预期结果。
+ *
  * @param buckets 表示指向OH_Data_VBuckets实例的指针。
- * @param row 表示指向OH_VBucket实例的指针。
+ * @param row 表示指向OH_VBucket实例的指针，所有权归调用者。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
@@ -86,6 +94,9 @@ int OH_VBuckets_PutRow(OH_Data_VBuckets *buckets, const OH_VBucket *row);
 
 /**
  * @brief 添加OH_Data_VBuckets类型数据。
+ *
+ * 与OH_VBuckets_PutRow相同，本接口仅添加rows中各行的指针，不拷贝数据，也不接管所有权。各行须在
+ * 相关操作（例如OH_Rdb_BatchInsert）执行完成前保持有效，并由调用者销毁。
  *
  * @param buckets 表示指向OH_Data_VBuckets实例的指针。
  * @param rows 表示指向OH_Data_VBuckets实例的指针。
