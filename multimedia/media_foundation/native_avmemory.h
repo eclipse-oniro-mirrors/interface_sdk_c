@@ -75,8 +75,9 @@ OH_AVMemory *OH_AVMemory_Create(int32_t size);
  * @deprecated since 11
  * @useinstead OH_AVBuffer_GetAddr
  * @since 9
+ * @version 1.0
  */
-uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem);
+uint8_t *OH_AVMemory_GetSize(struct OH_AVMemory *mem);
 
 /**
  * @brief Obtains the memory length.
@@ -90,6 +91,7 @@ uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem);
  * @deprecated since 11
  * @useinstead OH_AVBuffer_GetCapacity
  * @since 9
+ * @version 1.0
  */
 int32_t OH_AVMemory_GetSize(struct OH_AVMemory *mem);
 
