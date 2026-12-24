@@ -88,12 +88,12 @@ Location_ResultCode OH_Location_StartLocating(const Location_RequestConfig* requ
  *     {@link LOCATION_INVALID_PARAM} 1.The input parameter is a null pointer.\n
  *         2.Different from the requestConfig pointer passed from {@link OH_Location_StartLocating}.\n
  *     {@link LOCATION_PERMISSION_DENIED} Permission verification failed. The application does not have the\n
- *         permission required to call the API.\n
+ *         permission required to call the API. [since 13 - 26.1.0] \n
  *     {@link LOCATION_NOT_SUPPORTED} Capability not supported.\n
  *         Failed to call function due to limited device capabilities.\n
  *     {@link LOCATION_SERVICE_UNAVAILABLE} Possible reasons: 1. Abnormal startup of location services.\n
  *     {@link LOCATION_SWITCH_OFF} The location switch is off.\n
- * @permission ohos.permission.APPROXIMATELY_LOCATION
+ * @permission ohos.permission.APPROXIMATELY_LOCATION [since 13 - 26.1.0]
  * @since 13
  */
 Location_ResultCode OH_Location_StopLocating(const Location_RequestConfig* requestConfig);
