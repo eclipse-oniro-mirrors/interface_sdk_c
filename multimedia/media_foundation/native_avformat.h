@@ -54,41 +54,36 @@ typedef struct OH_AVFormat OH_AVFormat;
  * @brief Enumerates the video pixel formats.
  *
  * @since 9
+ * @version 1.0
  */
 typedef enum OH_AVPixelFormat {
     /**
-     * @brief YUV 420 Planar.
-     *
+     * YUV 420 Planar.
      * @since 9
      */
     AV_PIXEL_FORMAT_YUVI420 = 1,
     /**
-     * @brief NV12. YUV 420 semi-planar.
-     *
+     * NV12. YUV 420 semi-planar.
      * @since 9
      */
     AV_PIXEL_FORMAT_NV12 = 2,
     /**
-     * @brief NV21. YVU 420 semi-planar.
-     *
+     * NV21. YVU 420 semi-planar.
      * @since 9
      */
     AV_PIXEL_FORMAT_NV21 = 3,
     /**
-     * @brief Pixel format obtained from the surface. This value takes effect only in surface mode.
-     *
+     * Pixel format obtained from the surface. This value takes effect only in surface mode.
      * @since 9
      */
     AV_PIXEL_FORMAT_SURFACE_FORMAT = 4,
     /**
-     * @brief RGBA8888
-     *
+     * RGBA8888
      * @since 9
      */
     AV_PIXEL_FORMAT_RGBA = 5,
     /**
-     * @brief RGBA1010102
-     *
+     * RGBA1010102
      * @since 20
      */
     AV_PIXEL_FORMAT_RGBA1010102 = 6
@@ -98,6 +93,7 @@ typedef enum OH_AVPixelFormat {
  *
  * @return Pointer to an OH_AVFormat instance. If system resources are insufficient, NULL is returned.
  * @since 9
+ * @version 1.0
  */
 struct OH_AVFormat *OH_AVFormat_Create(void);
 /**
@@ -111,6 +107,7 @@ struct OH_AVFormat *OH_AVFormat_Create(void);
  *     <br>1. The value of **mimeType** is NULL.
  *     <br>2. System resources are insufficient.
  * @since 10
+ * @version 1.0
  */
 struct OH_AVFormat *OH_AVFormat_CreateAudioFormat(const char *mimeType,
                                                   int32_t sampleRate,
@@ -126,6 +123,7 @@ struct OH_AVFormat *OH_AVFormat_CreateAudioFormat(const char *mimeType,
  *     <br>1. The value of **mimeType** is NULL.
  *     <br>2. System resources are insufficient.
  * @since 10
+ * @version 1.0
  */
 struct OH_AVFormat *OH_AVFormat_CreateVideoFormat(const char *mimeType,
                                                   int32_t width,
@@ -135,6 +133,7 @@ struct OH_AVFormat *OH_AVFormat_CreateVideoFormat(const char *mimeType,
  *
  * @param format Pointer to an OH_AVFormat instance.
  * @since 9
+ * @version 1.0
  */
 void OH_AVFormat_Destroy(struct OH_AVFormat *format);
 
@@ -389,6 +388,7 @@ bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat *format, const char *key, dou
  *     <br>6. The obtained key does not exist or is not set.
  *     <br>7. The length of the **out** data exceeds 256 bytes.
  * @since 9
+ * @version 1.0
  */
 bool OH_AVFormat_GetStringValue(struct OH_AVFormat *format, const char *key, const char **out);
 
@@ -422,6 +422,7 @@ bool OH_AVFormat_GetBuffer(struct OH_AVFormat *format, const char *key, uint8_t 
  *     <br>1.  The value of **format** is NULL.
  *     <br>2. System resources are insufficient.
  * @since 9
+ * @version 1.0
  */
 const char *OH_AVFormat_DumpInfo(struct OH_AVFormat *format);
 

@@ -125,8 +125,9 @@ typedef enum OH_AVCodecType {
 } OH_AVCodecType;
 
 /**
- * @brief The enum of optional features that can be used in specific codec seenarios.
+ * @brief Enumerates the optional features that can be used in specific codec scenarios.
  *
+ * You can use {@link OH_AVCapability_IsFeatureSupported} to check whether a feature is supported.
  * @since 12
  */
 typedef enum OH_AVCapabilityFeature {
@@ -182,16 +183,19 @@ typedef enum OH_AVCapabilityFeature {
     VIDEO_ENCODER_PREPROC_CROP = 10,
     /**
      * @brief The codec supports Open Group of Pictures (GOP) encoding. Used only for video encoders.
+     *
      * @since 26.1.0
      */
     VIDEO_ENCODER_OPEN_GOP = 11,
     /**
      * @brief The decoder can decode only I frames  which is available only for video decoders.
+     *
      * @since 26.1.0
      */
     VIDEO_DECODER_ONLY_I_FRAME = 12,
     /**
      * @brief Feature for querying whether the video encoder supports ROI encoding.
+     *
      * @since 26.1.0
      */
     VIDEO_ENCODER_ROI = 13

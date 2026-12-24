@@ -972,7 +972,7 @@ extern const char *OH_MD_KEY_AUDIO_OBJECT_NUMBER;
  */
 extern const char *OH_MD_KEY_AUDIO_VIVID_METADATA;
 /**
- * @brief Key for setting the Audio Vivid signal input format.
+ * @brief Key for setting the Audio Vivid signal input format. The value type is int32_t.
  *
  * Required for Audio Vivid encoder. Specifies the signal format of input data.
  * The value should be from {@link OH_AudioVividSignalFormat}.
@@ -1013,7 +1013,7 @@ extern const char *OH_MD_KEY_AUDIO_ENCODER_PTS_MODE;
 extern const char *OH_MD_KEY_AUDIO_ENCODER_ENABLE_SAMPLE_FORMAT_CONVERT;
 
 /**
- * @brief Key for setting the soundbed channel layout.
+ * @brief Key for setting the soundbed channel layout. The value type is int64_t.
  *
  * Configures the channel layout for soundbed. The value should be from {@link OH_AudioChannelLayout}.
  *
@@ -1022,7 +1022,7 @@ extern const char *OH_MD_KEY_AUDIO_ENCODER_ENABLE_SAMPLE_FORMAT_CONVERT;
 extern const char *OH_MD_KEY_AUDIO_SOUNDBED_LAYOUT;
 
 /**
- * @brief Key for setting the soundbed bitrate in bits per second.
+ * @brief Key for setting the soundbed bitrate in bits per second. The value type is int64_t.
  *
  * Configures the bitrate for soundbed channels. The actual bitrate may be adjusted by the encoder
  * based on codec capabilities and constraints.
@@ -1948,31 +1948,37 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_PREPROC_DROP_TO_FRAME_RATE;
 extern const char *OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE;
 
 /**
- * @brief Key for setting the video decoding frame retention ratio. The value type is double.
+ * @brief Pointer to the key that describes the frame retention ratio of video decoding. The value type is double.
+ * This key takes effect if **OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE** is set to
+ * **OH_FRAME_RETENTION_MODE_UNIFORM** or the retention mode is not configured (even logic is implicitly used
+ * by default).
  *
- * This parameter takes effect when {@link OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE} is set to
- * {@link OH_FrameRetentionMode#OH_FRAME_RETENTION_MODE_UNIFORM}, or when the retention mode is not
- * configured (implicitly defaulting to uniform behavior). This configuration is ignored ONLY when
- * the retention mode is explicitly set to {@link OH_FrameRetentionMode#OH_FRAME_RETENTION_MODE_ADAPTIVE}
- * or {@link OH_FrameRetentionMode#OH_FRAME_RETENTION_MODE_FULL}.
- * The valid range is [0.01, 1.0] (where 1.0 means all frames retained and 0.01 is the minimum limit);
- * any value outside this range is considered invalid and will be ignored. This key can be configured
- * via the {@link OH_VideoDecoder_Configure} and {@link OH_VideoDecoder_SetParameter} interfaces.
+ * This key is ignored only when the retention mode is explicitly set to **OH_FRAME_RETENTION_MODE_ADAPTIVE**
+ * or **OH_FRAME_RETENTION_MODE_FULL**.
+ *
+ * The valid range is [0.01, 1.0] (where **1.0** indicates that all frames are retained, and **0.01** is the
+ * minimum limit). Any value beyond this range is considered invalid and ignored.
+ *
+ * You can configure this key through {@link OH_VideoDecoder_Configure} and
+ * {@link OH_VideoDecoder_SetParameter}. For details about each mode and its behavior, see the enumeration
+ * definition of {@link OH_FrameRetentionMode}.
  *
  * @since 26.0.0
  */
 extern const char *OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_RATIO;
 
 /**
- * @brief Key for configuring the video decoder playback speed. The value type is double.
+ * @brief Pointer to the key that describes the playback speed of the video decoder. The value type is double.
  *
- * This key specifies the target playback speed of the video. It is primarily recommended
- * for use in conjunction with {@link OH_FrameRetentionMode#OH_FRAME_RETENTION_MODE_ADAPTIVE}
- * to assist the adaptive algorithm in accurately evaluating the perceptual impact of frame
- * drops. The value must be strictly greater than 0.0, with recommended standard values
- * including 0.5, 0.75, 1.0 (normal speed), 1.25, 1.5, 2.0, and 3.0; any value less than
- * or equal to 0.0 is considered invalid. This key can be configured via the
- * {@link OH_VideoDecoder_Configure} and {@link OH_VideoDecoder_SetParameter} interfaces.
+ * This key is used to specify the target playback speed of the video. It is recommended that this key be used together
+ * with the **OH_FRAME_RETENTION_MODE_ADAPTIVE** mode to assist the perceptual adaptive algorithm in accurately
+ * evaluating the impact of frame loss on visual perception.
+ *
+ * The value must be strictly greater than 0.0. The recommended standard values include 0.5, 0.75, 1.0 (normal speed),
+ * 1.25, 1.5, 2.0, and 3.0. Any value less than or equal to 0.0 is considered invalid.
+ *
+ * You can configure this key through {@link OH_VideoDecoder_Configure} and {@link OH_VideoDecoder_SetParameter}. For
+ * details about each mode and its behavior, see the enumeration definition of {@link OH_FrameRetentionMode}.
  *
  * @since 26.0.0
  */
