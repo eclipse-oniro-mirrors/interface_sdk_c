@@ -116,7 +116,7 @@ typedef enum OH_Canvas_TouchType {
     OH_CANVAS_TOUCH_CANCEL = 6,
 
     /**
-     * Unknown touch event, used when the event type cannot be determined.
+     * @brief Unknown touch event, used when the event type cannot be determined.
      * @since 26.1.0
      */
     OH_CANVAS_TOUCH_UNKNOWN = 7
@@ -149,7 +149,7 @@ typedef enum OH_Canvas_RotateType {
     OH_CANVAS_ROTATE_END = 2,
 
     /**
-     * Unknown rotation event, used when the event type cannot be determined.
+     * @brief Unknown rotation event, used when the event type cannot be determined.
      * @since 26.1.0
      */
     OH_CANVAS_ROTATE_UNKNOWN = 3
