@@ -166,17 +166,21 @@ Image_ErrorCode OH_PackingOptions_Create(OH_PackingOptions **options);
 
 /**
  * @brief 获取编码参数中的MIME类型。该接口获取的format.data缺少字符串结束符'\0'，请谨慎使用。
- * <br>使用约束：options和format均不能为空指针。调用前若format->size不为0，则format->size必须大于或等于当前MIME类型长度。接口返回失败时，不应读取format.data。
- * <br>资源管理：接口执行成功后，format.data由接口分配，调用方使用完成后应使用free()释放。该接口返回的format.data不以字符串结束符'\0'结尾，如需按C字符串处理，建议使用
- * {@link OH_PackingOptions_GetMimeTypeWithNull}。
+ * <br>使用约束：options和format均不能为空指针。调用前若format->size不为0，则format->size必须大于或等于当前MIME类型
+ * 长度。接口返回失败时，不应读取format.data。
+ * <br>资源管理：接口执行成功后，format.data由接口分配，调用方使用完成后应使用free()释放。该接口返回的format.data不以
+ * 字符串结束符'\0'结尾，如需按C字符串处理，建议使用{@link OH_PackingOptions_GetMimeTypeWithNull}。
  * 
  * @param options 被操作的OH_PackingOptions指针。
  * @param format 图像格式。format无需手动初始化，系统将分配内存，但必须在使用后释放内存。
  *     <br>该接口获取到的format.data缺少字符串结束符'\0'，需要检查实际数据长度是否超出了申请缓冲区的长度。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：options为空，或者format为空。
- *     <br>IMAGE_ALLOC_FAILED：内存分配失败。
- *     <br>IMAGE_COPY_FAILED：内存拷贝失败。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ALLOC_FAILED} 内存分配失败。</li>
+ *         <li>{@link IMAGE_COPY_FAILED} 内存拷贝失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions *options,
@@ -192,21 +196,30 @@ Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions *options,
  * @param format 编码参数中的 MIME 类型的指针。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_PACKER_INVALID_PARAMETER：options或format为空。
+ * @concurrency unsafe
  * @since 19
  */
 Image_ErrorCode OH_PackingOptions_GetMimeTypeWithNull(OH_PackingOptions *options,
     Image_MimeType *format);
 
 /**
- * @brief Sets the MIME type.
- * 
- * @param options Pointer to an OH_PackingOptions struct.
- * @param format Pointer to a MIME type string in the form "type/subtype".
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or format is nullptr.
- *     <br>{@link IMAGE_ALLOC_FAILED} allocate memory failed.
- *     <br>{@link IMAGE_COPY_FAILED} copy memory failed.
-
+ * @brief 设置MIME类型。
+ * <br>使用场景：用于设置OH_PackingOptions的目标编码格式。使用OH_PackingOptions进行ImageSource、PixelMap或Picture编码前，
+ * 必须调用本接口设置MIME类型。未设置MIME类型时，编码接口会返回参数错误。
+ * <br>使用约束：options、format和format->data均不能为空指针，format->size必须大于0。应设置后续编码需要的MIME类型；
+ * API 20及以上可通过{@link OH_ImagePackerNative_GetSupportedFormats}查询支持编码的图片格式。
+ * <br>资源管理：接口会拷贝传入的MIME类型数据，不持有调用方传入的format->data指针。
+ * 接口返回后，调用方仍需自行管理format的生命周期。
+ *
+ * @param options 被操作的OH_PackingOptions指针。
+ * @param format 目标编码格式。format.data为MIME类型，format.size为字节数；不要求format.data以字符串结束符结尾。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ALLOC_FAILED} 内存分配失败。</li>
+ *         <li>{@link IMAGE_COPY_FAILED} 内存拷贝失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions *options,
@@ -220,6 +233,7 @@ Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions *options,
  * @param quality 编码质量。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions *options,
@@ -233,6 +247,7 @@ Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions *options,
  * @param quality 编码质量，取值范围为[0, 100]，默认值为0。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：options或quality为空。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions *options,
@@ -246,6 +261,7 @@ Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions *options,
  * @param needsPackProperties 是否需要编码图片属性信息（例如Exif）。true表示需要，false表示不需要。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions *options,
@@ -261,6 +277,7 @@ Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions *opti
  *     <br>如果原始图片本身没有Exif数据，那么即使设置needsPackProperties为true，输出文件也不会包含这些属性。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions *options,
@@ -277,6 +294,7 @@ Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions *opti
  *     <br><li>202：非系统应用程序调用该接口则返回此错误码。</li>
  *     <br><li>IMAGE_PACKER_INVALID_PARAMETER：options或needsPackDfxData为空指针。</li>
  *     <br></ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions *options,
@@ -293,37 +311,40 @@ Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions *options
  *     <br><li>202：非系统应用程序调用该接口则返回此错误码。</li>
  *     <br><li>IMAGE_PACKER_INVALID_PARAMETER：options为空指针。</li>
  *     <br></ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions *options,
     bool needsPackDfxData);
 
 /**
- * @brief 设置OH_PackingOptions结构体中的C2PA数据大小，默认值为0，表示不预留空间。
+ * @brief 设置OH_PackingOptions结构体中的C2PA数据大小，用于在编码码流中预留C2PA数据空间。
  * @systemapi
- * @param options [in] 指向OH_PackingOptions结构体的指针，不能为NULL。
- * @param c2paDataSize [in] C2PA数据预留空间大小，单位为字节。
- * @return <ul> 
- *         <li>{@link IMAGE_SUCCESS} 操作成功。</li>
- *         <li>202 非系统应用程序调用该接口。</li>
- *         <li>{@link IMAGE_PACKER_INVALID_PARAMETER} options为NULL。</li>
- *         </ul>
- * @since 26.0.1
+ * @param options 【in】指向OH_PackingOptions结构体的指针，不能为NULL。
+ * @param c2paDataSize 【in】C2PA数据预留空间大小，最大值为4,194,304，单位为字节。默认值为0，表示不预留C2PA数据空间。
+ * @return <ul>
+ * 如果操作成功，则返回<li>{@link IMAGE_SUCCESS}。</li>
+ * <li>如果非系统应用程序调用此系统API，则返回202。</li>
+ * 如果options为NULL，则返回<li>{@link IMAGE_PACKER_INVALID_PARAMETER}。</li>
+ * </ul>
+ * @concurrency unsafe
+ * @since 26.1.0
  */
 Image_ErrorCode OH_PackingOptions_SetC2paDataSize(OH_PackingOptions *options, uint32_t c2paDataSize);
 
 /**
- * @brief 获取OH_PackingOptions结构体中的C2PA数据大小。
+ * @brief 获取OH_PackingOptions结构体中C2PA数据大小，单位为字节
  * @systemapi
- * @param options [in] 指向OH_PackingOptions结构体的指针，不能为NULL。
- * @param c2paDataSize [out] 指向C2PA数据大小的指针，单位为字节，不能为NULL。
- *     如果函数执行失败，c2paDataSize指向的内容保持不变。
- * @return <ul> 
- *         <li>{@link IMAGE_SUCCESS} 操作成功。</li>
- *         <li>202 非系统应用程序调用该接口。</li>
- *         <li>{@link IMAGE_PACKER_INVALID_PARAMETER} options或c2paDataSize为NULL。</li>
- *         </ul>
- * @since 26.0.1
+ * @param options 【in】指向OH_PackingOptions结构体的指针，不能为NULL。
+ * @param c2paDataSize 【out】获取到的C2PA数据大小指针，不能为NULL。
+ * 如果函数失败，则c2paDataSize的内容不变。
+ * @return <ul>
+ * 如果操作成功，则返回<li>{@link IMAGE_SUCCESS}。</li>
+ * <li>如果非系统应用程序调用此系统API，则返回202。</li>
+ * 如果options或c2paDataSize为NULL，则返回<li>{@link IMAGE_PACKER_INVALID_PARAMETER}。</li>
+ * </ul>
+ * @concurrency unsafe
+ * @since 26.1.0
  */
 Image_ErrorCode OH_PackingOptions_GetC2paDataSize(const OH_PackingOptions *options, uint32_t *c2paDataSize);
 
@@ -335,6 +356,7 @@ Image_ErrorCode OH_PackingOptions_GetC2paDataSize(const OH_PackingOptions *optio
  * @param desiredDynamicRange 期望的动态范围{@link IMAGE_PACKER_DYNAMIC_RANGE}。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions *options, int32_t* desiredDynamicRange);
@@ -347,6 +369,7 @@ Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions *opti
  * @param desiredDynamicRange 期望的动态范围{@link IMAGE_PACKER_DYNAMIC_RANGE}。默认值为IMAGE_PACKER_DYNAMIC_RANGE_SDR。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_SetDesiredDynamicRange(OH_PackingOptions *options, int32_t desiredDynamicRange);
@@ -384,6 +407,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_Create(OH_PackingOptionsForSequence
  * @param frameCount 图片的帧数。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_SetFrameCount(OH_PackingOptionsForSequence *options,
@@ -397,6 +421,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_SetFrameCount(OH_PackingOptionsForS
  * @param frameCount 图片的帧数。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_GetFrameCount(OH_PackingOptionsForSequence *options,
@@ -413,6 +438,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_GetFrameCount(OH_PackingOptionsForS
  * @param delayTimeListLength 图片延迟时间数组的长度。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_SetDelayTimeList(OH_PackingOptionsForSequence *options,
@@ -428,6 +454,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_SetDelayTimeList(OH_PackingOptionsF
  * @param delayTimeListLength 图片延迟时间数组的长度。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_GetDelayTimeList(OH_PackingOptionsForSequence *options,
@@ -448,6 +475,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_GetDelayTimeList(OH_PackingOptionsF
  * @param disposalTypesLength 图片过渡帧模式数组的长度。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_SetDisposalTypes(OH_PackingOptionsForSequence *options,
@@ -463,6 +491,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_SetDisposalTypes(OH_PackingOptionsF
  * @param disposalTypesLength 图片过渡帧模式数组的长度。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_GetDisposalTypes(OH_PackingOptionsForSequence *options,
@@ -478,6 +507,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_GetDisposalTypes(OH_PackingOptionsF
  * @param loopCount 图片循环播放次数。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_SetLoopCount(OH_PackingOptionsForSequence *options, uint32_t loopCount);
@@ -490,6 +520,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_SetLoopCount(OH_PackingOptionsForSe
  * @param loopCount 图片循环播放次数。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_GetLoopCount(OH_PackingOptionsForSequence *options, uint32_t *loopCount);
@@ -526,38 +557,49 @@ Image_ErrorCode OH_ImagePackerNative_Create(OH_ImagePackerNative **imagePacker);
 /**
  * @brief 将ImageSource编码为指定格式的数据。
  * <br>使用场景：适用于将已有ImageSource转码为另一种图片格式，或在修改图片属性后重新输出为内存数据。
- * <br>使用约束：imagePacker、options、imageSource、outData和size均不能为空指针。调用前，*size应设置为outData的容量。接口返回失败时，不应使用outData中的内容或size输出值。
- * <br>资源管理：outData由调用方申请和释放。调用前，*size应设置为outData可写缓冲区大小。调用成功后，*size会更新为实际写入的编码数据长度。imagePacker、
- * options和imageSource的生命周期仍由调用方管理，本接口不会释放这些对象。
- * 
+ * <br>使用约束：imagePacker、options、imageSource、outData和size均不能为空指针。调用前，*size应设置为outData的容量；
+ * 接口返回失败时，不应使用outData中的内容或size输出值。
+ * <br>资源管理：outData由调用方申请和释放。调用前，*size应设置为outData可写缓冲区大小。
+ * 调用成功后，*size会更新为实际写入的编码数据长度。
+ * imagePacker、options和imageSource的生命周期仍由调用方管理，本接口不会释放这些对象。
+ *
  * @param imagePacker 被操作的OH_ImagePackerNative指针。
  * @param options 编码选项参数。
- * @param imageSource 用于编码的image source指针。
+ * @param imageSource 用于编码的ImageSource指针。
  * @param outData 用于存储打包图像输出数据的缓冲区。
  * @param size 用于存储打包图像输出数据的缓冲区大小。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：imagePacker为空，或者options为空，或者imageSource为空，或者outData为空。
- *     <br>IMAGE_ENCODE_FAILED：编码失败。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ENCODE_FAILED} 编码失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToDataFromImageSource(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_ImageSourceNative *imageSource, uint8_t *outData, size_t *size);
 
 /**
- * @brief 将Pixelmap编码为指定格式的数据。
- * <br>使用场景：适用于将解码、编辑、绘制或算法处理后的PixelMap编码为JPEG、PNG、WebP等格式的内存数据，以便上传、缓存或继续写入文件。
- * <br>使用约束：imagePacker、options、pixelmap、outData和size均不能为空指针。调用前，*size应设置为outData的容量；接口返回失败时，不应使用outData中的内容或size输出值。
- * <br>资源管理：outData由调用方申请和释放。调用前，*size应设置为outData可写缓冲区大小。调用成功后，*size会更新为实际写入的编码数据长度。imagePacker、
- * options和pixelmap的生命周期仍由调用方管理，本接口不会释放这些对象。
- * 
+ * @brief 将PixelMap编码为指定格式的数据。
+ * <br>使用场景：适用于将解码、编辑、绘制或算法处理后的PixelMap编码为JPEG、PNG、WebP等格式的内存数据，
+ * 以便上传、缓存或继续写入文件。
+ * <br>使用约束：imagePacker、options、pixelmap、outData和size均不能为空指针。调用前，*size应设置为outData的容量；
+ * 接口返回失败时，不应使用outData中的内容或size输出值。
+ * <br>资源管理：outData由调用方申请和释放。调用前，*size应设置为outData可写缓冲区大小。
+ * 调用成功后，*size会更新为实际写入的编码数据长度。
+ * imagePacker、options和pixelmap的生命周期仍由调用方管理，本接口不会释放这些对象。
+ *
  * @param imagePacker 被操作的OH_ImagePackerNative指针。
  * @param options 编码选项参数。
- * @param pixelmap 用于编码的Pixelmap指针。
+ * @param pixelmap 用于编码的PixelMap指针。
  * @param outData 用于存储打包图像输出数据的缓冲区。
  * @param size 用于存储打包图像输出数据的缓冲区大小。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：imagePacker为空，或者options为空，或者pixelmap为空，或者outData为空。
- *     <br>IMAGE_ENCODE_FAILED：编码失败。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ENCODE_FAILED} 编码失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative *imagePacker,
@@ -565,40 +607,51 @@ Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative
 
 /**
  * @brief 将Picture编码为指定格式的数据。
- * <br>使用约束：imagePacker、options、picture、outData和size均不能为空指针。调用前，*size应设置为outData的容量。接口返回失败时，不应使用outData中的内容或size输出值。
- * <br>资源管理：outData由调用方申请和释放。调用前，*size应设置为outData可写缓冲区大小。调用成功后，*size会更新为实际写入的编码数据长度。imagePacker、
- * options和picture的生命周期仍由调用方管理，本接口不会释放这些对象。
- * 
+ * <br>使用约束：imagePacker、options、picture、outData和size均不能为空指针。调用前，*size应设置为outData的容量。
+ * 接口返回失败时，不应使用outData中的内容或size输出值。
+ * <br>资源管理：outData由调用方申请和释放。调用前，*size应设置为outData可写缓冲区大小。
+ * 调用成功后，*size会更新为实际写入的编码数据长度。
+ * imagePacker、options和picture的生命周期仍由调用方管理，本接口不会释放这些对象。
+ *
  * @param imagePacker 被操作的OH_ImagePackerNative指针。
  * @param options 编码选项参数。
  * @param picture 用于编码的Picture指针。
  * @param outData 用于存储打包图像输出数据的缓冲区。
  * @param size 用于存储打包图像输出数据的缓冲区大小。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：imagePacker为空，或者options为空，或者picture为空，或者size无效。
- *     <br>IMAGE_ENCODE_FAILED：编码失败。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ENCODE_FAILED} 编码失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 13
  */
 Image_ErrorCode OH_ImagePackerNative_PackToDataFromPicture(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_PictureNative *picture, uint8_t *outData, size_t *size);
 
 /**
- * @brief 将Pixelmap序列编码为数据。
- * <br>使用场景：适用于将多帧PixelMap编码为动图或其他支持序列帧的图片格式。编码前应通过OH_PackingOptionsForSequence设置帧数、延迟时间、循环次数等参数。
+ * @brief 将PixelMap序列编码为数据。
+ * <br>使用场景：适用于将多帧PixelMap编码为GIF动图。
+ * 编码前应通过{@link OH_PackingOptionsForSequence}设置帧数、延迟时间、循环次数等参数。
  * <br>使用约束：接口返回失败时，不应使用outData中的内容或outDataSize输出值。
- * <br>资源管理：outData由调用方申请和释放。imagePacker、options和pixelmapSequence中PixelMap对象的生命周期仍由调用方管理，本接口不会释放这些对象。
- * 
+ * <br>资源管理：outData由调用方申请和释放。
+ * imagePacker、options和pixelmapSequence中PixelMap对象的生命周期仍由调用方管理，本接口不会释放这些对象。
+ *
  * @param imagePacker 被操作的OH_ImagePackerNative指针，不允许为NULL。
- * @param options 编码选项参数，不允许为NULL。frameCount必须大于0，需设置有效的delayTimeList，loopCount取值范围为[0, 65535]。
- *     delayTimeList中的每个延迟时间必须大于0且不超过65535，单位为10毫秒（ms）。disposalTypes中的每个取值必须小于等于3。
- * @param pixelmapSequence 用于编码的Pixelmap序列指针，不允许为NULL。数组中用于编码的Pixelmap指针不允许为NULL。
- * @param sequenceLength 用于编码的Pixelmap序列长度，必须大于0。
- * @param outData 用于存储编码后图像输出数据的缓冲区，不允许为NULL。
- * @param outDataSize 用于存储编码后图像输出数据缓冲区大小的指针，不允许为NULL。调用前，*outDataSize应设置为outData可写缓冲区大小；调用成功后，*
- *     outDataSize会更新为实际写入的编码数据长度。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：其中一个指针类型的参数是空，或者size/length无效。
- *     <br>IMAGE_ENCODE_FAILED：编码失败。
+ * @param options 编码选项参数，不允许为NULL。
+ *     frameCount必须大于0，需设置有效的delayTimeList，loopCount取值范围为[0, 65535]。
+ *     delayTimeList中的每个延迟时间必须大于0且不超过65535，单位为10毫秒。disposalTypes中的每个取值必须小于等于3。
+ * @param pixelmapSequence pixelmapSequence 用于编码的PixelMap序列指针，不允许为NULL。数组中的PixelMap指针不允许为NULL。
+ * @param sequenceLength 用于编码的PixelMap序列长度，必须大于0。
+ * @param outData 用于存储编码输出数据的缓冲区，不允许为NULL。
+ * @param outDataSize 输出缓冲区大小指针，单位为字节。
+ *     调用前，*outDataSize应设置为outData可写缓冲区大小；调用成功后，*outDataSize会更新为实际写入的编码数据长度。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ENCODE_FAILED} 编码失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmapSequence(OH_ImagePackerNative *imagePacker,
@@ -610,35 +663,40 @@ Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmapSequence(OH_ImagePack
  * <br>使用场景：适用于将ImageSource转码后直接写入文件描述符，避免调用方自行管理编码后的内存缓冲区。
  * <br>使用约束：imagePacker、options和imageSource均不能为空指针，fd必须为可写文件描述符。
  * <br>资源管理：fd必须是可写文件描述符，文件描述符的打开和关闭由调用方负责。接口不会释放imagePacker、options或imageSource。
- * 
+ *
  * @param imagePacker 被操作的OH_ImagePackerNative指针。
  * @param options 编码选项参数。
- * @param imageSource 用于编码的image source指针。
- * @param fd 可写的文件描述符。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：参数错误。
- *     <br>IMAGE_BAD_PARAMETER：imagePacker为空，或者options为空，或者imageSource为空，或者fd无效。
- *     <br>IMAGE_ENCODE_FAILED：编码失败。
+ * @param imageSource 用于编码的ImageSource指针。
+ * @param fd 可写的文件描述符，由调用方负责打开和关闭。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ENCODE_FAILED} 编码失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToFileFromImageSource(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_ImageSourceNative *imageSource, int32_t fd);
 
 /**
- * @brief 将一个Pixelmap编码到文件中。
- * <br>使用场景：适用于将处理后的PixelMap直接保存为文件。与PackToDataFromPixelmap相比，该接口不需要调用方预先分配输出数据缓冲区。
+ * @brief 将一个PixelMap编码到文件中。
+ * <br>使用场景：适用于将处理后的PixelMap直接保存为文件。
+ * 与{@link OH_ImagePackerNative_PackToDataFromPixelmap}相比，该接口不需要调用方预先分配输出数据缓冲区。
  * <br>使用约束：imagePacker、options和pixelmap均不能为空指针，fd必须为可写文件描述符。
  * <br>资源管理：fd必须是可写文件描述符，文件描述符的打开和关闭由调用方负责。接口不会释放imagePacker、options或pixelmap。
- * 
+ *
  * @param imagePacker 被操作的OH_ImagePackerNative指针。
  * @param options 编码选项参数。
  * @param pixelmap 用于编码的pixelmap指针。
  * @param fd 可写的文件描述符。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：参数错误。
- *     <br>IMAGE_BAD_PARAMETER：imagePacker为空，或者options为空，或者pixelmap为空，或者fd无效。
- *     <br>IMAGE_ENCODE_FAILED：编码失败。
-  * @since 12
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ENCODE_FAILED} 编码失败。</li>
+ *         </ul>
+ * @concurrency unsafe
+ * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_PixelmapNative *pixelmap, int32_t fd);
@@ -646,35 +704,41 @@ Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(OH_ImagePackerNative
 /**
  * @brief 将一个Picture编码到文件中。
  * <br>使用约束：imagePacker、options和picture均不能为空指针，fd必须为可写文件描述符。
- * <br>资源管理：fd的打开和关闭由调用方负责。接口不会释放imagePacker、options或picture。
- * 
+ * <br>资源管理：fd必须是可写文件描述符，文件描述符的打开和关闭由调用方负责。接口不会释放imagePacker、options或picture。
+ *
  * @param imagePacker 被操作的OH_ImagePackerNative指针。
  * @param options 编码选项参数。
  * @param picture 用于编码的picture指针。
  * @param fd 可写的文件描述符。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：参数错误。
- *     <br>IMAGE_BAD_PARAMETER：imagePacker为空，或者picture为空，或者fd无效。
- *     <br>IMAGE_ENCODE_FAILED：编码失败。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ENCODE_FAILED} 编码失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 13
  */
 Image_ErrorCode OH_ImagePackerNative_PackToFileFromPicture(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_PictureNative *picture, int32_t fd);
 
 /**
- * @brief 将一个Pixelmap序列编码到文件中。
+ * @brief Encodes a PixelMap sequence into a file.
  * <br>使用约束：接口返回失败时，目标文件中的内容不应继续使用。
  * <br>资源管理：fd的打开和关闭由调用方负责。接口不会释放imagePacker、options或pixelmapSequence中的PixelMap对象。
- * 
+ *
  * @param imagePacker 被操作的OH_ImagePackerNative指针，不允许为NULL。
- * @param options 编码选项参数，不允许为NULL。frameCount必须大于0，需设置有效的delayTimeList，loopCount取值范围为[0, 65535]。
+ * @param options 编码选项参数，不允许为NULL。
+ *     frameCount必须大于0，需设置有效的delayTimeList，loopCount取值范围为[0, 65535]。
  *     delayTimeList中的每个延迟时间必须大于0且不超过65535。disposalTypes中的每个取值必须小于等于3。
- * @param pixelmapSequence 用于编码的Pixelmap序列指针，不允许为NULL。数组中用于编码的Pixelmap指针不允许为NULL。
+ * @param pixelmapSequence 	用于编码的Pixelmap序列指针，不允许为NULL。数组中用于编码的Pixelmap指针不允许为NULL。
  * @param sequenceLength 用于编码的Pixelmap序列长度，必须大于0。
- * @param fd 文件描述符，必须为可写文件描述符。
- * @return IMAGE_SUCCESS：执行成功。
- *     <br>IMAGE_BAD_PARAMETER：其中一个指针类型的参数是空，或者length无效。
- *     <br>IMAGE_ENCODE_FAILED：编码失败。
+ * @param fd 可写的文件描述符。
+ * @return <ul>
+ *         <li>{@link IMAGE_SUCCESS} 执行成功。</li>
+ *         <li>{@link IMAGE_BAD_PARAMETER} 参数错误。</li>
+ *         <li>{@link IMAGE_ENCODE_FAILED} 编码失败。</li>
+ *         </ul>
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmapSequence(OH_ImagePackerNative *imagePacker,
@@ -704,6 +768,7 @@ Image_ErrorCode OH_ImagePackerNative_Release(OH_ImagePackerNative *imagePacker);
  * @param length 数组长度。
  * @return IMAGE_SUCCESS：操作成功。
  *     <br>IMAGE_PACKER_INVALID_PARAMETER：参数异常，supportedFormats或length为空。
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_ImagePackerNative_GetSupportedFormats(Image_MimeType** supportedFormats, size_t* length);
