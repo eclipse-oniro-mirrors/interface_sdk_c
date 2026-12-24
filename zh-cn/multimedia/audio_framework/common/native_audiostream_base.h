@@ -80,13 +80,6 @@ typedef enum {
     AUDIOSTREAM_ERROR_UNSUPPORTED_FORMAT = 4,
 
     /**
-     * @brief 权限被拒绝。
-     *
-     * @since 26.1.0
-     */
-    AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED = 201,
-
-    /**
      * @error 不支持的音频流功能，包括功能和配置。
      *
      * @since 26.0.0
@@ -98,7 +91,14 @@ typedef enum {
      *
      * @since 26.0.0
      */
-    AUDIOSTREAM_ERROR_SERVICE_DIED = 6800302
+    AUDIOSTREAM_ERROR_SERVICE_DIED = 6800302,
+
+    /**
+     * @brief 权限被拒绝。
+     *
+     * @since 26.1.0
+     */
+    AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED = 201
 } OH_AudioStream_Result;
 
 /**
