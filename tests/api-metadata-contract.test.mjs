@@ -166,11 +166,9 @@ test('AGENTS and provider guide keep the knowledge contract synchronized', () =>
   assert.match(metadataGuide, /`counterpart`/);
   assert.match(metadataGuide, /API common skill/);
   assert.match(metadataGuide, /targets\[\]\.language[\s\S]*arkts/);
-  assert.match(commonContract, /feat\/api-common-contract/);
-  assert.match(commonContract, /xiadengping20241118\/agents\.git/);
-  assert.match(commonContract, /merge_requests\/10/);
-  assert.doesNotMatch(
-    commonContract,
-    /npx @openharmonyinsight\/skills@latest add\s+\S*gitcode\.com\/openharmony-sig\/agents/,
-  );
+  assert.match(commonContract, /https:\/\/gitcode\.com\/openharmony-sig\/agents/);
+  assert.match(commonContract, /--global[\s\S]*--yes/);
+  assert.doesNotMatch(commonContract, /xiadengping20241118\/agents\.git/);
+  assert.doesNotMatch(commonContract, /feat\/api-common-contract/);
+  assert.doesNotMatch(commonContract, /merge_requests\/10/);
 });
