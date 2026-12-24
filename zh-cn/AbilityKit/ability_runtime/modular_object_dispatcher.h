@@ -1444,7 +1444,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapPut(
  * @return 返回特定的错误码。
  *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_NO_ERROR} 接口调用成功。
  *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_PARAM_INVALID} pMap、pKey或pValue为NULL。
- *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_TYPE_MISMATCH} 键或值的类型与映射定义的类型不匹配。
+ *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_TYPE_MISMATCH} 键的类型与映射定义的键类型不匹配。
  *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_PROPERTY_NOT_FOUND} 键在映射中不存在。
  *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_INTERNAL} 内部错误。
  * @since 26.0.0
@@ -1454,15 +1454,15 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapGet(
     OH_AbilityRuntime_ModObjDispatcher_Variant* pValue);
 
 /**
- * @brief 根据键从映射中移除键值对。如果键不存在，则不执行任何操作。
+ * @brief 根据键从映射中移除键值对。
  *
  * @param pMap 映射句柄。
  * @param pKey 指向键变体的指针。
  * @return 返回特定的错误码。
  *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_NO_ERROR} 接口调用成功。
  *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_PARAM_INVALID} pMap或pKey为NULL。
- *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_TYPE_MISMATCH} 键或值的类型与映射定义的类型不匹配。
- *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_INTERNAL} 内部错误。
+ *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_TYPE_MISMATCH} 键的类型与映射定义的键类型不匹配。
+ *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_PROPERTY_NOT_FOUND} 键在映射中不存在。
  * @since 26.0.0
  */
 AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapRemove(
@@ -1477,7 +1477,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapRemove(
  * @return 返回特定的错误码。
  *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_NO_ERROR} 接口调用成功。
  *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_PARAM_INVALID} pMap、pKey或pExists为NULL。
- *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_TYPE_MISMATCH} 键或值的类型与映射定义的类型不匹配。
+ *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_TYPE_MISMATCH} 键的类型与映射定义的键类型不匹配。
  * @since 26.0.0
  */
 AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_MapContainsKey(
@@ -1573,8 +1573,8 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructCreate(
  * @param cMaxName 缓冲区大小（字节），包括空终止符。
  * @return 返回特定的错误码。
  *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_NO_ERROR} 接口调用成功。
- *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_PARAM_INVALID} pStruct或pbstrName为NULL，或cMaxName为0。
- *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_INTERNAL} 内部错误。
+ *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_PARAM_INVALID} pStruct或pbstrName为NULL，或cMaxName为0或不足以容纳结构体名称。
+ *     <br>{@link ABILITY_RUNTIME_ERROR_CODE_INTERNAL} 内部错误，如内存分配失败或字符串拷贝失败。
  * @since 26.0.0
  */
 AbilityRuntime_ErrorCode OH_AbilityRuntime_ModObjDispatcher_StructGetName(
