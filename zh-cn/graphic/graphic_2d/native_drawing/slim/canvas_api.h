@@ -116,7 +116,7 @@ typedef enum OH_Canvas_TouchType {
     OH_CANVAS_TOUCH_CANCEL = 6,
 
     /**
-     * 未知触摸事件，用于无法确定事件类型的情况。
+     * @brief 未知触摸事件，用于无法确定事件类型的情况。
      * @since 26.1.0
      */
     OH_CANVAS_TOUCH_UNKNOWN = 7
@@ -149,7 +149,7 @@ typedef enum OH_Canvas_RotateType {
     OH_CANVAS_ROTATE_END = 2,
 
     /**
-     * 未知旋转事件，用于无法确定事件类型的情况。
+     * @brief 未知旋转事件，用于无法确定事件类型的情况。
      * @since 26.1.0
      */
     OH_CANVAS_ROTATE_UNKNOWN = 3
