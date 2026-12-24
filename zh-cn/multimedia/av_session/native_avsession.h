@@ -598,9 +598,9 @@ AVSession_ErrCode OH_AVSession_UnregisterOutputDeviceChangeCallback(OH_AVSession
  * @return AV_SESSION_ERR_SUCCESS：函数执行成功。\n
  *         AV_SESSION_ERR_CODE_SESSION_NOT_EXIST：会话不存在。\n
  *         AV_SESSION_ERR_INVALID_PARAMETER：\n
- *                                         1. 参数sessionTag无效。\n
- *                                         2. 参数bundleName无效。\n
- *                                         3. 参数abilityName无效。\n
+ *                                         1. 参数sessionTag为nullptr。\n
+ *                                         2. 参数bundleName为nullptr。\n
+ *                                         3. 参数abilityName为nullptr。\n
  *                                         4. 参数avsession为nullptr。
  * @since 23
  */
