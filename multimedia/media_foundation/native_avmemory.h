@@ -77,7 +77,7 @@ OH_AVMemory *OH_AVMemory_Create(int32_t size);
  * @since 9
  * @version 1.0
  */
-uint8_t *OH_AVMemory_GetSize(struct OH_AVMemory *mem);
+uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem);
 
 /**
  * @brief Obtains the memory length.
