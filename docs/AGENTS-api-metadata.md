@@ -4,7 +4,7 @@
 > [schema](./api-metadata/c-api-metadata.schema.json)、
 > [example](./api-metadata/c-api-metadata.example.yaml)。
 >
-> 该格式属于 interface_sdk_c 仓 API 知识库的一部分，用于描述 `.h` 声明、
+> 该格式属于 interface_sdk_c 仓 C API 知识库的一部分，用于描述 `.h` 声明、
 > Doxygen 注释、参数方向、内存所有权、错误码和设备能力，供 spec 生成、
 > 头文件生成和后续一致性校验复用。
 

@@ -5,13 +5,13 @@
 OpenHarmony C API declaration repository. The repository stores public `.h`
 declaration files and the tooling used to build and validate the Native SDK.
 
-## API Design Knowledge Index
+## API Design Knowledge Index（知识分类）
 
 AI agents and tools must use this root `AGENTS.md` as the stable knowledge entry.
 They must not assume or hardcode repository-internal paths; if a document moves,
 update only the links in this index.
 
-| Knowledge area | Required when | Entry |
+| 知识分类 | Required when | Entry |
 |----------------|---------------|-------|
 | C API metadata format and schema | generating, validating, or consuming C metadata | [AGENTS-api-metadata.md](./docs/AGENTS-api-metadata.md) |
 | C API naming and ABI rules | naming a new symbol or reviewing public C API design | [capi_naming.md](./docs/capi_naming.md) |
@@ -29,9 +29,10 @@ Consumers must resolve those artifacts through
 [AGENTS-api-metadata.md](./docs/AGENTS-api-metadata.md), not by hardcoding their
 paths.
 
-For API contract generation, load the API common contract skill first for shared
-version, availability, and device-difference semantics; then load the mandatory
-metadata-format entry and the naming/comment/build entries that apply to the task.
+For API contract generation, load the API common contract skill first for shared version,
+availability, multi-device support and behavior differences, and cross-language
+counterpart relationships; then load the mandatory C API 知识metadata-format
+entry and the naming/comment/build entries that apply to the task.
 A deterministic shared rule must be used directly and cited as the evidence source;
 do not ask the developer to reconfirm a fact already resolved by that rule.
 
@@ -45,4 +46,4 @@ artifact layout.
 
 - C API 是系统与应用之间的 C 语言契约，接口稳定性和 ABI 兼容性必须优先考虑。
 - 新增或修改 API 时，应遵守本仓文档注释规范和 C API 编码规范。
-- 元数据格式属于 API 知识库，不改变现有头文件构建流程。
+- 元数据格式属于 interface_sdk_c 仓 C API 知识库，不改变现有头文件构建流程。
