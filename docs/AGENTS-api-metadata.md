@@ -30,15 +30,15 @@ C API 元数据按 C 语言实体建模，而不是把所有声明都塞进一�
 当前版本：
 
 ```text
-schemaVersion: 1.1.0
+schemaVersion: 2.0.0
 ```
 
-修改不兼容字段时必须递增主版本；新增可选字段可以递增次版本。本版本新增可选的 `counterpart` 字段，因此由 1.0.0 递增到 1.1.0。
+修改不兼容字段时必须递增主版本；新增可选字段可以递增次版本。本版本将 `counterpart` 设为必填，属于不兼容变更，因此由 1.0.0 递增到 2.0.0。
 
 ## 3. 顶层结构
 
 ```yaml
-schemaVersion: "1.1.0"
+schemaVersion: "2.0.0"
 language: c
 source:
   repository: interface_sdk_c
@@ -104,7 +104,7 @@ apis:
 | `description` | 否 | 双语说明 |
 | `deviceSupport` | 否 | 支持设备列表 |
 | `deviceDifferences` | 否 | 设备行为差异 |
-| `counterpart` | 否 | 跨语言对应关系，使用 API common skill 的 `counterpart` 契约 |
+| `counterpart` | 是 | 跨语言对应关系，使用 API common skill 的 `counterpart` 契约；必须显式声明 `bound` 或 `none`，缺失即不合法 |
 | `specRefs` | 否 | 关联 AC / BR / SC |
 | `confirmation` | 否 | 事实性字段确认记录 |
 | `attributionParts` | 否 | 归属部件 |
@@ -116,7 +116,7 @@ C 的 `description` 采用双语自由文本。参数、返回值、错误码和
 
 `counterpart` 的状态、目标、差异类别和绑定规则由 API common skill 统一定义。
 本仓 schema 只提供 C provider 的表示：C 元数据中的 `targets[].language` 固定为
-`arkts`。缺失该字段仍表示关系未闭合，不能自行推断或渲染。
+`arkts`。该字段必填：关系必须显式声明为 `bound` 或 `none`，不得省略，也不能自行推断或渲染。
 
 示例：
 

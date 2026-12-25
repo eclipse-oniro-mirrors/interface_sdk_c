@@ -1,5 +1,5 @@
 # Illustrative C metadata example based on the Sensor API shape. It is documentation-only and does not change the public header.
-schemaVersion: "1.1.0"
+schemaVersion: "2.0.0"
 language: c
 source:
   repository: interface_sdk_c
@@ -167,6 +167,9 @@ apis:
     accessLevel: public
     since: "11"
     syscap: SystemCapability.Sensors.Sensor
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Defines sensor result codes.
       zh: 定义传感器返回结果码。
@@ -196,6 +199,9 @@ apis:
     initializer: "0"
     valueType: integer
     ownerEnum: sensor.result
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Operation succeeded.
       zh: 操作成功。
@@ -218,6 +224,9 @@ apis:
     initializer: "401"
     valueType: integer
     ownerEnum: sensor.result
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Parameter verification failed.
       zh: 参数校验失败。
@@ -241,6 +250,9 @@ apis:
     initializer: "201"
     valueType: integer
     ownerEnum: sensor.result
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Permission verification failed.
       zh: 权限校验失败。
@@ -263,6 +275,9 @@ apis:
     initializer: "14500101"
     valueType: integer
     ownerEnum: sensor.result
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Sensor service exception.
       zh: 传感器服务异常。
@@ -280,6 +295,9 @@ apis:
     accessLevel: public
     since: "11"
     syscap: SystemCapability.Sensors.Sensor
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Opaque type that identifies a sensor subscription.
       zh: 标识传感器订阅的不透明类型。
@@ -300,6 +318,9 @@ apis:
     accessLevel: public
     since: "11"
     syscap: SystemCapability.Sensors.Sensor
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Defines a union that carries one sensor value payload.
       zh: 定义承载单个传感器负载数据的联合体。
@@ -327,6 +348,9 @@ apis:
     accessLevel: public
     since: "11"
     syscap: SystemCapability.Sensors.Sensor
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Callback invoked when sensor data is reported.
       zh: 传感器数据上报时触发的回调。

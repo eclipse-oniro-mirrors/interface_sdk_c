@@ -48,9 +48,9 @@ function hasDuplicateCounterpartTarget(targets) {
 }
 
 test('schema and example stay synchronized', () => {
-  assert.equal(schema.properties.schemaVersion.const, '1.1.0');
-  assert.equal(schema.$id, 'https://openharmony.io/schemas/api-metadata/c-api-metadata-1.1.0.json');
-  assert.equal(example.schemaVersion, '1.1.0');
+  assert.equal(schema.properties.schemaVersion.const, '2.0.0');
+  assert.equal(schema.$id, 'https://openharmony.io/schemas/api-metadata/c-api-metadata-2.0.0.json');
+  assert.equal(example.schemaVersion, '2.0.0');
   assert.equal(validate(example), true, JSON.stringify(validate.errors));
   assert.deepEqual(example.apis[0].counterpart, {
     status: 'bound',
@@ -64,7 +64,7 @@ test('schema and example stay synchronized', () => {
   });
 });
 
-test('counterpart accepts valid states and stays backward compatible', () => {
+test('counterpart accepts valid states and is required', () => {
   const bound = clone(example);
   assert.equal(validate(bound), true, JSON.stringify(validate.errors));
 
@@ -85,9 +85,10 @@ test('counterpart accepts valid states and stays backward compatible', () => {
     'distinct counterpart targets must pass the language+apiId uniqueness check',
   );
 
-  const legacy = clone(example);
-  delete legacy.apis[0].counterpart;
-  assert.equal(validate(legacy), true, JSON.stringify(validate.errors));
+  // counterpart is required: a current document may not leave the relationship unresolved.
+  const missing = clone(example);
+  delete missing.apis[0].counterpart;
+  assert.equal(validate(missing), false, 'missing counterpart must be rejected');
 });
 
 test('counterpart rejects duplicate targets', () => {
@@ -162,7 +163,7 @@ test('AGENTS and provider guide keep the knowledge contract synchronized', () =>
   assert.match(agentsIndex, /C API metadata format and schema/);
   assert.doesNotMatch(agentsIndex, /C API 知识metadata-format/);
   assert.match(agentsIndex, /ohos-design-api-common-contract/);
-  assert.match(metadataGuide, /schemaVersion: 1\.1\.0/);
+  assert.match(metadataGuide, /schemaVersion: 2\.0\.0/);
   assert.match(metadataGuide, /`counterpart`/);
   assert.match(metadataGuide, /API common skill/);
   assert.match(metadataGuide, /targets\[\]\.language[\s\S]*arkts/);
