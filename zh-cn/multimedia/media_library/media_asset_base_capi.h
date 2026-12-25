@@ -51,7 +51,7 @@ extern "C" {
  *
  * @since 12
  */
-static const int32_t UUID_STR_MAX_LENGTH = 37;
+#define UUID_STR_MAX_LENGTH 37
 
 /**
  * @brief Maximum length of a request ID.

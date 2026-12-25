@@ -47,11 +47,11 @@ extern "C" {
 #endif
 
 /**
- * @brief Maximum length of a request ID.
+ * @brief Maximum length of a request ID. This constant defines the maximum length of the UUID string.
  *
  * @since 12
  */
-static const int32_t UUID_STR_MAX_LENGTH = 37;
+#define UUID_STR_MAX_LENGTH 37
 
 /**
  * @brief The struct describes the media asset manager.
