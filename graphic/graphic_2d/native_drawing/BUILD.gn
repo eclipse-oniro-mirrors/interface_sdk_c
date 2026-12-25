@@ -10,10 +10,10 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
- 
+
 import("//build/ohos.gni")
 import("//build/ohos/ndk/ndk.gni")
- 
+
 ohos_ndk_headers("native_drawing_header") {
   dest_dir = "$ndk_headers_out_dir/native_drawing"
   sources = [
@@ -62,7 +62,7 @@ ohos_ndk_headers("native_drawing_header") {
     "//interface/sdk_c/graphic/graphic_2d/native_drawing/drawing_types.h",
   ]
 }
- 
+
 ohos_ndk_library("libnative_drawing_ndk") {
   output_name = "native_drawing"
   output_extension = "so"
@@ -114,7 +114,7 @@ ohos_ndk_library("libnative_drawing_ndk") {
     "native_drawing/drawing_text_global.h",
   ]
 }
- 
+
 ohos_ndk_headers("native_drawing_lite_header") {
   dest_dir = "$ndk_lite_headers_out_dir/slim"
   sources = [ "./slim/canvas_api.h" ]
