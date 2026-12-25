@@ -93,7 +93,7 @@ typedef enum OH_AVCodecBufferFlags {
      */
     AVCODEC_BUFFER_FLAGS_DISPOSABLE = 1 << 5,
     /**
-     * @brief 表示帧被丢弃，只在{@OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME}使能的时候生效。
+     * @brief 表示帧被丢弃，只在启用{@link OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME}时生效。
      * 
      * @since 26.1.0
      */
