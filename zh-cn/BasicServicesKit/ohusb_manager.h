@@ -17,7 +17,7 @@
  * @addtogroup UsbManager
  * @{
  *
- * @brief 提供USB管理器模块的C接口，支持USB设备枚举、连接、权限管理和管道操作。
+ * @brief 本模块提供枚举已连接USB设备、请求设备访问权限、通过管道连接设备并获取描述符等能力，适用于应用与USB外设交互的场景。
  *
  * @since 26.0.1
  */
@@ -186,7 +186,7 @@ typedef struct OH_UsbManager_UsbEndpoint {
 } OH_UsbManager_UsbEndpoint;
 
 /**
- * @brief 定义USB接口。一个{@link OH_UsbManager_UsbConfig}可以包含多个
+ * @brief 定义USB接口，表示USB设备的特定功能，包含接口类、子类、协议和端点等信息。一个{@link OH_UsbManager_UsbConfig}可以包含多个
  * <br>OH_UsbManager_UsbInterface实例，每个实例提供特定功能。
  *
  * @since 26.0.1
@@ -252,7 +252,7 @@ typedef struct OH_UsbManager_UsbInterface {
 
 /**
  * @brief 定义USB配置。一个{@link OH_UsbManager_UsbDevice}可以包含多个
- * <br>OH_UsbManager_UsbConfig实例。
+ * <br>OH_UsbManager_UsbConfig实例，每个USB配置描述了一组接口和电源属性。
  *
  * @since 26.0.1
  */
@@ -468,11 +468,12 @@ void OH_UsbManager_FreeUsbDeviceList(OH_UsbManager_UsbDevice *devices, uint32_t 
  * @brief 连接USB设备并打开用于通信的管道。返回的管道必须通过调用
  * <br>{@link OH_UsbManager_ClosePipe}关闭，以避免资源泄漏。
  *
- * <br>仅需要设备结构体中的**busNum**和**devAddress**字段；其他字段将被忽略。
+ * <br>仅需要设备结构体中的busNum和devAddress字段；其他字段将被忽略。
  *
- * @param device [入参] 指向要连接的{@link OH_UsbManager_UsbDevice}的指针。不得为空。
+ * @param device [入参] 指向从{@link OH_UsbManager_GetUsbDeviceList}获取的、要连接的
+ *     <br>{@link OH_UsbManager_UsbDevice}的指针。仅需要busNum和devAddress字段；其他字段将被忽略。不得为空。
  * @param pipe [出参] 指向{@link OH_UsbManager_UsbPipe}的指针，成功时用于接收
- *     <br>句柄。不得为空。
+ *     <br>句柄。该管道必须通过调用{@link OH_UsbManager_ClosePipe}关闭，以避免资源泄漏。不得为空。
  * @return {@link OH_USBMANAGER_SUCCESS} 表示连接成功。
  *     <br>{@link OH_USBMANAGER_ERROR_PERMISSION_DENIED} 表示应用缺少设备访问权限。
  *     <br>可能原因：尚未请求访问权限、权限已被撤销，或用户拒绝了请求。
@@ -492,9 +493,9 @@ OH_UsbManager_ErrorCode OH_UsbManager_ConnectDevice(const OH_UsbManager_UsbDevic
     OH_UsbManager_UsbPipe *pipe);
 
 /**
- * @brief 检查应用是否有权限访问指定设备。
+ * @brief 检查应用是否有权限访问指定设备。典型使用场景是在连接USB设备前进行权限预检查。
  *
- * @param deviceName [入参] 设备名称，格式为<总线编号>-<设备地址>。不得为空。
+ * @param deviceName [入参] 设备名称，格式为<总线编号>-<设备地址>，从{@link OH_UsbManager_GetUsbDeviceList}获取。不得为空。
  * @param result [出参] 用于接收结果的指针。如果应用已被授予访问设备的权限
  *     <br>则为true；如果权限未被授予或未被请求则为false。不得为空。
  * @return {@link OH_USBMANAGER_SUCCESS} 表示操作成功。
@@ -525,11 +526,12 @@ typedef void (*OH_UsbManager_PermissionCallback)(OH_UsbManager_ErrorCode errorCo
 /**
  * @brief 异步请求访问指定USB设备的权限。这可能触发系统弹窗询问用户是否授权。
  * <br>函数立即返回，结果通过回调传递。
+ * <br>权限授予后，可调用{@link OH_UsbManager_ConnectDevice}连接设备并进行USB通信。典型使用场景是在连接USB设备前请求获取用户授权。
  *
- * @param deviceName [入参] 设备名称，格式为<总线编号>-<设备地址>。不得为空。
+ * @param deviceName [入参] 设备名称，格式为<总线编号>-<设备地址>，从{@link OH_UsbManager_GetUsbDeviceList}获取。不得为空。
  * @param callback [入参] 请求完成时调用的{@link OH_UsbManager_PermissionCallback}。
  *     <br>不得为空。
- * @param userContext [入参] 传递给回调的用户上下文指针。可以为空。
+ * @param userContext [入参] 传递给回调的用户上下文指针。可以为空。如果传入null，回调函数中的userContext参数将为null。
  * @return {@link OH_USBMANAGER_SUCCESS} 表示请求成功发起。
  *     <br>{@link OH_USBMANAGER_ERROR_SERVICE_EXCEPTION} 表示服务启动请求失败。
  *     <br>可能原因：USB服务故障（例如服务未运行或意外停止），或传入的deviceName无效。
@@ -543,8 +545,8 @@ OH_UsbManager_ErrorCode OH_UsbManager_RequestPermission(const char *deviceName,
     OH_UsbManager_PermissionCallback callback, void *userContext);
 
 /**
- * @brief 获取已打开USB设备管道的文件描述符。该fd可用于基于ioctl的
- * <br>底层USB传输。
+ * @brief 获取已打开USB设备管道的文件描述符。该管道必须从{@link OH_UsbManager_ConnectDevice}获取。
+ * <br>获取到的文件描述符可用于基于ioctl的底层USB传输。
  *
  * @param pipe [入参] 指向从{@link OH_UsbManager_ConnectDevice}获取的
  *     <br>{@link OH_UsbManager_UsbPipe}的指针。不得为空。
@@ -578,8 +580,9 @@ OH_UsbManager_ErrorCode OH_UsbManager_GetFileDescriptor(const OH_UsbManager_UsbP
  *     <br>可能原因：尚未请求访问权限、权限已被撤销，或用户拒绝了请求。
  *     <br>处理建议：调用{@link OH_UsbManager_RequestPermission}请求访问权限。
  *     <br>{@link OH_USBMANAGER_ERROR_SERVICE_EXCEPTION} 表示关闭操作失败。
- *     <br>可能原因：USB服务故障，或管道无效或已被关闭。处理建议：如果管道无效或已关闭，
- *     <br>请通过{@link OH_UsbManager_ConnectDevice}获取有效的打开管道后重试。
+ *     <br>可能原因：USB服务故障，或管道无效或已被关闭。
+ *     <br>处理建议：如果管道已关闭，无需进一步操作；如果管道无效，请确保使用从
+ *     <br>{@link OH_UsbManager_ConnectDevice}获取的正确管道；如果是USB服务故障，请稍后重试。
  *     <br>{@link OH_USBMANAGER_ERROR_INVALID_PARAMETER} 表示pipe为NULL。
  *     <br>可能原因：未提供必需的参数。处理建议：传入有效的非空指针。
  * @since 26.0.1
