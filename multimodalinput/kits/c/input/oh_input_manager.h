@@ -976,6 +976,7 @@ Input_Result OH_Input_GetKeyEventId(const struct Input_KeyEvent* keyEvent, int32
  * <br>You can call {@link OH_Input_RemoveKeyEventHook} to remove a hook function that has been added. Multiple hook
  * functions can be set for an application, but only one hook function can be set for a process. The most recently
  * added hook function has a higher priority.
+ * <!--RP1--><!--RP1End-->
  *
  * @permission ohos.permission.HOOK_KEY_EVENT
  * @param callback [in] Hook function, which is used to intercept all key events to be distributed.
