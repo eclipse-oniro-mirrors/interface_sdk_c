@@ -1335,7 +1335,7 @@ typedef struct OH_ArkUI_AnimationGroup *OH_ArkUI_AnimationGroupHandle;
  * <b>propertyType</b>必须是有效的{@link OH_ArkUI_AnimationPropertyType}，否则本接口返回<b>NULL</b>。
  * @param propertyType [in] 表示要动画的属性类型。
  * @return 返回属性动画的句柄。调用者拥有返回的句柄，不再使用时需要调用{@link OH_ArkUI_NativeModule_PropertyAnimation_Destroy}释放该句柄。
- * @release native_animate/OH_ArkUI_NativeModule_PropertyAnimation_Destroy {return}
+ * @release 调用者不再使用该句柄时，需要调用{@link OH_ArkUI_NativeModule_PropertyAnimation_Destroy}释放该句柄。
  * @since 26.0.1
  */
 OH_ArkUI_PropertyAnimationHandle OH_ArkUI_NativeModule_PropertyAnimation_Create(
@@ -1657,7 +1657,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_PropertyAnimation_GetTargetNode(
  * @param propertyType [in] 表示要动画的属性类型。
  * @param size [in] 表示关键帧数量。该值必须大于等于2。
  * @return 返回关键帧动画的句柄。调用者拥有返回的句柄，不再使用时需要调用{@link OH_ArkUI_NativeModule_KeyframeAnimation_Destroy}释放该句柄。
- * @release native_animate/OH_ArkUI_NativeModule_KeyframeAnimation_Destroy {return}
+ * @release 调用者不再使用该句柄时，需要调用{@link OH_ArkUI_NativeModule_KeyframeAnimation_Destroy}释放该句柄。
  * @since 26.0.1
  */
 OH_ArkUI_KeyframeAnimationHandle OH_ArkUI_NativeModule_KeyframeAnimation_Create(
@@ -2023,7 +2023,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_KeyframeAnimation_GetTargetNode(
  * @param path [in] 表示SVG路径语法的路径字符串。不支持<b>"start"</b>和<b>"end"</b>关键字作为位置值。
  *     如果<b>path</b>为<b>NULL</b>、空字符串或包含不支持的值，则返回<b>NULL</b>。
  * @return 返回路径动画的句柄。输入无效时返回<b>NULL</b>。调用者拥有返回的句柄，不再使用时需要调用{@link OH_ArkUI_NativeModule_PathAnimation_Destroy}释放该句柄。
- * @release native_animate/OH_ArkUI_NativeModule_PathAnimation_Destroy {return}
+ * @release 调用者不再使用该句柄时，需要调用{@link OH_ArkUI_NativeModule_PathAnimation_Destroy}释放该句柄。
  * @since 26.0.1
  */
 OH_ArkUI_PathAnimationHandle OH_ArkUI_NativeModule_PathAnimation_Create(const char *path);
@@ -2246,7 +2246,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_PathAnimation_GetTargetNode(
  * @brief 创建动画组。
  *
  * @return 返回动画组的句柄。调用者拥有返回的句柄，不再使用时需要调用{@link OH_ArkUI_NativeModule_AnimationGroup_Destroy}释放该句柄。
- * @release native_animate/OH_ArkUI_NativeModule_AnimationGroup_Destroy {return}
+ * @release 调用者不再使用该句柄时，需要调用{@link OH_ArkUI_NativeModule_AnimationGroup_Destroy}释放该句柄。
  * @since 26.0.1
  */
 OH_ArkUI_AnimationGroupHandle OH_ArkUI_NativeModule_AnimationGroup_Create(void);
