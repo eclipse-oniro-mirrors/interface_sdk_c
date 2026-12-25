@@ -17,7 +17,7 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Provides drag and drop APIs of ArkUI on the native side.
+ * @brief 提供ArkUI在Native侧的通用拖拽及主动发起拖拽能力。
  *
  * @since 12
  */
@@ -311,7 +311,7 @@ int32_t OH_ArkUI_DragEvent_GetDataTypeCount(ArkUI_DragEvent* event, int32_t* cou
  * @brief 从ArkUI_DragEvent中获取拖拽数据的类型列表。
  *
  * @param event ArkUI_DragEvent事件指针。
- * @param eventTypeArray Indicates the list of the drag data types. You need to create a string array first.
+ * @param eventTypeArray 返回拖拽数据的类型列表，需要先自行创建字符串数组。
  * @param length 数组总长度，不应少于使用{@link OH_ArkUI_DragEvent_GetDataTypeCount}获取到的数量。
  * @param maxStrLen 拖拽数据类型的最大字符串长度。
  * @return 错误码。
@@ -576,7 +576,7 @@ int32_t OH_ArkUI_SetDragEventStrictReportWithContext(ArkUI_ContextHandle uiConte
  * {@link OH_ArkUI_AllowNodeAllDropDataTypes}进行的配置。
  *
  * @param node 组件节点指针。
- * @param typesArray Indicates the array of types of data that can be dropped.
+ * @param typesArray 允许落入的数据类型数组，数组元素为UDMF定义的统一数据类型标识符字符串。
  * @param count 数组的长度。
  * @return 错误码。
  *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
@@ -774,7 +774,8 @@ int32_t OH_ArkUI_DragAction_SetPointerId(ArkUI_DragAction* dragAction, int32_t p
  * @brief 设置拖拽跟手图，只能使用 pixelmap 格式对象。
  *
  * @param dragAction 拖拽行为对象。
- * @param pixelmapArray Indicates the array of the drag previews to set, which must be pixel maps.
+ * @param pixelmapArray 拖拽跟手图位图数组。
+ *     <br>**说明：** 该参数必须为堆上分配对象，请开发者手动管理其生命周期。
  * @param size 拖拽跟手图数量。
  * @return 错误码。
  *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
@@ -930,7 +931,7 @@ int32_t OH_ArkUI_NotifyDragResult(int32_t requestIdentify, ArkUI_DragResult resu
  * 不进行处理。拖拽失败时，本次落入的行为类型不可信，此时调用{@link OH_ArkUI_DragEvent_GetDropOperation}获取到的行为类型恒为ARKUI_DROP_OPERATION_COPY。
  * 系统会校验requestIdentity是否与{@link OH_ArkUI_DragEvent_RequestDragEndPending}返回的一致，不一致则本次调用不生效。
  *
- * @param requestIdentity The identity returned by {@link OH_ArkUI_DragEvent_RequestDragEndPending} interface.
+ * @param requestIdentity 由{@link OH_ArkUI_DragEvent_RequestDragEndPending}返回的标识符，用来标识本次拖拽事件。
  * @param operation 落入行为类型{@link ArkUI_DropOperation}。
  * @return 错误码。
  *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
@@ -944,7 +945,7 @@ int32_t OH_ArkUI_NotifySuggestedDropOperation(int32_t requestIdentity, ArkUI_Dro
  * @brief 通知系统是否禁用默认的落入动画。拖拽失败时，默认的落入动画为扩散动画，拖拽成功时默认的落入动画为收缩淡出动画。调用此方法可禁用默认动画，根据需要实现自定义落入动画。系统会校验requestIdentity是否与
  * {@link OH_ArkUI_DragEvent_RequestDragEndPending}返回的一致，不一致则本次调用不生效。
  *
- * @param requestIdentity The identity returned by {@link OH_ArkUI_DragEvent_RequestDragEndPending} interface.
+ * @param requestIdentity 由{@link OH_ArkUI_DragEvent_RequestDragEndPending}返回的标识符，用来标识本次拖拽事件。
  * @param disable 通知是否禁用系统默认落入动画。true表示禁用系统默认落入动画，false表示使用系统默认落入动画。
  * @return 错误码。
  *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。

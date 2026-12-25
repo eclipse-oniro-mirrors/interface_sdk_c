@@ -17,8 +17,7 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Provides UI capabilities of ArkUI on the native side, such as UI component creation and destruction,
- * tree node operations, attribute setting, and event listening.
+ * @brief 提供ArkUI在Native侧的UI能力，如UI组件创建、销毁、树节点操作、属性设置、事件监听等。
  *
  * @since 12
  */
@@ -220,12 +219,11 @@ typedef enum {
     NODE_HEIGHT,
     /**
      * @brief 背景色属性，支持属性设置，属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].u32</b>：背景色数值，0xargb格式，形如 `0xFFFF0000` 表示红色。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].u32</b>：背景色数值，0xargb格式，形如 `0xFFFF0000` 表示红色。</li>
      * </ul>
@@ -235,15 +233,14 @@ typedef enum {
     NODE_BACKGROUND_COLOR,
     /**
      * @brief 背景色图片属性，支持属性设置，属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.string</b>：图片地址。API version 22及之前版本，支持网络图片资源地址、本地图片资源地址、Base64和{@link PixelMap}资源，不支持{@link svg}图片、
      * gif和webp等类型的动图。从API version 23开始，新增支持webp和gif类型的动图，显示动图第一帧，不支持其他类型的动图。</li>
      * <li><b>.value[0]?.i32</b>：可选值，repeat参数，参数类型{@link ArkUI_ImageRepeat}，默认值为ARKUI_IMAGE_REPEAT_NONE。</li>
      * <li><b>.object</b>：PixelMap图片数据，参数类型为{@link ArkUI_DrawableDescriptor}。`.object`参数和`.string`参数二选一，不可同时设置。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.string</b>：图片地址。API version 22及之前版本，支持网络图片资源地址、本地图片资源地址、Base64和PixelMap资源，不支持svg图片、gif和webp等类型的动图。从API
      * version 23开始，新增支持webp和gif类型的动图，显示动图第一帧，不支持其他类型的动图。</li>
@@ -294,10 +291,9 @@ typedef enum {
     NODE_ID,
     /**
      * @brief 设置组件是否可交互，支持属性设置，属性重置和属性获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * <br>**参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <br><b>.value[0].i32</b>：false表示不可交互，true表示可交互。
-     * <br>**返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <br><b>.value[0].i32</b>：0表示不可交互，1表示可交互。
      *
      */
@@ -607,12 +603,11 @@ typedef enum {
     NODE_BORDER_STYLE,
     /**
      * @brief 组件的堆叠顺序属性，支持属性设置，属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32：堆叠顺序数值，数值越大组件层级越高，默认值为0。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32：堆叠顺序数值，默认值0。</li>
      * </ul>
@@ -621,12 +616,11 @@ typedef enum {
     NODE_Z_INDEX,
     /**
      * @brief 组件是否可见属性，支持属性设置，属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32：控制当前组件显示或隐藏，参数类型{@link ArkUI_Visibility}，默认值为ARKUI_VISIBILITY_VISIBLE。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32：控制当前组件显示或隐藏，参数类型{@link ArkUI_Visibility}，默认值为ARKUI_VISIBILITY_VISIBLE。各枚举值含义及对应数字：ARKUI_VISIBILITY_VISIBLE(0)表示可见，ARKUI_VISIBILITY_HIDDEN(1)表示隐藏但占位，ARKUI_VISIBILITY_NONE(2)表示隐藏且不占位。</li>
      * </ul>
@@ -748,12 +742,11 @@ typedef enum {
     NODE_TRANSFORM,
     /**
      * @brief 触摸测试类型，支持属性设置，属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].i32</b>：控制当前组件的触摸测试类型，参数类型{@link ArkUI_HitTestMode}，默认值为ARKUI_HIT_TEST_MODE_DEFAULT。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].i32</b>：控制当前组件的触摸测试类型，参数类型{@link ArkUI_HitTestMode}，默认值为ARKUI_HIT_TEST_MODE_DEFAULT。</li>
      * </ul>
@@ -826,13 +819,12 @@ typedef enum {
     NODE_CUSTOM_SHADOW,
     /**
      * @brief 背景图片的宽高属性，支持属性设置，属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].f32</b>：图片的宽度值，取值范围`[0,+∞)`，单位为vp。</li>
      * <li><b>.value[1].f32</b>：图片的高度值，取值范围`[0,+∞)`，单位为vp。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].f32</b>：图片的宽度值，单位为vp。</li>
      * <li><b>.value[1].f32</b>：图片的高度值，单位为vp。</li>
@@ -843,12 +835,11 @@ typedef enum {
     NODE_BACKGROUND_IMAGE_SIZE,
     /**
      * @brief 背景图片的宽高样式属性，支持属性设置，属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].i32</b>：背景图片的宽高样式，取{@link ArkUI_ImageSize}枚举值。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].i32</b>：背景图片的宽高样式，取{@link ArkUI_ImageSize}枚举值。</li>
      * </ul>
@@ -1058,12 +1049,11 @@ typedef enum {
 
     /**
      * @brief 获焦属性，支持属性设置，属性重置和属性获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].i32</b>：参数类型为1表示可获焦，为0表示不可获焦。默认为不可获焦。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].i32</b>：参数类型为1表示可获焦，为0表示不可获焦。</li>
      * </ul>
@@ -1074,12 +1064,11 @@ typedef enum {
 
     /**
      * @brief 默认焦点属性，支持属性设置，属性重置和属性获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].i32</b>：参数值为1表示是默认焦点，为0表示不是默认焦点。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li><b>.value[0].i32</b>：参数值为1表示是默认焦点，为0表示不是默认焦点。</li>
      * </ul>
@@ -1090,10 +1079,9 @@ typedef enum {
 
     /**
      * @brief 触摸热区属性，支持属性设置，属性重置和属性获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <br>**说明：**
      * <br>设置时data数据大小无数量限制，均可以设置成功，但仅支持获取到前20个。
-     * **参数：**
      * <ul>
      * <li>.data[0].f32</b>：触摸点相对于组件左上角的x轴坐标，单位为vp。</li>
      * <li>.data[1].f32</b>：触摸点相对于组件左上角的y轴坐标，单位为vp。</li>
@@ -1101,7 +1089,7 @@ typedef enum {
      * <li>.data[3].f32</b>：触摸热区的高度，单位为百分比。</li>
      * <li>.data[4...].f32</b>：可以设置多个手势响应区域，顺序和上述一致。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.data[0].f32</b>：触摸点相对于组件左上角的x轴坐标，单位为vp。</li>
      * <li>.data[1].f32</b>：触摸点相对于组件左上角的y轴坐标，单位为vp。</li>
@@ -1116,8 +1104,7 @@ typedef enum {
 
     /**
      * @brief 定义遮罩属性，支持属性设置，属性重置和属性获取。开发者可以通过如下.string或.object设置浮层内容，.string有更高的优先级。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string</b>：遮罩文本。</li>
      * <li>.value[0]?.i32</b>：可选值，浮层相对于组件的位置，参数类型{@link ArkUI_Alignment}，默认值为ARKUI_ALIGNMENT_TOP_START。</li>
@@ -1128,7 +1115,7 @@ typedef enum {
      * 从API version 21开始支持。</li>
      * <li>.object</b>：用于overlay的节点树，参数类型为{@link ArkUI_NodeHandle}，默认值为nullptr。从API version 21开始支持。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string</b>：遮罩文本。</li>
      * <li>.value[0].i32</b>：浮层相对于组件的位置，参数类型{@link ArkUI_Alignment}，默认值为ARKUI_ALIGNMENT_TOP_START。</li>
@@ -1480,8 +1467,7 @@ typedef enum {
 
     /**
      * @brief 背景图在组件中显示位置，即相对于组件左上角的坐标，支持属性设置，属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32</b>：x轴位置，单位为px。</li>
      * <li>.value[1].f32</b>：y轴位置，单位为px。</li>
@@ -1490,7 +1476,7 @@ typedef enum {
      * <li>.value[3]?.i32</b>：可选值，布局方向，参数类型{@link ArkUI_Direction}，默认值为ARKUI_DIRECTION_AUTO。多数场景下建议设置为AUTO，
      * 由系统自动处理布局方向；若需要固定方向，可设置为LTR或RTL。该参数从API version 21开始支持。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32</b>：x轴位置，单位为px。</li>
      * <li>.value[1].f32</b>：y轴位置，单位为px。</li>
@@ -1656,14 +1642,13 @@ typedef enum {
 
     /**
      * @brief 组件获取焦点属性，支持属性设置，属性获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
      * <br>**说明：**
      * <br>设置参数为0时，当前层级页面获焦组件失焦，焦点转移到根容器上。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：参数值为1表示组件获焦，为0表示组件失焦。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：参数值为1表示组件获焦，为0表示组件失焦。</li>
      * </ul>
@@ -2004,12 +1989,11 @@ typedef enum {
 
     /**
      * @brief 设置当前组件是否支持点击获焦能力，支持属性设置，属性重置和属性获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32：参数值为1表示支持点击获焦，为0表示不支持点击获焦。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32：参数值为1表示支持点击获焦，为0表示不支持点击获焦。</li>
      * </ul>
@@ -2183,13 +2167,12 @@ typedef enum {
     /**
      * @brief Defines the visible area ratio (visible area/total area of the component) threshold for invoking the
      * visible area change event of the component.
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the
-     * attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[...].f32: threshold array. The value ranges from 0 to 1.</li>
      * <li>.object: The parameter type is {@link ArkUI_VisibleAreaEventOptions}.</li>
      * </ul>
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[...].f32: threshold array.</li>
      * <li>.object: The return type is {@link ArkUI_VisibleAreaEventOptions}.</li>
@@ -2231,8 +2214,7 @@ typedef enum {
 
     /**
      * @brief 设置当前组件系统焦点框样式。
-     * <br>作为属性设置方法参数{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32</b>：焦点框相对组件边缘的距离。正数代表外侧，负数代表内侧。不支持百分比。</li>
      * <li>.value[1].f32</b>：焦点框宽度。不支持负数和百分比。</li>
@@ -2245,8 +2227,7 @@ typedef enum {
 
     /**
      * @brief 组件所绑定的点击手势移动距离限制，支持属性设置。
-     * <br>作为属性设置方法参数{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32</b>：表示识别点击手势时允许手指在该范围内移动，单位为vp。</li>
      * </ul>
@@ -2257,12 +2238,11 @@ typedef enum {
 
     /**
      * @brief 控制焦点是否能停在当前组件，支持属性设置，属性重置和属性获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：参数值为1表示焦点能停在当前组件，为0表示焦点不能停在当前组件。默认值为0。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：参数值为1表示焦点停在当前组件，为0表示焦点未停在当前组件。</li>
      * </ul>
@@ -2296,15 +2276,14 @@ typedef enum {
 
     /**
      * @brief 设置背景图在拉伸时可调整大小的属性，支持属性设置，属性重置和属性获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32：图片左部拉伸时，图片的像素值保持不变，单位为vp，默认值0。</li>
      * <li>.value[1].f32：图片顶部拉伸时，图片的像素值保持不变，单位为vp，默认值0。</li>
      * <li>.value[2].f32：图片右部拉伸时，图片的像素值保持不变，单位为vp，默认值0。</li>
      * <li>.value[3].f32：图片底部拉伸时，图片的像素值保持不变，单位为vp，默认值0。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32：图片左部拉伸时，图片的像素值保持不变，单位为vp。</li>
      * <li>.value[1].f32：图片顶部拉伸时，图片的像素值保持不变，单位为vp。</li>
@@ -2320,8 +2299,7 @@ typedef enum {
 
     /**
      * @brief 设置下一个走焦节点。
-     * <br>作为属性设置方法参数{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：走焦类型，定义在{@link ArkUI_FocusMove}。</li>
      * <li>.object</b>：下一个焦点。参数类型为{@link ArkUI_NodeHandle}。</li>
@@ -2335,15 +2313,14 @@ typedef enum {
 
     /**
      * @brief 设置可见区域变化监听的参数。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
      * <br>**说明：**
      * <br>非实时回调，实际回调与预期间隔可能存在差别。两次可见区域回调的时间间隔不小于预期更新间隔。当开发者设置的预期间隔过小时，由系统负载决定实际回调间隔时间。当前接口的可见区域回调阈值默认包含0。例如，开发者设置回调阈值为[
      * 0.5]，实际生效的阈值为[0.0, 0.5]。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.object</b>：参数类型为{@link ArkUI_VisibleAreaEventOptions}。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.object</b>：参数类型为{@link ArkUI_VisibleAreaEventOptions}。</li>
      * </ul>
@@ -2487,12 +2464,11 @@ typedef enum {
 
     /**
      * @brief 设置组件是否启用默认点击音效。此功能仅在TV上生效，在其他设备上启用默认点击音效也不会播放音效。是否能够发音依赖设备声音相关的设置，如静音模式下不会播放音效。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：参数取值为1或0，1表示启用默认点击音效，0表示禁用默认点击音效，默认值为1。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：表示此节点是否启用了默认的点击音效。参数取值为1或0，1表示启用默认点击音效，0表示禁用默认点击音效。</li>
      * </ul>
@@ -2522,12 +2498,11 @@ typedef enum {
 
     /**
      * @brief 定义组件被悬停时的效果。该属性可根据需要通过API进行设置、重置和获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：组件在悬停状态下的悬停效果。参数类型为{@link ArkUI_HoverEffect}。默认值为ARKUI_HOVER_EFFECT_AUTO。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：组件在悬停状态下的悬停效果。参数类型为{@link ArkUI_HoverEffect}。</li>
      * </ul>
@@ -2540,15 +2515,14 @@ typedef enum {
 
     /**
      * @brief 将容器设置为具有特定标识符的焦点组，支持属性设置、属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string</b>：焦点作用域标识符。</li>
      * <li>.value[0].i32</b>：该作用域是否为焦点组，默认值为0。取值范围为1或0。1表示设置为焦点组，0表示组件未被设置为焦点组。</li>
      * <li>.value[1].i32</b>：箭头键是否可以将焦点从焦点组内部移至外部，仅当isGroup为true时有效，默认值为1。取值范围为1或0。1表示箭头键可以将焦点从焦点组内部移至外部，
      * 0表示箭头键无法将焦点从焦点组内部移至外部。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string</b>：焦点作用域标识符。</li>
      * <li>.value[0].i32</b>：该作用域是否为焦点组，默认值为0。取值范围为1或0。1表示设置为焦点组，0表示组件未被设置为焦点组。</li>
@@ -2564,13 +2538,12 @@ typedef enum {
 
     /**
      * @brief 设置组件在特定焦点作用域内的焦点优先级，支持属性设置、属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string</b>：焦点作用域标识符。</li>
      * <li>.value[0].i32</b>：焦点作用域内获焦优先级。参数类型为{@link ArkUI_FocusPriority}。默认值为ARKUI_FOCUS_PRIORITY_AUTO。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string</b>：焦点作用域标识符。</li>
      * <li>.value[0].i32</b>：焦点作用域优先级。参数类型为{@link ArkUI_FocusPriority}。</li>
@@ -2584,12 +2557,11 @@ typedef enum {
 
     /**
      * @brief 设置点击事件的距离阈值，支持属性设置、属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32</b>：点击事件移动阈值。取值范围(0, +∞)。默认值为+∞，单位vp。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32</b>：点击事件移动阈值。</li>
      * </ul>
@@ -2602,10 +2574,9 @@ typedef enum {
 
     /**
      * @brief 设置组件事件的响应区域，支持属性设置，属性重置和属性获取接口。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
      * <br>**说明：**
      * <br>设置时data数据大小无数量限制，均可以设置成功，但仅支持获取到20个。获取到的data数组顺序与设置顺序可能存在差异。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.data[0].i32</b>：适用于此响应区域的事件工具类型。参数类型为{@link ArkUI_ResponseRegionSupportedTool}。默认值：</li>
      * <li>ARKUI_RESPONSE_REGIN_SUPPORTED_TOOL_ALL。</li>
@@ -2615,7 +2586,7 @@ typedef enum {
      * <li>.data[4].f32</b>：触摸热区的高度，默认值：100.0，单位为百分比。</li>
      * <li>.data[5...].f32</b>：可以设置多个手势响应区域，顺序和上述一致。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.data[0].i32</b>：适用于此响应区域的事件工具类型。参数类型为{@link ArkUI_ResponseRegionSupportedTool}。默认值：</li>
      * <li>ARKUI_RESPONSE_REGIN_SUPPORTED_TOOL_ALL。</li>
@@ -2634,12 +2605,11 @@ typedef enum {
 
     /**
      * @brief 定义独占事件属性，该属性可根据需要通过API进行设置、重置和获取。
-     * <br>作为属性设置方法参数、属性获取方法返回值{@link ArkUI_AttributeItem}格式如下。
-     * **参数：**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：取值范围为1或0。1表示设置组件独占，0表示组件未设置独占属性。</li>
      * </ul>
-     * **返回：**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32</b>：取值范围为1或0。1表示设置组件独占，0表示组件未设置独占属性。</li>
      * </ul>

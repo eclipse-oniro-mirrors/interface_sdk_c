@@ -17,7 +17,7 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Provides focus capabilities of ArkUI on the native side, such as focus transfer operaions.
+ * @brief 提供ArkUI在Native侧的焦点管理能力，如焦点转移操作。
  *
  * @since 15
  */

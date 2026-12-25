@@ -166,16 +166,14 @@ typedef struct ArkUI_CrossLanguageOption ArkUI_CrossLanguageOption;
 typedef struct ArkUI_SelectedDragPreviewStyle ArkUI_SelectedDragPreviewStyle;
 
 /**
- * @brief Enumerates the types of the <b><XComponent></b> component.
+ * @brief 定义XComponent类型枚举值。
  *
  * @since 12
  */
 typedef enum {
-    /** The custom content of EGL/OpenGL ES and media data is displayed individually on the screen. */
+    /** 用于EGL/OpenGLES和媒体数据写入，开发者定制绘制内容单独显示在屏幕上。 */
     ARKUI_XCOMPONENT_TYPE_SURFACE = 0,
-    /** The custom content of EGL/OpenGL ES and media data is grouped and displayed together with content
-      * of the component.
-      */
+    /** 用于EGL/OpenGLES和媒体数据写入，开发者定制绘制内容和XComponent组件内容合成后显示在屏幕上。 */
     ARKUI_XCOMPONENT_TYPE_TEXTURE = 2,
 } ArkUI_XComponentType;
 

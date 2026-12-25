@@ -582,7 +582,7 @@ int32_t OH_ArkUI_AccessibilityProviderRegisterCallbackWithInstance(const char* i
  *
  * @param provider 第三方平台接入provider句柄。
  * @param eventInfo 表示指向Accessibility事件信息的指针。
- * @param errorCode) 表示事件发送完成后的回调函数。errorCode为0表示发送成功，非0表示发送失败的错误码。
+ * @param callback 表示事件发送完成后的回调函数。errorCode为0表示发送成功，非0表示发送失败的错误码。
  *
  * @since 13
  */
