@@ -248,7 +248,7 @@ typedef enum {
     AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION = 6800104,
 } OH_AudioConverter_Result;
 
- /**
+/**
  * @brief 创建音频格式转换器。
  *
  * @param inputFormat 指向输入音频格式的指针。
