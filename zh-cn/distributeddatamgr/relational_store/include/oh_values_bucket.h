@@ -26,8 +26,8 @@
 /**
  * @file oh_values_bucket.h
  *
- * @include database/rdb/oh_values_bucket.h
  * @brief 用于存储键值对的类型。
+ * @include database/rdb/oh_values_bucket.h
  *
  * @kit ArkData
  * @library libnative_rdb_ndk.z.so
@@ -171,8 +171,8 @@ struct OH_VBucket {
  * @param field 数据库表中的列名，不能为空。
  * @param value 数据库表中指定列名对应的{@link Data_Asset}值。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>{@link RDB_OK} 表示成功。
- *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_OK 表示成功。
+ *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @see OH_VBucket.
  * @since 11
  */
@@ -186,8 +186,8 @@ int OH_VBucket_PutAsset(OH_VBucket *bucket, const char *field, Data_Asset *value
  * @param value 数据库表中指定列名对应的值。
  * @param count 表示传入的{@link Data_Asset}对象数组元素的个数。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>{@link RDB_OK} 表示成功。
- *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_OK 表示成功。
+ *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @see OH_VBucket.
  * @since 11
  */
@@ -201,8 +201,8 @@ int OH_VBucket_PutAssets(OH_VBucket *bucket, const char *field, Data_Asset **val
  * @param vec 表示指向float数组的指针。
  * @param len 表示float数组的大小。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>{@link RDB_OK} 表示成功。
- *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_OK 表示成功。
+ *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @see OH_VBucket.
  * @since 18
  */
@@ -217,8 +217,8 @@ int OH_VBucket_PutFloatVector(OH_VBucket *bucket, const char *field, const float
  * @param trueForm 表示指向整数类型数组的指针。
  * @param len 表示整数数组的大小。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>{@link RDB_OK} 表示成功。
- *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_OK 表示成功。
+ *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @see OH_VBucket.
  * @since 18
  */

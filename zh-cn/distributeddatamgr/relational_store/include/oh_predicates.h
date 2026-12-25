@@ -26,8 +26,8 @@
 /**
  * @file oh_predicates.h
  *
- * @include database/rdb/oh_predicates.h
  * @brief 表示关系型数据库（RDB）的谓词。
+ * @include database/rdb/oh_predicates.h
  *
  * @kit ArkData
  * @library libnative_rdb_ndk.z.so
@@ -382,8 +382,8 @@ struct OH_Predicates {
  * @param field 表示数据库表中的列名，不能为空。
  * @param pattern 表示要比较的指定值，不能为空。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>{@link RDB_OK} 表示成功。
- *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_OK 表示成功。
+ *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
 */
 int OH_Predicates_NotLike(OH_Predicates *predicates, const char *field, const char *pattern);
@@ -396,8 +396,8 @@ int OH_Predicates_NotLike(OH_Predicates *predicates, const char *field, const ch
  * @param field 表示数据库表中的列名，不能为空。
  * @param pattern 表示与谓词匹配的值，不能为空。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>{@link RDB_OK} 表示成功。
- *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_OK 表示成功。
+ *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
 */
 int OH_Predicates_Glob(OH_Predicates *predicates, const char *field, const char *pattern);
@@ -410,8 +410,8 @@ int OH_Predicates_Glob(OH_Predicates *predicates, const char *field, const char 
  * @param field 表示数据库表中的列名，不能为空。
  * @param pattern 表示要比较的指定值，不能为空。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>{@link RDB_OK} 表示成功。
- *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_OK 表示成功。
+ *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
 */
 int OH_Predicates_NotGlob(OH_Predicates *predicates, const char *field, const char *pattern);
@@ -423,8 +423,8 @@ int OH_Predicates_NotGlob(OH_Predicates *predicates, const char *field, const ch
  * @param conditions 表示having子句中的过滤条件，不能为空且不能为空字符串。
  * @param values 表示指向OH_Data_Values实例的指针。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>{@link RDB_OK} 表示成功。
- *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
+ *     <br>RDB_OK 表示成功。
+ *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
 */
 int OH_Predicates_Having(OH_Predicates *predicates, const char *conditions, const OH_Data_Values *values);

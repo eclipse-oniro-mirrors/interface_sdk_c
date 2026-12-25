@@ -26,8 +26,8 @@
 /**
  * @file oh_rdb_types.h
  *
- * @include database/rdb/oh_rdb_types.h
  * @brief 提供与数据值相关的类型定义。
+ * @include database/rdb/oh_rdb_types.h
  *
  * @kit ArkData
  * @library libnative_rdb_ndk.z.so
@@ -53,31 +53,37 @@ typedef enum Rdb_ConflictResolution {
     /**
      * @brief 发生冲突时不执行任何操作。
      *
+     * @since 18
      */
     RDB_CONFLICT_NONE = 1,
     /**
      * @brief 发生冲突时抛出错误码，同时回滚本次事务。
      *
+     * @since 18
      */
     RDB_CONFLICT_ROLLBACK,
     /**
      * @brief 发生冲突时抛出错误码，同时回滚本次修改。
      *
+     * @since 18
      */
     RDB_CONFLICT_ABORT,
     /**
      * @brief 发生冲突时抛出错误码，不回滚冲突前的修改同时终止本次修改。
      *
+     * @since 18
      */
     RDB_CONFLICT_FAIL,
     /**
      * @brief 发生冲突时忽略冲突的数据，继续执行后续修改。
      *
+     * @since 18
      */
     RDB_CONFLICT_IGNORE,
     /**
      * @brief 发生冲突时，尝试删除后插入，如果还是冲突则等同于RDB_CONFLICT_ABORT。
      *
+     * @since 18
      */
     RDB_CONFLICT_REPLACE,
 } Rdb_ConflictResolution;
@@ -93,7 +99,7 @@ typedef struct OH_RDB_ReturningContext OH_RDB_ReturningContext;
  * @brief 创建OH_RDB_ReturningContext的实例对象。
  *
  * @return 执行成功时返回指向OH_RDB_ReturningContext实例的指针。
- *     <br>否则返回nullptr。使用完成后必须通过OH_RDB_DestroyReturningContext接口释放内存。
+ *     <br>否则返回NULL。使用完成后必须通过OH_RDB_DestroyReturningContext接口释放内存。
  * @see OH_RDB_DestroyReturningContext.
  * @since 23
  */
@@ -114,8 +120,8 @@ void OH_RDB_DestroyReturningContext(OH_RDB_ReturningContext *context);
  * @param fields 要返回的字段名。
  * @param len 字段数量。
  * @return 返回执行结果。
- *     <br>执行成功返回{@link RDB_OK}。
- *     <br>输入参数无效返回{@link RDB_E_INVALID_ARGS}。
+ *     <br>执行成功返回RDB_OK。
+ *     <br>输入参数无效返回RDB_E_INVALID_ARGS。
  * @since 23
  */
 int OH_RDB_SetReturningFields(OH_RDB_ReturningContext *context, const char *const fields[], int32_t len);
@@ -126,8 +132,8 @@ int OH_RDB_SetReturningFields(OH_RDB_ReturningContext *context, const char *cons
  * @param context 指向{@link OH_RDB_ReturningContext}实例的指针。
  * @param count 表示返回结果集的最大行数量。
  * @return 返回执行结果。
- *     <br>执行成功返回{@link RDB_OK}。
- *     <br>输入参数无效返回{@link RDB_E_INVALID_ARGS}。
+ *     <br>执行成功返回RDB_OK。
+ *     <br>输入参数无效返回RDB_E_INVALID_ARGS。
  * @since 23
  */
 int OH_RDB_SetMaxReturningCount(OH_RDB_ReturningContext *context, int32_t count);
@@ -137,7 +143,7 @@ int OH_RDB_SetMaxReturningCount(OH_RDB_ReturningContext *context, int32_t count)
  *
  * @param context 指向{@link OH_RDB_ReturningContext}实例的指针。
  * @return 返回指向{@link OH_Cursor}结构体实例的指针。
- *     <br>如果获取游标失败，则返回nullptr。使用OH_RDB_DestroyReturningContext接口释放内存时会销毁游标，无需单独释放。
+ *     <br>如果获取游标失败，则返回NULL。使用OH_RDB_DestroyReturningContext接口释放内存时会销毁游标，无需单独释放。
  * @since 23
  */
 OH_Cursor *OH_RDB_GetReturningValues(OH_RDB_ReturningContext *context);

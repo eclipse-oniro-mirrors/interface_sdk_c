@@ -101,9 +101,9 @@ typedef struct Data_Asset Data_Asset;
  * @param asset Represents a pointer to an {@link Data_Asset} instance.
  * @param name Indicates the name to set.
  * @return Returns a specific error code.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -115,9 +115,9 @@ int OH_Data_Asset_SetName(Data_Asset *asset, const char *name);
  * @param asset Represents a pointer to an {@link Data_Asset} instance.
  * @param uri Indicates the uri to set.
  * @return Returns a specific error code.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -129,9 +129,9 @@ int OH_Data_Asset_SetUri(Data_Asset *asset, const char *uri);
  * @param asset Represents a pointer to an {@link Data_Asset} instance.
  * @param path Indicates the path to set.
  * @return Returns a specific error code.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -144,9 +144,9 @@ int OH_Data_Asset_SetPath(Data_Asset *asset, const char *path);
  * @param createTime Indicates the create time to set.
  * There is no specific unit. Developers can specify it themselves.
  * @return Returns a specific error code.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -159,9 +159,9 @@ int OH_Data_Asset_SetCreateTime(Data_Asset *asset, int64_t createTime);
  * @param modifyTime Indicates the create time to set.
  * There is no specific unit. Developers can specify it themselves.
  * @return Returns a specific error code.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -173,9 +173,9 @@ int OH_Data_Asset_SetModifyTime(Data_Asset *asset, int64_t modifyTime);
  * @param asset Represents a pointer to an {@link Data_Asset} instance.
  * @param size Indicates the size to set.
  * @return Returns a specific error code.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -187,9 +187,9 @@ int OH_Data_Asset_SetSize(Data_Asset *asset, size_t size);
  * @param asset Represents a pointer to an {@link Data_Asset} instance.
  * @param status Indicates the status to set. Specific status can be referenced {@link Data_AssetStatus}.
  * @return Returns a specific error code.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset, Data_AssetStatus
  * @since 11
  */
@@ -203,10 +203,10 @@ int OH_Data_Asset_SetStatus(Data_Asset *asset, Data_AssetStatus status);
  * and the name of the asset as a char * is written to this variable.
  * @param length Indicates the length of the name.
  * @return Returns a specific error code.
- *     {@link RDB_ERR} - Indicates that the function execution exception.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_ERR - Indicates that the function execution exception.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -220,10 +220,10 @@ int OH_Data_Asset_GetName(Data_Asset *asset, char *name, size_t *length);
  * and the uri of the asset as a char * is written to this variable.
  * @param length Indicates the length of the uri.
  * @return Returns a specific error code.
- *     {@link RDB_ERR} - Indicates that the function execution exception.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_ERR - Indicates that the function execution exception.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -237,10 +237,10 @@ int OH_Data_Asset_GetUri(Data_Asset *asset, char *uri, size_t *length);
  * and the path of the asset as a char * is written to this variable.
  * @param length Indicates the length of the path.
  * @return Returns a specific error code.
- *     {@link RDB_ERR} - Indicates that the function execution exception.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_ERR - Indicates that the function execution exception.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -254,10 +254,10 @@ int OH_Data_Asset_GetPath(Data_Asset *asset, char *path, size_t *length);
  * and the create time of the asset as a int64_t is written to this variable.
  * There is no specific unit. Developers can specify it themselves.
  * @return Returns a specific error code.
- *     {@link RDB_ERR} - Indicates that the function execution exception.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_ERR - Indicates that the function execution exception.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -271,10 +271,10 @@ int OH_Data_Asset_GetCreateTime(Data_Asset *asset, int64_t *createTime);
  * and the create time of the asset as a int64_t is written to this variable.
  * There is no specific unit. Developers can specify it themselves.
  * @return Returns a specific error code.
- *     {@link RDB_ERR} - Indicates that the function execution exception.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_ERR - Indicates that the function execution exception.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -287,10 +287,10 @@ int OH_Data_Asset_GetModifyTime(Data_Asset *asset, int64_t *modifyTime);
  * @param size This parameter is the output parameter,
  * and the size of the asset as a size_t is written to this variable.
  * @return Returns a specific error code.
- *     {@link RDB_ERR} - Indicates that the function execution exception.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_ERR - Indicates that the function execution exception.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset
  * @since 11
  */
@@ -303,9 +303,9 @@ int OH_Data_Asset_GetSize(Data_Asset *asset, size_t *size);
  * @param status This parameter is the output parameter,
  * and the size of the status as a {@link Data_AssetStatus} is written to this variable.
  * @return Returns a specific error code.
- *     {@link RDB_OK} - success.
- *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset Data_AssetStatus.
  * @since 11
  */
@@ -314,8 +314,8 @@ int OH_Data_Asset_GetStatus(Data_Asset *asset, Data_AssetStatus *status);
 /**
  * @brief Creates an {@link Data_Asset} instance.
  *
- * @return If the creation is successful, a pointer to the instance of the @link Data_Asset} structure is returned,
- * otherwise NULL is returned.
+ * @return If the creation is successful, a pointer to the instance of the {@link Data_Asset} structure
+ * is returned, otherwise NULL is returned.
  * @see Data_Asset.
  * @since 11
  */
@@ -327,8 +327,8 @@ Data_Asset *OH_Data_Asset_CreateOne(void);
  * @param asset Represents a pointer to an {@link Data_Asset} instance.
  * @return Returns the status code of the execution. Successful execution returns RDB_OK,
  *     <br>while failure returns a specific error code.
- *     <br>{@link RDB_OK} - success.
- *     <br>Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset, OH_Rdb_ErrCode.
  * @since 11
  */
@@ -339,7 +339,7 @@ int OH_Data_Asset_DestroyOne(Data_Asset *asset);
  *
  * @param count Represents the count of {@link Data_Asset} to create.
  * @return If the creation is successful, a pointer to the instance of the {@link Data_Asset} structure is returned.
- *         If the creation is unsuccessful, NULL is returned.
+ *     <br>If the creation is unsuccessful, NULL is returned.
  * @see Data_Asset.
  * @since 11
  */
@@ -352,8 +352,8 @@ Data_Asset **OH_Data_Asset_CreateMultiple(uint32_t count);
  * @param count Represents the count of {@link Data_Asset} to destroy.
  * @return Returns the status code of the execution. Successful execution returns RDB_OK,
  *     <br>while failure returns a specific error code.
- *     <br>{@link RDB_OK} - success.
- *     <br>Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>RDB_OK - success.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see Data_Asset, OH_Rdb_ErrCode.
  * @since 11
  */
