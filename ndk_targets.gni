@@ -302,6 +302,8 @@ _ndk_library_targets = [
   "//interface/sdk_c/GameControllerKit:libohgame_controller",
   "//interface/sdk_c/BasicServicesKit:ohusb_manager_header",
   "//interface/sdk_c/BasicServicesKit:libohusb_manager_ndk",
+  "//interface/sdk_c/graphic/graphic_2d/native_drawing:libnative_drawing_lite",
+  "//interface/sdk_c/graphic/graphic_2d/native_drawing:native_drawing_lite_header",
 ]
 
 _ndk_lite_library_targets = [
