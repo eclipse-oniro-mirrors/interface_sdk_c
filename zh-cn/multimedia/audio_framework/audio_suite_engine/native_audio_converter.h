@@ -98,12 +98,24 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
      * 取值范围如下：
      * 1声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_MONO
      * 2声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO、{@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO_DOWNMIX
-     * 3声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_SURROUND
-     * 4声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD、{@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD_SIDE、{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT0POINT2
-     * 5声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0POINT2
-     * 6声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0_FRONT、{@link OH_AudioChannelLayout}.CH_LAYOUT_HEXAGONAL
-     * 7声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_FRONT、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0_FRONT
-     * 8声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK
+     * 3声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_SURROUND
+     * 4声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT0、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD_SIDE、{@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT0POINT2
+     * 5声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1POINT2、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0POINT2
+     * 6声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1_BACK、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1POINT2、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0_FRONT、{@link OH_AudioChannelLayout}.CH_LAYOUT_HEXAGONAL。
+     * 7声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_BACK、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_FRONT、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0_FRONT
+     * 8声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK
+     *
      * @since 26.1.0
      */
     OH_AudioChannelLayout channelLayout;
@@ -264,7 +276,7 @@ OH_AudioConverter_Result OH_AudioConverter_Create(
 /**
  * @brief 定义回调函数{@link OH_AudioConverter_RequestDataCallback}提供的输入音频数据的状态。
  * 转换器使用此状态来确定如何处理后续的转换逻辑。例如，继续提取数据，暂停或清除缓存数据。
- * <br>*说明：**即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用OH_AudioConverter_Process，
+ * <br>**说明：**即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用OH_AudioConverter_Process，
  * 直到{@link OH_AudioConverter_Process}返回AUDIOCONVERTER_SUCCESS，并且outputSize=0（表示所有缓存数据均已处理完成）。
  *
  * @since 26.0.0
@@ -335,8 +347,7 @@ OH_AudioConverter_Result OH_AudioConverter_SetInputCallback(
 /**
  * @brief 执行音频格式转换处理函数。该函数执行音频转换过程，将输入音频转换为目标格式。
  * <br>**说明：**该函数必须在{@link OH_AudioConverter_SetInputCallback}之后调用，
- * 并且最终转换结果写入的输出缓冲区必须由调用者分配和管理。即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，
- * 也必须重复调用此函数，
+ * 并且最终转换结果写入的输出缓冲区必须由调用者分配和管理。即使回调返回AUDIOCONVERTER_INPUT_DATA_FINISHED，也必须重复调用此函数，
  * 直到返回AUDIOCONVERTER_SUCCESS且outputSize=0（表示所有缓存数据均已处理完成）。
  *
  * @param converter 由{@link OH_AudioConverter_Create}函数创建转换器。
