@@ -222,7 +222,7 @@ typedef enum {
      */
     AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED = 4,
     /**
-     * @error 输出缓冲区容量不足。例如设置的存储输出数据的容量不足以存储一帧输出数据量。
+     * @error 输出缓存容量不足。例如设置的存储输出数据的容量不足以存储一帧输出数据量。
      * @since 26.0.0
      */
     AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL = 5,
