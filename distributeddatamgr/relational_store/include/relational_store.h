@@ -455,7 +455,7 @@ const int *OH_Rdb_GetSupportedDbType(int *typeCount);
  * @brief Creates an {@link OH_VObject} instance.
  *
  * @return If the creation is successful, a pointer to the instance of the {@link OH_VObject} structure
- * is returned, otherwise NULL is returned.
+ *     is returned, otherwise NULL is returned.
  * @see OH_VObject.
  * @since 10
  */
@@ -465,7 +465,7 @@ OH_VObject *OH_Rdb_CreateValueObject();
  * @brief Creates an {@link OH_VBucket} object.
  *
  * @return If the creation is successful, a pointer to the instance of the {@link OH_VBucket} structure
- * is returned, otherwise NULL is returned.
+ *     is returned, otherwise NULL is returned.
  * @see OH_VBucket.
  * @since 10
  */
@@ -1452,7 +1452,7 @@ typedef struct Rdb_ProgressDetails {
  * @param progress Represents a pointer to an {@link Rdb_ProgressDetails} instance.
  * @param version Indicates the version of current {@link Rdb_ProgressDetails}.
  * @return If the operation is successful, a pointer to the instance of the {@link Rdb_TableDetails}
- * structure is returned. If get details is failed, NULL is returned.
+ *     structure is returned. If get details is failed, NULL is returned.
  * @see Rdb_ProgressDetails
  * @see Rdb_TableDetails
  * @since 11
