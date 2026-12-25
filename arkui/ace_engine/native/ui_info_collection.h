@@ -167,6 +167,7 @@ typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(
 /**
  * @brief Registers an observer for UI interaction events.
  *
+ * This function is not thread-safe and cannot be called in a non-main thread.
  * The observer receives only the event callbacks of the types specified by **eventMask**. Multiple observers can be
  * registered for the same UI instance.
  * If the same combination of **callback** and **userData** is used for repeated registration, a new independent
@@ -196,6 +197,7 @@ typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(
  *     does not contain any supported flag bits. </li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} The UI context is invalid. </li>
  *     </ul>
+ * @mainthread
  * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver(
@@ -217,6 +219,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserve
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} Operations succeeded. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} Invalid registration ID. </li>
  *     </ul>
+ * @mainthread
  * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver(uint32_t registerID);

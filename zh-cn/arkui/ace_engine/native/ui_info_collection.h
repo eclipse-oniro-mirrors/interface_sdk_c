@@ -160,6 +160,7 @@ typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(
 /**
  * @brief 注册UI交互事件观察者。
  *
+ * 该函数不是线程安全的，不能在非UI线程中调用。
  * 观察者仅接收eventMask指定类型的事件回调。同一个UI实例可以注册多个观察者。
  * 使用相同的callback和userData组合重复注册，会创建一个新的独立观察者，并分配新的注册ID。
  *
@@ -182,6 +183,7 @@ typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 必填指针参数为NULL，或eventMask未包含任何受支持的标志位。</li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} UI上下文无效。</li>
  *     </ul>
+ * @mainthread
  * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver(
@@ -203,6 +205,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserve
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 注册ID无效。</li>
  *     </ul>
+ * @mainthread
  * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver(uint32_t registerID);
