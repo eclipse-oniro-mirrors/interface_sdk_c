@@ -4178,13 +4178,13 @@ typedef enum {
      * @brief Defines the image source of the <Image> component.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string: image source.</li>
      * <li>.object: The parameter type is {@link ArkUI_DrawableDescriptor}. Either .string or .object must be set.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string: image source.</li>
      * <li>.object: The parameter type is {@link ArkUI_DrawableDescriptor}.</li>
@@ -4198,13 +4198,13 @@ typedef enum {
      * @brief Defines how the image is resized to fit its container.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: how the image is resized to fit its container. The value is an enum of
      * {@link ArkUI_ObjectFit}.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: how the image is resized to fit its container. The value is an enum of
      * {@link ArkUI_ObjectFit}.</li>
@@ -4218,13 +4218,13 @@ typedef enum {
      * @brief Defines the interpolation effect of the image.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: interpolation effect of the image. The value is an enum of
      * {@link ArkUI_ImageInterpolation}.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: interpolation effect of the image. The value is an enum of
      * {@link ArkUI_ImageInterpolation}.</li>
@@ -4238,12 +4238,12 @@ typedef enum {
      * @brief Defines how the image is repeated.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: how the image is repeated. The value is an enum of {@link ArkUI_ImageRepeat}.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: how the image is repeated. The value is an enum of {@link ArkUI_ImageRepeat}.</li>
      * </ul>
@@ -4256,14 +4256,14 @@ typedef enum {
      * @brief Defines the color filter of the image.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32 to .value[19].f32: filter matrix array.</li>
      * <li>.size: 5 x 4 filter array size.</li>
      * <li>.object: the pointer to OH_Drawing_ColorFilter. Either .value or .object must be set.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].f32 to .value[19].f32: filter matrix array.</li>
      * <li>.size: 5 x 4 filter array size.</li>
@@ -4277,12 +4277,12 @@ typedef enum {
     /**
      * @brief Defines the auto resize attribute, which can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether to resize the image source.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether to resize the image source.</li>
      * </ul>
@@ -4295,13 +4295,13 @@ typedef enum {
      * @brief Defines the placeholder image source.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string: placeholder image source.</li>
      * <li>.object: The parameter type is {@link ArkUI_DrawableDescriptor}. Either .string or .object must be set.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string: placeholder image source.</li>
      * <li>.object: The parameter type is {@link ArkUI_DrawableDescriptor}.</li>
@@ -4315,12 +4315,12 @@ typedef enum {
      * @brief Defines whether the image is draggable.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether the image is draggable. The value <b>true</b> means that the image is draggable.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether the image is draggable.</li>
      * </ul>
@@ -4332,12 +4332,12 @@ typedef enum {
     /**
      * @brief Defines the image rendering mode. This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: The parameter type is {@link ArkUI_ImageRenderMode}.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: The parameter type is {@link ArkUI_ImageRenderMode}.</li>
      * </ul>
@@ -4350,12 +4350,12 @@ typedef enum {
      * @brief Defines whether the image display size follows the image source size.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether to follow the image source size. The value <b>true</b> means to follow.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether to follow the image source size. The value <b>true</b> means to follow.</li>
      * </ul>
@@ -4368,12 +4368,12 @@ typedef enum {
      * @brief Defines the fill color of the image.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].u32: fill color, in 0xARGB format. For example, 0xFFFF0000 indicates red.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].u32: fill color, in 0xARGB format.</li>
      * </ul>
@@ -4402,13 +4402,13 @@ typedef enum {
     /**
      * @brief 定义图片的解码尺寸属性。支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数ArkUI_AttributeItem格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      *
      * .value[0].i32 表示图片解码的宽，单位px。
      *
      * .value[1].i32 表示图片解码的高，单位px。
      *
-     * 属性获取方法返回值ArkUI_AttributeItem格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      *
      * .value[0].i32 表示图片解码的宽，单位px。
      *
@@ -4439,12 +4439,12 @@ typedef enum {
      * @brief Defines the image follow text direction attribute.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether the image follows the text direction.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether the image follows the text direction.</li>
      * </ul>
@@ -4474,12 +4474,12 @@ typedef enum {
      * @brief Defines the image AI analysis enable attribute.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether to enable AI analysis for the image.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: whether to enable AI analysis for the image.</li>
      * </ul>
@@ -4492,13 +4492,13 @@ typedef enum {
     /**
      * @brief 定义图片显示动态范围属性。支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数ArkUI_AttributeItem格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      *
      * .value[0].i32：动态范围类型ArkUI_DynamicRangeMode，默认值为
      *
      * ARKUI_DYNAMIC_RANGE_MODE_STANDARD；
      *
-     * 属性获取方法返回值ArkUI_AttributeItem格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      *
      * .value[0].i32：动态范围类型ArkUI_DynamicRangeMode。
      *
@@ -4510,11 +4510,11 @@ typedef enum {
     /**
      * @brief 定义图片显示动态范围的亮度属性。支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数ArkUI_AttributeItem格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      *
      * .value[0].f32：动态范围亮度，值的范围[0, 1]。
      *
-     * 属性获取方法返回值ArkUI_AttributeItem格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      *
      * .value[0].f32：动态范围亮度，值的范围[0, 1]。
      *
@@ -4543,12 +4543,12 @@ typedef enum {
      * @brief Defines the range of SVG parsing capabilities supported through an enable switch.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: enable switch.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: enable switch.</li>
      * </ul>
@@ -4562,10 +4562,10 @@ typedef enum {
      * @brief Set the animation effect for the image content transformation.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**\n
      * .object: The parameter type is {@link ArkUI_ContentTransitionEffect}.\n
      * 
-     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**\n
      * .object: The parameter type is {@link ArkUI_ContentTransitionEffect}.\n
      *
      * @ingroup Image [图片]
@@ -4577,13 +4577,13 @@ typedef enum {
      * @brief Defines the placeholder image during loading process.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string: placeholder image source.</li>
      * <li>.object: The parameter type is {@link ArkUI_DrawableDescriptor}. Either .string or .object must be set.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string: placeholder image source.</li>
      * <li>.object: The parameter type is {@link ArkUI_DrawableDescriptor}.</li>
@@ -4598,13 +4598,13 @@ typedef enum {
      * @brief Defines the placeholder image when loading fails.
      * This attribute can be set, reset, and obtained as required through APIs.
      *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string: placeholder image source.</li>
      * <li>.object: The parameter type is {@link ArkUI_DrawableDescriptor}. Either .string or .object must be set.</li>
      * </ul>
      *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.string: placeholder image source.</li>
      * <li>.object: The parameter type is {@link ArkUI_DrawableDescriptor}.</li>
@@ -8213,7 +8213,7 @@ typedef enum {
      * <li>.string: 当前单选框的所属群组名称。</li>\n
      * </ul>
      * 
-     * @ingroup Radio[单选框]
+     * @ingroup Radio [单选框]
      */
     NODE_RADIO_GROUP,
 
@@ -8221,13 +8221,13 @@ typedef enum {
      * @brief 设置帧动画组件的图片帧信息集合。不支持动态更新。
      * 支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.size: 图片数量。</li>
      * <li>.object: 图片数组。数组元素类型为{@link ArkUI_ImageAnimatorFrameInfo}。</li>
      * </ul>
      *
-     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.size: 图片数量。</li>
      * <li>.object: 图片数组。数组元素类型为{@link ArkUI_ImageAnimatorFrameInfo}。</li>
@@ -8241,13 +8241,13 @@ typedef enum {
      * @brief 设置帧动画组件的播放状态。
      * 支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 动画播放状态。参数类型为
      * {@link ArkUI_AnimationStatus}。默认值为<b>ARKUI_ANIMATION_STATUS_INITIAL</b>。</li>
      * </ul>
      *
-     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 动画播放状态。参数类型为{@link ArkUI_AnimationStatus}。</li>
      * </ul>
@@ -8260,12 +8260,12 @@ typedef enum {
      * @brief 设置帧动画组件的播放时长。当设置duration为0时，表示不播放图片。属性变化只在下一帧动画开始时生效。
      * 如果images中单独设置了duration属性，则此属性设置无效。支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 播放时长，单位ms。默认值为1000。</li>
      * </ul>
      *
-     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 播放时长，单位ms。</li>
      * </ul>
@@ -8278,12 +8278,12 @@ typedef enum {
      * @brief 设置帧动画组件的播放方向。
      * 支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 播放方向。<b>0</b>表示从首帧到尾帧播放，<b>1</b>表示从尾帧到首帧播放。</li>
      * </ul>
      *
-     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 播放方向。<b>0</b>表示从首帧到尾帧播放，<b>1</b>表示从尾帧到首帧播放。</li>
      * </ul>
@@ -8296,14 +8296,14 @@ typedef enum {
      * @brief 设置图片大小是否与组件大小一致。
      * 支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 图片大小是否与组件大小一致。<b>1</b>表示图片大小与组件大小一致，
      * 此时图片的width、height、top、left属性设置无效。<b>0</b>表示自定义图片大小，
      * 需分别设置每张图片的width、height、top、left属性。</li>
      * </ul>
      *
-     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 图片大小是否与组件大小一致。<b>1</b>表示图片大小与组件大小一致，
      * <b>0</b>表示自定义图片大小。</li>
@@ -8317,14 +8317,14 @@ typedef enum {
      * @brief 设置动画执行前后在当前播放方向上的状态。
      * 支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 动画执行前后在当前播放方向上的状态。
      * 参数类型为{@link ArkUI_AnimationFillMode}。默认值为
      * <b>ARKUI_ANIMATION_FILL_MODE_FORWARDS</b>。</li>
      * </ul>
      *
-     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 动画执行前后在当前播放方向上的状态。参数类型为{@link ArkUI_AnimationFillMode}。</li>
      * </ul>
@@ -8337,12 +8337,12 @@ typedef enum {
      * @brief 设置动画播放次数。
      * 支持属性设置，属性重置和属性获取接口。
      *
-     * 属性设置方法参数{@link ArkUI_AttributeItem}格式：
+     * **属性设置方法参数{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 动画播放次数。</li>
      * </ul>
      *
-     * 属性获取方法返回值{@link ArkUI_AttributeItem}格式：
+     * **属性获取方法返回值{@link ArkUI_AttributeItem}格式：**
      * <ul>
      * <li>.value[0].i32: 动画播放次数。</li>
      * </ul>
