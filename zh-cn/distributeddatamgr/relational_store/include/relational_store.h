@@ -613,7 +613,7 @@ int OH_Rdb_InsertWithConflictResolution(OH_Rdb_Store *store, const char *table, 
  *     <br>返回RDB_E_DATABASE_BUSY表示数据库繁忙。
  *     <br>返回RDB_E_SQLITE_BUSY表示SQLite错误：数据库文件被锁定。
  *     <br>返回RDB_E_SQLITE_LOCKED表示SQLite错误：数据库中的表被锁定。
- *     <br>返回RDB_E_ERROR表示其余未单独定义错误码的失败场景（如目标表不存在等SQL错误）。
+ *     <br>返回RDB_E_ERROR表示数据库常见错误。
  *     <br>除RDB_OK与RDB_E_SQLITE_CONSTRAINT外，返回其余错误码时changes均为-1。
  * @since 18
  */

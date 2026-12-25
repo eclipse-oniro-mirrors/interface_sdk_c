@@ -397,7 +397,7 @@ typedef enum OH_Rdb_ErrCode {
     /**
      * @brief WAL日志文件大小超过默认值。
      *
-    * @since 10
+     * @since 10
      */
     RDB_E_WAL_SIZE_OVER_LIMIT = (E_BASE + 47),
 

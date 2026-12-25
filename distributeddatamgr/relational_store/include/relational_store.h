@@ -632,8 +632,7 @@ int OH_Rdb_InsertWithConflictResolution(OH_Rdb_Store *store, const char *table, 
  *     <br>Returns RDB_E_DATABASE_BUSY database busy.
  *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
  *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
- *     <br>Returns RDB_E_ERROR for other failure scenarios without a dedicated error code (such as SQL
- *     errors like a nonexistent table).
+ *     <br>Returns RDB_E_ERROR database common error.
  *     <br>For error codes other than RDB_OK and RDB_E_SQLITE_CONSTRAINT, changes is -1.
  * @since 18
  */
