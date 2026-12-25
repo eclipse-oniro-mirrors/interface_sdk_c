@@ -144,6 +144,9 @@ int OH_Value_Destroy(OH_Data_Value *value);
 /**
  * @brief Set empty data to the OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
@@ -154,6 +157,9 @@ int OH_Value_PutNull(OH_Data_Value *value);
 
 /**
  * @brief Set integer data to the OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a integer data.
@@ -167,6 +173,9 @@ int OH_Value_PutInt(OH_Data_Value *value, int64_t val);
 /**
  * @brief Set decimal data to the OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a decimal data.
  * @return Returns the error code.
@@ -179,6 +188,9 @@ int OH_Value_PutReal(OH_Data_Value *value, double val);
 /**
  * @brief Set string data to the OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a string data.
  * @return Returns the error code.
@@ -190,6 +202,9 @@ int OH_Value_PutText(OH_Data_Value *value, const char *val);
 
 /**
  * @brief Set binary data to the OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a binary data.
@@ -204,6 +219,9 @@ int OH_Value_PutBlob(OH_Data_Value *value, const unsigned char *val, size_t leng
 /**
  * @brief Set Data_Asset data to the OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to an instance of Data_Asset.
  * @return Returns the error code.
@@ -215,6 +233,9 @@ int OH_Value_PutAsset(OH_Data_Value *value, const Data_Asset *val);
 
 /**
  * @brief Set multiple Data_Asset data to the OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to multiple Data_Asset.
@@ -229,6 +250,9 @@ int OH_Value_PutAssets(OH_Data_Value *value, const Data_Asset *const *val, size_
 /**
  * @brief Set float array data to the OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to float array.
  * @param length Represents the size of float array.
@@ -241,6 +265,9 @@ int OH_Value_PutFloatVector(OH_Data_Value *value, const float *val, size_t lengt
 
 /**
  * @brief Set an integer of any length data to the OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param sign Represents 0 is positive integer, 1 is negative integer.
@@ -256,6 +283,9 @@ int OH_Value_PutUnlimitedInt(OH_Data_Value *value, int sign, const uint64_t *tru
 /**
  * @brief Get data type from OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param type Represents the parameter of the data type. It is an output parameter.
  * @return Returns the error code.
@@ -267,6 +297,9 @@ int OH_Value_GetType(OH_Data_Value *value, OH_ColumnType *type);
 
 /**
  * @brief Check whether the data is empty from OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents empty data flag. It is an output parameter.
@@ -280,6 +313,9 @@ int OH_Value_IsNull(OH_Data_Value *value, bool *val);
 
 /**
  * @brief Get integer data from OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to an integer data. It is an output parameter.
@@ -295,6 +331,9 @@ int OH_Value_GetInt(OH_Data_Value *value, int64_t *val);
 /**
  * @brief Get decimal data from OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to an decimal data. It is an output parameter.
  * @return Returns the error code.
@@ -308,6 +347,9 @@ int OH_Value_GetReal(OH_Data_Value *value, double *val);
 
 /**
  * @brief Get string data from OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to a string data. It is an output parameter.
@@ -323,6 +365,9 @@ int OH_Value_GetText(OH_Data_Value *value, const char **val);
 
 /**
  * @brief Get binary data from OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to a binary data. It is an output parameter.
@@ -340,6 +385,9 @@ int OH_Value_GetBlob(OH_Data_Value *value, const uint8_t **val, size_t *length);
 /**
  * @brief Get Data_Asset data from OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to an instance of Data_Asset. The caller needs to apply for data memory.
  * This function only fills data. Otherwise, the execution fails.
@@ -355,6 +403,9 @@ int OH_Value_GetAsset(OH_Data_Value *value, Data_Asset *val);
 /**
  * @brief Get multiple Data_Asset size from OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param length Represents the size of Data_Asset array. It is an output parameter.
  * @return Returns the error code.
@@ -368,6 +419,9 @@ int OH_Value_GetAssetsCount(OH_Data_Value *value, size_t *length);
 
 /**
  * @brief Get multiple Data_Asset data from OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to Data_Asset array. The caller needs to apply for data memory.
@@ -387,6 +441,9 @@ int OH_Value_GetAssets(OH_Data_Value *value, Data_Asset **val, size_t inLen, siz
 /**
  * @brief Get float array data size from OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param length Represents the size of float array. It is an output parameter.
  * @return Returns the error code.
@@ -400,6 +457,9 @@ int OH_Value_GetFloatVectorCount(OH_Data_Value *value, size_t *length);
 
 /**
  * @brief Get float array from OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to float array. The caller needs to apply for data memory.
@@ -419,6 +479,9 @@ int OH_Value_GetFloatVector(OH_Data_Value *value, float *val, size_t inLen, size
 /**
  * @brief Get an integer of any length data size from OH_Data_Value object.
  *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
+ *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param length Represents the size of integer array. It is an output parameter.
  * @return Returns the error code.
@@ -432,6 +495,9 @@ int OH_Value_GetUnlimitedIntBand(OH_Data_Value *value, size_t *length);
 
 /**
  * @brief Get an integer of any length data from OH_Data_Value object.
+ *
+ * <br>Thread safety: not thread-safe (notconcurrentsafe). The same OH_Data_Value object must not be used
+ * concurrently from multiple threads; the caller must synchronize access.
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param sign Represents 0 is positive integer, 1 is negative integer. It is an output parameter.
