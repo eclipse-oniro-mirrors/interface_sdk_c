@@ -428,9 +428,9 @@ typedef struct {
      * @brief Defines the distance between the customDialog and system keyboard.
      *
 	 * @note This method must be called before the <b>show</b> method.
-     * @param handle Indicates the pointer to the custom dialog box controller.
-     * @param distance distance, in vp.
-     * @param unit  Indicates the unit, which is an enumerated value of {@link ArkUI_LengthMetricUnit}
+     * @param handle [in] Indicates the pointer to the custom dialog box controller.
+     * @param distance [in] The distance, expressed in the unit specified by the unit parameter.
+     * @param unit [in] Indicates the unit, which is an enumerated value of {@link ArkUI_LengthMetricUnit}
      * @return Returns the result code.
      *         Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
      *         Returns {@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} if the CAPI init error.
