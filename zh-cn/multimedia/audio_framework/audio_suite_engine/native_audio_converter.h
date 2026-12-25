@@ -143,7 +143,7 @@ typedef struct OH_AudioSuite_ConverterInputInfo {
      */
     const void *data;
     /**
-     * @brief 输入音频数据字节数，即本次传入的有效数据长度。必须大于0，
+     * @brief 输入音频数据的字节数，即本次传入的有效数据长度。必须大于0，
      * 且必须是{@link OH_AudioSuite_ConverterGetMinInOutSizes}返回的最小输入字节数的整数倍。
      *
      * @since 26.1.0
