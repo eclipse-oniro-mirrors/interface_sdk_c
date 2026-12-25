@@ -817,7 +817,17 @@ typedef union OH_CloudDisk_CallbackResponse {
  * @param callback 注册的回调函数。当同步根路径下文件发生变更时触发。回调数据（syncFolderPath.value、
  *     <br> changeDatas数组及其内部字符串）由系统内部分配且回调返回后不再回收，需在回调函数内使用完毕后
  *     <br> 自行释放（字符串与数组使用delete[]）。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} syncFolderPath非法或callback为空。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link CLOUD_DISK_LISTENER_ALREADY_REGISTERED} 该同步根已注册变更监听。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -829,7 +839,17 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChanges(const CloudDisk_SyncF
  * @brief 应用取消注册同步根路径下文件变更的回调。
  *
  * @param syncFolderPath 表示同步根路径，参考：{@link CloudDisk_PathInfo}。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} syncFolderPath非法。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link CLOUD_DISK_LISTENER_NOT_REGISTERED} 该同步根未注册变更监听。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath);
@@ -843,7 +863,17 @@ CloudDisk_ErrorCode OH_CloudDisk_UnregisterSyncFolderChanges(const CloudDisk_Syn
  * @param changesResult 表示查询文件变更的结果。详情请参阅{@link CloudDisk_ChangesResult}。该结构体由系统内部分配，
  *     <br> 使用完毕后需自行释放：先逐条delete[]释放changeDatas[i]中的fileId.value、parentFileId.value、
  *     <br> relativePathInfo.value，再free()释放changesResult本体。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法或count超过100。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_CHANGE_SEQUENCE} startUsn无效。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChanges(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -858,8 +888,17 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChanges(const CloudDisk_SyncFolder
  * @param operationTypes [in] 表示用于筛选文件变更的数组，参考：{@link OH_CloudDisk_OperationTypeArray}。
  * @param callback [in] 注册的回调函数。回调数据（syncFolderPath.value、changeDatas数组及其内部字符串）由系统内部分配且回调返回后
  *     <br> 不再回收，需在回调函数内使用完毕后自行释放（字符串与数组使用delete[]）。
- * @return 如果回调函数注册成功，则返回{@link CLOUD_DISK_OK}；
- *     <br> 否则返回{@link cloud_disk_error_code.h}中定义的错误码。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} syncFolderPath、operationTypes或callback等参数非法。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link CLOUD_DISK_LISTENER_ALREADY_REGISTERED} 该同步根已注册变更监听。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.1.0
  */
 CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChangesWithEvents(
@@ -879,8 +918,17 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChangesWithEvents(
  * @param changesResult [in] 表示文件变更的查询结果，参考：{@link CloudDisk_ChangesResult}。该结构体由系统内部分配，
  *     <br> 使用完毕后需自行释放：先逐条delete[]释放changeDatas[i]中的fileId.value、parentFileId.value、
  *     <br> relativePathInfo.value，再free()释放changesResult本体。
- * @return 如果函数执行成功，则返回{@link CLOUD_DISK_OK}；
- *     <br> 否则返回{@link cloud_disk_error_code.h}中定义的错误码。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法或count超过100。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_CHANGE_SEQUENCE} startUsn无效。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.1.0
  */
 CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChangesWithEvents(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -899,7 +947,16 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChangesWithEvents(const CloudDisk_
  *     <br> 设置失败数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，
  *     <br> 再delete[]释放数组本身；失败数量为0时返回nullptr。
  * @param failedCount 输出参数。设置同步状态失败的文件列表数组长度。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法、文件列表为空或长度超过100。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -918,7 +975,16 @@ CloudDisk_ErrorCode OH_CloudDisk_SetFileSyncStates(const CloudDisk_SyncFolderPat
  *     <br> 查询结果数量大于0时返回有效指针，由系统内部分配，使用完毕后需先逐元素delete[]释放pathInfo.value，
  *     <br> 再delete[]释放数组本身；结果数量为0时返回nullptr。
  * @param resultCount 输出参数。返回查询结果的数量。
- * @return 如果接口调用成功，返回{@link CLOUD_DISK_OK}；否则返回网盘管理模块的错误码{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法、文件列表为空或长度超过100。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 21
  */
 CloudDisk_ErrorCode OH_CloudDisk_GetFileSyncStates(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -996,8 +1062,22 @@ CloudDisk_ErrorCode OH_CloudDisk_UpdateCustomAlias(
  * @param relativePathInfo 同步根内相对路径。路径不能为空，不能以"/"开头或结尾，且不能包含"./"、"../"路径段。
  * @param placeholderInfo 占位符文件元数据信息。
  * @param customInfo 可选的不透明自定义信息。传NULL表示不提供。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} syncFolderPath或relativePathInfo非法，或customInfo非法或自定义信息长度超过1024字节。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径或父目录不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_ALREADY_EXISTS} 目标文件已存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_TOO_LARGE} logicalSize超过支持的最大文件大小。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link OH_CLOUD_DISK_NO_SPACE_LEFT} 可用空间不足。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_CreatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -1012,9 +1092,21 @@ CloudDisk_ErrorCode OH_CloudDisk_CreatePlaceholder(const CloudDisk_SyncFolderPat
  * @param relativePathInfo 同步根内相对路径。
  * @param isPlaceholder 输出参数。仅当返回值为{@link CLOUD_DISK_OK}时有效。
  * 如果文件是占位符文件，则返回true；否则返回false；返回{@link CLOUD_DISK_NOT_SUPPORTED}时该值保持不变，返回其他错误码时置false。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果当前设备不支持此功能，则返回{@link CLOUD_DISK_NOT_SUPPORTED}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法或目标是目录。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} 目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} 占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_IsPlaceholderFile(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -1027,9 +1119,21 @@ CloudDisk_ErrorCode OH_CloudDisk_IsPlaceholderFile(const CloudDisk_SyncFolderPat
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param relativePathInfo [in] 同步根内相对路径。
  * @param state [out] 输出参数。占位符状态。错误时设置为{@link OH_CLOUD_DISK_PLACEHOLDER_STATE_NONE}。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果占位符状态无效，则返回{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法或目标是目录。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册或调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} 目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} 占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderState(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -1041,9 +1145,25 @@ CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderState(const CloudDisk_SyncFolderP
  *
  * @param syncFolderPath 已注册同步根路径。
  * @param relativePathInfo 同步根内相对路径。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果文件不是占位符，则返回{@link OH_CLOUD_DISK_NOT_A_PLACEHOLDER}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法或目标是目录。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED} 调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} 目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_PLACEHOLDER} 目标文件不是占位符。</li>
+ *     <li>{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS} 存在进行中的水合任务。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} 占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link OH_CLOUD_DISK_NO_SPACE_LEFT} 可用空间不足。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_ConvertPlaceholderToFile(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -1054,9 +1174,25 @@ CloudDisk_ErrorCode OH_CloudDisk_ConvertPlaceholderToFile(const CloudDisk_SyncFo
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param relativePathInfo [in] 同步根内相对路径。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果文件已是占位符，则返回{@link OH_CLOUD_DISK_IS_A_PLACEHOLDER}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法或目标是目录。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED} 调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} 目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_IS_A_PLACEHOLDER} 目标文件已是占位符。</li>
+ *     <li>{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS} 存在进行中的水合任务。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} 占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link OH_CLOUD_DISK_NO_SPACE_LEFT} 可用空间不足。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_MarkFileAsPlaceholder(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -1067,10 +1203,26 @@ CloudDisk_ErrorCode OH_CloudDisk_MarkFileAsPlaceholder(const CloudDisk_SyncFolde
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param relativePathInfo [in] 同步根内相对路径。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果文件不是占位符，则返回{@link OH_CLOUD_DISK_NOT_A_PLACEHOLDER}；
- * <br>如果文件未完全水合，则返回{@link OH_CLOUD_DISK_PLACEHOLDER_NOT_FULLY_HYDRATED}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法或目标是目录。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED} 调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} 目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_PLACEHOLDER} 目标文件不是占位符。</li>
+ *     <li>{@link OH_CLOUD_DISK_PLACEHOLDER_NOT_FULLY_HYDRATED} 目标文件未完全水合。</li>
+ *     <li>{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS} 存在进行中的水合任务。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} 占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link OH_CLOUD_DISK_NO_SPACE_LEFT} 可用空间不足。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_UnmarkPlaceholderFile(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -1084,8 +1236,26 @@ CloudDisk_ErrorCode OH_CloudDisk_UnmarkPlaceholderFile(const CloudDisk_SyncFolde
  * @param relativePathInfo [in] 同步根内相对路径。
  * @param placeholderInfo [in] 待更新的占位符文件元数据信息。
  * @param customInfo [in] 可选的不透明自定义信息。传NULL表示保留现有值。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法或目标是目录。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED} 调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} 目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_PLACEHOLDER} 目标不是占位符。</li>
+ *     <li>{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS} 存在进行中的水合任务。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} 占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_TOO_LARGE} logicalSize超过支持的最大文件大小。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link OH_CLOUD_DISK_NO_SPACE_LEFT} 可用空间不足。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_UpdatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -1099,9 +1269,24 @@ CloudDisk_ErrorCode OH_CloudDisk_UpdatePlaceholder(const CloudDisk_SyncFolderPat
  * @param relativePathInfo [in] 同步根内相对路径。
  * @param dataBuf [out] 调用方分配的输出缓冲区。
  * @param inOutDataLength [out] 输入为预分配的缓冲区容量，输出为实际数据长度。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果占位符没有自定义信息，则返回{@link OH_CLOUD_DISK_PLACEHOLDER_CUSTOM_INFO_NOT_FOUND}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 路径非法、输出参数非法或自定义信息缓冲区不足。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED} 调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} 目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_PLACEHOLDER} 目标不是占位符。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} 占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_PLACEHOLDER_CUSTOM_INFO_NOT_FOUND} 占位符不存在自定义信息。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 自定义信息超长、读取期间长度变化或发生其他可重试情况，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderCustomInfo(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -1118,7 +1303,18 @@ CloudDisk_ErrorCode OH_CloudDisk_GetPlaceholderCustomInfo(const CloudDisk_SyncFo
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param callback [in] 注册的回调函数。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} syncFolderPath非法或callback为空。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED} 调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_CALLBACK_ALREADY_REGISTERED} 该同步根已注册回调表。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @see OH_CloudDisk_UnregisterCallbackTable
  * @since 26.0.1
  */
@@ -1130,8 +1326,18 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterCallbackTable(
  * @brief 取消注册用于水合和脱水请求的回调表。
  *
  * @param syncFolderPath [in] 已注册同步根路径。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} syncFolderPath非法。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED} 调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_CALLBACK_NOT_REGISTERED} 该同步根未注册回调表。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_UnregisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath);
@@ -1144,8 +1350,22 @@ CloudDisk_ErrorCode OH_CloudDisk_UnregisterCallbackTable(const CloudDisk_SyncFol
  * @param reqHead [in] 回调请求头。
  * @param reqContext [in] 回调请求上下文。
  * @param rsp [in] 应用回传的数据块（取数响应）。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数、分片边界、totalSize或请求路径与任务不匹配。</li>
+ *     <li>{@link OH_CLOUD_DISK_CALLBACK_NOT_REGISTERED} 同步根解析失败、回调表未注册或回调提供方与任务不匹配。</li>
+ *     <li>{@link OH_CLOUD_DISK_NO_HYDRATION_IN_PROGRESS} reqKey对应的水合任务不存在或已完成。</li>
+ *     <li>{@link OH_CLOUD_DISK_CANCELLED} 任务已取消或取消后仍回传数据。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} 完成任务时目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} 完成任务时占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_NO_SPACE_LEFT} 写入或回拷数据时空间不足。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_TOO_LARGE} 写入或回拷数据时文件过大。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 写入或回拷数据时权限不足。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 任务仍在排队、写入无进展、传输中目标被删除或发生其他可重试情况，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqHead,
@@ -1161,7 +1381,27 @@ CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqH
  * @param filePath [in] 同步根内相对路径。
  * @param type [in] 水合或取消水合的回调类型。
  * @param priority [in] 水合优先级。
- * @return 如果任务已排队或取消，则返回{@link CLOUD_DISK_OK}；否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 任务已排队或取消。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 路径非法、type不是FETCH_DATA或CANCEL_FETCH_DATA、priority不在[0, 2]，或FETCH_DATA时目标为目录。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED} 调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} FETCH_DATA时目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_PLACEHOLDER} FETCH_DATA时目标不是占位符。</li>
+ *     <li>{@link OH_CLOUD_DISK_ALREADY_HYDRATED} FETCH_DATA时目标已完全水合。</li>
+ *     <li>{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS} FETCH_DATA时存在进行中的水合任务。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} FETCH_DATA时占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_CALLBACK_NOT_REGISTERED} FETCH_DATA时该同步根未注册回调表。</li>
+ *     <li>{@link OH_CLOUD_DISK_NO_HYDRATION_IN_PROGRESS} CANCEL_FETCH_DATA时不存在进行中的水合任务。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPath *syncFolderPath,
@@ -1176,9 +1416,27 @@ CloudDisk_ErrorCode OH_CloudDisk_HydratePlaceholder(const CloudDisk_SyncFolderPa
  *
  * @param syncFolderPath [in] 已注册同步根路径。
  * @param filePath [in] 同步根内相对路径。
- * @return 如果接口调用成功，则返回{@link CLOUD_DISK_OK}；
- * <br>如果应用在DEHYDRATE回调中拒绝脱水，则返回{@link OH_CLOUD_DISK_DEHYDRATE_DENIED}；
- * <br>否则返回{@link CloudDisk_ErrorCode}。
+ * @return <ul>
+ *     <li>{@link CLOUD_DISK_OK} 接口调用成功。</li>
+ *     <li>{@link CLOUD_DISK_INVALID_ARG} 参数非法或目标是目录。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED} 同步根未注册。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED} 调用方不是同步根属主。</li>
+ *     <li>{@link CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST} 同步根路径不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_FILE_NOT_EXIST} 目标文件不存在。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_PLACEHOLDER} 目标不是占位符。</li>
+ *     <li>{@link OH_CLOUD_DISK_HYDRATE_IN_PROGRESS} 存在进行中的水合任务。</li>
+ *     <li>{@link OH_CLOUD_DISK_INVALID_PLACEHOLDER_STATE} 占位符状态无效。</li>
+ *     <li>{@link OH_CLOUD_DISK_CALLBACK_NOT_REGISTERED} 状态为2或3且该同步根未注册回调表。</li>
+ *     <li>{@link OH_CLOUD_DISK_DEHYDRATE_DENIED} 应用在DEHYDRATE回调中拒绝脱水。</li>
+ *     <li>{@link OH_CLOUD_DISK_NOT_A_DIRECTORY} 父路径中存在非目录路径段。</li>
+ *     <li>{@link OH_CLOUD_DISK_NAME_TOO_LONG} 文件名或路径过长。</li>
+ *     <li>{@link OH_CLOUD_DISK_NO_SPACE_LEFT} 可用空间不足。</li>
+ *     <li>{@link CLOUD_DISK_PERMISSION_DENIED} 因权限不足操作被拒绝。</li>
+ *     <li>{@link CLOUD_DISK_NOT_SUPPORTED} 当前设备不支持此功能。</li>
+ *     <li>{@link CLOUD_DISK_IPC_FAILED} 云盘服务不可用或IPC通信失败。</li>
+ *     <li>{@link CLOUD_DISK_TRY_AGAIN} 操作临时失败，可稍后重试。</li>
+ *     <li>其他错误码见{@link CloudDisk_ErrorCode}。</li>
+ *     </ul>
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_DehydrateFile(const CloudDisk_SyncFolderPath *syncFolderPath,
