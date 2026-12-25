@@ -14,10 +14,9 @@
  */
 
 /**
- * @file oh_bundle.h
  * @brief Declares the bundle manager C API for Lite systems.
- * @syscap SystemCapability.BundleManager.BundleFramework.Core
- * @since 6.0
+ * @syscap SystemCapability.BundleManager.BundleFramework.Lite
+ * @since 26.1.0
  */
 
 #ifndef OH_BUNDLE_H
@@ -26,8 +25,6 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-struct OH_Want;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -35,57 +32,34 @@ extern "C" {
 /**
  * @brief Bundle manager error codes.
  *
- * Values 401 and 801 follow the common OpenHarmony meanings for invalid parameters
- * and unsupported capabilities. Other nonzero values are Lite API results and must not
- * be interpreted using the standard-system JS API error table.
- *
- * @since 6.0
+ * @since 26.1.0
  */
 typedef enum {
-    /** The operation completed successfully or the asynchronous request was accepted. */
-    OH_BUNDLE_ERR_OK = 0,
-    /** A required argument is missing or invalid. */
-    OH_BUNDLE_ERR_INVALID_PARAM = 401,
-    /** The operation is not supported in this Lite environment. */
-    OH_BUNDLE_ERR_NOT_SUPPORTED = 801,
-    /** The requested bundle was not found. */
-    OH_BUNDLE_ERR_BUNDLE_NOT_FOUND = 17700001,
-    /** The Lite ability query did not return an ability. */
-    OH_BUNDLE_ERR_ABILITY_NOT_FOUND = 17700003,
-    /** The caller is not authorized to perform the operation. */
-    OH_BUNDLE_ERR_PERMISSION_DENIED = 17700015,
-    /** The install request could not be submitted. */
-    OH_BUNDLE_ERR_INSTALL_FAILED = 17700010,
-    /** The uninstall request could not be submitted. */
-    OH_BUNDLE_ERR_UNINSTALL_FAILED = 17700020,
-} OH_BundleErrCode;
+    /** Operation successful. */
+    OH_BUNDLE_MANAGER_ERROR_CODE_NO_ERROR = 0,
+    /** Permission denied. */
+    OH_BUNDLE_MANAGER_ERROR_CODE_PERMISSION_DENIED = 201,
+    /** Invalid parameter. */
+    OH_BUNDLE_MANAGER_ERROR_CODE_PARAM_INVALID = 401,
+    /** Bundle does not exist. */
+    OH_BUNDLE_MANAGER_ERROR_CODE_BUNDLE_NOT_FOUND = 17700001,
+    /** Bundle service exception, including result allocation or request submission failure. */
+    OH_BUNDLE_MANAGER_ERROR_CODE_SERVICE_EXCEPTION = 17700101
+} OH_BundleManager_ErrorCode;
 
 /**
  * @brief Flags for querying bundle information.
  *
- * @since 6.0
+ * @since 26.1.0
  */
 typedef enum {
     OH_BUNDLE_FLAG_DEFAULT = 0x00000000,
-    OH_BUNDLE_FLAG_WITH_ABILITIES = 0x00000001,
-    OH_BUNDLE_FLAG_WITH_PERMISSIONS = 0x00000002,
 } OH_BundleFlag;
-
-/**
- * @brief Describes an element name (device + bundle + ability).
- *
- * @since 6.0
- */
-typedef struct OH_ElementName {
-    char *deviceId;
-    char *bundleName;
-    char *abilityName;
-} OH_ElementName;
 
 /**
  * @brief Bundle information.
  *
- * @since 6.0
+ * @since 26.1.0
  */
 typedef struct OH_BundleInfo {
     char *name;
@@ -97,121 +71,43 @@ typedef struct OH_BundleInfo {
     bool isSystemApp;
 } OH_BundleInfo;
 
-/**
- * @brief Ability information within a bundle.
- *
- * @since 6.0
- */
-typedef struct OH_AbilityInfo {
-    char *bundleName;
-    char *name;
-    char *type;
-    bool visible;
-} OH_AbilityInfo;
+/** Current application name returned by OH_NativeBundle_GetCurrentApplicationInfo. */
+struct OH_NativeBundle_ApplicationInfo {
+    char* bundleName;
+};
 
-/**
- * @brief Parameters for bundle install/uninstall.
- *
- * @since 6.0
- */
-typedef struct OH_InstallParam {
-    int32_t userId;
-    bool keepData;
-} OH_InstallParam;
-
-/**
- * @brief Callback for install/uninstall result.
- *
- * @param resultCode Result error code (0 on success).
- * @param resultMsg Human-readable result message.
- * @since 6.0
- */
-typedef void (*OH_InstallerCallback)(int32_t resultCode, const char *resultMsg);
+typedef struct OH_NativeBundle_ApplicationInfo OH_NativeBundle_ApplicationInfo;
 
 /**
  * @brief Gets bundle information by bundle name.
  *
- * @permission ohos.permission.GET_BUNDLE_INFO
+ * An application can query its own bundle without a permission. For another bundle, the
+ * caller must have ohos.permission.GET_BUNDLE_INFO_PRIVILEGED, or be a system application
+ * with ohos.permission.GET_BUNDLE_INFO. A build without permission support allows self queries only.
+ *
  * @param bundleName Name of the target bundle.
- * @param flags Use OH_BUNDLE_FLAG_DEFAULT or OH_BUNDLE_FLAG_WITH_ABILITIES.
- * @param info On success, free name, versionName and dataPath with free().
- * @return {@link OH_BUNDLE_ERR_OK} on success, {@link OH_BUNDLE_ERR_INVALID_PARAM} for NULL arguments,
- *         or {@link OH_BUNDLE_ERR_BUNDLE_NOT_FOUND} for any underlying query failure, including denial.
- * @syscap SystemCapability.BundleManager.BundleFramework.Core
- * @since 6.0
+ * @param flags Only OH_BUNDLE_FLAG_DEFAULT (0) is supported.
+ * @param info Output pointer for basic bundle information. On success, release name, versionName
+ *     and dataPath separately with free().
+ * @return {@link OH_BUNDLE_MANAGER_ERROR_CODE_NO_ERROR} on success,
+ *     {@link OH_BUNDLE_MANAGER_ERROR_CODE_PARAM_INVALID} for invalid arguments including nonzero flags,
+ *     or {@link OH_BUNDLE_MANAGER_ERROR_CODE_PERMISSION_DENIED} for denied queries.
+ *     Other errors include a missing bundle or service failure.
+ * @syscap SystemCapability.BundleManager.BundleFramework.Lite
+ * @since 26.1.0
  */
-OH_BundleErrCode OH_Bundle_GetInfo(const char *bundleName, int32_t flags,
+OH_BundleManager_ErrorCode OH_NativeBundle_GetBundleInfo(const char *bundleName, int32_t flags,
     OH_BundleInfo *info);
 
 /**
- * @brief Gets information for the calling bundle and optionally returns a module's resource index path.
+ * @brief Gets the current application's bundle name.
  *
- * @param flags Use OH_BUNDLE_FLAG_DEFAULT or OH_BUNDLE_FLAG_WITH_ABILITIES.
- * @param info On success, free name, versionName and dataPath with free().
- * @param moduleName Name of an installed module in the calling bundle.
- * @param resourceIndexPath Caller-allocated buffer for the null-terminated resources.index file path.
- * @param pathSize Size of resourceIndexPath in bytes, including space for the null terminator.
- * @note To query only bundle information, pass NULL, NULL, and 0 for the last three arguments.
- *       The path is derived from installation metadata. Opening the index is the caller's responsibility.
- * @permission ohos.permission.GET_BUNDLE_INFO
- * @return {@link OH_BUNDLE_ERR_OK} on success, {@link OH_BUNDLE_ERR_INVALID_PARAM} for invalid arguments
- *         or an insufficient path buffer, {@link OH_BUNDLE_ERR_BUNDLE_NOT_FOUND} if enumeration fails,
- *         is empty, or the module metadata is unavailable, or {@link OH_BUNDLE_ERR_NOT_SUPPORTED}
- *         when no enumerated bundle can be matched to the caller's UID.
- * @syscap SystemCapability.BundleManager.BundleFramework.Core
- * @since 6.0
+ * @return On success, the caller must release bundleName with free().
+ *         If the caller cannot be identified or allocation fails, bundleName is NULL.
+ * @syscap SystemCapability.BundleManager.BundleFramework.Lite
+ * @since 26.1.0
  */
-OH_BundleErrCode OH_Bundle_GetSelfInfo(int32_t flags, OH_BundleInfo *info, const char *moduleName,
-    char *resourceIndexPath, uint32_t pathSize);
-
-/**
- * @brief Queries ability information by Want.
- *
- * @permission ohos.permission.GET_BUNDLE_INFO
- * @param want Pointer to the Want describing the target ability.
- * @param info On success, free bundleName, name and type with free().
- * @return {@link OH_BUNDLE_ERR_OK} on success, {@link OH_BUNDLE_ERR_INVALID_PARAM} for a missing Want or output,
- *         or {@link OH_BUNDLE_ERR_ABILITY_NOT_FOUND} for any underlying query failure, including denial.
- * @syscap SystemCapability.BundleManager.BundleFramework.Core
- * @systemapi This is a system API.
- * @since 6.0
- */
-OH_BundleErrCode OH_Bundle_QueryAbilityInfo(const struct OH_Want *want,
-    OH_AbilityInfo *info);
-
-/**
- * @brief Installs a bundle from the specified path.
- *
- * @permission ohos.permission.INSTALL_BUNDLE
- * @param hapPath Path to the HAP/APP file to install.
- * @param param Install parameters.
- * @param callback Non-NULL callback receiving the installer result.
- * @return {@link OH_BUNDLE_ERR_OK} when submitted, not when installed; {@link OH_BUNDLE_ERR_INVALID_PARAM}
- *         for NULL arguments, or {@link OH_BUNDLE_ERR_INSTALL_FAILED} if another install/uninstall is pending
- *         or the installer rejects the request.
- * @syscap SystemCapability.BundleManager.BundleFramework.Core
- * @systemapi This is a system API.
- * @since 6.0
- */
-OH_BundleErrCode OH_Bundle_Install(const char *hapPath, const OH_InstallParam *param,
-    OH_InstallerCallback callback);
-
-/**
- * @brief Uninstalls a bundle by bundle name.
- *
- * @permission ohos.permission.INSTALL_BUNDLE
- * @param bundleName Name of the bundle to uninstall.
- * @param param Uninstall parameters.
- * @param callback Non-NULL callback receiving the installer result.
- * @return {@link OH_BUNDLE_ERR_OK} when submitted, not when uninstalled; {@link OH_BUNDLE_ERR_INVALID_PARAM}
- *         for NULL arguments, or {@link OH_BUNDLE_ERR_UNINSTALL_FAILED} if another install/uninstall is pending
- *         or the installer rejects the request.
- * @syscap SystemCapability.BundleManager.BundleFramework.Core
- * @systemapi This is a system API.
- * @since 6.0
- */
-OH_BundleErrCode OH_Bundle_Uninstall(const char *bundleName, const OH_InstallParam *param,
-    OH_InstallerCallback callback);
+OH_NativeBundle_ApplicationInfo OH_NativeBundle_GetCurrentApplicationInfo();
 
 #ifdef __cplusplus
 }
