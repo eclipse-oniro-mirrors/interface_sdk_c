@@ -34,7 +34,7 @@
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
- * @include <arkui/text.h>
+ * @include <arkui/node_attributes/text.h>
  * @since 12
  */
 

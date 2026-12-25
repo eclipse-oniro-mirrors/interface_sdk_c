@@ -7025,21 +7025,20 @@ typedef enum {
      */
     NODE_TEXT_AREA_SELECTION_MENU_HIDDEN,
     /**
-     * @brief Sets whether the multi-line text box loses focus after the **Enter** key is pressed to submit information.
-     * 
+     * @brief Whether the multi-line text box loses focus after the **Enter** key is pressed to submit information.
+     *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
-     * <li>.value[0].i32: Whether the multi-line text box loses focus after the **Enter** key is pressed to submit 
-     * information. **0**: The multi-line text box does not lose focus. **1**: The multi-line text box loses focus.
-     * When {@link NODE_TEXT_AREA_ENTER_KEY_TYPE} is **ARKUI_ENTER_KEY_TYPE_NEW_LINE**, the default value is **0**;
-     * for other Enter key types, the default value is **1**.</li>
+     * <li>.value[0].i32: Whether the text box loses focus after the **Enter** key is pressed to submit information.\n
+     * **1**: The text box loses focus. **0**: The text box does not lose focus.\n
+     * When {@link NODE_TEXT_AREA_ENTER_KEY_TYPE} is set to **ARKUI_ENTER_KEY_TYPE_NEW_LINE**, the default value is **0**.
+     * For other **Enter** key types, the default value is **1**.</li>
      * </ul>
      *
      * **Format of the return value {@link ArkUI_AttributeItem}:**
      * <ul>
-     * <li>.value[0].i32: Whether the multi-line text box loses focus after the **Enter** key is pressed to submit
-     * information. The value **0** indicates the multi-line text box does not lose focus, and **1** indicates
-     * the multi-line text box loses focus.</li>
+     * <li>.value[0].i32: Whether the text box loses focus after the **Enter** key is pressed to submit information.
+     * **1**: The text box loses focus. **0**: The text box does not lose focus.</li>
      * </ul>
      *
      * @ingroup Text Input
@@ -7084,17 +7083,19 @@ typedef enum {
      */
     NODE_TEXT_AREA_SELECTED_BACKGROUND_COLOR,
     /**
-     * @brief Defines the type of the Enter key.
+     * @brief Type of the **Enter** key.
+     *
      * This attribute can be set, reset, and obtained as required through APIs.
      *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
-     * <li>.value[0].i32: type of the Enter key{@link ArkUI_EnterKeyType}. The default value is <b>ARKUI_ENTER_KEY_TYPE_NEW_LINE</b>.</li>
+     * <li>.value[0].i32: Type of the **Enter** key. The value is an enumerated value of {@link ArkUI_EnterKeyType}.
+     * The default value is **ARKUI_ENTER_KEY_TYPE_NEW_LINE**, indicating the **Enter** key is labeled "New line".</li>
      * </ul>
      *
      * **Format of the return value {@link ArkUI_AttributeItem}:**
      * <ul>
-     * <li>.value[0].i32: type of the Enter key{@link ArkUI_EnterKeyType}.</li>
+     * <li>.value[0].i32: Type of the **Enter** key. The value is an enumerated value of {@link ArkUI_EnterKeyType}.</li>
      * </ul>
      *
      * @ingroup Text Input
@@ -7327,16 +7328,16 @@ typedef enum {
     NODE_TEXT_AREA_HALF_LEADING = 8025,
 
     /**
-     * @brief Set the keyboard style of textArea
+     * @brief Appearance of the keyboard when the text box is started.
      *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
-     * <li>.value[0].i32: keyboard style, the parameter type is {@link ArkUI_KeyboardAppearanceType}.</li>
+     * <li>.value[0].i32: keyboard appearance. The parameter type is {@link ArkUI_KeyboardAppearanceType}. For specific
+     * enumerated values, see **ArkUI_KeyboardAppearance**. The default value is
+     * **ARKUI_KEYBOARD_APPEARANCE_NONE_IMMERSIVE**, which indicates no immersive style is used.</li>
      * </ul>
-     *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
      * <ul>
-     * <li>.value[0].i32: keyboard style, the parameter type is {@link ArkUI_KeyboardAppearanceType}.</li>
+     * <li>.value[0].i32: keyboard appearance. The parameter type is {@link ArkUI_KeyboardAppearanceType}. For specific
      * </ul>
      *
      * @ingroup Text Input
