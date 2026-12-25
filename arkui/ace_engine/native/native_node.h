@@ -867,18 +867,26 @@ typedef enum {
      */
     NODE_CLIP_SHAPE,
     /**
-     * @brief Transform attribute, which can be used to translate, rotate, and scale images. This attribute can be
+     * @brief Transform attribute, which can be used to translate, rotate, and scale components. This attribute can be
      * set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
      * return value **ArkUI_AttributeItem** are as follows.
      *
      * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0...15].f32: 16 floating-point numbers of a 4 x 4 transformation matrix, used to perform matrix
-     * transformations such as translation, rotation, and scaling on images, arranged in row-major order. In this
-     * case, the value of **size** in {@link ArkUI_AttributeItem} should not be **0**.\n
+     * .value[0...15].f32: 16 floating point numbers of the 4x4 transformation matrix, stored
+     * in column-major order. That is, value[0] to value[3] are the first column, value[4] to
+     * value[7] are the second column, value[8] to value[11] are the third column, and
+     * value[12] to value[15] are the fourth column.
+     * .size: The value must be greater than 0. When size<16, the missing elements are filled,
+     * according to their indices, with the corresponding elements of the identity matrix
+     * (value[0], value[5], value[10], and value[15] on the diagonal are set to 1, and all
+     * other elements are set to 0). You are advised to pass 16 values to avoid ambiguity
+     * caused by implicit padding.
      * \n
      * Format of the return value {@link ArkUI_AttributeItem}:\n
-     * .value[0...15].f32: 16 floating-point numbers of the 4 x 4 transformation matrix.\n
+     * .value[0...15].f32: 16 floating point elements of the 4x4 transformation matrix. The
+     * mapping between the values and the columns of the matrix is the same as that of the
+     * setting API (column-major).
      *
      * @ingroup Visual
      */
@@ -3444,12 +3452,13 @@ typedef enum {
      * @brief Defines the 3D transform attribute, which sets the 3D transformation matrix of the component.
      * When 3D transformation with the perspective effect is involved, the display effect of
      * {@link NODE_TRANSFORM} may be incorrect. In this case, this attribute is recommended.
-     * This attribute can be set, reset, and obtained as required through APIs.
+     * This attribute can be set, reset, and obtained as required through APIs. If you
+     * reset this property, the component reverts to the identity matrix (no transformation).
      *
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
      * <ul>
      * <li>.value[0...15].f32: 16 floating-point numbers, indicating a 4x4 transformation matrix.
-     * The array length must be <b>16</b>.</li>
+     * The value of <b>size</b> in {@link ArkUI_AttributeItem} must be <b>16</b>.</li>
      * <li>.object: pointer to an {@link ArkUI_Matrix4} object, indicating a 4x4 transformation matrix.
      * Either .value or .object is used to set the matrix. If both are set at the same time, .value takes priority.</li>
      * </ul>
