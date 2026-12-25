@@ -31,14 +31,14 @@
  *     <br>
  *     <br>生命周期管理：本模块遵循严格的创建/销毁配对原则和绑定/解绑配对原则：
  *     <br>
- *     <br>- 绑定/解绑配对：OH_InputMethodController_Attach必须与OH_InputMethodController_Detach配对调用，未解绑会导致输入法
+ *     <br>- 绑定/解绑配对：{@link OH_InputMethodController_Attach}必须与{@link OH_InputMethodController_Detach}配对调用，未解绑会导致输入法
  * 资源泄漏。
  *     <br>- 创建/销毁配对：所有Create函数创建的对象必须通过对应的Destroy函数销毁，否则会导致内存泄漏。
  *     <br>- 调用顺序：先创建依赖对象（TextEditorProxy、AttachOptions），再执行Attach绑定，绑定成功后使用InputMethodProxy交
  * 互，最后Detach解绑并销毁所有创建的对象。
  *     <br>
  *     <br>线程安全：本模块的API非线程安全，建议在主线程调用。TextEditorProxy的回调执行线程可通过
- * OH_TextEditorProxy_SetCallbackInMainThread配置。
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}配置。
  *
  *     <br>模块架构: 本模块由9个头文件组成，按职责分为四层：
  *     <br>
@@ -86,12 +86,14 @@
 #define OHOS_INPUTMETHOD_TEXT_EDITOR_PROXY_CAPI_H
 #include <stddef.h>
 
+#include "inputmethod_preview_text_style_capi.h"
 #include "inputmethod_private_command_capi.h"
 #include "inputmethod_text_config_capi.h"
 #include "inputmethod_types_capi.h"
 #ifdef __cplusplus
 extern "C" {
 #endif /* __cplusplus */
+
 /**
  * @brief 输入法文本编辑器代理类。用于处理输入法应用与文本编辑器之间的交互，提供接收输入法请求和通知的方法，适用于需要实现输入法与
  * 编辑器双向通信的场景。该结构体为不透明类型（opaque type），调用者不可直接访问其内部成员，
@@ -103,15 +105,12 @@ extern "C" {
  * 对象中注册的回调函数进行处理。开发者需实现各回调函数并通过Set*Func接口将其注册到TextEditorProxy中，再通过Attach完成注册。
  *     <br>
  *     <br>生命周期管理：
- *     <br>- 创建方式：通过[OH_TextEditorProxy_Create](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_create)函数创建，返回一个新的InputMethod_TextEditorProxy实例指针。创建失败时返回NULL，可能原因为内存
+ *     <br>- 创建方式：通过{@link OH_TextEditorProxy_Create}函数创建，返回一个新的InputMethod_TextEditorProxy实例指针。创建失败时返回NULL，可能原因为内存
  * 不足。
- *     <br>- 销毁方式：通过[OH_TextEditorProxy_Destroy](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_destroy)函数销毁，传入要销毁的实例指针。销毁后指针不可再使用，建议将指针设置为NULL避免误用。
- *     <br>- 配对关系：OH_TextEditorProxy_Create与OH_TextEditorProxy_Destroy必须配对使用，创建的对象必须最终通过Destroy释
+ *     <br>- 销毁方式：通过{@link OH_TextEditorProxy_Destroy}函数销毁，传入要销毁的实例指针。销毁后指针不可再使用，建议将指针设置为NULL避免误用。
+ *     <br>- 配对关系：{@link OH_TextEditorProxy_Create}与{@link OH_TextEditorProxy_Destroy}必须配对使用，创建的对象必须最终通过Destroy释
  * 放，否则会导致内存泄漏。同一个TextEditorProxy实例只能被销毁一次，不可重复销毁。
- *     <br>- 使用时机：创建TextEditorProxy后，须先通过Set*Func接口注册回调函数，再通过[OH_InputMethodController_Attach]
- * (capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)完成绑定注册。Attach之后不建议再修改回调函数设
+ *     <br>- 使用时机：创建TextEditorProxy后，须先通过Set*Func接口注册回调函数，再通过{@link OH_InputMethodController_Attach}完成绑定注册。Attach之后不建议再修改回调函数设
  * 置。
  *     <br>
  *     <br>回调机制说明：
@@ -120,111 +119,24 @@ extern "C" {
  *     <br>- 回调触发时机：当输入法应用向编辑器发送请求或通知时，系统自动调用TextEditorProxy中已注册的对应回调函数。
  *     <br>- 回调函数中指针的临时性：回调函数中接收到的指针参数（如text、privateCommand等）仅在回调执行期间有效，回调返回后该内
  * 存将被释放，不可再访问。开发者应在回调内部完成必要的数据拷贝或处理，不得在回调外部继续使用这些指针。
- *     <br>- GetTextConfigFunc不受SetCallbackInMainThread影响：[OH_TextEditorProxy_GetTextConfigFunc]
- * (capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_gettextconfigfunc)的执行线程由调用
- * [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)的线程决定，不
- * 受[OH_TextEditorProxy_SetCallbackInMainThread](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setcallbackinmainthread)的影响。若需GetTextConfigFunc也在主线程执行，需确保Attach在主线程调用。
+ *     <br>- GetTextConfigFunc不受SetCallbackInMainThread影响：{@link OH_TextEditorProxy_GetTextConfigFunc}的执行线程由调用
+ * {@link OH_InputMethodController_Attach}的线程决定，不
+ * 受{@link OH_TextEditorProxy_SetCallbackInMainThread}的影响。若需GetTextConfigFunc也在主线程执行，需确保Attach在主线程调用。
  *     <br>
  *     <br>使用注意事项：
  *     <br>- 所有Set*Func接口必须在Attach之前调用，Attach后设置的回调函数将不会被输入法调用。
  *     <br>- 回调函数中的指针参数具有临时性，回调返回后不可再访问，必须在回调内部完成数据处理。
  *     <br>- 建议至少注册GetTextConfigFunc和InsertTextFunc两个核心回调，否则输入法可能无法正常工作。
  *     <br>- 非线程安全，不建议在多线程环境下同时操作同一个TextEditorProxy对象。可通过
- * [OH_TextEditorProxy_SetCallbackInMainThread](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setcallbackinmainthread)将回调切换到主线程执行以避免多线程并发问题。
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}将回调切换到主线程执行以避免多线程并发问题。
  *     <br>- 此对象为不透明类型，不可直接访问内部成员或进行内存操作。
- *     <br>
- *     <br>相关函数：
- *     <br>
- *     <br>- 创建/销毁函数<br>
- * | 函数 | 描述 |
- * | -- | -- |
- * | [OH_TextEditorProxy_Create](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_create) | 创建
- * 一个新的InputMethod_TextEditorProxy实例。 |
- * | [OH_TextEditorProxy_Destroy](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_destroy) | 销
- * 毁一个InputMethod_TextEditorProxy实例。 |
- *     <br>
- *     <br>- 回调设置函数（Set*Func，须在Attach前调用）<br>
- * | 函数 | 描述 |
- * | -- | -- |
- * | [OH_TextEditorProxy_SetGetTextConfigFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setgettextconfigfunc) | 设置GetTextConfigFunc回调。 |
- * | [OH_TextEditorProxy_SetInsertTextFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setinserttextfunc) | 设置InsertTextFunc回调。 |
- * | [OH_TextEditorProxy_SetDeleteForwardFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setdeleteforwardfunc) | 设置DeleteForwardFunc回调。 |
- * | [OH_TextEditorProxy_SetDeleteBackwardFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setdeletebackwardfunc) | 设置DeleteBackwardFunc回调。 |
- * | [OH_TextEditorProxy_SetSendKeyboardStatusFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setsendkeyboardstatusfunc) | 设置SendKeyboardStatusFunc回调。 |
- * | [OH_TextEditorProxy_SetSendEnterKeyFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setsendenterkeyfunc) | 设置SendEnterKeyFunc回调。 |
- * | [OH_TextEditorProxy_SetMoveCursorFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setmovecursorfunc) | 设置MoveCursorFunc回调。 |
- * | [OH_TextEditorProxy_SetHandleSetSelectionFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_sethandlesetselectionfunc) | 设置HandleSetSelectionFunc回调。 |
- * | [OH_TextEditorProxy_SetHandleExtendActionFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_sethandleextendactionfunc) | 设置HandleExtendActionFunc回调。 |
- * | [OH_TextEditorProxy_SetGetLeftTextOfCursorFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setgetlefttextofcursorfunc) | 设置GetLeftTextOfCursorFunc回调。 |
- * | [OH_TextEditorProxy_SetGetRightTextOfCursorFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setgetrighttextofcursorfunc) | 设置GetRightTextOfCursorFunc回调。 |
- * | [OH_TextEditorProxy_SetGetTextIndexAtCursorFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setgettextindexatcursorfunc) | 设置GetTextIndexAtCursorFunc回调。 |
- * | [OH_TextEditorProxy_SetReceivePrivateCommandFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setreceiveprivatecommandfunc) | 设置ReceivePrivateCommandFunc回调。 |
- * | [OH_TextEditorProxy_SetSetPreviewTextFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setsetpreviewtextfunc) | 设置SetPreviewTextFunc回调。 |
- * | [OH_TextEditorProxy_SetFinishTextPreviewFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setfinishtextpreviewfunc) | 设置FinishTextPreviewFunc回调。 |
- *     <br>
- *     <br>- 回调获取函数（Get*Func）<br>
- * | 函数 | 描述 |
- * | -- | -- |
- * | [OH_TextEditorProxy_GetGetTextConfigFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getgettextconfigfunc) | 获取已注册的GetTextConfigFunc回调。 |
- * | [OH_TextEditorProxy_GetInsertTextFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getinserttextfunc) | 获取已注册的InsertTextFunc回调。 |
- * | [OH_TextEditorProxy_GetDeleteForwardFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getdeleteforwardfunc) | 获取已注册的DeleteForwardFunc回调。 |
- * | [OH_TextEditorProxy_GetDeleteBackwardFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getdeletebackwardfunc) | 获取已注册的DeleteBackwardFunc回调。 |
- * | [OH_TextEditorProxy_GetSendKeyboardStatusFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getsendkeyboardstatusfunc) | 获取已注册的SendKeyboardStatusFunc回调。 |
- * | [OH_TextEditorProxy_GetSendEnterKeyFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getsendenterkeyfunc) | 获取已注册的SendEnterKeyFunc回调。 |
- * | [OH_TextEditorProxy_GetMoveCursorFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getmovecursorfunc) | 获取已注册的MoveCursorFunc回调。 |
- * | [OH_TextEditorProxy_GetHandleSetSelectionFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_gethandlesetselectionfunc) | 获取已注册的HandleSetSelectionFunc回调。 |
- * | [OH_TextEditorProxy_GetHandleExtendActionFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_gethandleextendactionfunc) | 获取已注册的HandleExtendActionFunc回调。 |
- * | [OH_TextEditorProxy_GetGetLeftTextOfCursorFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getgetlefttextofcursorfunc) | 获取已注册的GetLeftTextOfCursorFunc回调。 |
- * | [OH_TextEditorProxy_GetGetRightTextOfCursorFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getgetrighttextofcursorfunc) | 获取已注册的GetRightTextOfCursorFunc回调。 |
- * | [OH_TextEditorProxy_GetGetTextIndexAtCursorFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getgettextindexatcursorfunc) | 获取已注册的GetTextIndexAtCursorFunc回调。 |
- * | [OH_TextEditorProxy_GetReceivePrivateCommandFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getreceiveprivatecommandfunc) | 获取已注册的ReceivePrivateCommandFunc回调。 |
- * | [OH_TextEditorProxy_GetSetPreviewTextFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getsetpreviewtextfunc) | 获取已注册的SetPreviewTextFunc回调。 |
- * | [OH_TextEditorProxy_GetFinishTextPreviewFunc](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_getfinishtextpreviewfunc) | 获取已注册的FinishTextPreviewFunc回调。 |
- *     <br>
- *     <br>- 线程配置函数：<br>
- * | 函数 | 描述 |
- * | -- | -- |
- * | [OH_TextEditorProxy_SetCallbackInMainThread](capi-inputmethod-text-editor-proxy-capi-h.
- * md#oh_texteditorproxy_setcallbackinmainthread) | 配置回调函数的执行线程策略。 |
  *     <br>
  *     <br>关联关系：
  *     <br>
- *     <br>- 与InputMethodProxy的关系：[InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md)负
+ *     <br>- 与InputMethodProxy的关系：{@link InputMethod_InputMethodProxy}负
  * 责向输入法服务发送请求和通知，InputMethod_TextEditorProxy负责接收输入法应用的请求和通知。两者在Attach时同时建立关联，构成双向
  * 通信通道。
- *     <br>- 与TextConfig的关系：[InputMethod_TextConfig](capi-inputmethod-inputmethod-textconfig.md)在GetTextConfigFunc
+ *     <br>- 与TextConfig的关系：{@link InputMethod_TextConfig}在GetTextConfigFunc
  * 回调中使用，用于向输入法传递编辑框的配置信息。GetTextConfigFunc回调被触发时，开发者需在回调内对config参数赋值以填充配置信息。
  *
  * @since 12
@@ -241,13 +153,16 @@ typedef struct InputMethod_TextEditorProxy InputMethod_TextEditorProxy;
  *     <br>使用后效果：回调返回后，输入法框架将读取config中的配置信息并据此调整键盘行为。config参数的内存将在回调返回后被释放，不
  * 可再访问。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetGetTextConfigFunc](#oh_texteditorproxy_setgettextconfigfunc)将此回调设置
- * 到TextEditorProxy中，并通过[OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.
- * md#oh_inputmethodcontroller_attach)完成注册。此回调的执行线程由调用Attach的线程决定，不受
- * [OH_TextEditorProxy_SetCallbackInMainThread](#oh_texteditorproxy_setcallbackinmainthread)影响。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetGetTextConfigFunc}将此回调设置
+ * 到TextEditorProxy中，并通过{@link OH_InputMethodController_Attach}完成注册。此回调的执行线程由调用Attach的线程决定，不受
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}影响。
+ *     <br>
+ *     <br>回调管理：必须在绑定编辑器前注册回调，并串行执行回调替换与对象销毁操作。
+ *     正在执行的回调可能仍使用旧的函数指针，必须保证其代码和状态在该回调返回前有效。
+ *     更新单个回调不会原子地更新整组回调。
  *
- * @param textEditorProxy 输入指针，指向当前被回调的{@link InputMethod_TextEditorProxy}实例。用于标识触发回调的代理对象。
- * @param config 输出指针，表示指向{@link InputMethod_TextConfig}实例的指针。需要在函数实现中对其设置各配置属性（输入类型、回车
+ * @param textEditorProxy [in] 输入指针，指向当前被回调的{@link InputMethod_TextEditorProxy}实例。用于标识触发回调的代理对象。
+ * @param config [out] 输出指针，表示指向{@link InputMethod_TextConfig}实例的指针。需要在函数实现中对其设置各配置属性（输入类型、回车
  * 键类型、光标信息等）以填充输入框配置。此指针仅在回调执行期间有效，回调返回后该内存将被释放，不可再访问。开发者必须在回调内部完成
  * 所有设置操作，不得在回调外部继续使用此指针。
  * @since 12
@@ -262,7 +177,7 @@ typedef void (*OH_TextEditorProxy_GetTextConfigFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应在光标位置插入指定文本，并更新文本内容和光标位置。
  *     <br>
- *     <br>前置条件：须通过OH_TextEditorProxy_SetInsertTextFunc将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetInsertTextFunc}将此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @param text 输入指针，插入的文本内容，采用UTF-16编码。此指针仅在回调执行期间有效，回调返回后该内存将被释放，不可再访问。开发者
@@ -279,7 +194,7 @@ typedef void (*OH_TextEditorProxy_InsertTextFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应从光标位置向右删除指定数量的字符，并更新文本内容和光标位置。
  *     <br>
- *     <br>前置条件：须通过OH_TextEditorProxy_SetDeleteForwardFunc将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetDeleteForwardFunc}将此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @param length 输入参数，要删除的字符数量（单位：字符个数）。取值范围：大于0且不超过光标右侧剩余文本长度。取值原则：若length超
@@ -296,7 +211,7 @@ typedef void (*OH_TextEditorProxy_DeleteForwardFunc)(InputMethod_TextEditorProxy
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应从光标位置向左删除指定数量的字符，并更新文本内容和光标位置。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetDeleteBackwardFunc](#oh_texteditorproxy_setdeletebackwardfunc)将此回调设
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetDeleteBackwardFunc}将此回调设
  * 置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -312,7 +227,7 @@ typedef void (*OH_TextEditorProxy_DeleteBackwardFunc)(InputMethod_TextEditorProx
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应据此更新对键盘可见性的感知，例如调整避让策略或UI布局。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetSendKeyboardStatusFunc](#oh_texteditorproxy_setsendkeyboardstatusfunc)
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetSendKeyboardStatusFunc}
  * 将此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -330,7 +245,7 @@ typedef void (*OH_TextEditorProxy_SendKeyboardStatusFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应据此执行对应的回车键行为（如搜索、发送、完成等）。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetSendEnterKeyFunc](#oh_texteditorproxy_setsendenterkeyfunc)将此回调设置到
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetSendEnterKeyFunc}将此回调设置到
  * TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -348,7 +263,7 @@ typedef void (*OH_TextEditorProxy_SendEnterKeyFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应据此移动光标位置，并更新光标显示。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetMoveCursorFunc](#oh_texteditorproxy_setmovecursorfunc)将此回调设置到
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetMoveCursorFunc}将此回调设置到
  * TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -365,7 +280,7 @@ typedef void (*OH_TextEditorProxy_MoveCursorFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应将start到end范围内的文本选中，并更新选中状态和UI显示。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetHandleSetSelectionFunc](#oh_texteditorproxy_sethandlesetselectionfunc)
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetHandleSetSelectionFunc}
  * 将此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -382,7 +297,7 @@ typedef void (*OH_TextEditorProxy_HandleSetSelectionFunc)(
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应据此执行对应的扩展编辑动作。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetHandleExtendActionFunc](#oh_texteditorproxy_sethandleextendactionfunc)
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetHandleExtendActionFunc}
  * 将此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -400,8 +315,7 @@ typedef void (*OH_TextEditorProxy_HandleExtendActionFunc)(
  *     <br>
  *     <br>使用后效果：回调返回后，输入法应用将读取text和length中的数据用于上下文分析。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetGetLeftTextOfCursorFunc]
- * (#oh_texteditorproxy_setgetlefttextofcursorfunc)将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetGetLeftTextOfCursorFunc}
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @param number 输入参数，要获取的字符数量（单位：字符个数）。取值范围：大于0。取值原则：若number超过光标左侧已有文本长度，应返
@@ -422,8 +336,7 @@ typedef void (*OH_TextEditorProxy_GetLeftTextOfCursorFunc)(
  *     <br>
  *     <br>使用后效果：回调返回后，输入法应用将读取text和length中的数据用于上下文分析。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetGetRightTextOfCursorFunc]
- * (#oh_texteditorproxy_setgetrighttextofcursorfunc)将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetGetRightTextOfCursorFunc}
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @param number 输入参数，要获取的字符数量（单位：字符个数）。取值范围：大于0。取值原则：若number超过光标右侧剩余文本长度，应返
@@ -443,8 +356,7 @@ typedef void (*OH_TextEditorProxy_GetRightTextOfCursorFunc)(
  *     <br>
  *     <br>使用后效果：回调返回后，输入法应用将读取返回的索引值用于定位上下文。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetGetTextIndexAtCursorFunc]
- * (#oh_texteditorproxy_setgettextindexatcursorfunc)将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetGetTextIndexAtCursorFunc}
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @return 返回光标在文本内容中的字符索引位置，索引从0开始计数（单位：字符偏移量）。取值范围：大于等于0且小于文本总长度。
@@ -454,13 +366,11 @@ typedef int32_t (*OH_TextEditorProxy_GetTextIndexAtCursorFunc)(InputMethod_TextE
 /**
  * @brief 输入法应用发送私有数据命令时触发的回调函数。开发者需实现此函数，在函数中处理输入法应用发送的私有命令数据。
  *     <br>
- *     <br>使用场景：当输入法应用通过[OH_InputMethodProxy_SendPrivateCommand](capi-inputmethod-inputmethod-proxy-capi-h.
- * md#oh_inputmethodproxy_sendprivatecommand)向编辑框发送私有命令时，系统将自动调用此回调。
+ *     <br>使用场景：当输入法应用通过{@link OH_InputMethodProxy_SendPrivateCommand}向编辑框发送私有命令时，系统将自动调用此回调。
  *     <br>
  *     <br>使用后效果：回调返回后，输入法应用将根据返回值判断命令是否被成功处理。
  *     <br>
- *     <br>前置条件：须通过[OH_TextEditorProxy_SetReceivePrivateCommandFunc]
- * (#oh_texteditorproxy_setreceiveprivatecommandfunc)将此回调设置到TextEditorProxy中，并通过Attach完成注册。
+ *     <br>前置条件：须通过{@link OH_TextEditorProxy_SetReceivePrivateCommandFunc}
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
  * @param privateCommand 输入指针，私有数据命令数组。此指针仅在回调执行期间有效，回调返回后该内存将被释放，不可再访问。开发者应在
@@ -480,7 +390,7 @@ typedef int32_t (*OH_TextEditorProxy_ReceivePrivateCommandFunc)(
  *     <br>
  *     <br> 使用后效果：回调执行后，编辑框应将text内容以预上屏样式显示在start到end范围内，并将返回值反馈给输入法。
  *     <br>
- *     <br> 前置条件：须通过[OH_TextEditorProxy_SetSetPreviewTextFunc](#oh_texteditorproxy_setsetpreviewtextfunc)将此回调
+ *     <br> 前置条件：须通过{@link OH_TextEditorProxy_SetSetPreviewTextFunc}将此回调
  * 设置到TextEditorProxy中，并通过Attach完成注册。编辑框需在TextConfig中设置支持预上屏（supported=true）。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -495,6 +405,37 @@ typedef int32_t (*OH_TextEditorProxy_ReceivePrivateCommandFunc)(
 typedef int32_t (*OH_TextEditorProxy_SetPreviewTextFunc)(
     InputMethod_TextEditorProxy *textEditorProxy, const char16_t text[], size_t length, int32_t start, int32_t end);
 /**
+ * @brief 输入法设置带样式的预上屏文本时触发的回调函数。与{@link OH_TextEditorProxy_SetPreviewTextFunc}类似，但额外携带预上屏
+ * 文本样式信息。开发者需实现此函数，在函数中将text参数指定的文本内容以指定的样式插入到编辑框的光标位置。
+ * 与{@link OH_TextEditorProxy_FinishTextPreviewFunc}配合使用：先调用SetPreviewTextWithStyleFunc设置带样式的预上屏内容，
+ * 当用户选择候选词或取消输入时，调用FinishTextPreviewFunc结束预上屏。
+ * <br>
+ * <br> 使用场景：当输入法应用需要展示带有样式的候选文本（如拼音输入时的预上屏文本）时，系统将自动调用此回调。
+ * <br>
+ * <br> 使用后效果：回调执行后，编辑框应将text内容以预上屏样式显示在start到end范围内，并按照style参数指定的样式进行渲染，
+ * 同时将返回值反馈给输入法。
+ * <br>
+ * <br> 前置条件：须通过{@link OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc}
+ * {@link OH_InputMethodController_Attach}完成注册。
+ *
+ * <br>**说明：**
+ * <br>当输入法应用设置带有样式的预上屏文本时，会同时回调{@link OH_TextEditorProxy_SetPreviewTextFunc}，开发者需要注意避免重复
+ * <br>处理预上屏文本内容。
+ * 
+ * @param textEditorProxy [in] 输入指针，指向当前被回调的{@link InputMethod_TextEditorProxy}实例。
+ * @param text [in] 输入指针，请求设置为预上屏样式的文本内容，采用UTF-16编码。此指针仅在回调执行期间有效，回调返回后该内存将被
+ *     释放，不可再访问。
+ * @param length [in] 输入参数，预上屏文本的字符数量（单位：char16_t字符个数）。
+ * @param start [in] 输入参数，预上屏文本起始光标位置（单位：字符偏移量，相对于文本开头）。
+ * @param end [in] 输入参数，预上屏文本结束光标位置（单位：字符偏移量，相对于文本开头）。
+ * @param style [in] 输入指针，表示预上屏文本的样式，参见{@link OH_InputMethod_PreviewTextStyle}。
+ * @return 返回处理结果。0表示成功，非0表示失败。
+ * @since 26.1.0
+ */
+typedef int32_t (*OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc)(
+    InputMethod_TextEditorProxy *textEditorProxy, const char16_t text[], uint32_t length, int32_t start, int32_t end,
+    const OH_InputMethod_PreviewTextStyle *style);
+/**
  * @brief 输入法结束预上屏时触发的回调函数。此函数用于清理预上屏状态，通常在用户选择候选词（确定输入）或取消输入时调用。
  * 与{@link OH_TextEditorProxy_SetPreviewTextFunc}配合使用。
  *     <br>
@@ -502,7 +443,7 @@ typedef int32_t (*OH_TextEditorProxy_SetPreviewTextFunc)(
  *     <br>
  *     <br> 使用后效果：回调执行后，编辑框应清理预上屏显示状态，恢复到正常文本显示。
  *     <br>
- *     <br> 前置条件：须通过[OH_TextEditorProxy_SetFinishTextPreviewFunc](#oh_texteditorproxy_setfinishtextpreviewfunc)将
+ *     <br> 前置条件：须通过{@link OH_TextEditorProxy_SetFinishTextPreviewFunc}将
  * 此回调设置到TextEditorProxy中，并通过Attach完成注册。
  *
  * @param textEditorProxy 输入指针，指向当前被回调的TextEditorProxy实例。
@@ -518,7 +459,7 @@ typedef void (*OH_TextEditorProxy_FinishTextPreviewFunc)(InputMethod_TextEditorP
  *     <br>
  *     <br> 使用后效果：创建成功后返回一个新的TextEditorProxy实例指针，后续可通过Set*Func接口注册回调函数。
  *     <br>
- *     <br> 生命周期管理：返回的对象必须通过[OH_TextEditorProxy_Destroy](#oh_texteditorproxy_destroy)销毁，Create与Destroy
+ *     <br> 生命周期管理：返回的对象必须通过{@link OH_TextEditorProxy_Destroy}销毁，Create与Destroy
  * 必须配对使用。未销毁会导致内存泄漏。同一个实例只能被销毁一次。
  *
  * @return 如果创建成功，返回一个指向新创建的{@link InputMethod_TextEditorProxy}实例的指针。如果创建失败，返回NULL，可能的失败
@@ -534,7 +475,7 @@ InputMethod_TextEditorProxy *OH_TextEditorProxy_Create(void);
  *     <br>
  *     <br>使用后效果：创建成功后返回一个新的TextEditorProxy实例指针，后续可通过Set*Func接口注册回调函数。
  *     <br>
- *     <br>生命周期管理：返回的对象必须通过[OH_TextEditorProxy_Destroy](#oh_texteditorproxy_destroy)销毁，Create与Destroy必
+ *     <br>生命周期管理：返回的对象必须通过{@link OH_TextEditorProxy_Destroy}销毁，Create与Destroy必
  * 须配对使用。未销毁会导致内存泄漏。同一个实例只能被销毁一次。
  *
  * @param proxy 输入指针，表示指向即将被销毁的{@link InputMethod_TextEditorProxy}实例的指针。若传入NULL，函数不做任何处理，不
@@ -551,15 +492,17 @@ void OH_TextEditorProxy_Destroy(InputMethod_TextEditorProxy *proxy);
  *     <br> 使用后效果：设置成功后，GetTextConfigFunc回调将被注册到TextEditorProxy中，Attach后当输入法请求获取配置时将自动触发
  * 此回调。
  *     <br>
- *     <br> 前置条件：proxy须先通过[OH_TextEditorProxy_Create](#oh_texteditorproxy_create)创建。
+ *     <br> 前置条件：proxy须先通过{@link OH_TextEditorProxy_Create}创建。
  *
  * @param proxy 输入指针，指向即将被设置的{@link InputMethod_TextEditorProxy}实例的指针。不可为NULL，若传入NULL将返回
  * IME_ERR_NULL_POINTER。
  * @param getTextConfigFunc 输入参数，表示被设置到proxy的回调函数{@link OH_TextEditorProxy_GetTextConfigFunc}。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针，proxy或getTextConfigFunc为NULL。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针，proxy或getTextConfigFunc为NULL。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetGetTextConfigFunc(
@@ -576,9 +519,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetGetTextConfigFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param insertTextFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetInsertTextFunc(
@@ -595,9 +540,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetInsertTextFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param deleteForwardFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetDeleteForwardFunc(
@@ -614,9 +561,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetDeleteForwardFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param deleteBackwardFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetDeleteBackwardFunc(
@@ -628,9 +577,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetDeleteBackwardFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param sendKeyboardStatusFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetSendKeyboardStatusFunc(
@@ -642,9 +593,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetSendKeyboardStatusFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param sendEnterKeyFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetSendEnterKeyFunc(
@@ -656,9 +609,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetSendEnterKeyFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param moveCursorFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetMoveCursorFunc(
@@ -670,9 +625,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetMoveCursorFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param handleSetSelectionFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetHandleSetSelectionFunc(
@@ -684,9 +641,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetHandleSetSelectionFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param handleExtendActionFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetHandleExtendActionFunc(
@@ -698,9 +657,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetHandleExtendActionFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param getLeftTextOfCursorFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetGetLeftTextOfCursorFunc(
@@ -712,9 +673,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetGetLeftTextOfCursorFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param getRightTextOfCursorFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetGetRightTextOfCursorFunc(
@@ -726,9 +689,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetGetRightTextOfCursorFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param getTextIndexAtCursorFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetGetTextIndexAtCursorFunc(
@@ -740,9 +705,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetGetTextIndexAtCursorFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param receivePrivateCommandFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetReceivePrivateCommandFunc(
@@ -754,13 +721,33 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetReceivePrivateCommandFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param setPreviewTextFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetSetPreviewTextFunc(
     InputMethod_TextEditorProxy *proxy, OH_TextEditorProxy_SetPreviewTextFunc setPreviewTextFunc);
+/**
+ * @brief 将函数{@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc}设置到
+ * {@link InputMethod_TextEditorProxy}中。如果注册此函数，触发预上屏时与SetPreviewTextFunc都会回调，
+ * 请注意不要重复处理预上屏内容。
+ *
+ * @param proxy [in] 输入指针，指向即将被设置的{@link InputMethod_TextEditorProxy}实例的指针。不可为NULL。
+ * @param setPreviewTextWithStyleFunc [in] 输入参数，表示被设置到proxy的回调函数
+ *     {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc}。不可为NULL。
+ * @return 返回一个特定的错误码。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+InputMethod_ErrorCode OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc(InputMethod_TextEditorProxy *proxy,
+    OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc setPreviewTextWithStyleFunc);
 /**
  * @brief 将函数{@link OH_TextEditorProxy_FinishTextPreviewFunc}设置到{@link InputMethod_TextEditorProxy}中。此设置须在
  * Attach之前完成。
@@ -768,9 +755,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetSetPreviewTextFunc(
  * @param proxy 输入指针，指向即将被设置的TextEditorProxy实例的指针。不可为NULL。
  * @param finishTextPreviewFunc 输入参数，表示被设置到proxy的回调函数。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetFinishTextPreviewFunc(
@@ -783,9 +772,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetFinishTextPreviewFunc(
  * @param getTextConfigFunc 输出指针，表示从proxy获取到的函数指针。由调用者分配内存，函数将把回调函数指针写入此地址。不可为
  * NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针，proxy或getTextConfigFunc为NULL。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针，proxy或getTextConfigFunc为NULL。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetGetTextConfigFunc(
@@ -796,9 +787,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetGetTextConfigFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param insertTextFunc 输出指针，表示从proxy获取到的函数指针。由调用者分配内存。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetInsertTextFunc(
@@ -809,9 +802,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetInsertTextFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param deleteForwardFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetDeleteForwardFunc(
@@ -822,9 +817,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetDeleteForwardFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param deleteBackwardFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetDeleteBackwardFunc(
@@ -835,9 +832,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetDeleteBackwardFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param sendKeyboardStatusFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetSendKeyboardStatusFunc(
@@ -848,9 +847,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetSendKeyboardStatusFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param sendEnterKeyFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetSendEnterKeyFunc(
@@ -861,9 +862,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetSendEnterKeyFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param moveCursorFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetMoveCursorFunc(
@@ -874,9 +877,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetMoveCursorFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param handleSetSelectionFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetHandleSetSelectionFunc(
@@ -887,9 +892,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetHandleSetSelectionFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param handleExtendActionFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetHandleExtendActionFunc(
@@ -900,9 +907,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetHandleExtendActionFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param getLeftTextOfCursorFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetGetLeftTextOfCursorFunc(
@@ -913,9 +922,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetGetLeftTextOfCursorFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param getRightTextOfCursorFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetGetRightTextOfCursorFunc(
@@ -926,9 +937,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetGetRightTextOfCursorFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param getTextIndexAtCursorFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetGetTextIndexAtCursorFunc(
@@ -939,9 +952,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetGetTextIndexAtCursorFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param receivePrivateCommandFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetReceivePrivateCommandFunc(
@@ -952,22 +967,43 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetReceivePrivateCommandFunc(
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param setPreviewTextFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetSetPreviewTextFunc(
     InputMethod_TextEditorProxy *proxy, OH_TextEditorProxy_SetPreviewTextFunc *setPreviewTextFunc);
+/**
+ * @brief 从{@link InputMethod_TextEditorProxy}中获取
+ * {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc}函数。
+ *
+ * @param proxy [in] 输入指针，指向被读取的{@link InputMethod_TextEditorProxy}实例的指针。不可为NULL。
+ * @param setPreviewTextWithStyleFunc [out] 输出指针，表示从proxy获取到的函数指针
+ *     {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc}。不可为NULL。
+ * @return 返回一个特定的错误码。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+InputMethod_ErrorCode OH_InputMethod_TextEditorProxy_GetSetPreviewTextWithStyleFunc(InputMethod_TextEditorProxy *proxy,
+    OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc *setPreviewTextWithStyleFunc);
 /**
  * @brief 从{@link InputMethod_TextEditorProxy}中获取{@link OH_TextEditorProxy_FinishTextPreviewFunc}函数。
  *
  * @param proxy 输入指针，指向被读取的TextEditorProxy实例的指针。不可为NULL。
  * @param finishTextPreviewFunc 输出指针，表示从proxy获取到的函数指针。不可为NULL。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 表示成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 表示成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextEditorProxy_GetFinishTextPreviewFunc(
@@ -984,7 +1020,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetFinishTextPreviewFunc(
  *     <br>使用后效果：设置为true后，除GetTextConfigFunc外的所有回调将在主线程执行，避免多线程并发但需注意避免在回调内执行耗时操
  * 作；设置为false后，回调在IPC线程执行，响应更快但可能存在并发问题。
  *     <br>
- *     <br>前置条件：proxy须先通过[OH_TextEditorProxy_Create](#oh_texteditorproxy_create)创建。建议在Attach之前调用此接口配
+ *     <br>前置条件：proxy须先通过{@link OH_TextEditorProxy_Create}创建。建议在Attach之前调用此接口配
  * 置线程策略。
  *
  * @param proxy 输入指针，指向目标InputMethod_TextEditorProxy实例的指针。不可为NULL，若传入NULL将返回IME_ERR_NULL_POINTER。
@@ -992,9 +1028,11 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetFinishTextPreviewFunc(
  * 免多线程并发问题），避免在回调内执行耗时操作防止主线程阻塞；false-回调函数在IPC线程执行（可能存在多线程并发情况），响应速度更
  * 快。
  * @return 返回一个特定的错误码。
- *     <br>{@link IME_ERR_OK} - 配置成功。
- *     <br>{@link IME_ERR_NULL_POINTER} - 当proxy为NULL时返回。
- *     <br>具体错误码可以参考{@link InputMethod_ErrorCode}。
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - 配置成功。</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - 当proxy为NULL时返回。</li>
+ *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
+ *     </ul>
  * @since 22
  */
 InputMethod_ErrorCode OH_TextEditorProxy_SetCallbackInMainThread(

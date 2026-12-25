@@ -17,8 +17,7 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Provides UI capabilities of ArkUI on the native side, such as UI component creation and destruction,
- * tree node operations, attribute setting, and event listening.
+ * @brief 提供ArkUI在Native侧的UI能力，如UI组件创建、销毁、树节点操作、属性设置、事件监听等。
  *
  * @since 12
  */
@@ -153,6 +152,32 @@ typedef enum {
      */
     ARKUI_IMMERSIVE_MODE_EXTEND,
 } ArkUI_ImmersiveMode;
+
+/**
+ * @brief 枚举弹窗的握持手适配模式。
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief 不做适配，弹窗保持当前布局。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_NONE = 0,
+    /**
+     * @brief 弹窗跟随触发组件的位置。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR = 1,
+    /**
+     * @brief 弹窗跟随握持手（握持设备的手）。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND = 2,
+} OH_ArkUI_NativeModule_HandednessMode;
 
 /**
  * @brief 弹窗在子窗口中的显示模式。
@@ -1096,7 +1121,7 @@ int32_t OH_ArkUI_CustomDialog_SetModalMode(ArkUI_CustomDialogOptions* options, b
 int32_t OH_ArkUI_CustomDialog_SetAutoCancel(ArkUI_CustomDialogOptions* options, bool autoCancel);
 
 /**
- * @brief 设置弹窗是否在子窗口显示此弹窗。
+ * @brief 设置弹窗是否在子窗口显示。
  *
  * @param options 弹窗参数。
  * @param showInSubwindow 设置弹窗需要显示在主窗口之外时，是否在子窗口显示此弹窗。值为true：弹窗可以显示在主窗口外，独立子窗口。值为false：弹窗显示在应用内，非独立子窗口。
@@ -1335,6 +1360,41 @@ int32_t OH_ArkUI_NativeModule_CustomDialog_SetSystemMaterialInOptions(
   */
 int32_t OH_ArkUI_NativeModule_CustomDialog_SetSystemMaterial(
     ArkUI_NativeDialogHandle handle, ArkUI_ImmersiveMaterialHandle material);
+
+/**
+  * @brief 设置弹窗参数的握持手适配模式。
+  *
+  * 弹窗向触发组件位置（OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR）或握持手（握持设备的手）
+  * （OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND）一侧偏移。当不存在触发组件或感知服务不可用时，
+  * 回退至当前布局。
+  *
+  * @param options 指向弹窗参数对象的指针。指针不能为NULL。
+  * @param mode 握持手适配模式，类型为{@link OH_ArkUI_NativeModule_HandednessMode}。
+  * @return 错误码。
+  *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
+  *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
+  * @since 26.1.0
+  */
+int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions(
+    ArkUI_CustomDialogOptions *options, OH_ArkUI_NativeModule_HandednessMode mode);
+ 
+/**
+  * @brief 设置指定弹窗的握持手适配模式。
+  *
+  * 弹窗向触发组件位置（OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR）或握持手（握持设备的手）
+  * （OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND）一侧偏移。当不存在触发组件或感知服务不可用时，
+  * 回退至当前布局。
+  * 该方法需要在调用show方法之前调用。
+  *
+  * @param handle 指向自定义弹窗控制器的指针。
+  * @param mode 握持手适配模式，类型为{@link OH_ArkUI_NativeModule_HandednessMode}。
+  * @return 错误码。
+  *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
+  *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
+  * @since 26.1.0
+  */
+int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandedness(
+    ArkUI_NativeDialogHandle handle, OH_ArkUI_NativeModule_HandednessMode mode);
 
 #ifdef __cplusplus
 };

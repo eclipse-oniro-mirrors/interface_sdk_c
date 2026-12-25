@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -37,6 +37,7 @@
 #define ARKUI_NATIVE_KEY_EVENT_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
 #include "native_type.h"
 #include "ui_input_event.h"
@@ -989,6 +990,234 @@ typedef enum {
 } ArkUI_KeyIntension;
 
 /**
+ * @brief 按键事件意图类型的正确拼写别名。
+ *
+ * 原类型名 {@link ArkUI_KeyIntension} 将保留以兼容已有接口。
+ *
+ * @since 26.1.0
+ */
+typedef ArkUI_KeyIntension OH_ArkUI_KeyIntention;
+
+/**
+ * @brief 创建可通过 {@link OH_ArkUI_KeyEvent_Dispatch} 分发的按键事件。
+ *
+ * @param event [out] 二级指针，指向创建的 **ArkUI_UIInputEvent** 对象，不能为空。成功时创建的事件写入
+ *     **event**，事件归调用方所有，必须调用{@link OH_ArkUI_KeyEvent_Destroy}释放。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空。</li>
+ *     </ul>
+ * @release arkui/OH_ArkUI_KeyEvent_Destroy {event}
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_Create(ArkUI_UIInputEvent** event);
+
+/**
+ * @brief 销毁通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件，并将事件指针置空。
+ *
+ * 当 **event** 不为空且 **event** 指向的事件指针为空时，函数执行成功。
+ *
+ * @param event [in] 二级指针，指向待销毁的 **ArkUI_UIInputEvent** 对象，不能为空。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或者输入事件不是通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_Destroy(ArkUI_UIInputEvent** event);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件类型。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param type [in] 按键事件类型。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetType(ArkUI_UIInputEvent* event, ArkUI_KeyEventType type);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件键码。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param keyCode [in] 按键键码，取值由 {@link ArkUI_KeyCode} 定义。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyCode(ArkUI_UIInputEvent* event, int32_t keyCode);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件键值。
+ *
+ * 本函数会复制 **keyText**。函数返回后，调用方可以释放或复用原字符串。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param keyText [in] 以空字符结尾的按键键值，UTF-8编码，不能为空。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyText(ArkUI_UIInputEvent* event, const char* keyText);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件输入设备类型。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param keySource [in] 输入设备类型。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeySource(ArkUI_UIInputEvent* event, ArkUI_KeySourceType keySource);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件设备ID。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param deviceId [in] 设备ID，由系统分配的输入设备标识。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetDeviceId(ArkUI_UIInputEvent* event, int32_t deviceId);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件Unicode码值。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param unicode [in] Unicode码值，必须为有效的Unicode码位。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetUnicode(ArkUI_UIInputEvent* event, uint32_t unicode);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件发生时间。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param timestamp [in] 事件发生时间，单位为ns，时间基准与{@link OH_ArkUI_UIInputEvent_GetEventTime}一致。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetEventTime(ArkUI_UIInputEvent* event, int64_t timestamp);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件中所有已按下的按键。
+ *
+ * 本函数会复制 **pressedKeyCodes**。函数返回后，调用方可以释放或复用原数组。
+ * 将 **pressedKeyCodes** 传入空指针、**length** 传入 **0** 可以清空已按下的按键。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param pressedKeyCodes [in] 所有已按下按键的键码数组，仅当 **length** 为 **0** 时可以为 <b>nullptr</b>。
+ *     每个元素的取值由 {@link ArkUI_KeyCode} 定义。
+ * @param length [in] **pressedKeyCodes** 中的元素个数，必须大于等于 **0**。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetPressedKeys(
+    ArkUI_UIInputEvent* event, const int32_t* pressedKeyCodes, int32_t length);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件意图码。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param intentionCode [in] 按键事件关联的意图码。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetKeyIntentionCode(
+    ArkUI_UIInputEvent* event, OH_ArkUI_KeyIntention intentionCode);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件NumLock状态。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param isNumLockOn [in] NumLock是否激活。true表示处于激活状态，false表示处于未激活状态。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetNumLockOn(ArkUI_UIInputEvent* event, bool isNumLockOn);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件CapsLock状态。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param isCapsLockOn [in] CapsLock是否激活。true表示处于激活状态，false表示处于未激活状态。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetCapsLockOn(ArkUI_UIInputEvent* event, bool isCapsLockOn);
+
+/**
+ * @brief 设置通过 {@link OH_ArkUI_KeyEvent_Create} 创建的按键事件ScrollLock状态。
+ *
+ * @param event [in] 目标 **ArkUI_UIInputEvent** 对象的指针，不能为空，且必须是
+ *     通过{@link OH_ArkUI_KeyEvent_Create}创建的按键事件。
+ * @param isScrollLockOn [in] ScrollLock是否激活。true表示处于激活状态，false表示处于未激活状态。
+ * @return 错误码。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} **event** 为空，或不是通过 {@link OH_ArkUI_KeyEvent_Create}创建的按键事件。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent* event, bool isScrollLockOn);
+
+/**
  * @brief 获取按键的类型。
  *
  * @param event ArkUI_UIInputEvent事件指针。
@@ -1104,6 +1333,479 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsCapsLockOn(const ArkUI_UIInputEvent* event, 
  * @since 19
  */
 ArkUI_ErrorCode OH_ArkUI_KeyEvent_IsScrollLockOn(const ArkUI_UIInputEvent* event, bool* state);
+
+/**
+ * @brief 枚举键盘快捷键支持的修饰键。
+ *
+ * 枚举值为位标志，可以使用按位或运算符进行组合。
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief 不使用修饰键。该值仅可与功能键一起使用。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE = 0,
+    /**
+     * @brief Ctrl键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_CTRL = 1,
+    /**
+     * @brief Shift键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_SHIFT = 2,
+    /**
+     * @brief Alt键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_ALT = 4,
+} OH_ArkUI_KeyboardShortcutModifierKey;
+
+/**
+ * @brief 枚举键盘快捷键支持的功能键。
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief Esc键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_ESC = 0,
+    /**
+     * @brief F1键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F1 = 1,
+    /**
+     * @brief F2键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F2 = 2,
+    /**
+     * @brief F3键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F3 = 3,
+    /**
+     * @brief F4键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F4 = 4,
+    /**
+     * @brief F5键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F5 = 5,
+    /**
+     * @brief F6键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F6 = 6,
+    /**
+     * @brief F7键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F7 = 7,
+    /**
+     * @brief F8键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F8 = 8,
+    /**
+     * @brief F9键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F9 = 9,
+    /**
+     * @brief F10键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F10 = 10,
+    /**
+     * @brief F11键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F11 = 11,
+    /**
+     * @brief F12键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F12 = 12,
+    /**
+     * @brief Tab键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_TAB = 13,
+    /**
+     * @brief 向上方向键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_UP = 14,
+    /**
+     * @brief 向下方向键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_DOWN = 15,
+    /**
+     * @brief 向左方向键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_LEFT = 16,
+    /**
+     * @brief 向右方向键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_RIGHT = 17,
+    /**
+     * @brief CapsLock键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_CAPS_LOCK = 18,
+    /**
+     * @brief ScrollLock键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_SCROLL_LOCK = 19,
+    /**
+     * @brief Pause/Break键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_PAUSE_BREAK = 20,
+    /**
+     * @brief NumLock键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_NUM_LOCK = 21,
+    /**
+     * @brief Insert键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_INSERT = 22,
+    /**
+     * @brief Delete键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DELETE = 23,
+    /**
+     * @brief Home键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_HOME = 24,
+    /**
+     * @brief End键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_END = 25,
+    /**
+     * @brief Page Up键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_PAGE_UP = 26,
+    /**
+     * @brief Page Down键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_PAGE_DOWN = 27,
+    /**
+     * @brief Enter键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_ENTER = 28,
+    /**
+     * @brief Backspace键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_BACKSPACE = 29,
+} OH_ArkUI_KeyboardShortcutFunctionKey;
+
+/**
+ * @brief 枚举键盘快捷键支持的按键类型。
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief 字符键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER = 0,
+    /**
+     * @brief 功能键。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_FUNCTION_KEY = 1,
+} OH_ArkUI_KeyboardShortcutKeyType;
+
+/**
+ * @brief 定义键盘快捷键按键结构体，描述快捷键按键的设计逻辑，如按键类型和按键值。应用可注册和管理自定义快捷键。
+ * @see OH_ArkUI_KeyboardShortcutKey_Create
+ * @see OH_ArkUI_KeyboardShortcutKey_Destroy
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_ArkUI_KeyboardShortcutKey OH_ArkUI_KeyboardShortcutKey;
+
+/**
+ * @brief 创建键盘快捷键按键对象。可调用{@link OH_ArkUI_KeyboardShortcutKey_Destroy}销毁键盘快捷键按键对象。
+ *
+ * @return 键盘快捷键按键对象。
+ *     <ul>
+ *     <li>成功时返回归调用方所有的{@link OH_ArkUI_KeyboardShortcutKey}对象，调用方必须通过
+ *     {@link OH_ArkUI_KeyboardShortcutKey_Destroy}释放。</li>
+ *     <li>操作失败时（例如内存分配失败）返回<b>nullptr</b>。</li>
+ *     </ul>
+ * @release arkui/OH_ArkUI_KeyboardShortcutKey_Destroy {return}
+ * @since 26.1.0
+ */
+OH_ArkUI_KeyboardShortcutKey* OH_ArkUI_KeyboardShortcutKey_Create(void);
+
+/**
+ * @brief 销毁键盘快捷键按键对象。
+ *
+ * @param key [in] 键盘快捷键按键对象。
+ * @since 26.1.0
+ */
+void OH_ArkUI_KeyboardShortcutKey_Destroy(OH_ArkUI_KeyboardShortcutKey** key);
+
+/**
+ * @brief 设置键盘快捷键按键的类型。
+ *
+ * @param key [in] 键盘快捷键按键对象指针。
+ * @param type [in] 按键类型。
+ * @since 26.1.0
+ */
+void OH_ArkUI_KeyboardShortcutKey_SetType(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutKeyType type);
+
+/**
+ * @brief 获取键盘快捷键按键的类型。
+ *
+ * @param key [in] 键盘快捷键按键对象指针。
+ * @return 按键类型。
+ *     <ul>
+ *     <li>按键类型。</li>
+ *     <li>如果<b>key</b>为<b>nullptr</b>，则返回{@link OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER}。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_ArkUI_KeyboardShortcutKey* key);
+
+/**
+ * @brief 设置字符键盘快捷键按键的字符。调用此函数前，按键类型必须已设置为
+ * {@link OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER}。
+ *
+ * @param key [in] 键盘快捷键按键对象指针。
+ * @param character [in] 可通过键盘输入的单个字符。
+ * @since 26.1.0
+ */
+void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key, char character);
+
+/**
+ * @brief 获取字符键盘快捷键按键的字符。
+ *
+ * @param key [in] 键盘快捷键按键对象指针。
+ * @return 字符。
+ *     <ul>
+ *     <li>字符。</li>
+ *     <li>如果<b>key</b>为<b>nullptr</b>，则返回<b>'\\0'</b>。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKey* key);
+
+/**
+ * @brief 设置功能键盘快捷键按键的功能键。调用此函数前，按键类型必须已设置为
+ * {@link OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_FUNCTION_KEY}。
+ *
+ * @param key [in] 键盘快捷键按键对象指针。
+ * @param functionKey [in] 功能键。
+ * @since 26.1.0
+ */
+void OH_ArkUI_KeyboardShortcutKey_SetFunctionKey(
+    OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutFunctionKey functionKey);
+
+/**
+ * @brief 获取功能键盘快捷键按键的功能键。
+ *
+ * @param key [in] 键盘快捷键按键对象指针。
+ * @return 功能键。
+ *     <ul>
+ *     <li>功能键。</li>
+ *     <li>如果<b>key</b>为<b>nullptr</b>，则返回{@link OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_ESC}。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_ArkUI_KeyboardShortcutFunctionKey OH_ArkUI_KeyboardShortcutKey_GetFunctionKey(
+    const OH_ArkUI_KeyboardShortcutKey* key);
+
+/**
+ * @brief 定义应用级键盘快捷键的回调信息。
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_ArkUI_ApplicationShortcutCallbackInfo OH_ArkUI_ApplicationShortcutCallbackInfo;
+
+/**
+ * @brief 定义应用级键盘快捷键触发时调用的回调函数。该回调在触发快捷键的UI实例对应的UI线程上执行。
+ *
+ * @param info [out] 指向触发快捷键的UI实例回调信息对象的指针，不能为空。使用
+ *     {@link OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext}获取对应的UI上下文。该对象仅在回调执行期间
+ *     有效，不得持有。
+ * @param userData [out] 注册快捷键时传入的用户自定义数据。该值不会被复制，在快捷键注销前必须保持有效。
+ * @since 26.1.0
+ */
+typedef void (*OH_ArkUI_ApplicationShortcutCallback)(
+    const OH_ArkUI_ApplicationShortcutCallbackInfo* info,
+    void* userData
+);
+
+/**
+ * @brief 获取触发应用级键盘快捷键的UI实例对应的UI上下文。
+ *
+ * @param info [in] 指向{@link OH_ArkUI_ApplicationShortcutCallback}接收到的单个回调信息对象的指针，
+ *     不能为空。
+ * @return UI上下文。
+ *     <ul>
+ *     <li>触发快捷键的UI实例对应的UI上下文。</li>
+ *     <li>如果<b>info</b>无效，则返回<b>nullptr</b>。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(
+    const OH_ArkUI_ApplicationShortcutCallbackInfo* info);
+
+/**
+ * @brief 注册应用级键盘快捷键。该快捷键在应用内全局生效。
+ * 如果存在匹配的组件级快捷键，则优先触发组件级快捷键。
+ *
+ * 每次注册生成一个应用内唯一的正整数注册标识符，即使快捷键和回调相同，标识符也不同。
+ * 同一个快捷键的多次注册均被保留。快捷键触发时，按注册标识符递增的顺序依次调用所有匹配的回调函数。
+ * 注册标识符在应用运行期间不复用。
+ *
+ * @param key [in] 指向键盘快捷键按键对象的指针，不能为<b>nullptr</b>。该对象通过
+ *     {@link OH_ArkUI_KeyboardShortcutKey_Create}创建。字符键通过
+ *     {@link OH_ArkUI_KeyboardShortcutKey_SetCharacter}设置的字符必须为单个可通过键盘输入的字符。
+ * @param modifierKeys [in] 修饰键位掩码。使用{@link OH_ArkUI_KeyboardShortcutModifierKey}中的值进行按位或组合。功能键可使用
+ *     {@link OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE}注册不带修饰键的快捷键，字符键至少需要指定一个修饰键。
+ *     仅接受{@link OH_ArkUI_KeyboardShortcutModifierKey}中定义的位，设置其他位时返回
+ *     {@link ARKUI_ERROR_CODE_PARAM_INVALID}。
+ * @param userData [in] 传递给回调函数的用户自定义数据，可以为<b>nullptr</b>。该值不会被复制，
+ *     在快捷键注销前必须保持有效。如果在事件分发期间注销快捷键，该数据须保持有效直至本次事件分发结束。
+ * @param callback [in] 快捷键触发时调用的回调函数，不能为<b>nullptr</b>。
+ * @param registrationId [out] 用于接收本次快捷键绑定注册标识符的输出指针，不能为<b>nullptr</b>。
+ *     仅在注册成功时写入，注册失败时保持原值。
+ * @return 返回执行结果。
+ *     <ul>
+ *     <li>如果操作成功，则返回{@link ARKUI_ERROR_CODE_NO_ERROR}。</li>
+ *     <li>如果参数无效，则返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。</li>
+ *     <li>如果发生内部错误（如注册标识符耗尽），则返回{@link ARKUI_ERROR_CODE_INTERNAL_ERROR}。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys,
+    void* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t* registrationId);
+
+/**
+ * @brief 注销指定注册标识符对应的应用级键盘快捷键绑定。
+ *
+ * 仅移除该标识符对应的绑定，其他绑定不受影响。当前事件分发时已收集的回调函数仍可能执行。
+ * 标识符不存在或已注销时，不执行任何操作，仍返回成功。
+ *
+ * @param registrationId [in] 注册快捷键时获得的注册标识符。
+ * @return 返回执行结果。
+ *     <br>如果操作成功或注册标识符不存在，则返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId);
+
+/**
+ * @brief 定义组件级键盘快捷键触发时调用的回调函数。
+ *
+ * @param userData 注册快捷键时传入的用户自定义数据。
+ * @since 26.1.0
+ */
+typedef void (*OH_ArkUI_KeyboardShortcutCallback)(void* userData);
+
+/**
+ * @brief 为组件注册键盘快捷键。同一组件重复注册相同快捷键时，以最后一次注册为准。组件级快捷键的触发优先级
+ * 高于相同的应用级快捷键。
+ *
+ * @param node [in] 目标组件节点。
+ * @param key [in] 指向键盘快捷键按键对象的指针，不能为<b>nullptr</b>。该对象通过
+ *     {@link OH_ArkUI_KeyboardShortcutKey_Create}创建。字符键通过
+ *     {@link OH_ArkUI_KeyboardShortcutKey_SetCharacter}设置的字符必须为单个可通过键盘输入的字符。
+ * @param modifierKeys [in] 修饰键位掩码。使用{@link OH_ArkUI_KeyboardShortcutModifierKey}中的值进行按位或组合。功能键可使用
+ *     {@link OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE}注册不带修饰键的快捷键，字符键至少需要指定一个修饰键。
+ *     仅接受{@link OH_ArkUI_KeyboardShortcutModifierKey}中定义的位，设置其他位时返回
+ *     {@link ARKUI_ERROR_CODE_PARAM_INVALID}。
+ * @param userData [in] 传递给回调函数的用户自定义数据，可以为<b>nullptr</b>。该值不会被复制，
+ *     在快捷键注销前必须保持有效。
+ * @param callback [in] 快捷键触发时调用的回调函数。如果为<b>nullptr</b>，则触发组件的点击事件。
+ * @return 返回执行结果。
+ *     <ul>
+ *     <li>如果操作成功，则返回{@link ARKUI_ERROR_CODE_NO_ERROR}。</li>
+ *     <li>如果参数无效，则返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Register(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key,
+    uint32_t modifierKeys, void* userData, OH_ArkUI_KeyboardShortcutCallback callback);
+
+/**
+ * @brief 注销组件的键盘快捷键。如果没有注册匹配的快捷键，该操作仍然成功。
+ *
+ * @param node [in] 目标组件节点。
+ * @param key [in] 指向注册时所用键盘快捷键按键对象的指针，不能为<b>nullptr</b>。
+ * @param modifierKeys [in] 注册时使用的修饰键位掩码。仅接受{@link OH_ArkUI_KeyboardShortcutModifierKey}
+ *     中定义的位，设置其他位时返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。
+ * @return 返回执行结果。
+ *     <ul>
+ *     <li>如果操作成功，则返回{@link ARKUI_ERROR_CODE_NO_ERROR}。</li>
+ *     <li>如果参数无效，则返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Unregister(
+    ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys);
 
 #ifdef __cplusplus
 }

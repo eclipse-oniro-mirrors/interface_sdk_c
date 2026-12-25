@@ -57,14 +57,14 @@ typedef struct OH_VObject OH_VObject;
  *
  * @since 10
  */
-typedef struct OH_VObject {
+struct OH_VObject {
     /**
      * OH_VObject结构体的唯一标识符。
      */
     int64_t id;
 
     /**
-     * @brief 将int64类型的单个参数或者数组转换为OH_VObject类型的值。
+     * @brief 将int64类型的单个参数或者数组转换为{@link OH_VObject}类型的值。
      *
      * @param valueObject 表示指向{@link OH_VObject}实例的指针。
      * @param value 表示指向int64_t类型输入参数或int64_t类型数组的指针。
@@ -76,7 +76,7 @@ typedef struct OH_VObject {
     int (*putInt64)(OH_VObject *valueObject, int64_t *value, uint32_t count);
 
     /**
-     * @brief 将double类型的单个参数或者数组转换为OH_VObject类型的值。
+     * @brief 将double类型的单个参数或者数组转换为{@link OH_VObject}类型的值。
      *
      * @param valueObject 表示指向{@link OH_VObject}实例的指针。
      * @param value 表示指向double类型输入参数或double类型数组的指针。
@@ -88,7 +88,7 @@ typedef struct OH_VObject {
     int (*putDouble)(OH_VObject *valueObject, double *value, uint32_t count);
 
     /**
-     * @brief 将char *类型的字符数组转换为OH_VObject类型的值。
+     * @brief 将char *类型的字符数组转换为{@link OH_VObject}类型的值。
      *
      * @param valueObject 表示指向{@link OH_VObject}实例的指针。
      * @param value 表示const char *类型的输入参数。
@@ -99,7 +99,7 @@ typedef struct OH_VObject {
     int (*putText)(OH_VObject *valueObject, const char *value);
 
     /**
-     * @brief 将char *类型的字符串数组转换为OH_VObject类型的值。
+     * @brief 将char *类型的字符串数组转换为{@link OH_VObject}类型的值。
      *
      * @param valueObject 表示指向{@link OH_VObject}实例的指针。
      * @param value 表示const char *数组类型的输入参数。
@@ -111,7 +111,7 @@ typedef struct OH_VObject {
     int (*putTexts)(OH_VObject *valueObject, const char **value, uint32_t count);
 
     /**
-     * @brief 销毁OH_VObject对象，并回收该对象占用的内存。
+     * @brief 销毁{@link OH_VObject}对象，并回收该对象占用的内存。
      *
      * @param valueObject 表示指向{@link OH_VObject}实例的指针。
      * @return 返回操作是否成功，出错时返回对应的错误码。

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Huawei Device Co., Ltd.
+ * Copyright (c) 2023-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -17,11 +17,11 @@
  * @addtogroup UsbDdk
  * @{
  *
- * @brief 提供USB DDK接口，包括主机侧打开和关闭接口、管道同步异步读写通信、控制传输、中断传输等，适用于需要与USB设备进行底层交互和数据通信的场景，帮助开发者实现高效的USB设备驱动开发。
+ * @brief 提供USB DDK接口，包括主机侧打开和关闭接口、管道同步异步读写通信、控制传输、中断传输等，适用于需要与USB设备进行底层
+ * 交互和数据通信的场景，帮助开发者实现高效的USB设备驱动开发。
  *
  * @syscap SystemCapability.Driver.USB.Extension
  * @since 10
- * @version 1.0
  */
 
 /**
@@ -29,11 +29,11 @@
  *
  * @brief 提供USB DDK中的枚举类型与结构体定义，包括USB设备描述、控制传输、请求管道等核心数据结构，帮助开发者便捷地进行驱动开发。
  *
+ * @include <usb/usb_ddk_types.h>
  * @kit DriverDevelopmentKit
  * @library libusb_ndk.z.so
  * @syscap SystemCapability.Driver.USB.Extension
  * @since 10
- * @version 1.0
  */
 
 #ifndef USB_DDK_TYPES_H
@@ -49,7 +49,6 @@ extern "C" {
  * @brief 控制传输setup包，对应USB协议中的Setup Data。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbControlRequestSetup {
     /**
@@ -78,7 +77,6 @@ typedef struct UsbControlRequestSetup {
  * @brief 标准设备描述符，对应USB协议中Standard Device Descriptor。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDeviceDescriptor {
     /**
@@ -143,7 +141,6 @@ typedef struct UsbDeviceDescriptor {
  * @brief 标准配置描述符，对应USB协议中Standard Configuration Descriptor。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbConfigDescriptor {
     /**
@@ -184,7 +181,6 @@ typedef struct UsbConfigDescriptor {
  * @brief 标准接口描述符，对应USB协议中Standard Interface Descriptor。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbInterfaceDescriptor {
     /**
@@ -229,7 +225,6 @@ typedef struct UsbInterfaceDescriptor {
  * @brief 标准端点描述符，对应USB协议中Standard Endpoint Descriptor。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbEndpointDescriptor {
     /**
@@ -270,7 +265,6 @@ typedef struct UsbEndpointDescriptor {
  * @brief 端点描述符，包含标准端点描述符和未做解析的描述符信息。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkEndpointDescriptor {
     /**
@@ -280,7 +274,7 @@ typedef struct UsbDdkEndpointDescriptor {
     /**
      * 未做解析的描述符指针，包含特定于类或供应商的描述符。
      */
-    const uint8_t* extra;
+    const uint8_t *extra;
     /**
      * 未做解析的描述符长度。
      */
@@ -291,7 +285,6 @@ typedef struct UsbDdkEndpointDescriptor {
  * @brief 接口描述符，包含标准接口描述符和端点描述符等信息。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkInterfaceDescriptor {
     /**
@@ -305,7 +298,7 @@ typedef struct UsbDdkInterfaceDescriptor {
     /**
      * 未做解析的描述符指针，包含特定于类或供应商的描述符。
      */
-    const uint8_t* extra;
+    const uint8_t *extra;
     /**
      * 未做解析的描述符长度。
      */
@@ -316,7 +309,6 @@ typedef struct UsbDdkInterfaceDescriptor {
  * @brief USB接口，是特定接口下备用设置的集合。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkInterface {
     /**
@@ -333,7 +325,6 @@ typedef struct UsbDdkInterface {
  * @brief 配置描述符，包含标准配置描述符和接口描述符等信息。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkConfigDescriptor {
     /**
@@ -347,7 +338,7 @@ typedef struct UsbDdkConfigDescriptor {
     /**
      * 未做解析的描述符指针，包含特定于类或供应商的描述符。
      */
-    const uint8_t* extra;
+    const uint8_t *extra;
     /**
      * 未做解析的描述符长度。
      */
@@ -358,7 +349,6 @@ typedef struct UsbDdkConfigDescriptor {
  * @brief 请求管道，是USB数据传输请求的抽象，用于描述USB数据传输的基本配置参数，包括接口句柄、端点地址和超时时间。适用于需要进行USB数据传输的场景。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbRequestPipe {
     /**
@@ -379,7 +369,6 @@ typedef struct UsbRequestPipe {
  * @brief 设备内存映射，通过{@link OH_Usb_CreateDeviceMemMap}创建，使用映射后的缓冲区可提升数据传输性能。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDeviceMemMap {
     /**
@@ -408,7 +397,6 @@ typedef struct UsbDeviceMemMap {
  * @brief USB DDK 错误码定义。
  *
  * @since 10
- * @version 1.0
  */
 typedef enum {
     /**
@@ -416,12 +404,12 @@ typedef enum {
      */
     USB_DDK_SUCCESS = 0,
     /**
-     * @brief 操作失败。
+     * 操作失败。
      * @deprecated since 16
      */
     USB_DDK_FAILED = -1,
     /**
-     * @brief 没有权限。请检查确保应用已获取ohos.permission.ACCESS_DDK_USB权限。
+     * 没有权限。请检查确保应用已获取ohos.permission.ACCESS_DDK_USB权限。
      * @since 14
      */
     USB_DDK_NO_PERM = 201,
@@ -434,12 +422,12 @@ typedef enum {
      */
     USB_DDK_MEMORY_ERROR = 27400001,
     /**
-     * @brief 空指针异常，如传入的指针参数为空。请检查传入的指针参数是否有效。
+     * 空指针异常，如传入的指针参数为空。请检查传入的指针参数是否有效。
      * @deprecated since 16
      */
     USB_DDK_NULL_PTR = -5,
     /**
-     * @brief 设备忙，如设备正在执行其他操作或设备资源被占用。请等待设备空闲后重试，或释放已占用的设备资源。
+     * 设备忙，如设备正在执行其他操作或设备资源被占用。请等待设备空闲后重试，或释放已占用的设备资源。
      * @deprecated since 16
      */
     USB_DDK_DEVICE_BUSY = -6,
@@ -448,14 +436,14 @@ typedef enum {
      */
     USB_DDK_INVALID_OPERATION = 27400002,
     /**
-     * @brief 设备I/O操作失败。请检查设备连接是否正常、设备是否支持该操作。
+     * 设备I/O操作失败。请检查设备连接是否正常、设备是否支持该操作。
      * @since 14
      */
     USB_DDK_IO_FAILED = 27400003,
     /**
      * 传输超时。请检查设备响应是否正常或适当增加超时时间，在API version 16之前值为-7。
      */
-    USB_DDK_TIMEOUT = 27400004,
+    USB_DDK_TIMEOUT = 27400004
 } UsbDdkErrCode;
 
 /**
@@ -476,22 +464,24 @@ typedef struct Usb_DeviceArray {
 
 /**
  * @brief 非根集线器数组，用于存放{@link OH_Usb_GetNonRootHubs}接口获取到的非根集线器设备ID数组和数量。开发者申请非根集线器ID数组，使用完结构体后需释放申请的内存，否则会造成资源泄漏。
+ *
  * @since 26.0.0
  */
 typedef struct Usb_NonRootHubArray {
     /**
-     * @brief 开发者申请好的非根集线器设备ID数组首地址，申请的数组大小建议不超过128，以避免过度占用内存。非根USB集线器设备ID由总线号左移32位加上设备地址构造而成。
-     * @since 26.0.0
+     * 开发者申请好的非根集线器设备ID数组首地址，申请的数组大小建议不超过128，以避免过度占用内存。非根USB集线器设备ID由总线号左移32位加上设备地址构造而成。
      */
     uint64_t* nonRootHubIds;
+
     /**
-     * @brief 实际返回的非根集线器数量，根据数量遍历nonRootHubIds获得非根集线器设备ID。当该值为0时，表示不存在非根集线器设备。
-     * @since 26.0.0
+     * 实际返回的非根集线器数量，根据数量遍历nonRootHubIds获得非根集线器设备ID。当该值为0时，表示不存在非根集线器设备。
      */
     uint32_t num;
 } Usb_NonRootHubArray;
 #ifdef __cplusplus
 }
-/** @} */
 #endif /* __cplusplus */
+
+/** @} */
+
 #endif // USB_DDK_TYPES_H

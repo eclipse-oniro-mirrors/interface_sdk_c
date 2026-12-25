@@ -425,6 +425,13 @@ typedef enum Input_Result {
     INPUT_SERVICE_EXCEPTION = 3800001,
 
     /**
+     * @brief 此进程中已存在handler。
+     *
+     * @since 26.1.0
+     */
+    INPUT_REPEAT_HANDLER = 3800002,
+
+    /**
      * @brief 应用创建拦截后，再次执行创建拦截的操作。
      */
     INPUT_REPEAT_INTERCEPTOR = 4200001,
@@ -746,7 +753,7 @@ void OH_Input_SetKeySwitch(struct Input_KeyState* keyState, int32_t keySwitch);
 
 /**
  * @brief 注入按键事件。
- * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。
+ * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。
  * <br>从API version 20开始，建议先使用{@link OH_Input_RequestInjection}请求授权。然后通过{@link OH_Input_QueryAuthorizedStatus}查询授权状态，
  * 当授权状态为{@link AUTHORIZED}时，再使用该接口。
  * <br>从API version 22开始，如果注入了修饰键（KEYCODE_META_LEFT、KEYCODE_META_RIGHT、KEYCODE_CTRL_LEFT、
@@ -754,8 +761,10 @@ void OH_Input_SetKeySwitch(struct Input_KeyState* keyState, int32_t keySwitch);
  * KEYCODE_CAPS_LOCK、KEYCODE_SCROLL_LOCK、KEYCODE_NUM_LOCK）的按压事件（KEY_ACTION_DOWN）时，请及时注入该按键的抬起事件
  * （KEY_ACTION_UP），以避免该按键长时间处于按压状态。
  * <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+ * <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
  *
- * @permission ohos.permission.CONTROL_DEVICE
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
  * @param keyEvent [in] 按键事件对象，通过{@link OH_Input_CreateKeyEvent}接口可以创建按键事件对象。并通过{@link OH_Input_SetKeyEventKeyCode}、
  *     {@link OH_Input_SetKeyEventAction}接口可以设置按键事件的键值和按键事件的类型。
  *     <br>使用完需使用{@link OH_Input_DestroyKeyEvent}接口销毁按键事件对象。
@@ -945,12 +954,14 @@ Input_Result OH_Input_DispatchToNextHandler(int32_t eventId);
 
 /**
  * @brief 使用以指定屏幕左上角为原点的相对坐标系的坐标注入鼠标事件。
- * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。
+ * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。
  * <br>从API version 20开始，建议先使用{@link OH_Input_RequestInjection}请求授权。然后通过{@link OH_Input_QueryAuthorizedStatus}查询授权状态，
  * 当授权状态为{@link AUTHORIZED}时，再使用该接口。
  * <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+ * <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
  *
- * @permission ohos.permission.CONTROL_DEVICE
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
  * @param mouseEvent [in] 鼠标事件对象，通过{@link OH_Input_CreateMouseEvent}接口可以创建鼠标事件对象。
  *     <br>使用完需使用{@link OH_Input_DestroyMouseEvent}接口销毁鼠标事件对象。
  * @return OH_Input_InjectMouseEvent 函数返回值。
@@ -963,12 +974,14 @@ int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent* mouseEvent);
 
 /**
  * @brief 使用以主屏左上角为原点的全局坐标系的坐标注入鼠标事件。
- * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。
+ * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。
  * <br>从API version 20开始，建议先使用{@link OH_Input_RequestInjection}请求授权。然后通过{@link OH_Input_QueryAuthorizedStatus}查询授权状态，
  * 当授权状态为{@link AUTHORIZED}时，再使用该接口。
  * <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+ * <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
  *
- * @permission ohos.permission.CONTROL_DEVICE
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
  * @param mouseEvent [in] 鼠标事件对象，通过{@link OH_Input_CreateMouseEvent}接口可以创建鼠标事件对象。
  *     <br>使用完需使用{@link OH_Input_DestroyMouseEvent}接口销毁鼠标事件对象。
  * @return OH_Input_InjectMouseEventGlobal 函数返回值。
@@ -1206,12 +1219,14 @@ int32_t OH_Input_GetMouseEventGlobalY(const struct Input_MouseEvent* mouseEvent)
 
 /**
  * @brief 使用以指定屏幕左上角为原点的相对坐标系的坐标注入触屏输入事件。
- * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。
+ * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。
  * <br>从API version 20开始，建议先使用{@link OH_Input_RequestInjection}请求授权。然后通过{@link OH_Input_QueryAuthorizedStatus}查询授权状态，
  * 当授权状态为{@link AUTHORIZED}时，再使用该接口。
  * <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+ * <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
  *
- * @permission ohos.permission.CONTROL_DEVICE
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
  * @param touchEvent [in] 触屏输入事件对象，通过{@link OH_Input_CreateTouchEvent}接口可以创建触屏输入事件对象。
  *     <br>使用完需使用{@link OH_Input_DestroyTouchEvent}接口销毁触屏输入事件对象。
  * @return OH_Input_InjectTouchEvent 函数返回值。
@@ -1223,12 +1238,14 @@ int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent* touchEvent);
 
 /**
  * @brief 使用以主屏左上角为原点的全局坐标系的坐标注入触屏输入事件。
- * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。
+ * <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。
  * <br>从API version 20开始，建议先使用{@link OH_Input_RequestInjection}请求授权。然后通过{@link OH_Input_QueryAuthorizedStatus}查询授权状态，
  * 当授权状态为{@link AUTHORIZED}时，再使用该接口。
  * <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+ * <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
  *
- * @permission ohos.permission.CONTROL_DEVICE
+ * @permission ohos.permission.CONTROL_DEVICE [since 26.0.0 - 26.0.1]
+ * @permission ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
  * @param touchEvent [in] 触屏输入事件对象，通过{@link OH_Input_CreateTouchEvent}接口可以创建触屏输入事件对象。
  *     <br>使用完需使用{@link OH_Input_DestroyTouchEvent}接口销毁触屏输入事件对象。
  * @return OH_Input_InjectTouchEventGlobal 函数返回值。
@@ -1533,6 +1550,7 @@ Input_TouchEventToolType OH_Input_GetTouchEventToolType(const struct Input_Touch
  * @brief 当前应用申请注入权限，包括申请注入按键事件{@link OH_Input_InjectKeyEvent}、注入触屏输入事件{@link OH_Input_InjectTouchEvent}、注入鼠标事件
  * {@link OH_Input_InjectMouseEvent}等注入操作的权限。
  * <br>从API版本26.0.0开始，在已授予ohos.permission.CONTROL_DEVICE权限的情况下，无需再申请注入授权。本接口的行为与ohos.permission.CONTROL_DEVICE权限无关。
+ * <br>从API版本26.1.0开始，在已授予ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的情况下，无需再申请注入授权。本接口的行为与上述权限无关。
  *
  * @param callback [in] 授权状态回调，具体请参考{@link Input_InjectAuthorizeCallback}。
  * @return 函数返回值，参见{@link Input_Result}。
@@ -1558,6 +1576,7 @@ void OH_Input_CancelInjection();
 /**
  * @brief 查询当前应用注入的权限状态。
  * <br>从API版本26.0.0开始，本接口仅返回弹窗授权状态，不表示调用方是否因持有ohos.permission.CONTROL_DEVICE权限而具备注入能力。
+ * <br>从API版本26.1.0开始，本接口仅返回弹窗授权状态，不表示调用方是否因持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限而具备注入能力。
  *
  * @param status [out] 当前应用注入权限状态。参见{@link Input_InjectionStatus}。
  * @return 函数返回值，参见{@link Input_Result}。
@@ -1871,7 +1890,8 @@ Input_Result OH_Input_GetAxisEventGlobalY(const Input_AxisEvent* axisEvent, int3
 /**
  * @brief 添加按键事件监听。重复添加只有第一次生效，后续添加请求将被忽略。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
+ * @permission ohos.permission.INPUT_MONITORING or ohos.permission.INPUT_RECORDING [since 26.1.0]
  * @param callback [in] 回调函数，用于接收按键事件。
  * @return 若添加按键事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
  *     <br>若callback为空，则返回{@link INPUT_PARAMETER_ERROR}；若服务异常，则返回{@link INPUT_SERVICE_EXCEPTION}。
@@ -1883,7 +1903,8 @@ Input_Result OH_Input_AddKeyEventMonitor(Input_KeyEventCallback callback);
  * @brief 添加鼠标事件监听，包含鼠标点击，移动，不包含滚轮事件，滚轮事件归属于轴事件。
  * <br>应用处于录屏场景时才允许调用该接口，否则调用不生效。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
+ * @permission ohos.permission.INPUT_MONITORING or ohos.permission.INPUT_RECORDING [since 26.1.0]
  * @param callback [in] 回调函数，用于接收鼠标事件。
  * @return 若添加鼠标事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
  *     <br>若callback为空，则返回{@link INPUT_PARAMETER_ERROR}；若服务异常，则返回{@link INPUT_SERVICE_EXCEPTION}。
@@ -1894,7 +1915,8 @@ Input_Result OH_Input_AddMouseEventMonitor(Input_MouseEventCallback callback);
 /**
  * @brief 添加触屏输入事件监听。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
+ * @permission ohos.permission.INPUT_MONITORING or ohos.permission.INPUT_RECORDING [since 26.1.0]
  * @param callback [in] 回调函数，用于接收触屏输入事件。
  * @return 若添加触屏输入事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
  *     <br>若callback为空，则返回{@link INPUT_PARAMETER_ERROR}；若服务异常，则返回{@link INPUT_SERVICE_EXCEPTION}。
@@ -1905,7 +1927,8 @@ Input_Result OH_Input_AddTouchEventMonitor(Input_TouchEventCallback callback);
 /**
  * @brief 添加所有类型轴事件监听，轴事件类型定义在{@link oh_axis_type.h#InputEvent_AxisEventType}中。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
+ * @permission ohos.permission.INPUT_MONITORING or ohos.permission.INPUT_RECORDING [since 26.1.0]
  * @param callback [in] 回调函数，用于接收轴事件。
  * @return 若添加轴事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
  *     <br>若callback为空，则返回{@link INPUT_PARAMETER_ERROR}；若服务异常，则返回{@link INPUT_SERVICE_EXCEPTION}。
@@ -1916,7 +1939,8 @@ Input_Result OH_Input_AddAxisEventMonitorForAll(Input_AxisEventCallback callback
 /**
  * @brief 添加指定类型的轴事件监听，轴事件类型定义在{@link oh_axis_type.h#InputEvent_AxisEventType}中。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
+ * @permission ohos.permission.INPUT_MONITORING or ohos.permission.INPUT_RECORDING [since 26.1.0]
  * @param axisEventType [in] 要监听的轴事件类型，轴事件类型定义在{@link oh_axis_type.h#InputEvent_AxisEventType}中。
  * @param callback [in] 回调函数，用于接收指定类型的轴事件。
  * @return 若添加轴事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
@@ -1928,7 +1952,7 @@ Input_Result OH_Input_AddAxisEventMonitor(InputEvent_AxisEventType axisEventType
 /**
  * @brief 移除按键事件监听。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
  * @param callback [in] 指定要被移除的用于按键事件监听的回调函数。
  * @return 若移除按键事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
  *     <br>若callback为空或者没有被添加监听，则返回{@link INPUT_PARAMETER_ERROR}；若服务异常，则返回{@link INPUT_SERVICE_EXCEPTION}。
@@ -1939,7 +1963,7 @@ Input_Result OH_Input_RemoveKeyEventMonitor(Input_KeyEventCallback callback);
 /**
  * @brief 移除鼠标事件监听。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
  * @param callback [in] 指定要被移除的用于鼠标事件监听的回调函数。
  * @return 若移除鼠标事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
  *     <br>若callback为空或者没有被添加监听，则返回{@link INPUT_PARAMETER_ERROR}；若服务异常，则返回{@link INPUT_SERVICE_EXCEPTION}。
@@ -1950,7 +1974,7 @@ Input_Result OH_Input_RemoveMouseEventMonitor(Input_MouseEventCallback callback)
 /**
  * @brief 移除触屏输入事件监听。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
  * @param callback [in] 指定要被移除的用于触屏输入事件监听的回调函数。
  * @return 若移除触屏输入事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
  *     <br>若callback为空或者没有被添加监听，则返回{@link INPUT_PARAMETER_ERROR}；若服务异常，则返回{@link INPUT_SERVICE_EXCEPTION}。
@@ -1961,7 +1985,7 @@ Input_Result OH_Input_RemoveTouchEventMonitor(Input_TouchEventCallback callback)
 /**
  * @brief 移除所有类型轴事件监听。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
  * @param callback [in] 指定要被移除的用于所有类型轴事件监听的回调函数。
  * @return 若移除轴事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
  *     <br>若callback为空或者没有被添加监听，则返回{@link INPUT_PARAMETER_ERROR}；若服务异常，则返回{@link INPUT_SERVICE_EXCEPTION}。
@@ -1972,7 +1996,7 @@ Input_Result OH_Input_RemoveAxisEventMonitorForAll(Input_AxisEventCallback callb
 /**
  * @brief 移除指定类型轴事件监听，轴事件类型定义在{@link oh_axis_type.h#InputEvent_AxisEventType}中。
  *
- * @permission ohos.permission.INPUT_MONITORING
+ * @permission ohos.permission.INPUT_MONITORING [since 12 - 26.0.1]
  * @param axisEventType [in] 指定要移除监听的轴事件类型，轴事件类型定义在{@link oh_axis_type.h#InputEvent_AxisEventType}中。
  * @param callback [in] 指定要被移除的用于指定类型轴事件监听的回调函数。
  * @return 若移除轴事件监听成功，则返回{@link INPUT_SUCCESS}；若权限校验失败，则返回{@link INPUT_PERMISSION_DENIED}；
@@ -2379,6 +2403,7 @@ Input_Result OH_Input_QueryMaxTouchPoints(int32_t *count);
 /**
  * @brief 获取当前屏幕上鼠标的坐标点。
  * <br>从API版本26.0.0开始，非焦点应用持有ohos.permission.INPUT_DEVICE_CONFIGURATOR权限，可调用该接口。
+ * <br>从API版本26.1.0开始，在PC设备上，应用不再有焦点或权限要求。
  *
  * @param displayId [out] 当前屏幕的屏幕ID。
  * @param displayX [out] 鼠标在当前屏幕的X坐标，单位为像素（px）。
@@ -2653,6 +2678,274 @@ Input_Result OH_Input_SetCustomCursor(int32_t windowId, Input_CustomCursor* cust
  * @since 26.0.0
  */
 Input_Result OH_Input_BindInputDeviceToDisplay(int32_t inputDeviceId, int32_t displayId);
+
+/**
+ * @brief 定义输入事件处理的handler。
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_Input_EventHandler OH_Input_EventHandler;
+
+/**
+ * @brief 定义handler接收的统一输入事件对象。
+ * 该对象在当前版本为只读。
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_Input_Event OH_Input_Event;
+
+/**
+ * @brief 处理handler接收的输入事件类型。
+ *
+ * @since 26.1.0
+ */
+typedef enum OH_Input_EventType {
+    /**
+     * @brief 按键事件。
+     *
+     * @since 26.1.0
+     */
+    OH_INPUT_EVENT_KEY = 0,
+    /**
+     * @brief 鼠标事件。
+     *
+     * @since 26.1.0
+     */
+    OH_INPUT_EVENT_MOUSE = 1,
+    /**
+     * @brief 触摸事件。
+     *
+     * @since 26.1.0
+     */
+    OH_INPUT_EVENT_TOUCH = 2,
+    /**
+     * @brief 轴事件。
+     *
+     * @since 26.1.0
+     */
+    OH_INPUT_EVENT_AXIS = 3
+} OH_Input_EventType;
+
+/**
+ * @brief 定义位掩码，用于指定handler要处理的输入事件类型集。
+ *
+ * @since 26.1.0
+ */
+typedef uint64_t OH_Input_EventTypeMask;
+
+/**
+ * @brief 按键事件的位掩码。
+ *
+ * @since 26.1.0
+ */
+#define OH_INPUT_EVENT_TYPE_MASK_KEY   (1ULL << OH_INPUT_EVENT_KEY)
+/**
+ * @brief 鼠标事件的位掩码。
+ *
+ * @since 26.1.0
+ */
+#define OH_INPUT_EVENT_TYPE_MASK_MOUSE (1ULL << OH_INPUT_EVENT_MOUSE)
+/**
+ * @brief 触摸事件的位掩码。
+ *
+ * @since 26.1.0
+ */
+#define OH_INPUT_EVENT_TYPE_MASK_TOUCH (1ULL << OH_INPUT_EVENT_TOUCH)
+/**
+ * @brief 轴事件的位掩码。
+ *
+ * @since 26.1.0
+ */
+#define OH_INPUT_EVENT_TYPE_MASK_AXIS  (1ULL << OH_INPUT_EVENT_AXIS)
+
+/**
+ * @brief 定义handler接收到输入事件时调用的函数。
+ *
+ * @param handler [in] 接收事件的handler对象。
+ * @param event [in] 传入的事件，始终为非NULL。
+ * @return 返回该事件表示将其传递给后续处理，返回NULL表示拦截该事件。
+ * @since 26.1.0
+ */
+typedef const OH_Input_Event* (*OH_Input_EventHandler_OnEventFunc)(OH_Input_EventHandler* handler,
+    const OH_Input_Event* event);
+
+/**
+ * @brief 定义handler禁用时调用的函数。当调用此函数时，
+ * handler已经被禁用，输入事件不再被拦截。
+ *
+ * @param handler [in] 禁用的handler。
+ * @since 26.1.0
+ */
+typedef void (*OH_Input_EventHandler_OnDisabledFunc)(OH_Input_EventHandler* handler);
+/**
+ * @brief 创建输入事件handler。
+ *
+ * @permission ohos.permission.HOOK_INPUT_EVENT
+ * @param mask [in] 指定要观测的输入事件类型的位掩码。
+ *                     请参见{@link OH_Input_EventTypeMask}。
+ * @param onEventFunc [in] 接收到观测事件时调用的函数。
+ *                     请参见{@link OH_Input_EventHandler_OnEventFunc}。
+ * @param onDisabledFunc [in] 当handler因超时而被禁用时调用的函数，
+ *                     请参见{@link OH_Input_EventHandler_OnDisabledFunc}。
+ * @param handler [out] 指向{@link OH_Input_EventHandler}对象的指针。成功时，
+ *                   handler指向新创建的handler。
+ * @return OH_Input_EventHandler_Create 函数返回值。
+ *         <br>{@link INPUT_SUCCESS} 创建handler成功。
+ *         <br>{@link INPUT_PERMISSION_DENIED} 权限校验失败。
+ *         <br>{@link INPUT_PARAMETER_ERROR} 参数检查失败。原因：mask为0、
+ *             onEventFunc为NULL、onDisabledFunc为NULL、handler为NULL，
+ *             或mask包含不支持的位。
+ *         <br>{@link INPUT_DEVICE_NOT_SUPPORTED} 功能不支持。
+ *         <br>{@link INPUT_SERVICE_EXCEPTION} 输入服务异常，请重试。
+ * @release OH_Input_EventHandler_Destroy {handler}
+ * @since 26.1.0
+ */
+Input_Result OH_Input_EventHandler_Create(OH_Input_EventTypeMask mask,
+    OH_Input_EventHandler_OnEventFunc onEventFunc,
+    OH_Input_EventHandler_OnDisabledFunc onDisabledFunc,
+    OH_Input_EventHandler** handler);
+
+/**
+ * @brief 销毁输入事件的handler并释放资源。
+ *
+ * @param handler [in] 要销毁的{@link OH_Input_EventHandler}对象。
+ *     传入NULL时不执行任何操作。
+ * @since 26.1.0
+ */
+void OH_Input_EventHandler_Destroy(OH_Input_EventHandler* handler);
+
+/**
+ * @brief 启用或禁用输入事件handler。每个进程只允许启用一个handler。
+ *
+ * @permission ohos.permission.HOOK_INPUT_EVENT
+ * @param handler [in] {@link OH_Input_EventHandler}对象。
+ * @param enable [in] 是否启用handler。true表示启用handler，
+ *                false表示禁用handler。
+ * @return OH_Input_EventHandler_Enable 函数返回值。
+ *         <br>{@link INPUT_SUCCESS} 操作成功。
+ *         <br>{@link INPUT_PARAMETER_ERROR} 参数检查失败。原因：handler为NULL。
+ *         <br>{@link INPUT_PERMISSION_DENIED} 权限校验失败。
+ *         <br>{@link INPUT_SERVICE_EXCEPTION} 输入服务异常，请重试。
+ *         <br>{@link INPUT_REPEAT_HANDLER} 该进程内已存在handler。
+ * @since 26.1.0
+ */
+Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool enable);
+
+/**
+ * @brief 查询是否启用了handler。
+ *
+ * @param handler [in] {@link OH_Input_EventHandler}对象。
+ * @param enabled [out] 指针类型，指向启用状态。true表示handler已启用，
+ *                false表示handler已禁用。
+ * @return OH_Input_EventHandler_IsEnabled 函数返回值。
+ *         <br>{@link INPUT_SUCCESS} 操作成功。
+ *         <br>{@link INPUT_PARAMETER_ERROR} 参数检查失败。原因：handler为NULL
+ *             或enabled为NULL。
+ *         <br>{@link INPUT_SERVICE_EXCEPTION} 输入服务异常，请重试。
+ * @since 26.1.0
+ */
+Input_Result OH_Input_EventHandler_IsEnabled(const OH_Input_EventHandler* handler, bool* enabled);
+
+/**
+ * @brief 查询输入事件handler的事件类型掩码。
+ *
+ * @param handler [in] {@link OH_Input_EventHandler}对象。
+ * @param mask [out] 指向事件类型掩码的指针。成功时，其值为传入
+ *                {@link OH_Input_EventHandler_Create}的值，参考{@link OH_Input_EventTypeMask}。
+ * @return OH_Input_EventHandler_GetMask 函数返回值。
+ *         <br>{@link INPUT_SUCCESS} 操作成功。
+ *         <br>{@link INPUT_PARAMETER_ERROR} 参数检查失败。原因：handler为NULL
+ *             或mask为NULL。
+ * @since 26.1.0
+ */
+Input_Result OH_Input_EventHandler_GetMask(const OH_Input_EventHandler* handler,
+    OH_Input_EventTypeMask* mask);
+
+/**
+ * @brief 获取输入事件的类型。
+ *
+ * @param event [in] {@link OH_Input_Event}对象。
+ * @param type [out] 指向事件类型的指针，参考{@link OH_Input_EventType}。
+ * @return OH_Input_Event_GetType 函数返回值。
+ *         <br>{@link INPUT_SUCCESS} 操作成功。
+ *         <br>{@link INPUT_PARAMETER_ERROR} 参数检查失败。原因：event为NULL
+ *             或type为NULL。
+ * @since 26.1.0
+ */
+Input_Result OH_Input_Event_GetType(const OH_Input_Event* event, OH_Input_EventType* type);
+
+/**
+ * @brief 从输入事件中获取只读的{@link Input_KeyEvent}。
+ * 仅在事件类型为{@link OH_INPUT_EVENT_KEY}时有效。
+ * 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。
+ * 仅在当前调用期间（即 event有效期间）有效。
+ * 请勿使用{@link OH_Input_DestroyKeyEvent}释放该指针，请勿对其调用 Set* 类函数。
+ * 请使用现有的Get*访问器（例如{@link OH_Input_GetKeyEventKeyCode}）读取按键事件字段。
+ *
+ * @param event [in] 在handler函数中获取的{@link OH_Input_Event}对象。
+ * @param keyEvent [out] 指向{@link Input_KeyEvent}的指针。
+ * @return OH_Input_Event_AsKeyEvent 函数返回值。
+ *         <br>{@link INPUT_SUCCESS} 操作成功。
+ *         <br>{@link INPUT_PARAMETER_ERROR} 参数检查失败。原因：event为NULL、
+ *             keyEvent为NULL，或事件类型不是{@link OH_INPUT_EVENT_KEY}。
+ * @since 26.1.0
+ */
+Input_Result OH_Input_Event_AsKeyEvent(const OH_Input_Event* event, const Input_KeyEvent** keyEvent);
+
+/**
+ * @brief 从输入事件中获取只读的{@link Input_MouseEvent}。
+ * 仅在事件类型为{@link OH_INPUT_EVENT_MOUSE}时有效。
+ * 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。
+ * 仅在当前调用期间（即 event有效期间）有效。
+ * 请勿使用{@link OH_Input_DestroyMouseEvent}释放该指针，请勿对其调用 Set* 类函数。
+ * 请使用现有的Get*访问器（例如{@link OH_Input_GetMouseEventAction}）读取鼠标事件字段。
+ *
+ * @param event [in] 在handler函数中获取的{@link OH_Input_Event}对象。
+ * @param mouseEvent [out] 指向{@link Input_MouseEvent}的指针。
+ * @return OH_Input_Event_AsMouseEvent 函数返回值。
+ *         <br>{@link INPUT_SUCCESS} 操作成功。
+ *         <br>{@link INPUT_PARAMETER_ERROR} 参数检查失败。原因：event为NULL、
+ *             mouseEvent为NULL，或事件类型不是{@link OH_INPUT_EVENT_MOUSE}。
+ * @since 26.1.0
+ */
+Input_Result OH_Input_Event_AsMouseEvent(const OH_Input_Event* event, const Input_MouseEvent** mouseEvent);
+
+/**
+ * @brief 从输入事件中获取只读的{@link Input_TouchEvent}。
+ * 仅在事件类型为{@link OH_INPUT_EVENT_TOUCH}时有效。
+ * 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。
+ * 仅在当前调用期间（即 event有效期间）有效。
+ * 请勿使用{@link OH_Input_DestroyTouchEvent}释放该指针，请勿对其调用 Set* 类函数。
+ * 请使用现有的Get*访问器（例如{@link OH_Input_GetTouchEventAction}）读取触摸事件字段。
+ *
+ * @param event [in] 在handler函数中获取的{@link OH_Input_Event}对象。
+ * @param touchEvent [out] 指向{@link Input_TouchEvent}的指针。
+ * @return OH_Input_Event_AsTouchEvent 函数返回值。
+ *         <br>{@link INPUT_SUCCESS} 操作成功。
+ *         <br>{@link INPUT_PARAMETER_ERROR} 参数检查失败。原因：event为NULL、
+ *             touchEvent为NULL，或事件类型不是{@link OH_INPUT_EVENT_TOUCH}。
+ * @since 26.1.0
+ */
+Input_Result OH_Input_Event_AsTouchEvent(const OH_Input_Event* event, const Input_TouchEvent** touchEvent);
+
+/**
+ * @brief 从输入事件中获取只读的{@link Input_AxisEvent}。
+ * 仅在事件类型为{@link OH_INPUT_EVENT_AXIS}时有效。
+ * 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。
+ * 仅在当前调用期间（即 event有效期间）有效。
+ * 请勿使用{@link OH_Input_DestroyAxisEvent}释放该指针，请勿对其调用 Set* 类函数。
+ * 请使用现有的Get*访问器（例如{@link OH_Input_GetAxisEventAction}）读取轴事件字段。
+ *
+ * @param event [in] 在handler函数中获取的{@link OH_Input_Event}对象。
+ * @param axisEvent [out] 指向{@link Input_AxisEvent}的指针。
+ * @return OH_Input_Event_AsAxisEvent 函数错误码。
+ *         <br>{@link INPUT_SUCCESS} 操作成功。
+ *         <br>{@link INPUT_PARAMETER_ERROR} 参数检查失败。原因：event为NULL、
+ *             axisEvent为NULL，或者事件类型不是{@link OH_INPUT_EVENT_AXIS}。
+ * @since 26.1.0
+ */
+Input_Result OH_Input_Event_AsAxisEvent(const OH_Input_Event* event, const Input_AxisEvent** axisEvent);
+
 #ifdef __cplusplus
 }
 #endif

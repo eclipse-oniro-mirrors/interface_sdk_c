@@ -791,6 +791,48 @@ Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative *pixelmap, uint8_
 Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8_t *source, size_t bufferSize);
 
 /**
+ * @brief Writes pixel data in the specified pixel format from a buffer to the entire PixelMap.
+ *
+ * Supported source pixel formats are {@link PIXEL_FORMAT_RGBA_8888}, {@link PIXEL_FORMAT_RGB_888},
+ * {@link PIXEL_FORMAT_RGB_565}, and {@link PIXEL_FORMAT_RGBA_F16}.
+ * Source rows must be tightly packed without row padding. The minimum required buffer size is the PixelMap width
+ * multiplied by the PixelMap height and the number of bytes per pixel of sourcePixelFormat. To write source data with
+ * a customized row stride or offset, use {@link OH_PixelmapNative_WritePixelsToAreaWithPixelFormat}.
+ *
+ * This function executes synchronously and may allocate memory and convert pixel data. Execution time depends on the
+ * number of pixels and the pixel formats. For large images, call this function from a worker thread to avoid blocking
+ * the UI thread. The source buffer must remain valid and unchanged until this function returns.
+ * The caller must serialize access to the same PixelMap, including reads, writes, pixel access, and release.
+ * Do not make reentrant calls on the same PixelMap or call this function from a signal handler.
+ * If the PixelMap is locked or not editable, this function returns IMAGE_UNSUPPORTED_OPERATION without waiting for
+ * it to become writable. Failed operations are not automatically retried.
+ * A failed write does not guarantee that the PixelMap pixel data remains unchanged. Do not use the pixel contents
+ * from a failed write; restore them from a known-good source or recreate the PixelMap after resolving the failure.
+ * For parameter or conversion errors, correct the input or select a supported format. For allocation or copy errors,
+ * check the available memory and buffer validity before performing another write.
+ *
+ * @param pixelmap [in,out] Pointer to the PixelMap whose pixel data will be modified. This pointer must not be NULL.
+ * @param source [in] Pointer to the source pixel buffer. This pointer must not be NULL.
+ * @param bufferSize [in] Size of the source buffer, in bytes. It must be at least the minimum required buffer size
+ *     described above and must not exceed UINT32_MAX.
+ * @param sourcePixelFormat [in] Pixel format of the source data.
+ *     RGBA_8888, RGB_888, RGB_565, and RGBA_F16 are supported.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} if the operation is successful.</li>
+ *     <li>{@link IMAGE_UNSUPPORTED_OPERATION} if the PixelMap is not editable or is locked.</li>
+ *     <li>{@link IMAGE_UNSUPPORTED_CONVERSION} if conversion between sourcePixelFormat and the PixelMap pixel
+ *         format is not supported.</li>
+ *     <li>{@link IMAGE_INVALID_PARAMETER} if pixelmap or source is NULL, bufferSize is insufficient, or
+ *         sourcePixelFormat is invalid or unsupported.</li>
+ *     <li>{@link IMAGE_ALLOC_FAILED} if memory allocation fails.</li>
+ *     <li>{@link IMAGE_COPY_FAILED} if the pixel data cannot be copied or converted.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_PixelmapNative_WritePixelsWithPixelFormat(OH_PixelmapNative *pixelmap, const uint8_t *source,
+    uint32_t bufferSize, PIXEL_FORMAT sourcePixelFormat);
+
+/**
  * @brief Reads data from a certain area of the PixelMap to a buffer. The resulting data will be in BGRA_8888 format.
  *
  * @param pixelmap The PixelMap to be read.
@@ -818,6 +860,50 @@ Image_ErrorCode OH_PixelmapNative_ReadPixelsFromArea(OH_PixelmapNative *pixelmap
  * @since 22
  */
 Image_ErrorCode OH_PixelmapNative_WritePixelsToArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area);
+
+/**
+ * @brief Writes pixel data in the specified pixel format from a buffer to a certain area of the PixelMap.
+ *
+ * Supported source pixel formats are {@link PIXEL_FORMAT_RGBA_8888}, {@link PIXEL_FORMAT_RGB_888},
+ * {@link PIXEL_FORMAT_RGB_565}, and {@link PIXEL_FORMAT_RGBA_F16}.
+ * area->stride must be greater than or equal to area->region.width multiplied by the number of bytes per pixel of
+ * sourcePixelFormat. The minimum required buffer size is calculated as follows:
+ * area->offset + (area->region.height - 1) * area->stride +
+ * area->region.width * bytesPerPixel(sourcePixelFormat).
+ *
+ * This function executes synchronously and may allocate memory and convert pixel data. Execution time depends on the
+ * number of pixels in the region and the pixel formats. For large regions, call this function from a worker thread
+ * to avoid blocking the UI thread. The area information and source pixel buffer must remain valid and unchanged
+ * until this function returns.
+ * The caller must serialize access to the same PixelMap, including reads, writes, pixel access, and release.
+ * Do not make reentrant calls on the same PixelMap or call this function from a signal handler.
+ * If the PixelMap is locked or not editable, this function returns IMAGE_UNSUPPORTED_OPERATION without waiting for
+ * it to become writable. Failed operations are not automatically retried.
+ * A failed write does not guarantee that the pixel data in the specified region remains unchanged. Do not use the
+ * pixel contents from a failed write; restore them from a known-good source or recreate the PixelMap after resolving
+ * the failure. For parameter or conversion errors, correct the input or select a supported format. For allocation
+ * or copy errors, check the available memory and buffer validity before performing another write.
+ *
+ * @param pixelmap [in,out] Pointer to the PixelMap whose pixel data will be modified. This pointer must not be NULL.
+ * @param area [in] Pointer to the area information. Both area and area->pixels must not be NULL.
+ *     Pixel data is read from area->pixels and written to area->region. The source buffer size area->pixelsSize
+ *     must be at least the minimum required buffer size described above.
+ * @param sourcePixelFormat [in] Pixel format of the source data.
+ *     RGBA_8888, RGB_888, RGB_565, and RGBA_F16 are supported.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} if the operation is successful.</li>
+ *     <li>{@link IMAGE_UNSUPPORTED_OPERATION} if the PixelMap is not editable or is locked.</li>
+ *     <li>{@link IMAGE_UNSUPPORTED_CONVERSION} if conversion between sourcePixelFormat and the PixelMap pixel
+ *         format is not supported.</li>
+ *     <li>{@link IMAGE_INVALID_PARAMETER} if pixelmap, area, or area->pixels is NULL; the buffer size, offset,
+ *         stride, or region is invalid; or sourcePixelFormat is invalid or unsupported.</li>
+ *     <li>{@link IMAGE_ALLOC_FAILED} if memory allocation fails.</li>
+ *     <li>{@link IMAGE_COPY_FAILED} if the pixel data cannot be copied or converted.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_PixelmapNative_WritePixelsToAreaWithPixelFormat(OH_PixelmapNative *pixelmap,
+    const Image_PositionArea *area, PIXEL_FORMAT sourcePixelFormat);
 
 /**
  * @brief Get argb pixel buffer from pixelmap.
@@ -1493,6 +1579,106 @@ Image_ErrorCode OH_PixelmapNative_AccessPixels(OH_PixelmapNative *pixelmap, void
  * @since 15
  */
 Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap);
+
+/**
+ * @brief Performs a pin operation on the recoverable memory associated with the PixelMap so that the PixelMap content
+ * is not reclaimed by the system until the pin count decreases to 0. If the PixelMap content has been reclaimed by the
+ * system, the PixelMap content is recreated synchronously. After the interface is invoked successfully, the PixelMap
+ * content can be accessed. For details about the association conditions during decoding, see
+ * {@link OH_DecodingOptions_SetPurgeableMode}. The pin count is increased by 1 each time the function is successfully
+ * invoked. After the function is used, {@link OH_PixelmapNative_UnpinPurgeableMemory} should be invoked to release the
+ * added pin reference. Pin/Unpin does not provide a PixelMap access mutex, nor is it a substitute for
+ * {@link OH_PixelmapNative_Release}. This interface is executed synchronously. The UI thread may be blocked during
+ * reconstruction. When the PixelMap is not associated with the recyclable memory, the recyclable memory function is not
+ * enabled, or the same thread invokes this interface for the PixelMap being rebuilt in the rebuilding callback, the
+ * result is Image_UNSUPPORTED_OPERATION. When content protection or re-establishment fails, the value
+ * ofImage_POUGHABLE_PIN_FAILED is returned. Unprotected PixelMap content must not be accessed at this time.
+ * @param pixelmap [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null.
+ *     This interface does not take over or release the object.
+ * @return <ul>
+ *     <li>IMAGE_SUCCESS: The operation is successful. </li>
+ *     <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li>
+ *     <li>IMAGE_UNSUPPORTED_OPERATION: This operation is not supported. PixelMap is not associated with recyclable
+ *     memory, and the recyclable memory function is not enabled,
+ *     Or the same thread operates the PixelMap being rebuilt again in the rebuild callback. </li>
+ *     <li>IMAGE_POUGHABLE_PIN_FAILED: Failed to perform the pin operation on the recyclable memory of the PixelMap.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap);
+
+/**
+ * @brief Perform the Unpin operation on the PixelMap's recyclable memory to decrement the pin count by 1. After the
+ * count decreases to 0, the system can reclaim the PixelMap memory under memory pressure, but it does not mean that the
+ * PixelMap memory will be reclaimed immediately. Should be called after the PixelMap content has stopped reading and
+ * writing. The first decoded Unpin can release the initial reference directly without calling Pin first. This operation
+ * does not release the PixelMap object. Unprotected PixelMap content cannot be read or written after the count is
+ * reduced to 0. This interface is executed synchronously. When the pin count is 0, IMAGE_PURGEABLE_UNPIN_FAILED(
+ * 7600308) is returned and the count remains unchanged. When the PixelMap is not associated with the recyclable memory,
+ * the recyclable memory function is disabled, or the same thread invokes this API for the PixelMap being rebuilt in the
+ * rebuilding callback process, the value ofImage_UNSUPPORTED_OPERATION is returned.
+ * @param pixelmap [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null.
+ *     This interface does not take over or release the object.
+ * @return <ul>
+ *     <li>IMAGE_SUCCESS: The operation is successful. </li>
+ *     <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li>
+ *     <li>IMAGE_UNSUPPORTED_OPERATION: This operation is not supported. The PixelMap is not associated with recyclable
+ *     memory, and the recyclable memory function is not enabled,
+ *     Or the same thread operates the PixelMap being rebuilt again in the rebuild callback. </li>
+ *     <li>IMAGE_POUGHABLE_UNPIN_FAILED: Failed to unpin the recyclable memory of the PixelMap. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelmap);
+
+/**
+ * @brief Queries whether the PixelMap is associated with the reclaimable memory. The result is output through
+ * isPurgeable. If the recyclable memory has been associated or is being rebuilt, true is output, regardless of the pin
+ * count and whether the PixelMap content is reclaimed. If no recyclable memory is associated, false is displayed. This
+ * interface does not perform pin or rebuild, and does not determine whether the PixelMap content is reclaimed. The
+ * query result indicates the association status at the query time and cannot replace the pin operation. When the
+ * association status fails to be queried, the system returns theImage_PEAKABLE_QUERY_FAILED.
+ * @param pixelmap [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null.
+ *     This interface does not take over or release the object.
+ * @param isPurgeable [out] Output parameter, pointing to the writable bool variable provided by the caller. The
+ *     value cannot be NULL. The output value is read only when Image_SUCCESS is returned: true if recyclable memory is
+ *     associated; False if PixelMap is not associated with recyclable memory or the feature is not enabled.
+ * @return <ul>
+ *     <li>IMAGE_SUCCESS: The operation is successful. </li>
+ *     <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li>
+ *     <li>IMAGE_POUGHABLE_QUERY_FAILED: Failed to query the recyclable memory association status of the PixelMap. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool *isPurgeable);
+
+/**
+ * @brief Disassociate the PixelMap from the reclaimable memory, convert the PixelMap memory to non-recyclable memory,
+ * and release resources for reconstruction. The PixelMap content is restored on demand when you disassociate it. On
+ * success, the {@link OH_PixelmapNative_IsPurgeable} query returns false, the PixelMap cannot be associated with
+ * recyclable memory, and Pin/Unpin returns Image_UNSUPPORTED_OPERATION. The caller does not need to call Pin first, nor
+ * does it need to reduce the Pin count to 0. You do not need to invoke Unpin after the operation is successful. This
+ * operation preserves the PixelMap object and its memory and does not replace {@link OH_PixelmapNative_Release}. If
+ * this API is called for a PixelMap that is not associated with recyclable memory, the result is Image_SUCCESS. This
+ * interface is executed synchronously. Restoring content may block the UI thread. In the rebuild callback, when the
+ * same thread invokes this interface for the PixelMap that is being rebuilt, the result is Image_UNSUPPORTED_OPERATION.
+ * If the pin or PixelMap fails to be restored during the disassociation process, IMAGE_PURGEABLE_PIN_FAILED(7600307) is
+ * returned. In this case, the association of the recyclable memory is retained and the resource is rebuilt, and the
+ * caller can retry.
+ * @param pixelmap [in] The input parameter points to a valid and unreleased PixelMap. The value cannot be null.
+ *     This interface does not take over or release the object.
+ * @return <ul>
+ *     <li>IMAGE_SUCCESS: The operation is successful. </li>
+ *     <li>IMAGE_INVALID_PARAMETER: Invalid parameter. </li>
+ *     <li>IMAGE_UNSUPPORTED_OPERATION: This operation is not supported. In the rebuilding callback, the same thread
+ *     invokes this interface for the PixelMap being rebuilt. </li>
+ *     <li>IMAGE_POUGHABLE_PIN_FAILED: Failed to perform the pin operation on the recyclable memory of the PixelMap.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap);
 
 /**
  * @brief Gets the unique ID of a PixelMap.

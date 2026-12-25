@@ -38,6 +38,7 @@
 #define UDS_H
 
 #include <stdbool.h>
+#include <inttypes.h>
 #include "multimedia/image_framework/image/pixelmap_native.h"
 
 #ifdef __cplusplus
@@ -134,6 +135,110 @@ typedef struct OH_UdsAppItem OH_UdsAppItem;
  * @since 13
  */
 typedef struct OH_UdsFileUri OH_UdsFileUri;
+
+/**
+ * @brief 描述虚拟文件或虚拟目录节点。
+ *
+ * 单棵虚拟文件树最多4096个节点，包含根节点和全部目录、文件节点。根节点深度为0，子节点深度逐层加1，最大深度为64。
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_UDMF_VirtualItem OH_UDMF_VirtualItem;
+
+/**
+ * @brief 描述虚拟文件入口及其数据回调。
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_UDMF_VirtualFileInfo OH_UDMF_VirtualFileInfo;
+
+/**
+ * @brief 根据文件标识返回对应虚拟文件的信息，如文件名、大小和修改时间。
+ *
+ * @param context [in] 通过{@link OH_UDMF_CreateVirtualFileInfo}传入的用户上下文。
+ * @param id [in] 请求的虚拟文件标识。
+ * @return 成功时返回虚拟文件节点，失败时返回nullptr。
+ * @since 26.1.0
+ */
+typedef OH_UDMF_VirtualItem *(*OH_UDMF_VirtualFileOnStat)(void *context, const char *id);
+
+/**
+ * @brief 根据文件标识、读取起始位置和请求长度，将文件内容写入提供的缓冲区，并返回实际读取的字节数和处理结果。
+ *
+ * @param context [in] 通过{@link OH_UDMF_CreateVirtualFileInfo}传入的用户上下文。
+ * @param id [in] 请求的虚拟文件标识。
+ * @param offset [in] 读取偏移量，单位为字节。
+ * @param length [in] 本次最多需要提供的字节数，正常FUSE回调中取值为1～5242880（5MiB），且不超过文件剩余大小。
+ * @param data [out] UDMF提供的目标缓冲区，仅在回调执行期间有效。
+ * @param bytesRead [out] 用于返回实际写入<code>data</code>的字节数。
+ * @return 返回执行状态码。具体请参阅{@link Udmf_ErrCode}。
+ *         <ul>
+ *         <li>{@link UDMF_E_OK}表示回调执行成功，包括到达文件末尾且无数据可返回的情况，实际字节数通过<code>*bytesRead</code>返回。</li>
+ *         <li>{@link UDMF_E_INVALID_PARAM}表示传入了无效参数。</li>
+ *         <li>{@link UDMF_ERR}表示发生内部错误，无法提供数据。</li>
+ *         </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+typedef int (*OH_UDMF_VirtualFileOnRead)(void *context, const char *id, int64_t offset, uint32_t length,
+    uint8_t *data, uint32_t *bytesRead);
+
+/**
+ * @brief 根据文件标识列表取消对应文件的待处理任务。
+ *
+ * @param context [in] 通过{@link OH_UDMF_CreateVirtualFileInfo}传入的用户上下文。
+ * @param idList [in] 需要取消待处理任务的虚拟文件标识列表，可能包含重复id。该数组及其中的字符串仅在回调执行期间有效。
+ * @param count [in] <code>idList</code>中的文件标识数量。
+ * @return 返回执行状态码。具体请参阅{@link Udmf_ErrCode}。
+ *         <ul>
+ *         <li>{@link UDMF_E_OK}表示取消成功。</li>
+ *         <li>{@link UDMF_E_INVALID_PARAM}表示传入了无效参数。</li>
+ *         <li>{@link UDMF_ERR}表示发生内部错误，取消失败。</li>
+ *         </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+typedef int (*OH_UDMF_VirtualFileOnCancel)(void *context, const char *const *idList, uint32_t count);
+
+/**
+ * @brief 释放UDMF持有的用户上下文。
+ *
+ * @param context [in] 待释放的用户上下文。
+ * @since 26.1.0
+ */
+typedef void (*OH_UDMF_VirtualFileFinalize)(void *context);
+
+/**
+ * @brief 描述用于提供虚拟文件元数据和内容的回调。
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_UDMF_VirtualFileCallbacks {
+    /**
+     * @brief 结构体大小，必须设置为<code>sizeof(OH_UDMF_VirtualFileCallbacks)</code>。
+     *
+     * @since 26.1.0
+     */
+    uint32_t structSize;
+    /**
+     * @brief 可选的元数据回调。
+     *
+     * @since 26.1.0
+     */
+    OH_UDMF_VirtualFileOnStat onStat;
+    /**
+     * @brief 必选的内容读取回调。
+     *
+     * @since 26.1.0
+     */
+    OH_UDMF_VirtualFileOnRead onRead;
+    /**
+     * @brief 可选的取消回调。为nullptr时，取消操作成功，不通知提供方。
+     *
+     * @since 26.1.0
+     */
+    OH_UDMF_VirtualFileOnCancel onCancel;
+} OH_UDMF_VirtualFileCallbacks;
 
 /**
  * @brief 描述像素图类型的统一数据结构。
@@ -790,6 +895,120 @@ int OH_UdsFileUri_SetDetails(OH_UdsFileUri* pThis, const OH_UdsDetails* details)
 int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri* pThis, uint32_t authPolicy);
 
 /**
+ * @brief 根据文件名、文件标识和修改时间创建虚拟文件节点。
+ *
+ * @param name [in] 文件名，最多255字节，不能为空、<code>.</code>、<code>..</code>，也不能包含斜杠、反斜杠或空字符。同一目录下子节点名称不得重复。
+ * @param id [in] 传给虚拟文件回调的文件标识，最多1024字节，不同文件应使用不同id。
+ * @param modifyTime [in] 文件修改时间，以Unix时间戳表示，单位为ms。
+ * @return 成功时返回创建的虚拟节点；参数无效或内存分配失败时返回nullptr。
+ * @release OH_UDMF_DestroyVirtualItem {return}
+ * @since 26.1.0
+ */
+OH_UDMF_VirtualItem *OH_UDMF_CreateVirtualFileItem(const char *name, const char *id, int64_t modifyTime);
+
+/**
+ * @brief 创建虚拟目录节点。
+ *
+ * @param name [in] 目录名，最多255字节。不能为空、<code>.</code>、<code>..</code>，也不能包含斜杠、反斜杠或空字符。同一目录下子节点名称不得重复。
+ * @param modifyTime [in] 目录修改时间，以Unix时间戳表示，单位为ms。
+ * @return 成功时返回创建的虚拟节点；参数无效或内存分配失败时返回nullptr。
+ * @release OH_UDMF_DestroyVirtualItem {return}
+ * @since 26.1.0
+ */
+OH_UDMF_VirtualItem *OH_UDMF_CreateVirtualDirectoryItem(const char *name, int64_t modifyTime);
+
+/**
+ * @brief 销毁虚拟节点。
+ *
+ * @param item [in] 待销毁的虚拟节点。
+ * @since 26.1.0
+ */
+void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem *item);
+
+/**
+ * @brief 设置虚拟文件节点的文件大小，单位为字节。
+ *
+ * @param item [in] 待设置文件大小的有效虚拟文件节点。
+ * @param size [in] 文件大小，单位为字节。取值范围为[0, INT64_MAX]，0表示空文件。
+ * @return 返回执行状态码。具体请参阅{@link Udmf_ErrCode}。
+ *         <ul>
+ *         <li>{@link UDMF_E_OK}表示设置成功。</li>
+ *         <li>{@link UDMF_E_INVALID_PARAM}表示<code>item</code>无效、不是文件节点或<code>size</code>为负数。</li>
+ *         </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem *item, int64_t size);
+
+/**
+ * @brief 向虚拟目录添加子节点。
+ *
+ * @param directory [in] 虚拟目录节点。
+ * @param child [in] 待添加的子节点。
+ * @return 返回执行状态码。具体请参阅{@link Udmf_ErrCode}。
+ *         <ul>
+ *         <li>{@link UDMF_E_OK}表示添加成功。</li>
+ *         <li>{@link UDMF_E_INVALID_PARAM}表示节点无效、<code>directory</code>不是目录，或结果违反虚拟文件树约束。</li>
+ *         </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem *directory, const OH_UDMF_VirtualItem *child);
+
+/**
+ * @brief 创建虚拟文件信息。
+ *
+ * @param itemInfo [in] 虚拟根节点。
+ * @param callbacks [in] 虚拟文件回调。
+ * @param context [in] 传递给各回调的用户上下文，可为nullptr。非空时，其释放责任仅在接口成功返回非空对象后交给UDMF；
+ *     返回nullptr时由调用方自行释放。
+ * @param finalize [in] 用于释放<code>context</code>及其关联资源的回调。<code>context</code>非nullptr时必须提供；
+ *     <code>context</code>为nullptr时允许传入，但UDMF不会调用。
+ * @return 成功时返回创建的虚拟文件信息；节点或回调无效、内存分配失败时返回nullptr。
+ * @release OH_UDMF_DestroyVirtualFileInfo {return}
+ * @since 26.1.0
+ */
+OH_UDMF_VirtualFileInfo *OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem *itemInfo,
+    const OH_UDMF_VirtualFileCallbacks *callbacks, void *context, OH_UDMF_VirtualFileFinalize finalize);
+
+/**
+ * @brief 销毁虚拟文件信息。
+ *
+ * @param info [in] 待销毁的虚拟文件信息。
+ * @since 26.1.0
+ */
+void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo *info);
+
+/**
+ * @brief 为文件Uri类型{@link OH_UdsFileUri}附加虚拟文件信息。
+ *
+ * @param fileUri [in] 待更新的文件Uri实例。
+ * @param info [in] 待附加的虚拟文件信息。
+ * @return 返回执行状态码。具体请参阅{@link Udmf_ErrCode}。
+ *         <ul>
+ *         <li>{@link UDMF_E_OK}表示附加成功。</li>
+ *         <li>{@link UDMF_E_INVALID_PARAM}表示<code>fileUri</code>或<code>info</code>无效。</li>
+ *         </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri *fileUri, const OH_UDMF_VirtualFileInfo *info);
+
+/**
+ * @brief 从文件Uri类型{@link OH_UdsFileUri}移除虚拟文件信息。
+ *
+ * @param fileUri [in] 待更新的文件Uri实例。
+ * @return 返回执行状态码。具体请参阅{@link Udmf_ErrCode}。
+ *         <ul>
+ *         <li>{@link UDMF_E_OK}表示移除成功。</li>
+ *         <li>{@link UDMF_E_INVALID_PARAM}表示<code>fileUri</code>无效。</li>
+ *         </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri *fileUri);
+
+/**
  * @brief 创建像素图片类型{@link OH_UdsPixelMap}的实例对象以及指向它的指针。当不再需要使用指针时，请使用{@link OH_UdsPixelMap_Destroy}销毁实例对象，否则会导致内存泄漏。
  *
  * @return 执行成功则返回一个指向像素图片类型{@link OH_UdsPixelMap}实例对象的指针，否则返回nullptr。
@@ -1154,7 +1373,7 @@ int OH_UdsDetails_Clear(OH_UdsDetails* pThis);
  *
  * @param pThis 表示指向字典类型{@link OH_UdsDetails}实例的指针。
  * @param key 表示字典类型中键值对的键。
- * @param value 表示字典类型中键值对的值。
+ * @param value [in] 表示字典类型中键值对的值。
  * @return 返回执行的状态代码。
  *     <br>若返回UDMF_E_OK，表示执行成功。
  *     <br>若返回UDMF_E_INVALID_PARAM，表示传入了无效参数。具体请参阅错误码定义{@link Udmf_ErrCode}。

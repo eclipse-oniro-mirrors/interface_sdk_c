@@ -122,3 +122,17 @@ ohos_ndk_library("libohusb_manager_ndk") {
   system_capability = "SystemCapability.USB.USBManager"
   system_capability_headers = [ "BasicServicesKit/ohusb_manager.h" ]
 }
+
+ohos_ndk_headers("device_meta_lite_header") {
+  dest_dir = "$ndk_lite_headers_out_dir/BasicServicesKit/"
+  sources = [ "./device_meta.h" ]
+}
+
+ohos_ndk_lite_library("libdevice_meta_ndk_lite") {
+  output_name = "device_meta_ndk"
+  output_extension = "so"
+  ndk_description_file = "./device_meta.ndk.json"
+  min_compact_version = "26.0.1"
+  system_capability = "SystemCapability.Startup.SystemInfo.Slim"
+  system_capability_headers = [ "BasicServicesKit/device_meta.h" ]
+}

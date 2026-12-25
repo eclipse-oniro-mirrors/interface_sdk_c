@@ -18,7 +18,7 @@
  *
  * @brief 提供媒体源的播放能力接口。
  *
- * @Syscap SystemCapability.Multimedia.Media.AVPlayer
+ * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @since 11
  */
 /**
@@ -26,7 +26,7 @@
  *
  * @brief 定义AVPlayer的结构体和枚举。
  * 
- * @Syscap SystemCapability.Multimedia.Media.AVPlayer
+ * @syscap SystemCapability.Multimedia.Media.AVPlayer
  *
  * @kit MediaKit
  * @include <multimedia/player_framework/avplayer_base.h>
@@ -45,8 +45,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef struct AVPlayerCallback AVPlayerCallback;
 
 /**
  * @brief 声明OH_AVPlayer结构体类型。

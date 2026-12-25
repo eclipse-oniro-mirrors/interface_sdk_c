@@ -139,6 +139,53 @@ bool OH_AudioStreamManager_IsFastPlaybackSupported(
 bool OH_AudioStreamManager_IsFastRecordingSupported(
     OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_SourceType source);
 
+/**
+ * @brief Checks whether the current device supports ultra-low-latency playback under the specified audio stream
+ * information and use scenario.
+ * @param streamManager [in] Audio stream manager handle that can be obtained by calling
+ *     {@link OH_AudioManager_GetAudioStreamManager}.
+ * @param streamInfo [in] Pointer to the audio stream information.
+ * @param usage [in] Use scenario of the audio stream.
+ * @param supported [out] Pointer to the variable that receives the result indicating whether ultra-low-latency
+ *     playback is supported. The value
+ *     is valid only when {@link AUDIOCOMMON_RESULT_SUCCESS} is returned. The value **true** indicates supported;
+ *     **false** otherwise.
+ * @return <ul>
+ *     <li>**AUDIOCOMMON_RESULT_SUCCESS**: The operation is successful. </li>
+ *     <li>**AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM**: The **streamManager**, **streamInfo**, or **supported** parameter
+ *     is a null pointer,
+ *     or the **usage** parameter is invalid. </li>
+ *     <li>**AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED**: The audio service process exits unexpectedly. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_AudioCommon_Result OH_AudioStreamManager_IsUltraFastPlaybackSupported(
+    OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_Usage usage,
+    bool *supported);
+
+/**
+ * @brief Checks whether the current device supports ultra-low-latency recording under the specified audio stream
+ * information and use scenario.
+ * @param streamManager [in] Audio stream manager handle that can be obtained by calling
+ *     {@link OH_AudioManager_GetAudioStreamManager}.
+ * @param streamInfo [in] Pointer to the audio stream information.
+ * @param source [in] Use scenario of the audio stream.
+ * @param supported [out] Pointer to the variable that receives the result indicating whether ultra-low-latency
+ *     recording is supported. The value
+ *     is valid only when {@link AUDIOCOMMON_RESULT_SUCCESS} is returned. The value **true** indicates supported;
+ *     **false** otherwise.
+ * @return <ul>
+ *     <li>**AUDIOCOMMON_RESULT_SUCCESS**: The operation is successful. </li>
+ *     <li>**AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM**: The **streamManager**, **streamInfo**, or **supported** parameter
+ *     is a null pointer,
+ *     or the **source** parameter is invalid. </li>
+ *     <li>**AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED**: The audio service process exits unexpectedly. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_AudioCommon_Result OH_AudioStreamManager_IsUltraFastRecordingSupported(
+    OH_AudioStreamManager *streamManager, OH_AudioStreamInfo *streamInfo, OH_AudioStream_SourceType source,
+    bool *supported);
 
 /**
  * @brief Return if the system recording enables intelligent noise reduction for current device.

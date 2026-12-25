@@ -17,17 +17,19 @@
  * @addtogroup GameController
  * @{
  *
- * @brief Provides APIs for game controller capability.
+ * @brief Provides game controller APIs for adapting games to controller peripherals, enabling features such as
+ * peripheral connection and disconnection detection, button event listening, and axis event listening.
  *
  * @since 21
  */
 
 /**
  * @file game_controller_type.h
- * @brief Defines common enumeration types for the GameController module.
- * @kit GameControllerKit
- * @library libohgame_controller.z.so
+ * @brief Defines common enumeration types for the **GameController** module.
  * @syscap SystemCapability.Game.GameController
+ * @include <GameControllerKit/game_controller_type.h>
+ * @library libohgame_controller.z.so
+ * @kit GameControllerKit
  * @since 21
  */
 
@@ -46,27 +48,27 @@ extern "C" {
 typedef enum GameController_ErrorCode {
     /**
      * Success.
-	 * @since 21
+     * @since 21
      */
     GAME_CONTROLLER_SUCCESS = 0,
 
     /**
      * @error Invalid parameter.
-	 * @since 21
+     * @since 21
      */
     GAME_CONTROLLER_PARAM_ERROR = 401,
 
     /**
      * @error Failed to query all game device information in multimodal input.
-	 * @since 21
+     * @since 21
      */
     GAME_CONTROLLER_MULTIMODAL_INPUT_ERROR = 32200001,
 
     /**
      * @error Insufficient game device memory.
-	 * @since 21
+     * @since 21
      */
-    GAME_CONTROLLER_NO_MEMORY = 32200002,
+    GAME_CONTROLLER_NO_MEMORY = 32200002
 } GameController_ErrorCode;
 
 #ifdef __cplusplus

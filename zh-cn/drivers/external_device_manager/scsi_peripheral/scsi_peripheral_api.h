@@ -1,6 +1,6 @@
 /*
- * Copyright (c) 2026 Huawei Device Co., Ltd.
- * Licensed under the Apache License, Version 2.0 (the "License"),
+ * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
@@ -17,8 +17,9 @@
  * @addtogroup ScsiPeripheralDDK
  * @{
  *
- * @brief SCSI Peripheral DDK是为开发者提供专门用于开发SCSI设备驱动程序的套件，提供了初始化DDK、释放DDK、打开关闭设备、读写设备等接口，并声明了SCSI设备驱动的开发所需的宏、枚举变量和数据结构，
- * 使用场景包括存储设备驱动开发、磁盘阵列管理等。
+ * @brief SCSI Peripheral DDK是为开发者提供专门用于开发SCSI设备驱动程序的套件，提供了初始化DDK、释放DDK、打开关闭设备、
+ * 读写设备等接口，并声明了SCSI设备驱动的开发所需的宏、枚举变量和数据结构，使用场景包括存储设备驱动开发、磁盘阵列管理等。
+ * 
  * @since 18
  */
 
@@ -42,7 +43,7 @@
 
 #ifdef __cplusplus
 extern "C" {
-#endif
+#endif /* __cplusplus */
 
 /**
  * @brief 初始化SCSI Peripheral DDK。必须在调用其他所有SCSI Peripheral DDK方法之前调用此方法。使用完毕后必须调用OH_ScsiPeripheral_Release释放资源，否则会导致资源泄漏。
@@ -70,7 +71,8 @@ int32_t OH_ScsiPeripheral_Release(void);
 
 /**
  * @brief 打开deviceId和interfaceIndex指定的SCSI设备。其中，deviceId可以通过USB设备的总线编号左移32位后，同其设备地址进行或运算得到，
- * interfaceIndex为需要打开的USB接口的索引值。在使用完设备后，须调用OH_ScsiPeripheral_Close关闭设备并释放资源，否则会导致资源泄漏。
+ * interfaceIndex为需要打开的USB接口的索引值。在使用完设备后或接口调用失败且dev输出参数已被赋值时，须调用
+ * OH_ScsiPeripheral_Close关闭设备并释放资源，否则会导致资源泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
  * @param deviceId 设备ID，代表要操作的设备，可通过{@link OH_Usb_GetDevices}查询获取。
@@ -79,12 +81,13 @@ int32_t OH_ScsiPeripheral_Release(void);
  * @return {@link SCSIPERIPHERAL_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link SCSIPERIPHERAL_DDK_NO_PERM} 权限校验失败。请确保应用已正确获取 ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL 权限。
  *     <br>{@link SCSIPERIPHERAL_DDK_INIT_ERROR} 未初始化DDK。请先调用OH_ScsiPeripheral_Init进行初始化。
- *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} dev为空或\*dev为空。请检查指针参数是否正确。
+ *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} dev为空或*dev为空。请检查指针参数是否正确。
  *     <br>{@link SCSIPERIPHERAL_DDK_SERVICE_ERROR} 与DDK服务通信失败。请检查DDK服务是否初始化并正常运行。
  *     <br>{@link SCSIPERIPHERAL_DDK_MEMORY_ERROR} 内存操作失败。请检查内存状态以及是否存在越界操作。
  *     <br>{@link SCSIPERIPHERAL_DDK_IO_ERROR} DDK发生I/O错误。请检查设备状态是否正常、参数是否正确。
  *     <br>{@link SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND} 通过deviceId和interfaceIndex找不到设备。
  *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_OPERATION} 不支持该操作。请检查设备规格和状态。
+ * @release OH_ScsiPeripheral_Close {dev}
  * @since 18
  */
 int32_t OH_ScsiPeripheral_Open(uint64_t deviceId, uint8_t interfaceIndex, ScsiPeripheral_Device **dev);
@@ -97,7 +100,7 @@ int32_t OH_ScsiPeripheral_Open(uint64_t deviceId, uint8_t interfaceIndex, ScsiPe
  * @return {@link SCSIPERIPHERAL_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link SCSIPERIPHERAL_DDK_NO_PERM} 权限校验失败。请确保应用已正确获取 ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL 权限。
  *     <br>{@link SCSIPERIPHERAL_DDK_INIT_ERROR} 未初始化DDK。请先调用OH_ScsiPeripheral_Init进行初始化。
- *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} dev为空或\*dev为空。请检查指针参数是否正确。
+ *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} dev为空或*dev为空。请检查指针参数是否正确。
  *     <br>{@link SCSIPERIPHERAL_DDK_SERVICE_ERROR} 与DDK服务通信失败。请检查DDK服务是否初始化并正常运行。
  *     <br>{@link SCSIPERIPHERAL_DDK_IO_ERROR} DDK发生I/O错误。请检查设备状态是否正常、参数是否正确。
  * @since 18
@@ -137,7 +140,7 @@ int32_t OH_ScsiPeripheral_TestUnitReady(ScsiPeripheral_Device *dev, ScsiPeripher
  *     <br>{@link SCSIPERIPHERAL_DDK_NO_PERM} 权限校验失败。请确保应用已正确获取 ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL 权限。
  *     <br>{@link SCSIPERIPHERAL_DDK_INIT_ERROR} 未初始化DDK。请先调用OH_ScsiPeripheral_Init进行初始化。
  *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} dev为空、 request为空、inquiryInfo为空、inquiryInfo->data或者response为空。
- *     <br>请检查指针参数是否正确。
+ *     请检查指针参数是否正确。
  *     <br>{@link SCSIPERIPHERAL_DDK_SERVICE_ERROR} 与DDK服务通信失败。请检查DDK服务是否初始化并正常运行。
  *     <br>{@link SCSIPERIPHERAL_DDK_MEMORY_ERROR} 内存操作失败。请检查内存状态以及是否存在越界操作。
  *     <br>{@link SCSIPERIPHERAL_DDK_IO_ERROR} DDK发生I/O错误。请检查设备状态是否正常、参数是否正确。
@@ -283,8 +286,9 @@ int32_t OH_ScsiPeripheral_SendRequestByCdb(ScsiPeripheral_Device *dev, ScsiPerip
  * @param size 缓冲区的大小，单位：Byte。
  * @param devMmap 创建的缓冲区通过该参数返回给调用者，详情参见{@link ScsiPeripheral_DeviceMemMap}。
  * @return {@link SCSIPERIPHERAL_DDK_SUCCESS} 调用接口成功。
- *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} dev为空、devMmap为空或\*devMmap为空。请检查指针参数是否正确。
+ *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} dev为空、devMmap为空或*devMmap为空。请检查指针参数是否正确。
  *     <br>{@link SCSIPERIPHERAL_DDK_MEMORY_ERROR} 内存操作失败。请检查内存状态以及是否存在越界操作。
+ * @release OH_ScsiPeripheral_DestroyDeviceMemMap {devMmap}
  * @since 18
  */
 int32_t OH_ScsiPeripheral_CreateDeviceMemMap(ScsiPeripheral_Device *dev, size_t size,
@@ -310,14 +314,13 @@ int32_t OH_ScsiPeripheral_DestroyDeviceMemMap(ScsiPeripheral_DeviceMemMap *devMm
  * @return {@link SCSIPERIPHERAL_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} senseData格式不是描述符或固定格式、senseDataLen小于
  *     <br>{@link SCSIPERIPHERAL_MIN_DESCRIPTOR_FORMAT_SENSE}或者senseDataLen小于
- *     <br>{@link SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE}。
+ *     {@link SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE}。
  * @since 18
  */
 int32_t OH_ScsiPeripheral_ParseBasicSenseInfo(uint8_t *senseData, uint8_t senseDataLen,
     ScsiPeripheral_BasicSenseInfo *senseInfo);
 #ifdef __cplusplus
 }
-#endif
+#endif /* __cplusplus */
 #endif // SCSI_PERIPHERAL_API_H
 /** @} */
-

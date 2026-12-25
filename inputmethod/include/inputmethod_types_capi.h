@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
+* Copyright (c) 2024-2026 Huawei Device Co., Ltd.
 * Licensed under the Apache License, Version 2.0 (the "License");
 * you may not use this file except in compliance with the License.
 * You may obtain a copy of the License at
@@ -12,6 +12,7 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+
 /**
  * @addtogroup InputMethod
  * @{
@@ -24,7 +25,7 @@
 /**
  * @file inputmethod_types_capi.h
  *
- * @brief Provides the input method types.
+ * @brief Defines the types related to the input method.
  *
  * @include <inputmethod/inputmethod_types_capi.h>
  * @library libohinputmethod.so
@@ -45,15 +46,18 @@ extern "C"{
  */
 typedef enum InputMethod_KeyboardStatus {
     /**
-     * @brief The keyboard status is none.
+     * @brief NONE.
+     *
      */
     IME_KEYBOARD_STATUS_NONE = 0,
     /**
-     * @brief The keyboard status is hide.
+     * @brief Invisible.
+     *
      */
     IME_KEYBOARD_STATUS_HIDE = 1,
     /**
-     * @brief The keyboard status is show.
+     * @brief Visible.
+     *
      */
     IME_KEYBOARD_STATUS_SHOW = 2,
 } InputMethod_KeyboardStatus;
@@ -65,39 +69,48 @@ typedef enum InputMethod_KeyboardStatus {
  */
 typedef enum InputMethod_EnterKeyType {
     /**
-     * @brief The enter key type is UNSPECIFIED.
+     * @brief Unspecified.
+     *
      */
     IME_ENTER_KEY_UNSPECIFIED = 0,
     /**
-     * @brief The enter key type is NONE.
+     * @brief NONE.
+     *
      */
     IME_ENTER_KEY_NONE = 1,
     /**
-     * @brief The enter key type is GO.
+     * @brief Go.
+     *
      */
     IME_ENTER_KEY_GO = 2,
     /**
-     * @brief The enter key type is SEARCH.
+     * @brief Search.
+     *
      */
     IME_ENTER_KEY_SEARCH = 3,
     /**
-     * @brief The enter key type is SEND.
+     * @brief Send.
+     *
      */
     IME_ENTER_KEY_SEND = 4,
     /**
-     * @brief The enter key type is NEXT.
+     * @brief Next.
+     *
      */
     IME_ENTER_KEY_NEXT = 5,
     /**
-     * @brief The enter key type is DONE.
+     * @brief Done.
+     *
      */
     IME_ENTER_KEY_DONE = 6,
     /**
-     * @brief The enter key type is PREVIOUS.
+     * @brief Previous.
+     *
      */
     IME_ENTER_KEY_PREVIOUS = 7,
     /**
-     * @brief The enter key type is NEWLINE.
+     * @brief Line break.
+     *
      */
     IME_ENTER_KEY_NEWLINE = 8,
 } InputMethod_EnterKeyType;
@@ -109,23 +122,28 @@ typedef enum InputMethod_EnterKeyType {
  */
 typedef enum InputMethod_Direction {
     /**
-     * @brief The direction is NONE.
+     * @brief NONE.
+     *
      */
     IME_DIRECTION_NONE = 0,
     /**
-     * @brief The direction is UP.
+     * @brief Upward.
+     *
      */
     IME_DIRECTION_UP = 1,
     /**
-     * @brief The direction is DOWN.
+     * @brief Downward.
+     *
      */
     IME_DIRECTION_DOWN = 2,
     /**
-     * @brief The direction is LEFT.
+     * @brief Leftward.
+     *
      */
     IME_DIRECTION_LEFT = 3,
     /**
-     * @brief The direction is RIGHT.
+     * @brief Rightward.
+     *
      */
     IME_DIRECTION_RIGHT = 4,
 } InputMethod_Direction;
@@ -137,19 +155,23 @@ typedef enum InputMethod_Direction {
  */
 typedef enum InputMethod_ExtendAction {
     /**
-     * @brief Select all text.
+     * @brief Select all.
+     *
      */
     IME_EXTEND_ACTION_SELECT_ALL = 0,
     /**
-     * @brief Cut selected text.
+     * @brief Cut.
+     *
      */
     IME_EXTEND_ACTION_CUT = 3,
     /**
-     * @brief Copy selected text.
+     * @brief Copy.
+     *
      */
     IME_EXTEND_ACTION_COPY = 4,
     /**
-     * @brief Paste from paste board.
+     * @brief Paste.
+     *
      */
     IME_EXTEND_ACTION_PASTE = 5,
 } InputMethod_ExtendAction;
@@ -161,63 +183,77 @@ typedef enum InputMethod_ExtendAction {
  */
 typedef enum InputMethod_TextInputType {
     /**
-     * @brief The text input type is NONE.
+     * @brief NONE.
+     *
      */
     IME_TEXT_INPUT_TYPE_NONE = -1,
     /**
-     * @brief The text input type is TEXT.
+     * @brief Text.
+     *
      */
     IME_TEXT_INPUT_TYPE_TEXT = 0,
     /**
-     * @brief The text input type is MULTILINE.
+     * @brief Multi-line.
+     *
      */
     IME_TEXT_INPUT_TYPE_MULTILINE = 1,
     /**
-     * @brief The text input type is NUMBER.
+     * @brief Number.
+     *
      */
     IME_TEXT_INPUT_TYPE_NUMBER = 2,
     /**
-     * @brief The text input type is PHONE.
+     * @brief Phone number.
+     *
      */
     IME_TEXT_INPUT_TYPE_PHONE = 3,
     /**
-     * @brief The text input type is DATETIME.
+     * @brief Date.
+     *
      */
     IME_TEXT_INPUT_TYPE_DATETIME = 4,
     /**
-     * @brief The text input type is EMAIL ADDRESS.
+     * @brief Email address.
+     *
      */
     IME_TEXT_INPUT_TYPE_EMAIL_ADDRESS = 5,
     /**
-     * @brief The text input type is URL.
+     * @brief URL.
+     *
      */
     IME_TEXT_INPUT_TYPE_URL = 6,
     /**
-     * @brief The text input type is VISIBLE PASSWORD.
+     * @brief Password.
+     *
      */
     IME_TEXT_INPUT_TYPE_VISIBLE_PASSWORD = 7,
     /**
-     * @brief The text input type is NUMBER PASSWORD.
+     * @brief Numeric password.
+     *
      */
     IME_TEXT_INPUT_TYPE_NUMBER_PASSWORD = 8,
     /**
-     * @brief The text input type is SCREEN LOCK PASSWORD.
+     * @brief Lock screen password.
+     *
      */
     IME_TEXT_INPUT_TYPE_SCREEN_LOCK_PASSWORD = 9,
     /**
-     * @brief The text input type is USER NAME.
+     * @brief Username.
+     *
      */
     IME_TEXT_INPUT_TYPE_USER_NAME = 10,
     /**
-     * @brief The text input type is NEW PASSWORD.
+     * @brief New password.
+     *
      */
     IME_TEXT_INPUT_TYPE_NEW_PASSWORD = 11,
     /**
-     * @brief The text input type is NUMBER DECIMAL.
+     * @brief Decimal number.
+     *
      */
     IME_TEXT_INPUT_TYPE_NUMBER_DECIMAL = 12,
     /**
-     * @brief The text input type is ONE TIME CODE.
+     * @brief Verification code.
      *
      * @since 20
      */
@@ -231,81 +267,146 @@ typedef enum InputMethod_TextInputType {
  */
 typedef enum InputMethod_CommandValueType {
     /**
-     * @brief Value type is NONE.
+     * @brief NONE.
+     *
      */
     IME_COMMAND_VALUE_TYPE_NONE = 0,
     /**
-     * @brief Value type is STRING.
+     * @brief String.
+     *
      */
     IME_COMMAND_VALUE_TYPE_STRING = 1,
     /**
-     * @brief Value type is BOOL.
+     * @brief Boolean.
+     *
      */
     IME_COMMAND_VALUE_TYPE_BOOL = 2,
     /**
-     * @brief Value type is INT32.
+     * @brief 32-bit signed integer.
+     *
      */
     IME_COMMAND_VALUE_TYPE_INT32 = 3,
 } InputMethod_CommandValueType;
 
 /**
- * @brief Enumerates the input method error codes.
+ * @brief Input method error code enumeration, which defines the error codes that may occur in the input method
+ * framework, including parameter check failure, package management exception, input method application exception, and
+ * text box client exception.
+ * Various error scenarios. Developers need to determine the error type based on the specific error code and take
+ * corresponding measures to rectify the error. For details, see [Input Method Framework Error Codes](
+ * errorcode-inputmethod-framework.md).
+ * <br>
+ * <br>Function: Identifies the execution results and error types of various operations in the input method framework,
+ * which is used to determine interface return values and handle errors.
+ * <br>
+ * <br>Recommendation: After invoking the input method C API, check whether the return value is IME_ERR_OK(0). If the
+ * returned value is not IME_ERR_OK, take measures based on the error code.
+ * IME_ERR_NULL_POINTER checks whether the parameter value is NULL. IME_ERR_PARAMCHECK checks the parameter type and
+ * range, and IME_ERR_IMCLIENT/IME_ERR_DETACHED checks the input.
+ * Status of the connection between the input box and the input method service; IME_ERR_IMENGINE checks the running
+ * status of the input method application. IME_ERR_QUERY_FAILED checks the query conditions and data status.
+ * <br>
+ * <br>Relationship between enumerated values: Enumerated values are classified into three groups: common error codes(0,
+ * 1, 401), framework service error codes(12800001-12800031), and C API error codes.
+ * (12802000-12802001). Common error codes are applicable to all interfaces.
+ * Framework service error codes are related to system service status. Error codes dedicated to C APIs apply to null
+ * pointers and query failure scenarios specific to C language interfaces. IME_ERR_OK(0) indicates the success flag.
+ * Other values are as follows:
+ * Error ID.
+ *
  *
  * @since 12
  */
 typedef enum InputMethod_ErrorCode {
     /**
-     * @error The error code in the correct case.
+     * @error Success.
      */
     IME_ERR_OK = 0,
 
     /**
-     * @error The error code when error is undefined.
+     * @error Undefined error.
      */
     IME_ERR_UNDEFINED = 1,
     /**
-     * @error The error code when parameter check failed.
+     * @brief Permission verification failed.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_PERMISSION_DENIED = 201,
+    /**
+     * @error Parameter check failed.
      */
     IME_ERR_PARAMCHECK = 401,
     /**
-     * @error The error code when the bundle manager error.
+     * @brief The current device does not support this interface.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED = 801,
+    /**
+     * @error Package management error.
      */
     IME_ERR_PACKAGEMANAGER = 12800001,
     /**
-     * @error The error code when input method engine error.
+     * @error Input method application error.
      */
     IME_ERR_IMENGINE = 12800002,
     /**
-     * @error The error code when input method client error.
+     * @error Text box client error.
      */
     IME_ERR_IMCLIENT = 12800003,
     /**
-     * @error The error code when configuration persistence error.
-     *  This error code is reported when the configuration fails to be saved.
+     * @error Configuration persistence failed. This error code is reported when the configuration fails to be saved.
      */
     IME_ERR_CONFIG_PERSIST = 12800005,
     /**
-     * @error The error code when input method controller error.
+     * @error Input method controller error.
      */
     IME_ERR_CONTROLLER = 12800006,
     /**
-     * @error The error code when input method setting error.
+     * @error Input method setter error.
      */
     IME_ERR_SETTINGS = 12800007,
     /**
-     * @error The error code when input method manager service error.
+     * @error Input method manager service error.
      */
     IME_ERR_IMMS = 12800008,
     /**
-     * @error The error code when input method client detached.
+     * @error Text box unbound.
      */
     IME_ERR_DETACHED = 12800009,
     /**
-     * @error The error code when unexpected null pointer.
+     * @brief Error code when the current input method is not the default input method preset in the system.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010,
+    /**
+     * @brief The text box is in the non-editing state. The text box may still be bound. This error cannot be equated
+     * with unbound.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_EDITABLE = 12800016,
+    /**
+     * @brief Error code when the input capability type is not supported.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED = 12800029,
+    /**
+     * @brief The specified window does not exist. Verify that the input window ID is correct. This error code is
+     * returned when the target window does not exist.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST = 12800030,
+    /**
+     * @brief The specified window does not support this operation. Possible cause: Multiple windows exist in the same
+     * application process.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION = 12800031,
+    /**
+     * @error Null pointer.
      */
     IME_ERR_NULL_POINTER = 12802000,
     /**
-     * @error The error code when query failed.
+     * @error Query failed.
      */
     IME_ERR_QUERY_FAILED = 12802001,
 } InputMethod_ErrorCode;
@@ -317,22 +418,68 @@ typedef enum InputMethod_ErrorCode {
  */
 typedef enum InputMethod_RequestKeyboardReason {
     /**
-     * @brief The request keyboard reason is NONE.
+     * @brief No reason.
+     *
      */
     IME_REQUEST_REASON_NONE = 0,
     /**
-     * @brief The request keyboard reason is MOUSE.
+     * @brief Mouse operation.
+     *
      */
     IME_REQUEST_REASON_MOUSE = 1,
     /**
-     * @brief The request keyboard reason is TOUCH.
+     * @brief Touch operation.
+     *
      */
     IME_REQUEST_REASON_TOUCH = 2,
     /**
-     * @brief The request keyboard reason is OTHER.
+     * @brief Other reasons.
+     *
      */
     IME_REQUEST_REASON_OTHER = 20
 } InputMethod_RequestKeyboardReason;
+
+/**
+ * @brief Pre-screen text underline style enumeration.
+ *
+ * @since 26.1.0
+ */
+typedef enum OH_InputMethod_UnderlineStyle {
+    /**
+     * @brief No underline.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_NONE = 0,
+    /**
+     * @brief Solid underline.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_SOLID = 1,
+    /**
+     * @brief Wavy lines underline.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_WAVY = 2,
+    /**
+     * @brief Dotted underline.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_DASHED = 3,
+} OH_InputMethod_UnderlineStyle;
+
+/**
+ * @brief Input capability type enumeration.
+ *
+ * @since 26.1.0
+ */
+typedef enum OH_InputMethod_InputCapabilityType {
+    /**
+     * @brief Set Capability Type to Translation.
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_TRANSLATION = 0,
+} OH_InputMethod_InputCapabilityType;
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

@@ -307,5 +307,13 @@
         "first_introduced": "26.0.1",
         "name": "OH_ImageSourceNative_SetSvgResourceLimitLevel",
         "api_type": "system"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_DecodingOptions_GetPurgeableMode"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_DecodingOptions_SetPurgeableMode"
     }
 ]

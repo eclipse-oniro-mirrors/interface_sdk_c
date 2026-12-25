@@ -1063,6 +1063,7 @@ int32_t OH_NativeXComponent_UnregisterOnFrameCallback(OH_NativeXComponent* compo
  *
  * @since 12
  * @deprecated since 20
+ * @useinstead OH_ArkUI_NodeContent_AddNode
  */
 int32_t OH_NativeXComponent_AttachNativeRootNode(OH_NativeXComponent* component, ArkUI_NodeHandle root);
 
@@ -1078,6 +1079,7 @@ int32_t OH_NativeXComponent_AttachNativeRootNode(OH_NativeXComponent* component,
  *
  * @since 12
  * @deprecated since 20
+ * @useinstead OH_ArkUI_NodeContent_RemoveNode
  */
 int32_t OH_NativeXComponent_DetachNativeRootNode(OH_NativeXComponent* component, ArkUI_NodeHandle root);
 
@@ -1657,6 +1659,35 @@ void OH_ArkUI_XComponentSurfaceConfig_SetIsOpaque(ArkUI_XComponentSurfaceConfig*
 int32_t OH_ArkUI_SurfaceHolder_SetSurfaceConfig(
     OH_ArkUI_SurfaceHolder *surfaceHolder,
     ArkUI_XComponentSurfaceConfig *config);
+
+/**
+ * @brief 为XComponent启用表面可见性生命周期。
+ * 仅支持UI线程调用。
+ *
+ * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
+ * @param isVisibilityLifecycle 表示是否启用surface可见性生命周期。
+ * @return 返回执行结果。
+ *         返回 ARKUI_ERROR_CODE_NO_ERROR - 执行成功。
+ *         返回 ARKUI_ERROR_CODE_PARAM_INVALID - 传入参数异常。
+ * @since 26.1.0
+ */
+int32_t OH_ArkUI_XComponent_EnableSurfaceVisibilityLifecycle(
+    OH_NativeXComponent *component, bool isVisibilityLifecycle);
+
+/**
+ * @brief 上报XComponent组件的组件节点路径信息。
+ *
+ * @param component [in] 表示指向{@link OH_NativeXComponent}实例的指针，不能为NULL。
+ * @param path [in] 表示组件节点路径字符串，不能为NULL或空字符串。
+ * @return 返回执行结果。
+ *         <ul>
+ *         <li>{@link ARKUI_ERROR_CODE_NO_ERROR} - 执行成功。</li>
+ *         <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} - 传入参数异常，component为空指针，或path为空指针或空字符串。</li>
+ *         <li>{@link ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED} - 当前XComponent不支持节点路径上报。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent *component, const char *path);
 #ifdef __cplusplus
 };
 #endif

@@ -24,7 +24,6 @@
  * applications.
  *
  * @since 8
- * @version 1.0
  */
 
 /**
@@ -42,14 +41,15 @@
  *     OH_HiAppEvent_DestroyParamList(list);
  * </pre>
  *
- * @kit PerformanceAnalysisKit
- * @library libhiappevent_ndk.z.so
  * @syscap SystemCapability.HiviewDFX.HiAppEvent
+ * @include <hiappevent/hiappevent_param.h>
+ * @library libhiappevent_ndk.z.so
+ * @kit PerformanceAnalysisKit
  * @since 8
- * @version 1.0
  */
 #ifndef HIVIEWDFX_HIAPPEVENT_PARAM_H
 #define HIVIEWDFX_HIAPPEVENT_PARAM_H
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -57,21 +57,18 @@ extern "C" {
  * @brief Preset param name, user id param.
  *
  * @since 8
- * @version 1.0
  */
 #define PARAM_USER_ID "user_id"
 /**
  * @brief Preset param name, distributed service name param.
  *
  * @since 8
- * @version 1.0
  */
 #define PARAM_DISTRIBUTED_SERVICE_NAME "ds_name"
 /**
  * @brief Preset param name, distributed service instance id param.
  *
  * @since 8
- * @version 1.0
  */
 #define PARAM_DISTRIBUTED_SERVICE_INSTANCE_ID "ds_instance_id"
 
@@ -120,6 +117,14 @@ extern "C" {
 #define MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING "auto_stop_sampling"
 
 /**
+ * @brief Indicates whether to collect the EventHandler task queue information when the main thread times out in the
+ * MAIN_THREAD_JANK_V2 event.
+ *
+ * @since 26.1.0
+ */
+#define MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP "enable_event_handler_dump"
+
+/**
  * @brief Print additional memory information near the PC and LR registers
  *
  * @since 24
@@ -149,7 +154,7 @@ extern "C" {
 #define OH_APP_CRASH_PARAM_MERGE_CPPCRASH_APP_LOG "merge_cppcrash_app_log"
 
 /**
- * @brief Enable minidump in the APP_CRASH event
+ * @brief <!--RP1-->Indicates whether to enable minidump for the APP_CRASH event. <!--RP1End-->
  *
  * @since 26.0.0
  */
@@ -158,9 +163,16 @@ extern "C" {
 /**
  * @brief Publish the APP_CRASH event when the application starts next time.
  *
- * @since 26.2.0
+ * @since 26.1.0
  */
 #define OH_APP_CRASH_PARAM_PUBLISH_ON_NEXT_LAUNCH "publish_on_next_launch"
+
+/**
+ * @brief This parameter specifies the threshold for reporting frame freezing detection in the SCROW_JANK event.
+ *
+ * @since 26.1.0
+ */
+#define OH_SCROLL_JANK_PARAM_THRESHOLD "scroll_jank_threshold"
 
 #ifdef __cplusplus
 }

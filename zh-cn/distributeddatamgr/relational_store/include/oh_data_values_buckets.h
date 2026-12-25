@@ -54,8 +54,8 @@ typedef struct OH_Data_VBuckets OH_Data_VBuckets;
 /**
  * @brief 创建OH_Data_VBuckets实例。
  *
- * @return 执行成功时返回指向{@link OH_Data_VBuckets}实例的指针。否则返回nullptr。
- *     <br>使用完成后，必须通过{@link OH_VBuckets_Destroy}接口释放内存。
+ * @return 执行成功时返回指向OH_Data_VBuckets实例的指针。否则返回nullptr。
+ *     <br>使用完成后，必须通过OH_VBuckets_Destroy接口释放内存。
  * @see OH_VBuckets_Destroy.
  * @since 18
  */
@@ -64,10 +64,10 @@ OH_Data_VBuckets *OH_VBuckets_Create(void);
 /**
  * @brief 销毁OH_Data_VBuckets对象。
  *
- * @param buckets 表示指向{@link OH_Data_VBuckets}实例的指针。
+ * @param buckets 表示指向OH_Data_VBuckets实例的指针。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_VBuckets_Destroy(OH_Data_VBuckets *buckets);
@@ -75,11 +75,11 @@ int OH_VBuckets_Destroy(OH_Data_VBuckets *buckets);
 /**
  * @brief 添加OH_VBucket类型数据。
  *
- * @param buckets 表示指向{@link OH_Data_VBuckets}实例的指针。
- * @param row 表示指向{@link OH_VBucket}实例的指针。
+ * @param buckets 表示指向OH_Data_VBuckets实例的指针。
+ * @param row 表示指向OH_VBucket实例的指针。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_VBuckets_PutRow(OH_Data_VBuckets *buckets, const OH_VBucket *row);
@@ -87,11 +87,11 @@ int OH_VBuckets_PutRow(OH_Data_VBuckets *buckets, const OH_VBucket *row);
 /**
  * @brief 添加OH_Data_VBuckets类型数据。
  *
- * @param buckets 表示指向{@link OH_Data_VBuckets}实例的指针。
- * @param rows 表示指向{@link OH_Data_VBuckets}实例的指针。
+ * @param buckets 表示指向OH_Data_VBuckets实例的指针。
+ * @param rows 表示指向OH_Data_VBuckets实例的指针。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_VBuckets_PutRows(OH_Data_VBuckets *buckets, const OH_Data_VBuckets *rows);
@@ -99,11 +99,11 @@ int OH_VBuckets_PutRows(OH_Data_VBuckets *buckets, const OH_Data_VBuckets *rows)
 /**
  * @brief 获取OH_Data_VBuckets中OH_VBucket的行数。
  *
- * @param buckets 表示指向{@link OH_Data_VBuckets}实例的指针。
- * @param count 一个输出参数，表示{@link OH_Data_VBuckets}中{@link OH_VBucket}的个数。
+ * @param buckets 表示指向OH_Data_VBuckets实例的指针。
+ * @param count 一个输出参数，表示OH_Data_VBuckets中OH_VBucket的个数。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_VBuckets_RowCount(OH_Data_VBuckets *buckets, size_t *count);

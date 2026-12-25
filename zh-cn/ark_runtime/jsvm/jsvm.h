@@ -23,9 +23,9 @@
  * @brief 提供标准的JavaScript引擎能力。
  *
  * 功能概述：
- * 标准JS引擎是严格遵守Ecmascript规范的JavaScript代码执行引擎。
- * 支持Ecmascript规范定义的标准库，提供完备的C++交互JS的native API。
- * 通过jit加速代码执行，为应用提供安全、高效的JS执行能力。
+ * 标准JS引擎是严格遵守ECMAscript规范的JavaScript代码执行引擎。
+ * 支持ECMAscript规范定义的标准库，提供完备的C++交互JS的native API。
+ * 通过JIT加速代码执行，为应用提供安全、高效的JS执行能力。
  * 标准JS引擎的能力通过一套稳定的ABI，即JSVM-API提供。JSVM-API支持动态链接到不同版本的JS引擎库，
  * 从而为开发者屏蔽掉不同引擎接口的差异。JSVM-API提供引擎生命周期管理、JS context管理、
  * JS代码执行、JS/C++互操作、执行环境快照、codecache等能力。\n
@@ -83,7 +83,7 @@
 #include "jsvm_types.h"
 
 /**
- * @brief 对外可见。
+ * @brief 指定符号对外部可见。
  *
  * WIN环境下为：    __declspec(dllexport)
  *                  在Windows上，当构建动态链接库（DLL）时，用于告知编译器一个函数或变量从DLL中导出，使其可以被其他程序使用。
@@ -156,7 +156,7 @@ EXTERN_C_START
  * @param options 用于初始化JavaScript虚拟机的选项。
  * @return 返回执行状态码 JSVM_Status。
  *         {@link JSVM_OK } 表示执行成功。\n
- *         {@link JSVM_GENERIC_FAILURE } 表示有未知的原因导致执行失败。\n
+ *         {@link JSVM_GENERIC_FAILURE } 表示执行失败，说明当前进程已完成JSVM初始化，无需重复执行。\n
  *
  * @since 11
  */
@@ -210,7 +210,9 @@ JSVM_EXTERN JSVM_Status OH_JSVM_DestroyVM(JSVM_VM vm);
  * @param result 表示创建的 JavaScript 代理。
  * @return 返回执行状态码。
  *         {@link JSVM_OK } 表示接口调用成功。\n
+ *         {@link JSVM_INVALID_ARG } 表示传入参数不合法。\n
  *         {@link JSVM_OBJECT_EXPECTED} 如果 target 或 handler 非 JS 对象。\n
+ *         {@link JSVM_PENDING_EXCEPTION } 表示执行的过程中产生了JS异常。\n
  *         {@link JSVM_GENERIC_FAILURE } 表示有未知的原因导致执行失败。\n
  *
  * @since 18
@@ -430,7 +432,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_CompileScriptWithOptions(JSVM_Env env,
                                                          JSVM_Value script,
                                                          size_t optionCount,
                                                          JSVM_CompileOptions options[],
-                                                         JSVM_Value* result);
+                                                         JSVM_Script* result);
 
 /**
  * @brief 为编译后的脚本创建代码缓存。
@@ -909,7 +911,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_AllocateArrayBufferBackingStoreData(size_t byteL
  *         {@link JSVM_INVALID_ARG } 表示传入的 data 是空指针。\n
  * @since 12
  */
-JSVM_EXTERN JSVM_Status OH_JSVM_FreeArrayBufferBackingStoreData(void *data);
+JSVM_EXTERN JSVM_Status OH_JSVM_FreeArrayBufferBackingStoreData(void* data);
 
 /**
  * @brief 在申请得到的 BackingStore 内存上创建 array buffer。
@@ -929,7 +931,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_FreeArrayBufferBackingStoreData(void *data);
  * @since 12
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_CreateArrayBufferFromBackingStoreData(JSVM_Env env,
-                                                                      void *data,
+                                                                      void* data,
                                                                       size_t backingStoreSize,
                                                                       size_t offset,
                                                                       size_t arrayBufferSize,
@@ -2634,7 +2636,25 @@ JSVM_EXTERN JSVM_Status OH_JSVM_TakeHeapSnapshot(JSVM_VM vm,
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_TakeRawHeapSnapshot(JSVM_VM vm,
                                                     JSVM_OutputStream stream,
-                                                    void* streamData);
+                                                    void *streamData);
+
+/**
+ * @brief 按本次调用指定的格式获取当前堆快照并以原始堆格式（二进制格式）输出到流。
+ * 流回调和虚拟机访问要求与{@link OH_JSVM_TakeRawHeapSnapshot}一致，后者默认输出v4。使用该接口可显式选择输出v3或v4。
+ *
+ * @param vm [in] 将被获取堆快照的虚拟机。
+ * @param stream [in] 接收二进制数据的输出流回调。
+ * @param streamData [in] 传递给输出流回调的可选数据。
+ * @param format [in] 输出格式：JSVM_RAW_HEAP_V3或JSVM_RAW_HEAP_V4。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_INVALID_ARG } 表示vm或stream为NULL，或format不支持。
+ *         {@link JSVM_OK } 表示其他所有情况。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_TakeRawHeapSnapshotWithFormat(JSVM_VM vm,
+                                                              JSVM_OutputStream stream,
+                                                              void *streamData,
+                                                              JSVM_RawHeapSnapshotFormat format);
 
 /**
  * @brief 为VM设置堆阈值回调，VM只能有一个堆阈值回调。当不再需要时，应通过OH_JSVM_ClearHeapThresholdCallback清除已注册的回调。
@@ -2654,7 +2674,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_TakeRawHeapSnapshot(JSVM_VM vm,
 JSVM_EXTERN JSVM_Status OH_JSVM_SetHeapThresholdCallback(JSVM_VM vm,
                                                          uint64_t threshold,
                                                          JSVM_HandlerForHeapThreshold callback,
-                                                         void* data);
+                                                         void *data);
 
 /**
  * @brief 清除之前为VM注册的堆阈值回调。此API不是线程安全的，必须在VM运行的线程上调用。已注册的回调通过（threshold, callback, data）标识。
@@ -2671,7 +2691,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_SetHeapThresholdCallback(JSVM_VM vm,
 JSVM_EXTERN JSVM_Status OH_JSVM_ClearHeapThresholdCallback(JSVM_VM vm,
                                                            uint64_t threshold,
                                                            JSVM_HandlerForHeapThreshold callback,
-                                                           void* data);
+                                                           void *data);
 
 /**
  * @brief 在指定的主机和端口上激活inspector，将用来调试JS代码。
@@ -3633,7 +3653,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_SetHandlerForPromiseReject(JSVM_VM vm,
  * @param propertyCount properties数组参数中的项目数量。
  * @param properties 类的属性描述符，用于定义类的属性和方法。
  * @param parentClass 当前所定义的class的父类class。
- * @param optionCount options数组参数中的项目数量。
+ * @param option_count options数组参数中的项目数量。
  * @param options 传入的用于定义class的选项数组。
  * @param result 表示类的构造函数的JSVM_Value。
  * @return 返回执行状态码 JSVM_Status。
@@ -3649,7 +3669,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_DefineClassWithOptions(JSVM_Env env,
     size_t propertyCount,
     const JSVM_PropertyDescriptor* properties,
     JSVM_Value parentClass,
-    size_t optionCount,
+    size_t option_count,
     JSVM_DefineClassOptions options[],
     JSVM_Value* result);
 
@@ -3698,7 +3718,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_CreateExternalStringLatin1(JSVM_Env env,
 JSVM_EXTERN JSVM_Status OH_JSVM_CreateExternalStringUtf16(JSVM_Env env,
                                                           char16_t* str,
                                                           size_t length,
-                                                          JSVM_Finalize finalizecallback,
+                                                          JSVM_Finalize finalizeCallback,
                                                           void* finalizeHint,
                                                           JSVM_Value* result,
                                                           bool* copied);
@@ -3835,6 +3855,145 @@ JSVM_EXTERN JSVM_Status OH_JSVM_BackgroundDeserialize(
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_ReleaseDeserializeResult(JSVM_DeserializeResult result);
 
+/**
+ * @brief 创建一个由引擎管理的JavaScript SharedArrayBuffer。
+ *
+ * @param env [in] 调用JSVM-API的环境。
+ * @param byteLength [in] 共享缓冲区的大小（以字节为单位）。
+ * @param data [out] 用于接收BackingStore数据地址的可选输出。
+ * @param result [out] 代表所创建SharedArrayBuffer的JSVM_Value。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_OK } 表示执行成功。<br>
+ *         {@link JSVM_INVALID_ARG } 表示传入参数不合法。<br>
+ *         {@link JSVM_GENERIC_FAILURE } 表示内存分配失败。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_CreateSharedArrayBuffer(JSVM_Env env,
+                                                        size_t byteLength,
+                                                        void** data,
+                                                        JSVM_Value* result);
+
+/**
+ * @brief 判断某个值是否为JavaScript SharedArrayBuffer。
+ *
+ * @param env [in] 调用JSVM-API的环境。
+ * @param value [in] 待判断的JavaScript值。
+ * @param result [out] 当value是SharedArrayBuffer时，接收true。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_OK } 表示执行成功。<br>
+ *         {@link JSVM_INVALID_ARG } 表示传入参数不合法。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_IsSharedArrayBuffer(JSVM_Env env, JSVM_Value value, bool* result);
+
+/**
+ * @brief 获取JavaScript SharedArrayBuffer的信息。
+ *
+ * 所有输出参数均为可选。
+ *
+ * @param env [in] 调用JSVM-API的环境。
+ * @param sharedArrayBuffer [in] 待查询的SharedArrayBuffer。
+ * @param data [out] 用于接收BackingStore数据地址的可选输出。
+ * @param byteLength [out] 用于接收当前长度（以字节为单位）的可选输出。
+ * @param maxByteLength [out] 用于接收最大长度（以字节为单位）的可选输出。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_OK } 表示执行成功。<br>
+ *         {@link JSVM_INVALID_ARG } 表示value不是SharedArrayBuffer或参数不合法。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_GetSharedArrayBufferInfo(JSVM_Env env,
+                                                         JSVM_Value sharedArrayBuffer,
+                                                         void** data,
+                                                         size_t* byteLength,
+                                                         size_t* maxByteLength);
+
+/**
+ * @brief 获取SharedArrayBuffer的BackingStore。
+ *
+ * 返回的句柄持有一个共享引用，即使源SharedArrayBuffer或其JSVM实例被销毁后仍然有效。
+ * 通过OH_JSVM_ReleaseBackingStore释放该句柄。
+ *
+ * @param env [in] 持有sharedArrayBuffer的环境。
+ * @param sharedArrayBuffer [in] 要获取其BackingStore的SharedArrayBuffer。
+ * @param result [out] 接收一个新的、与VM无关的BackingStore句柄。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_OK } 表示执行成功。<br>
+ *         {@link JSVM_INVALID_ARG } 表示传入参数不合法。<br>
+ *         {@link JSVM_GENERIC_FAILURE } 表示句柄分配失败。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_GetSharedArrayBufferBackingStore(JSVM_Env env,
+                                                                 JSVM_Value sharedArrayBuffer,
+                                                                 JSVM_BackingStore* result);
+
+/**
+ * @brief 创建一个独立的原生句柄，共享同一个BackingStore的所有权。
+ *
+ * @param backingStore [in] 需要保留的BackingStore句柄。
+ * @param result [out] 接收一个新的句柄，该句柄必须独立释放。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_OK } 表示执行成功。<br>
+ *         {@link JSVM_INVALID_ARG } 表示传入参数不合法。<br>
+ *         {@link JSVM_GENERIC_FAILURE } 表示句柄分配失败。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_RetainBackingStore(JSVM_BackingStore backingStore,
+                                                   JSVM_BackingStore* result);
+
+/**
+ * @brief 释放一个原生BackingStore句柄。
+ *
+ * 引用同一个BackingStore的JavaScript ArrayBuffer对象及其他原生句柄仍然有效。
+ *
+ * @param backingStore [in] 需要释放的句柄。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_OK } 表示执行成功。<br>
+ *         {@link JSVM_INVALID_ARG } 表示backingStore为NULL。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_ReleaseBackingStore(JSVM_BackingStore backingStore);
+
+/**
+ * @brief 直接从与VM无关的BackingStore句柄获取信息。
+ *
+ * 所有输出参数均为可选。
+ *
+ * @param backingStore [in] 待查询的BackingStore。
+ * @param data [out] 用于接收数据地址的可选输出。
+ * @param byteLength [out] 用于接收当前长度（以字节为单位）的可选输出。
+ * @param maxByteLength [out] 用于接收最大长度（以字节为单位）的可选输出。
+ * @param isShared [out] 用于指示是否为共享存储的可选输出。
+ * @param isResizable [out] 用于指示JavaScript是否可以调整大小或增长的可选输出。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_OK } 表示执行成功。<br>
+ *         {@link JSVM_INVALID_ARG } 表示句柄无效。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_GetBackingStoreInfo(JSVM_BackingStore backingStore,
+                                                    void** data,
+                                                    size_t* byteLength,
+                                                    size_t* maxByteLength,
+                                                    bool* isShared,
+                                                    bool* isResizable);
+
+/**
+ * @brief 在某个环境中使用现有的共享BackingStore创建一个SharedArrayBuffer。
+ *
+ * 新的SharedArrayBuffer与backingStore共享同一块内存的所有权。
+ * 该接口不会消耗backingStore。
+ *
+ * @param env [in] 目标环境。
+ * @param backingStore [in] isShared为true的BackingStore。
+ * @param result [out] 接收新的SharedArrayBuffer。
+ * @return 返回JSVM函数执行结果码。
+ *         {@link JSVM_OK } 表示执行成功。<br>
+ *         {@link JSVM_INVALID_ARG } 表示参数不合法或backingStore不是共享存储。
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_CreateSharedArrayBufferFromBackingStore(JSVM_Env env,
+                                                                        JSVM_BackingStore backingStore,
+                                                                        JSVM_Value* result);
+
 #ifdef JSVM_EXPERIMENTAL
 /**
  * @brief 创建一个 JavaScript ArrayBuffer，其内容从用户提供的外部内存初始化。根据引擎实现，
@@ -3860,7 +4019,8 @@ JSVM_EXTERN JSVM_Status OH_JSVM_ReleaseDeserializeResult(JSVM_DeserializeResult 
  * @return 返回执行状态码 JSVM_Status。
  *         {@link JSVM_OK } 表示执行成功。\n
  *         {@link JSVM_INVALID_ARG } 表示出现了以下场景：result 为空、byteLength > 0 时但 externalData 为空、
- *         externalData 未按 8 字节对齐，byteLength 超过引擎支持的 ArrayBuffer 最大大小。\n
+ *         externalData 未按 8 字节对齐、byteLength 超过引擎支持的 ArrayBuffer 最大大小、
+ *         byteLength 为 0 时但 finalizeCb 不为空。\n
  *
  * @since 26.0.0
  */

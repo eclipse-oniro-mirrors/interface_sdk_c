@@ -17,7 +17,22 @@
  * @addtogroup OH_Camera
  * @{
  *
- * @brief Provide the definition of the C interface for the camera module.
+ * @brief 为相机模块提供C接口的定义。
+ *
+ * 开发者可根据实际的开发需求，参考对应的开发指南及样例：
+ *
+ * - [相机管理](docroot://media/camera/native-camera-device-management.md)
+ * - [设备输入](docroot://media/camera/native-camera-device-input.md)
+ * - [会话管理](docroot://media/camera/native-camera-session-management.md)
+ * - [预览](docroot://media/camera/native-camera-preview.md)
+ * - [预览流二次处理](docroot://media/camera/native-camera-preview-imageReceiver.md)
+ * - [拍照](docroot://media/camera/native-camera-shooting.md)
+ * - [分段式拍照](docroot://media/camera/native-camera-deferred-capture.md)
+ * - [录像](docroot://media/camera/native-camera-recording.md)
+ * - [元数据](docroot://media/camera/native-camera-metadata.md)
+ * - [手电筒使用](docroot://media/camera/native-camera-torch-use.md)
+ * - [压力管控](docroot://media/camera/native-camera-system-pressure.md)
+ * <!--RP1--><!--RP1End-->
  *
  * @since 11
  * @version 1.0
@@ -546,7 +561,14 @@ Camera_ErrorCode OH_PhotoOutput_SetPhotoQualityPrioritization(Camera_PhotoOutput
  * @version 1.0
  */
 typedef struct OH_Camera_PhotoCaptureSettingExt OH_Camera_PhotoCaptureSettingExt;
- 
+
+/**
+ * @brief C2PA（Coalition for Content Provenance and Authenticity）签名配置。
+ *
+ * @since 26.0.1
+ */
+typedef struct OH_Camera_C2PASignatureConfig OH_Camera_C2PASignatureConfig;
+
 /**
  * @brief 使用扩展拍照设置执行拍照操作。
  *
@@ -661,6 +683,117 @@ Camera_ErrorCode OH_PhotoOutput_EnableAutoExtendedGainmapDelivery(Camera_PhotoOu
  * @since 26.0.0
  */
 bool OH_PhotoOutput_IsAutoExtendedGainmapDeliverySupported(const Camera_PhotoOutput* photoOutput);
+
+/**
+ * @brief 检查设备是否支持拍照自动输出辅助图。
+ *
+ * @param photoOutput 指向目标PhotoOutput实例的指针。
+ * @param auxPhotoType 目标辅助图类型。
+ * @param isSupported 指向检查结果的指针，表示是否支持自动输出辅助图。true表示支持，false表示不支持。
+ * @return <ul>
+ *     <br><li>CAMERA_OK: 操作成功。</li>
+ *     <br><li>CAMERA_INVALID_ARGUMENT: 缺少参数或参数类型不正确。</li>
+ *     <br><li>CAMERA_ERROR_PARAM_OUT_OF_RANGE: 参数超出范围。</li>
+ *     <br><li>CAMERA_SERVICE_FATAL_ERROR: 相机服务异常。</li>
+ *     <br></ul>
+ * @since 26.0.1
+ */
+Camera_ErrorCode OH_PhotoOutput_IsAutoAuxiliaryPhotoDeliverySupported(const Camera_PhotoOutput* photoOutput,
+    OH_Camera_AuxiliaryPhotoType auxPhotoType, bool* isSupported);
+
+/**
+ * @brief 启用或禁用拍照自动回传指定类型的辅助图。
+ *
+ * @param photoOutput 指向目标PhotoOutput实例的指针。
+ * @param auxPhotoTypes 指向目标辅助图类型数组的指针。
+ * @param size 辅助图类型数组的大小（元素个数）。
+ * @param enable 表示是否启用拍照自动回传指定类型的辅助图。true表示启用，false表示禁用。
+ * @return <ul>
+ *     <br><li>CAMERA_OK: 操作成功。</li>
+ *     <br><li>CAMERA_INVALID_ARGUMENT: 缺少参数或参数类型不正确。</li>
+ *     <br><li>CAMERA_ERROR_PARAM_OUT_OF_RANGE: 参数超出范围。</li>
+ *     <br><li>CAMERA_SERVICE_FATAL_ERROR: 相机服务异常。</li>
+ *     <br></ul>
+ * @since 26.0.1
+ */
+Camera_ErrorCode OH_PhotoOutput_SetAutoAuxiliaryPhotosDeliveryEnabled(Camera_PhotoOutput* photoOutput,
+    const OH_Camera_AuxiliaryPhotoType* auxPhotoTypes, uint32_t size, bool enable);
+
+/**
+ * @brief 检查是否支持C2PA签名。
+ *
+ * @param photoOutput 目标PhotoOutput实例的指针。
+ * @param isSupported C2PA签名是否支持的检查结果的指针。**true**表示支持，**false**表示不支持。
+ * @return <ul>
+ *         <li>**CAMERA_OK**：操作成功。</li>
+ *         <li>**CAMERA_INVALID_ARGUMENT**：参数缺失或参数类型不正确。</li>
+ *         </ul>
+ * @since 26.0.1
+ */
+Camera_ErrorCode OH_PhotoOutput_IsC2PASignatureSupported(const Camera_PhotoOutput* photoOutput, bool* isSupported);
+ 
+/**
+ * @brief 创建{@link OH_Camera_C2PASignatureConfig}实例。
+ * 通过调用{@link OH_Camera_C2PASignatureConfig_Destroy}销毁C2PA签名配置。
+ *
+ * @return 返回指向已创建的{@link OH_Camera_C2PASignatureConfig}实例的指针，如果创建失败则返回**NULL**。
+ * @release OH_Camera_C2PASignatureConfig_Destroy {return};
+ * @since 26.0.1
+ */
+OH_Camera_C2PASignatureConfig* OH_Camera_C2PASignatureConfig_Create(void);
+ 
+/**
+ * @brief 销毁{@link OH_Camera_C2PASignatureConfig}实例。
+ *
+ * @param config 指向待销毁的{@link OH_Camera_C2PASignatureConfig}实例的指针。
+ * @since 26.0.1
+ */
+void OH_Camera_C2PASignatureConfig_Destroy(OH_Camera_C2PASignatureConfig* config);
+ 
+/**
+ * @brief 设置C2PA签名配置中的作者名称。
+ *
+ * @param config 目标{@link OH_Camera_C2PASignatureConfig}实例的指针。
+ * @param authorName 指向待设置的作者名称字符串的指针。
+ * @return <ul>
+ *         <li>**CAMERA_OK**：操作成功。</li>
+ *         <li>**CAMERA_INVALID_ARGUMENT**：参数缺失或参数类型不正确。</li>
+ *         </ul>
+ * @since 26.0.1
+ */
+Camera_ErrorCode OH_Camera_C2PASignatureConfig_SetAuthorName(
+    OH_Camera_C2PASignatureConfig* config, const char* authorName);
+ 
+/**
+ * @brief 设置C2PA签名配置中的作者ID。
+ *
+ * @param config 目标{@link OH_Camera_C2PASignatureConfig}实例的指针。
+ * @param authorID 指向待设置的作者ID字符串的指针。
+ * @return <ul>
+ *         <li>**CAMERA_OK**：操作成功。</li>
+ *         <li>**CAMERA_INVALID_ARGUMENT**：参数缺失或参数类型不正确。</li>
+ *         </ul>
+ * @since 26.0.1
+ */
+Camera_ErrorCode OH_Camera_C2PASignatureConfig_SetAuthorID(OH_Camera_C2PASignatureConfig* config, const char* authorID);
+ 
+/**
+ * @brief 配置C2PA签名设置。该函数用于启用或禁用C2PA签名，并可选地设置C2PA签名的作者信息。
+ *
+ * 调用该函数前，需先通过{@link OH_PhotoOutput_IsC2PASignatureSupported}检查是否支持C2PA签名。
+ *
+ * @param photoOutput 目标PhotoOutput实例的指针。
+ * @param enableC2PA 是否启用C2PA签名。**true**表示启用，**false**表示禁用。
+ * @param config {@link OH_Camera_C2PASignatureConfig}实例的指针，包含作者名称和作者ID。如果为**NULL**，生成的C2PA签名将不包含作者信息。
+ * @return <ul>
+ *         <li>**CAMERA_OK**：操作成功。</li>
+ *         <li>**CAMERA_INVALID_ARGUMENT**：参数缺失或参数类型不正确。</li>
+ *         <li>**CAMERA_SERVICE_FATAL_ERROR**：相机服务异常。</li>
+ *         </ul>
+ * @since 26.0.1
+ */
+Camera_ErrorCode OH_PhotoOutput_ConfigureC2PASignature(
+    Camera_PhotoOutput* photoOutput, bool enableC2PA, OH_Camera_C2PASignatureConfig* config);
 #ifdef __cplusplus
 }
 #endif

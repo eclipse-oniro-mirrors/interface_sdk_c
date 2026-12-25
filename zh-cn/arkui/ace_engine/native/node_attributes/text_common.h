@@ -30,6 +30,7 @@
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
+ * @include <arkui/node_attributes/text_common.h>
  * @since 12
  */
 
@@ -519,6 +520,12 @@ typedef enum {
     ARKUI_TEXT_MENU_ITEM_ID_PASSWORD_VAULT = 17,
 
     /**
+     * 快捷翻译。
+     * @since 26.1.0
+     */
+    ARKUI_TEXT_MENU_ITEM_ID_TRANSLATE_INPUT = 18,
+
+    /**
      * 应用自定义菜单项起始id，除了系统内置的菜单项id，应用还可以自定义菜单项id。
      */
     ARKUI_TEXT_MENU_ITEM_ID_APP_RESERVED_BEGIN = 10000,
@@ -621,7 +628,7 @@ typedef enum {
 /**
  * @brief 定义文本描边拐角样式枚举值。
  *
- * @since 26.2.0
+ * @since 26.1.0
  */
 typedef enum {
     /** 尖角连接，文本描边拐角处显示为尖角。*/

@@ -14,13 +14,27 @@
  */
 
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
- * @brief Provide the definition of the C interface for the camera module.
+ * @brief 为相机模块提供C接口的定义。
+ *
+ * 开发者可根据实际的开发需求，参考对应的开发指南及样例：
+ *
+ * - [相机管理](docroot://media/camera/native-camera-device-management.md)
+ * - [设备输入](docroot://media/camera/native-camera-device-input.md)
+ * - [会话管理](docroot://media/camera/native-camera-session-management.md)
+ * - [预览](docroot://media/camera/native-camera-preview.md)
+ * - [预览流二次处理](docroot://media/camera/native-camera-preview-imageReceiver.md)
+ * - [拍照](docroot://media/camera/native-camera-shooting.md)
+ * - [分段式拍照](docroot://media/camera/native-camera-deferred-capture.md)
+ * - [录像](docroot://media/camera/native-camera-recording.md)
+ * - [元数据](docroot://media/camera/native-camera-metadata.md)
+ * - [手电筒使用](docroot://media/camera/native-camera-torch-use.md)
+ * - [压力管控](docroot://media/camera/native-camera-system-pressure.md)
+ * <!--RP1--><!--RP1End-->
  *
  * @since 11
- * @version 1.0
  */
 
 /**
@@ -32,7 +46,6 @@
  * @kit CameraKit
  * @syscap SystemCapability.Multimedia.Camera.Core
  * @since 11
- * @version 1.0
  */
 
 #ifndef NATIVE_INCLUDE_CAMERA_CAMERA_SESSION_H
@@ -1749,6 +1762,65 @@ Camera_ErrorCode OH_CaptureSession_LockFocusTracking(Camera_CaptureSession* sess
  * @since 26.0.0
  */
 Camera_ErrorCode OH_CaptureSession_UnlockFocusTracking(Camera_CaptureSession* session);
+
+/**
+ * @brief 定义一个回调函数，当发生相机设备切换请求时调用。
+ *
+ * @param userContext 【out】输出参数，指向自定义上下文的指针。
+ * @param userSession 【out】输出参数，指向{@link Camera_CaptureSession}实例的指针。
+ * @param userDevice 【out】输出参数，指向{@link Camera_Device}实例的指针。
+ * @release OH_CaptureSession_Release {userSession}
+ * @release OH_CameraManager_DeleteCameraDevices {userDevice}
+ * @since 26.0.1
+ */
+typedef void (*OH_CaptureSession_OnCameraDeviceSwitchRequest)(void *userContext, Camera_CaptureSession *userSession,
+    Camera_Device *userDevice);
+
+/**
+ * @brief 注册相机设备切换请求回调。
+ *
+ * 注册此回调后，当相机设备切换请求发生在
+ * 捕获会话。
+ *
+ * @param session {@link Camera_CaptureSession}实例。
+ * @param context 指向自定义上下文的指针。
+ * @param callback {@link OH_CaptureSession_OnCameraDeviceSwitchRequest}表示注册的回调。
+ * @return {@link_OK} 如果方法调用成功。
+ * 如果参数缺失或参数类型不正确，则{@link CAMERA_INVALID_ARGUMENT}。
+ * @see {@link OH_CaptureSession_OnCameraDeviceSwitchRequest} 了解更多信息。
+ * @since 26.0.1
+ */
+Camera_ErrorCode OH_CaptureSession_RegisterCameraDeviceSwitchRequestCallback(const Camera_CaptureSession *session,
+    void *context, OH_CaptureSession_OnCameraDeviceSwitchRequest callback);
+
+/**
+ * @brief 取消注册相机设备切换请求回调。
+ *
+ * @param session {@link Camera_CaptureSession}实例。
+ * @param context 指向注册回调时指定的用户定义上下文的指针。
+ * @param callback {@link OH_CaptureSession_OnCameraDeviceSwitchRequest}取消注册回调。
+ * @return {@link_OK} 如果方法调用成功。
+ * 如果参数缺失或参数类型不正确，则{@link CAMERA_INVALID_ARGUMENT}。
+ * @see {@link OH_CaptureSession_OnCameraDeviceSwitchRequest} 了解更多信息。
+ * @since 26.0.1
+ */
+Camera_ErrorCode OH_CaptureSession_UnregisterCameraDeviceSwitchRequestCallback(const Camera_CaptureSession *session,
+    void *context, OH_CaptureSession_OnCameraDeviceSwitchRequest callback);
+
+/**
+ * @brief 获取SceneDetection对象。该对象被CaptureSession持有，调用者无需释放。
+ *
+ * @param session [in] 指向{@link Camera_CaptureSession} 实例的指针。
+ * @param sceneDetection [out] 指向{@link OH_Camera_SceneDetection} 实例的二级指针。
+ * @return <ul>
+ *         <li>{@link CAMERA_OK}: 操作成功。 </li>
+ *         <li>{@link CAMERA_INVALID_ARGUMENT}: 缺少参数或参数类型不正确。</li>
+ *         <li>{@link CAMERA_ERROR_CAPABILITY_NOT_SUPPORTED}: 特性不支持。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+Camera_ErrorCode OH_Camera_CaptureSession_GetSceneDetection(const Camera_CaptureSession *session,
+    OH_Camera_SceneDetection **sceneDetection);
 
 #ifdef __cplusplus
 }

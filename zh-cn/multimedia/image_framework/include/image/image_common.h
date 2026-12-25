@@ -66,51 +66,64 @@ struct Image_Size {
 typedef struct Image_Size Image_Size;
 
 /**
- * @brief 待解码的图像源区域结构体。
+ * @brief 待解码的图像源区域结构体。区域坐标以图像左上角像素为原点（即(0, 0)），X轴正方向向右，Y轴正方向向下。
  *
  * @since 12
  */
 struct Image_Region {
     /**
-     * 区域横坐标，不能大于原图的宽度。
+     * 区域左上角像素的横坐标（X坐标），以图像左上角像素为原点。单位：像素（px）。
      */
     uint32_t x;
     /**
-     * 区域纵坐标，不能大于原图的高度。
+     * 区域左上角像素的纵坐标（Y坐标），以图像左上角像素为原点。单位：像素（px）。
      */
     uint32_t y;
     /**
-     * 输出图片的宽，单位：像素。
+     * 区域的宽度。单位：像素（px）。
      */
     uint32_t width;
     /**
-     * 输出图片的高，单位：像素。
+     * 区域的高度。单位：像素（px）。
      */
     uint32_t height;
 };
 
 /**
- * @brief 待解码的图像源区域结构体。
+ * @brief 待解码的图像源区域结构体。区域坐标以图像左上角像素为原点（即(0, 0)），X轴正方向向右，Y轴正方向向下。
  *
  * @since 12
  */
 typedef struct Image_Region Image_Region;
 
 /**
- * @brief Defines the area of the image pixels to read or write.
+ * @brief 要读取或写入的图像像素区域。
  *
  * @since 22
  */
 typedef struct Image_PositionArea {
-    /** Image pixels data that will be read or written. */
+    /**
+     * 读取或写入的图像像素数据。
+     */
     uint8_t *pixels;
-    /** Length of the image pixels data. */
+    /**
+     * 图像像素数据的长度（单位：字节）。
+     */
     size_t pixelsSize;
-    /** Offset for data reading or writing. */
+    /**
+     * pixels缓冲区内第一个像素的字节偏移量，即区域像素数据在缓冲区中的起始位置。单位为字节（Byte）。
+     * <br>读写区域数据时，从pixels[offset]处开始读取或写入。
+     */
     uint32_t offset;
-    /** Number of bytes per row of the region. */
+    /**
+     * 区域的跨距，即区域中每行像素（含行末填充字节）所占的空间。单位为字节（Byte）。
+     */
     uint32_t stride;
-    /** Region to read or write. */
+    /**
+     * 读取或写入的区域。
+     * <br>指定区域的宽度加X坐标不能大于原图的宽度。
+     * <br>指定区域的高度加Y坐标不能大于原图的高度。
+     */
     Image_Region region;
 } Image_PositionArea;
 
@@ -313,6 +326,21 @@ typedef enum {
      * @since 26.0.0
      */
     IMAGE_DATA_CONVERSION_FAILED = 7600306,
+    /**
+     * @brief 对PixelMap的可回收内存（purgeable memory）执行Pin操作失败。
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_PIN_FAILED = 7600307,
+    /**
+     * @brief 对PixelMap的可回收内存（purgeable memory）执行Unpin操作失败。
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_UNPIN_FAILED = 7600308,
+    /**
+     * @brief 查询PixelMap的可回收内存（purgeable memory）关联状态失败。
+     * @since 26.1.0
+     */
+    IMAGE_PURGEABLE_QUERY_FAILED = 7600309,
     /**
      * @error unsupported allocator mode, e.g., use share memory to create a HDR image as only
      * DMA supported hdr metadata.
@@ -1900,7 +1928,7 @@ static const char *OHOS_DNG_PROPERTY_BASELINE_NOISE = "BaselineNoise";
 static const char *OHOS_DNG_PROPERTY_BASELINE_SHARPNESS = "BaselineSharpness";
 
 /**
- * @brief Bayer图像中两个绿色通道的分离程度。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyShort}获取。
+ * @brief Bayer图像中两个绿色通道的分离程度。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyLong}获取。
  *
  * @since 24
  */
@@ -2149,7 +2177,7 @@ static const char *OHOS_DNG_PROPERTY_PROFILE_HUE_SAT_MAP_DATA2 = "ProfileHueSatM
 static const char *OHOS_DNG_PROPERTY_PROFILE_TONE_CURVE = "ProfileToneCurve";
 
 /**
- * @brief 配置文件嵌入策略。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyShort}获取。
+ * @brief 配置文件嵌入策略。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyLong}获取。
  *
  * @since 24
  */
@@ -2212,7 +2240,7 @@ static const char *OHOS_DNG_PROPERTY_PREVIEW_SETTINGS_NAME = "PreviewSettingsNam
 static const char *OHOS_DNG_PROPERTY_PREVIEW_SETTINGS_DIGEST = "PreviewSettingsDigest";
 
 /**
- * @brief 预览颜色空间。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyShort}获取。
+ * @brief 预览颜色空间。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyLong}获取。
  *
  * @since 24
  */
@@ -2331,14 +2359,14 @@ static const char *OHOS_DNG_PROPERTY_ORIGINAL_BEST_QUALITY_FINAL_SIZE = "Origina
 static const char *OHOS_DNG_PROPERTY_ORIGINAL_DEFAULT_CROP_SIZE = "OriginalDefaultCropSize";
 
 /**
- * @brief 配置文件色调、饱和度映射编码。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyShort}获取。
+ * @brief 配置文件色调、饱和度映射编码。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyLong}获取。
  *
  * @since 24
  */
 static const char *OHOS_DNG_PROPERTY_PROFILE_HUE_SAT_MAP_ENCODING = "ProfileHueSatMapEncoding";
 
 /**
- * @brief 配置文件查找表编码。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyShort}获取。
+ * @brief 配置文件查找表编码。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyLong}获取。
  *
  * @since 24
  */
@@ -2352,7 +2380,7 @@ static const char *OHOS_DNG_PROPERTY_PROFILE_LOOK_TABLE_ENCODING = "ProfileLookT
 static const char *OHOS_DNG_PROPERTY_BASELINE_EXPOSURE_OFFSET = "BaselineExposureOffset";
 
 /**
- * @brief 默认黑色渲染。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyShort}获取。
+ * @brief 默认黑色渲染。取值可以通过{@link OH_ImageSourceNative_GetImagePropertyLong}获取。
  *
  * @since 24
  */

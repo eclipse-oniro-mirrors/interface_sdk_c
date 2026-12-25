@@ -42,6 +42,7 @@
 #define UDS_H
 
 #include <stdbool.h>
+#include <inttypes.h>
 #include "multimedia/image_framework/image/pixelmap_native.h"
 
 #ifdef __cplusplus
@@ -142,6 +143,117 @@ typedef struct OH_UdsAppItem OH_UdsAppItem;
  * @since 13
  */
 typedef struct OH_UdsFileUri OH_UdsFileUri;
+
+/**
+ * @brief Describes a virtual file or virtual directory node. A virtual file tree can contain a maximum of 4096 nodes,
+ * including the root node, all directories, and file nodes. The depth of the root node is 0, and the depth of subnodes
+ * is increased by 1 layer by layer. The maximum depth is 64.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_UDMF_VirtualItem OH_UDMF_VirtualItem;
+
+/**
+ * @brief Describes virtual file entries and their data callbacks.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_UDMF_VirtualFileInfo OH_UDMF_VirtualFileInfo;
+
+/**
+ * @brief Returns the information about the virtual file based on the file ID, such as the file name, size, and
+ * modification time.
+ *
+ * @param context [in] User context transferred through {@link OH_UDMF_CreateVirtualFileInfo}.
+ * @param id [in] ID of the requested virtual file.
+ * @return Returns the virtual file node on success and nullptr on failure.
+ * @since 26.1.0
+ */
+typedef OH_UDMF_VirtualItem *(*OH_UDMF_VirtualFileOnStat)(void *context, const char *id);
+
+/**
+ * @brief Writes the file content to the provided buffer based on the file ID, read start position, and request length,
+ * and returns the number of bytes actually read and the processing result.
+ *
+ * @param context [in] User context transferred through {@link OH_UDMF_CreateVirtualFileInfo}.
+ * @param id [in] ID of the requested virtual file.
+ * @param offset [in] Read offset, in bytes.
+ * @param length [in] Maximum number of bytes that need to be provided. In normal FUSE callback, the value ranges
+ *     from 1 to 5242880(5 MiB), and the value cannot exceed the remaining file size.
+ * @param data [out] Target buffer provided by the UDMF, valid only during callback execution.
+ * @param bytesRead [out] is used to return the number of bytes actually written to <code>data</code>.
+ * @return Return the execution status code. See {@link Udmf_ErrCode} for details.
+ *     <ul>
+ *     <li>{@link UDMF_E_OK} indicates that the callback is successfully executed, including when the end of the file is
+ *     reached and no data can be returned. The actual number of bytes is returned through <code>*bytesRead</code>.
+ *     </li>
+ *     <li>{@link UDMF_E_INVALID_PARAM} indicates that an invalid parameter is transferred. </li>
+ *     <li>{@link UDMF_ERR} indicates that an internal error has occurred and data cannot be provided. </li>
+ *     </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+typedef int (*OH_UDMF_VirtualFileOnRead)(void *context, const char *id, int64_t offset, uint32_t length,
+    uint8_t *data, uint32_t *bytesRead);
+
+/**
+ * @brief Cancels the to-be-processed task of the corresponding file based on the file ID list.
+ *
+ * @param context [in] User context transferred through {@link OH_UDMF_CreateVirtualFileInfo}.
+ * @param idList [in] ID list of virtual files whose tasks need to be canceled. Duplicate IDs may exist. The array
+ *     and the strings in it are valid only during the execution of the callback.
+ * @param count [in] Number of file identifiers in <code>idList</code>.
+ * @return Return the execution status code. For details, see {@link Udmf_ErrCode}.
+ *     <ul>
+ *     <li>{@link UDMF_E_OK} indicates that the cancellation is successful. </li>
+ *     <li>{@link UDMF_E_INVALID_PARAM} indicates that an invalid parameter is transferred. </li>
+ *     <li>{@link UDMF_ERR} indicates that an internal error occurs and the cancellation fails. </li>
+ *     </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+typedef int (*OH_UDMF_VirtualFileOnCancel)(void *context, const char *const *idList, uint32_t count);
+
+/**
+ * @brief Releases the user contexts held by the UDMF.
+ *
+ * @param context [in] UE contexts to be released.
+ * @since 26.1.0
+ */
+typedef void (*OH_UDMF_VirtualFileFinalize)(void *context);
+
+/**
+ * @brief Describes the callbacks used to provide virtual file metadata and content.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_UDMF_VirtualFileCallbacks {
+    /**
+     * @brief Structure size, which must be set to <code>sizeof(OH_UDMF_VirtualFileCallbacks)</code>.
+     *
+     * @since 26.1.0
+     */
+    uint32_t structSize;
+    /**
+     * @brief Optional metadata callback.
+     *
+     * @since 26.1.0
+     */
+    OH_UDMF_VirtualFileOnStat onStat;
+    /**
+     * @brief Mandatory content read callback.
+     *
+     * @since 26.1.0
+     */
+    OH_UDMF_VirtualFileOnRead onRead;
+    /**
+     * @brief Optional cancel callback. If the value is nullptr, the cancellation is successful and the provider is not
+     * notified.
+     *
+     * @since 26.1.0
+     */
+    OH_UDMF_VirtualFileOnCancel onCancel;
+} OH_UDMF_VirtualFileCallbacks;
 
 /**
  * @brief Describes the unified data struct of open harmony pixel map.
@@ -798,6 +910,134 @@ int OH_UdsFileUri_SetDetails(OH_UdsFileUri* pThis, const OH_UdsDetails* details)
 int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri* pThis, uint32_t authPolicy);
 
 /**
+ * @brief Create a virtual file node based on the file name, file ID, and modification time.
+ *
+ * @param name [in] File name, which contains a maximum of 255 bytes. It cannot be empty, <code>.</code>,
+ *     <code>..</code>, or contain slashes, backslashes, or null characters. The names of subnodes in the same directory
+ *     must be unique.
+ * @param id [in] ID of the file transferred to the virtual file for callback. The maximum length is 1024 bytes.
+ *     Different files must use different IDs.
+ * @param modifyTime [in] Time when the file is modified. The value is a Unix timestamp. The unit is ms.
+ * @return If the operation is successful, the created virtual node is returned. Returns nullptr when the parameter
+ *     is invalid or memory allocation fails.
+ * @release OH_UDMF_DestroyVirtualItem {return}
+ * @since 26.1.0
+ */
+OH_UDMF_VirtualItem *OH_UDMF_CreateVirtualFileItem(const char *name, const char *id, int64_t modifyTime);
+
+/**
+ * @brief Create a virtual directory node.
+ *
+ * @param name [in] Directory name, which contains a maximum of 255 bytes. Cannot be empty, <code>.</code>,
+ *     <code>..</code>, or contain slashes, backslashes, or null characters. The names of subnodes in the same directory
+ *     must be unique.
+ * @param modifyTime [in] Directory modification time, expressed in Unix timestamp, in ms.
+ * @return If the operation is successful, the created virtual node is returned. Returns nullptr when the parameter
+ *     is invalid or memory allocation fails.
+ * @release OH_UDMF_DestroyVirtualItem {return}
+ * @since 26.1.0
+ */
+OH_UDMF_VirtualItem *OH_UDMF_CreateVirtualDirectoryItem(const char *name, int64_t modifyTime);
+
+/**
+ * @brief Destroy a virtual node.
+ *
+ * @param item [in] Virtual node to be destroyed.
+ * @since 26.1.0
+ */
+void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item);
+
+/**
+ * @brief Specifies the size of a virtual file node, in bytes.
+ *
+ * @param item [in] Valid virtual file node for which the file size is to be set.
+ * @param size [in] File size, in bytes. The value range is [0, INT64_MAX]. The value 0 indicates that the file is
+ *     empty.
+ * @return Return the execution status code. For details, see {@link Udmf_ErrCode}.
+ *     <ul>
+ *     <li>{@link UDMF_E_OK} indicates that the setting is successful. </li>
+ *     <li>{@link UDMF_E_INVALID_PARAM} indicates that <code>item</code> is invalid, is not a file node, or
+ *     <code>size</code> is a negative number. </li>
+ *     </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem *item, int64_t size);
+
+/**
+ * @brief Adds a child node to the virtual directory.
+ *
+ * @param directory [in] Virtual directory node.
+ * @param child [in] Subnode to be added.
+ * @return Return the execution status code. For details, see {@link Udmf_ErrCode}.
+ *     <ul>
+ *     <li>{@link UDMF_E_OK} indicates that the user is added successfully. </li>
+ *     <li>{@link UDMF_E_INVALID_PARAM} indicates that the node is invalid, <code>directory</code> is not a directory,
+ *     or
+ *     the result violates a virtual file tree constraint. </li>
+ *     </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem *directory, const OH_UDMF_VirtualItem *child);
+
+/**
+ * @brief Create virtual file information.
+ *
+ * @param itemInfo [in] Virtual root node.
+ * @param callbacks [in] Virtual file callback.
+ * @param context [in] User context passed to each callback. The value can be nullptr. If the object is not empty,
+ *     the release responsibility is handed over to the UDMF only after the interface successfully returns a non-null
+ *     object. When nullptr is returned, it is released by the caller.
+ * @param finalize [in] Callback for releasing <code>context</code> and its associated resources.
+ *     <code>context</code> is mandatory when the value of <code>context</code> is not nullptr. This parameter is
+ *     allowed when <code>context</code> is nullptr, but is not invoked by the UDMF.
+ * @return If the operation is successful, the information about the created virtual file is returned. Returns
+ *     nullptr when the node or callback is invalid or memory allocation fails.
+ * @release OH_UDMF_DestroyVirtualFileInfo {return}
+ * @since 26.1.0
+ */
+OH_UDMF_VirtualFileInfo *OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem *itemInfo,
+    const OH_UDMF_VirtualFileCallbacks *callbacks, void *context, OH_UDMF_VirtualFileFinalize finalize);
+
+/**
+ * @brief Destroy virtual file information.
+ *
+ * @param info [in] Information about the virtual file to be destroyed.
+ * @since 26.1.0
+ */
+void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo *info);
+
+/**
+ * @brief Appends virtual file information for file Uri type {@link OH_UdsFileUri}.
+ *
+ * @param fileUri [in] URI instance of the file to be updated.
+ * @param info [in] Information about the virtual file to be attached.
+ * @return Return the execution status code. For details, see {@link Udmf_ErrCode}.
+ *     <ul>
+ *     <li>{@link UDMF_E_OK} indicates that the attachment is successful. </li>
+ *     <li>{@link UDMF_E_INVALID_PARAM} indicates that <code>fileUri</code> or <code>info</code> is invalid. </li>
+ *     </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri *fileUri, const OH_UDMF_VirtualFileInfo *info);
+
+/**
+ * @brief Removes virtual file information from file URI type {@link OH_UdsFileUri}.
+ *
+ * @param fileUri [in] URI instance of the file to be updated.
+ * @return Return the execution status code. For details, see {@link Udmf_ErrCode}.
+ *     <ul>
+ *     <li>{@link UDMF_E_OK} indicates that the deletion is successful. </li>
+ *     <li>{@link UDMF_E_INVALID_PARAM} indicates that <code>fileUri</code> is invalid. </li>
+ *     </ul>
+ * @see Udmf_ErrCode
+ * @since 26.1.0
+ */
+int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri *fileUri);
+
+/**
  * @brief Creates a pointer to the instance of the {@link OH_UdsPixelMap}.
  *
  * @return If the operation is successful, a pointer to the instance of the {@link OH_UdsPixelMap}
@@ -1162,14 +1402,14 @@ int OH_UdsDetails_Remove(OH_UdsDetails* pThis, const char* key);
 int OH_UdsDetails_Clear(OH_UdsDetails* pThis);
 
 /**
- * @brief Set key-value data to the {@link OH_UdsDetails}.
+ * @brief Add key-value pair data to the dictionary type {@link OH_UdsDetails}.
  *
- * @param pThis Represents a pointer to an instance of {@link OH_UdsDetails}.
- * @param key Represents the key data to be written.
- * @param value Represents the value data to be written.
- * @return Returns the status code of the execution. See {@link Udmf_ErrCode}.
- *         {@link UDMF_E_OK} success.
- *         {@link UDMF_E_INVALID_PARAM} The error code for common invalid args.
+ * @param pThis Represents a pointer to an instance of the dictionary type {@link OH_UdsDetails}.
+ * @param key Represents the key of a key-value pair in a dictionary type.
+ * @param value [in] indicates the value of the key-value pair in the dictionary type.
+ * @returnReturns the status code of the execution.
+ * <br>If UDMF_E_OK is returned, the operation is successful.
+ * <br>If UDMF_E_INVALID_PARAM is returned, an invalid parameter is transferred. For details, see {@link Udmf_ErrCode}.
  * @since 22
  * @see OH_UdsDetails Udmf_ErrCode
  */

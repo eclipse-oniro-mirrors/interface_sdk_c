@@ -17,24 +17,23 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Provides relaxed UI control capabilities of ArkUI on the native side for in-app intelligent
- * agents and UI automation, enabling the injection of non-precise interaction commands without
- * targeting a specific component.
+ * @brief Provides UI control capabilities of ArkUI on the native side for in-app intelligent
+ * agents and UI automation, enabling the injection of control commands into specified UI nodes.
  *
- * @since 26.2.0
+ * @since 26.1.0
  */
 
 /**
  * @file ui_event_injection.h
  *
- * @brief Declares the APIs used by in-app intelligent agents and UI automation to inject relaxed
- * non-precise control actions into the UI.
+ * @brief Declares the APIs used by in-app intelligent agents and UI automation to inject control
+ * commands into specified UI nodes.
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @include <arkui/ui_event_injection.h>
  * @library libace_ndk.z.so
  * @kit ArkUI
- * @since 26.2.0
+ * @since 26.1.0
  */
 
 #ifndef ARKUI_NATIVE_UI_EVENT_INJECTION_H
@@ -58,13 +57,13 @@ extern "C" {
  * (non-precise) and precise component-targeted injection. A nonzero result code indicates an
  * execution failure, and its specific value conveys the failure reason.
  *
- * @since 26.2.0
+ * @since 26.1.0
  */
 typedef enum {
     /**
      * @brief The injected command was executed successfully.
      *
-     * @since 26.2.0
+     * @since 26.1.0
      */
     OH_ARKUI_NATIVE_MODULE_UI_EVENT_INJECTION_RESULT_SUCCESS = 0,
     /**
@@ -73,7 +72,7 @@ typedef enum {
      * For example, the click coordinates do not hit any component, or the target required by the
      * execution mode cannot be located.
      *
-     * @since 26.2.0
+     * @since 26.1.0
      */
     OH_ARKUI_NATIVE_MODULE_UI_EVENT_INJECTION_RESULT_TARGET_NOT_FOUND = 1,
     /**
@@ -82,13 +81,13 @@ typedef enum {
      * The command is structurally valid, but its type or execution mode is not supported by the
      * current UI state.
      *
-     * @since 26.2.0
+     * @since 26.1.0
      */
     OH_ARKUI_NATIVE_MODULE_UI_EVENT_INJECTION_RESULT_COMMAND_NOT_SUPPORTED = 2,
     /**
      * @brief The injected command was interrupted by a user operation.
      *
-     * @since 26.2.0
+     * @since 26.1.0
      */
     OH_ARKUI_NATIVE_MODULE_UI_EVENT_INJECTION_RESULT_INTERRUPTED_BY_USER = 3,
 } OH_ArkUI_NativeModule_UIEventInjection_ResultCode;
@@ -96,69 +95,118 @@ typedef enum {
 /**
  * @brief Callback for injection completion.
  *
- * The callback is invoked once when the injected command finishes executing, whether successfully
- * or not.
+ * Reports the results of command dispatch and immediate component handling, without waiting for
+ * deferred effects or rendering. Each accepted request receives exactly one callback on the originating
+ * UI thread after the injection function returns. Callbacks on different UI threads are not globally serialized.
  *
  * @param result [in] Result code of the injection execution. For details, see
  *     {@link OH_ArkUI_NativeModule_UIEventInjection_ResultCode}.
- * @param userData [in] Custom user data pointer passed during injection.It can be NULL if pass NULL when injection.
- *        The type, ownership, and lifetime of the pointed-to data are entirely defined by the
- *        caller. The framework does not dereference or retain this pointer; it is
- *        only passed back to this callback. Must remain valid until the callback
- *        is invoked.
- * @since 26.2.0
+ * @param userData [in] Custom user data pointer supplied during injection. NULL if NULL was supplied.
+ *        The framework stores only the pointer value for delivery to this callback. It does not
+ *        access the pointed-to data, copy or free that data, or take ownership of it. After the
+ *        request is accepted, the caller must keep non-NULL data valid until the callback returns.
+ * @since 26.1.0
  */
 typedef void (*OH_ArkUI_NativeModule_UIEventInjectionCallback)(
     OH_ArkUI_NativeModule_UIEventInjection_ResultCode result, void *userData);
 
 /**
- * @brief Injects a control command into a target UI node asynchronously.
+ * @brief Injects a relaxed interaction command into the UI asynchronously.
  *
- * The target node is identified by its unique ID (the same ID used by
- * OH_ArkUI_NodeUtils_GetNodeHandleByUniqueId). The framework resolves the
- * unique ID to the corresponding node within the UI instance specified by
- * uiContext.
+ * The command expresses a high-level interaction intent (click, content_switch, scroll, backpress,
+ * or key) without targeting a specific component; the system decides how to execute it based on the
+ * mode.
  *
- * The command is carried by an OH_ArkUI_NativeModule_UIJsonWrapper object created with
- * OH_ArkUI_NativeModule_UIJsonWrapper_Create. The command payload's top-level structure is:
- * {"schemaVersion": 1, "cmd": {"type": "<command type>", "action_info": { ... }}}
+ * The command is carried by a {@link OH_ArkUI_NativeModule_UIJsonWrapper} object created with
+ * {@link OH_ArkUI_NativeModule_UIJsonWrapper_Create}. The command payload's top-level structure is:
  *
- * Supported command types and their action_info parameters please refernce to developer guide.
+ * { "schemaVersion": 1, "cmd": { "type": "<command type>", "mode": "<execution mode>", "action_info": { ... } } }
  *
- * The uniqueId must correspond to a node that belongs to the same UI instance
- * as uiContext. If the node belongs to a different instance, the framework fails
- * to resolve it within uiContext and returns ARKUI_ERROR_CODE_PARAM_INVALID.
+ * The command-specific parameters are as follows; unless marked required, the action_info fields
+ * are optional:
+ * - click: mode (optional, default "auto"); action_info.coordinates with x1 and y1 (both required).
+ * - content_switch: mode must be "target"; action_info.count must be a positive integer (optional,
+ * default 1); action_info.direction ("forward" | "backward", optional, default "forward");
+ * action_info.coordinates.pos with x and y (required).
+ * - scroll: mode (optional, default "auto"); action_info.direction ("forward" | "backward" | "left"
+ * | "right" | "up" | "down", optional, default "forward"); action_info.distance, a non-negative
+ * physical-pixel value (optional, default one third of the window height); action_info.coordinates
+ * with x1 and y1 required, and x2 and y2 optional.
+ * - backpress: no parameters.
+ * - key: action_info.code, the virtual key code of the key, which must be a valid key code
+ * (required).
  *
- * This function must be called on the UI thread of the UI instance specified by
- * uiContext. If called on a non-UI thread, the framework triggers a fatal log
- * output and aborts the process. This is a deliberate fail-fast design to
- * prevent undefined behavior from cross-thread UI access.
+ * All positional coordinates are relative to the window, in physical pixels (px). If a required
+ * field is missing or a value is outside its valid range,
+ * {@link ARKUI_ERROR_CODE_PARAM_INVALID} is returned.
  *
- * @param uiContext [in] Pointer to a UI instance. Must not be NULL. The caller
- *        must be on the UI thread of this instance; calling from any other thread
- *        triggers a fatal abort. The uniqueId must resolve to a node within this instance.
- * @param uniqueId [in] Unique ID of the target node. This is the same ID used
- *        by OH_ArkUI_NodeUtils_GetNodeHandleByUniqueId. The framework resolves
- *        this ID to the corresponding node within the uiContext instance.
- * @param command [in] Pointer to a configured JSON command object. Must not be NULL.
- *        The JSON data is internally copied before the function returns; the caller
- *        retains ownership and may destroy the object immediately after return.
- * @param callback [in] Optional completion callback. Can be NULL for fire-and-forget
- *        mode. If non-NULL, invoked exactly once on the UI thread.
- * @param userData [in] Custom user data pointer passed to the callback. Can be NULL.
- *        If non-NULL, must remain valid until the callback is invoked. The framework
- *        does not dereference or retain this pointer.
+ * This function is thread-safe, can be called from any thread, does not block the caller, and is
+ * not async-signal-safe.
+ *
+ * @param uiContext [in] Pointer to a UI instance. It must not be NULL.
+ * @param command [in] Configured JSON command. It must not be NULL and must remain valid for the
+ *     duration of the call. The callee does not retain it.
+ * @param callback [in] Optional callback, invoked once when the injected command finishes executing.
+ *     It can be NULL.
+ * @param userData [in] Custom user data passed to the callback. It can be NULL. The framework does
+ *     not take ownership of it; the caller must keep it valid until the callback completes.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} if the command is queued successfully.</li>
- *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} if parameter invalid, including NULL callback, required fields are
- *     missing, or the JSON conversion fails </li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter is invalid or a required field is missing.</li>
+ *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} if the UI context is invalid.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_NativeModule_UIEventInjectRelaxedInteraction(
+    ArkUI_ContextHandle uiContext,
+    const OH_ArkUI_NativeModule_UIJsonWrapper *command,
+    OH_ArkUI_NativeModule_UIEventInjectionCallback callback,
+    void *userData);
+
+/**
+ * @brief Injects a control command into a target UI node asynchronously.
+ *
+ * This API provides no cancellation operation or fixed completion timeout. Completion depends on
+ * UI-thread task processing. A caller-side wait timeout does not cancel an accepted request.
+ * Instance destruction does not cancel completion callbacks for accepted requests.
+ *
+ * @param uiContext [in] Pointer to a UI instance. Must not be NULL. The caller
+ *        must be on the UI thread of this instance; a detected thread violation
+ *        triggers a fatal abort. The uniqueId must resolve to a node within this instance.
+ *        The pointer must remain valid throughout this function call.
+ * @param uniqueId [in] Unique ID of the target node. The framework resolves this ID
+ *        to the corresponding node within the uiContext instance.
+ * @param command [in] Command data. Must not be NULL. The data is carried by an
+ *        {@link OH_ArkUI_NativeModule_UIJsonWrapper} object created with
+ *        {@link OH_ArkUI_NativeModule_UIJsonWrapperCreate}. The payload's top-level structure is:
+ *        {"schemaVersion": 1, "cmd": {"type": "<command type>", "action_info": { ... }}}
+ *        For supported command types, action_info field constraints, and examples, see the API development guide.
+ *        The JSON data is internally copied before the function returns;
+ *        if the caller owns command, it may release it with
+ *        {@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy} after this function returns.
+ * @param callback [in] Completion callback. Must not be NULL. After the request is accepted,
+ *        it must remain callable until it returns, even if the caller's wait times out.
+ * @param userData [in] Custom user data pointer passed to the callback. Can be NULL.
+ *        The data is managed by the caller. After acceptance, non-NULL data must remain valid
+ *        until the callback returns, even if the caller's wait times out.
+ * @return A value of 0 means the request was accepted; its execution result is reported by callback.
+ *     A nonzero value means the request was rejected without command execution or callback.
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} if the request is accepted.</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} if command or callback is NULL,
+ *     the command data is invalid, or command submission failed.</li>
  *     <li>{@link ARKUI_ERROR_CODE_NODE_NOT_FOUND} if uniqueId does not resolve to a node within the uiContext
  *     instance.</li>
- *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} if the UI context is invalid.</li>
- *     <li>{@link ARKUI_ERROR_CODE_COMMAND_UNFINISHED} if another composite command is still in progress in the
- *     current process; the new command is not queued and no callback is invoked.</li>
+ *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} if uiContext is NULL, or the
+ *     corresponding UI instance is being destroyed or is invalid.</li>
+ *     <li>{@link ARKUI_ERROR_CODE_COMMAND_UNFINISHED} if a previous command still restricts
+ *     acceptance of subsequent requests in this process. Once a command is accepted, other valid
+ *     requests in the same process return this error. The restriction is lifted before the framework
+ *     invokes the completion callback. The callback may submit another command subject to the
+ *     parameter and UI-thread requirements. Rejected requests may be retried after the restriction
+ *     is lifted; acceptance remains subject to other requests in the process.</li>
  *     </ul>
- * @since 26.2.0
+ * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIEventInjectCompositeCommand(
     ArkUI_ContextHandle uiContext,

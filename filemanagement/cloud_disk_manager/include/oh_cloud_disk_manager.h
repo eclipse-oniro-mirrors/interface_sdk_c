@@ -148,8 +148,33 @@ typedef enum CloudDisk_OperationType {
      *
      * @since 26.0.1
      */
-    OH_CLOUD_DISK_CLOSE_MODIFY = 6
+    OH_CLOUD_DISK_CLOSE_MODIFY = 6,
+    /**
+     * @brief Open the file.
+     *
+     * @since 26.1.0
+     */
+    OH_CLOUD_DISK_FILE_OPEN = 7
 } CloudDisk_OperationType;
+
+/**
+ * @brief Array that stores the enumeration of file change types.
+ * @since 26.1.0
+ */
+typedef struct OH_CloudDisk_OperationTypeArray {
+    /**
+     * Pointer to an array of element type {@link CloudDisk_OperationType}.
+     *
+     * @since 26.1.0
+     */
+    const CloudDisk_OperationType *data;
+    /**
+     * Length of an array. The value ranges from 1 to 8.
+     *
+     * @since 26.1.0
+     */
+    int64_t length;
+} OH_CloudDisk_OperationTypeArray;
 
 /**
  * @brief Enumerates the file sync failure causes.
@@ -627,13 +652,7 @@ typedef enum OH_CloudDisk_CallbackType {
      *
      * @since 26.0.1
      */
-    OH_CLOUD_DISK_CALLBACK_TYPE_DEHYDRATE = 2,
-    /**
-     * @brief Fetch range data for read.
-     *
-     * @since 26.2.0
-     */
-    OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_RANGE_DATA = 3
+    OH_CLOUD_DISK_CALLBACK_TYPE_DEHYDRATE = 2
 } OH_CloudDisk_CallbackType;
 
 /**
@@ -709,38 +728,6 @@ typedef struct OH_CloudDisk_DehydrateInfo {
 } OH_CloudDisk_DehydrateInfo;
 
 /**
- * @brief A struct that encapsulates the fetch range data request information.
- *
- * @since 26.2.0
- */
-typedef struct OH_CloudDisk_FetchRangeDataRequest {
-    /**
-     * @brief Relative file path in the sync root path.
-     *
-     * @since 26.2.0
-     */
-    CloudDisk_PathInfo filePath;
-    /**
-     * @brief Start offset of the fetched range data, in bytes.
-     *
-     * @since 26.2.0
-     */
-    uint64_t offset;
-    /**
-     * @brief Size of the fetched range data, in bytes.
-     *
-     * @since 26.2.0
-     */
-    uint64_t size;
-    /**
-     * @brief The data that needs to be read.
-     *
-     * @since 26.2.0
-     */
-    OH_CloudDisk_DataBuf *data;
-} OH_CloudDisk_FetchRangeDataRequest;
-
-/**
  * @brief A struct that encapsulates the fetch data request information.
  *
  * @since 26.0.1
@@ -787,13 +774,6 @@ typedef union OH_CloudDisk_CallbackContext {
      * @since 26.0.1
      */
     OH_CloudDisk_DehydrateInfo *dehydrateData;
-    /**
-     * @brief Fetch range data request. It takes effect when callbackType is
-     * {@link OH_CLOUD_DISK_CALLBACK_TYPE_FETCH_RANGE_DATA}.
-     *
-     * @since 26.2.0
-     */
-    OH_CloudDisk_FetchRangeDataRequest *fetchRangeData;
 } OH_CloudDisk_CallbackContext;
 
 /**
@@ -815,7 +795,9 @@ typedef struct OH_CloudDisk_FetchData {
      */
     uint64_t size;
     /**
-     * @brief Total size of the cloud file, in bytes.
+     * @brief Total size of the cloud file, in bytes. It is determined when **OH_CloudDisk_Execute()** is called for the
+     * first time.
+     * The size must be the same for subsequent calls.
      *
      * @since 26.0.1
      */
@@ -888,6 +870,44 @@ CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChanges(const CloudDisk_SyncFolder
                                                       uint64_t startUsn,
                                                       size_t count,
                                                       CloudDisk_ChangesResult **changesResult);
+
+/**
+ * @brief Registers a callback function for listening for synchronization folder changes and filters events by the
+ * specified operation type.
+ *
+ * @param syncFolderPath [in] indicates the synchronization root path. For details, see {@link CloudDisk_PathInfo}.
+ * @param operationTypes [in] indicates the array used to filter file changes. For details, see
+ *     {@link OH_CloudDisk_OperationTypeArray}.
+ * @param callback [in] Registered callback function.
+ * @return If the callback function is successfully registered, {@link CLOUD_DISK_OK} is returned.
+ *     <br>Otherwise, the error code defined in {@link cloud_disk_error_code.h} is returned.
+ * @since 26.1.0
+ */
+CloudDisk_ErrorCode OH_CloudDisk_RegisterSyncFolderChangesWithEvents(
+    const CloudDisk_SyncFolderPath syncFolderPath,
+    const OH_CloudDisk_OperationTypeArray *operationTypes,
+    void (*callback)(const CloudDisk_SyncFolderPath syncFolderPath,
+                     const CloudDisk_ChangeData changeDatas[],
+                     size_t bufferLength));
+
+/**
+ * @brief This interface is used to obtain the change data filtered by operation type in a specified folder.
+ *
+ * @param syncFolderPath [in] indicates the synchronization root path. For details, see {@link CloudDisk_PathInfo}.
+ * @param startUsn [in] indicates the start update sequence number.
+ * @param count [in] indicates the number of files. The value ranges from 1 to 100.
+ * @param operationTypes [in] indicates the array used to filter file changes. For details, see
+ *     {@link OH_CloudDisk_OperationTypeArray}.
+ * @param changesResult [in] indicates the file change query result. For details, see {@link CloudDisk_ChangesResult}.
+ * @return If the function is successfully executed, {@link CLOUD_DISK_OK} is returned.
+ *     <br>Otherwise, the error code defined in {@link cloud_disk_error_code.h} is returned.
+ * @since 26.1.0
+ */
+CloudDisk_ErrorCode OH_CloudDisk_GetSyncFolderChangesWithEvents(const CloudDisk_SyncFolderPath syncFolderPath,
+    int64_t startUsn,
+    int64_t count,
+    const OH_CloudDisk_OperationTypeArray *operationTypes,
+    CloudDisk_ChangesResult **changesResult);
 
 /**
  * @brief Sets the file sync state in the sync root path.
@@ -992,14 +1012,19 @@ CloudDisk_ErrorCode OH_CloudDisk_UpdateCustomAlias(
     const CloudDisk_SyncFolderPath syncFolderPath, const char *customAlias, size_t customAliasLength);
 
 /**
- * @brief Creates a placeholder in a registered sync folder.
+ * @brief Creates a placeholder file in the registered sync root path. When the placeholder file is created, the system
+ * sets the local file size to the value of **logicalSize** in **placeholderInfo**.
+ * The system does not guarantee the consistency between the size of the local placeholder file and that of the cloud
+ * file. The app needs to
+ * ensure the consistency between the metadata of the local placeholder file and that of the cloud file using
+ * **OH_CloudDisk_UpdatePlaceholder()**.
  *
- * @param syncFolderPath [in] Indicates the registered sync folder path.
- * @param relativePathInfo [in] Indicates the relative path in the sync folder.
- * @param placeholderInfo [in] Indicates the placeholder metadata information.
- * @param customInfo [in] Indicates optional opaque custom information. NULL means it is not provided.
- * @return Returns {@link CLOUD_DISK_OK} if the API is called successfully;
- *     <br>returns {@link CloudDisk_ErrorCode} otherwise.
+ * @param syncFolderPath Registered sync root path.
+ * @param relativePathInfo Relative path in the sync root.
+ * @param placeholderInfo Placeholder metadata information.
+ * @param customInfo Optional opaque custom information. **NULL** indicates that the information is not provided.
+ * @return {@link_DISK_OK} is returned if the operation is successful.
+ *     <br>{@link CloudDisk_ErrorCode} is returned otherwise.
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_CreatePlaceholder(const CloudDisk_SyncFolderPath syncFolderPath,
@@ -1132,13 +1157,17 @@ CloudDisk_ErrorCode OH_CloudDisk_RegisterCallbackTable(
 CloudDisk_ErrorCode OH_CloudDisk_UnregisterCallbackTable(const CloudDisk_SyncFolderPath syncFolderPath);
 
 /**
- * @brief Responds to a callback request.
+ * @brief Responds to a callback request and writes the obtained data block to the active placeholder hydration task.
+ * The size of a single data block cannot exceed 128 KiB.
+ * Before returning a result, the function copies all input fields and data. The total amount of data to be hydrated is
+ * subject to the **fetchData.totalSize** returned for the first time.
+ * The size must be the same for subsequent calls.
  *
- * @param reqHead [in] Callback request header.
- * @param reqContext [in] Callback request context.
- * @param rsp [in] Callback response.
- * @return Returns {@link CLOUD_DISK_OK} if the API is called successfully;
- *     <br>returns {@link CloudDisk_ErrorCode} otherwise.
+ * @param reqHead Callback request header.
+ * @param reqContext Callback request context.
+ * @param rsp Callback response.
+ * @return {@link_DISK_OK} is returned if the operation is successful.
+ *     <br>{@link CloudDisk_ErrorCode} is returned otherwise.
  * @since 26.0.1
  */
 CloudDisk_ErrorCode OH_CloudDisk_Execute(const OH_CloudDisk_CallbackReqHead reqHead,

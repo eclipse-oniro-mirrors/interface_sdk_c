@@ -18,7 +18,7 @@
  *
  * @brief Provides APIs of Playback capability for Media Source.
  *
- * @Syscap SystemCapability.Multimedia.Media.AVPlayer
+ * @syscap SystemCapability.Multimedia.Media.AVPlayer
  * @since 11
  */
 /**
@@ -43,6 +43,11 @@
 extern "C" {
 #endif
 
+/**
+ * @brief Defines a struct for the AVPlayer.
+ * 
+ * @since 11
+ */
 typedef struct OH_AVPlayer OH_AVPlayer;
 
 /**

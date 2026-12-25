@@ -527,6 +527,52 @@ AVSession_ErrCode OH_AVSession_RegisterOutputDeviceChangeCallback(OH_AVSession* 
     OH_AVSessionCallback_OutputDeviceChange callback);
 
 /**
+ * @brief 设置监听当前媒体会话是否被抢占的回调。
+ *
+ * @param session [in] 媒体会话对象。
+ * @param moduleName [in] 本次抢占媒体会话的模块名。
+ * @since 26.1.0
+ */
+typedef AVSessionCallback_Result (*OH_AVSessionCallback_SessionOccupiedLost)(
+    OH_AVSession *session, const char* moduleName);
+
+/**
+ * @brief 设置监听当前的媒体会话是否被抢占。
+ *
+ * @param avsession [in] 媒体会话对象。
+ * @param callback [in] 媒体会话被抢占的回调。
+ * @return 返回状态码：
+ *         <ul>
+ *           <li>{@link AV_SESSION_ERR_SUCCESS}: 函数执行成功。</li>
+ *           <li>{@link AV_SESSION_ERR_SERVICE_EXCEPTION}: 会话服务异常。</li>
+ *           <li>{@link AV_SESSION_ERR_INVALID_PARAMETER}:</li>
+ *                                         <li>1. 参数avsession为nullptr。</li>
+ *                                         <li>2. 参数callback为nullptr。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+AVSession_ErrCode OH_AVSession_RegisterOccupiedLost(OH_AVSession *avsession,
+    OH_AVSessionCallback_SessionOccupiedLost callback);
+
+/**
+ * @brief 取消监听当前的媒体会话是否被抢占。
+ *
+ * @param avsession [in] 媒体会话对象。
+ * @param callback [in] 媒体会话被抢占的回调。
+ * @return 返回状态码：
+ *         <ul>
+ *           <li>{@link AV_SESSION_ERR_SUCCESS}: 函数执行成功。</li>
+ *           <li>{@link AV_SESSION_ERR_SERVICE_EXCEPTION}: 会话服务异常。</li>
+ *           <li>{@link AV_SESSION_ERR_INVALID_PARAMETER}:</li>
+ *                                         <li>1. 参数avsession为nullptr。</li>
+ *                                         <li>2. 参数callback为nullptr。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+AVSession_ErrCode OH_AVSession_UnregisterOccupiedLost(OH_AVSession *avsession,
+    OH_AVSessionCallback_SessionOccupiedLost callback);
+
+/**
  * @brief 取消注册设备变化的回调。
  *
  * @param avsession 媒体会话对象。
@@ -620,6 +666,25 @@ AVSession_ErrCode OH_AVSession_AcquireOutputDevice(OH_AVSession* avsession,
  */
 AVSession_ErrCode OH_AVSession_ReleaseOutputDevice(OH_AVSession* avsession,
     AVSession_OutputDeviceInfo *outputDeviceInfo);
+
+/**
+ * @brief 抢占媒体会话对象。当一个进程已有媒体会话时，该进程无法再创建新的媒体会话。
+ * 若此时需要为本进程已创建的媒体会话设置其他媒体信息，且无法通过进程内通信告知创建媒体会话的模块销毁媒体会话时，
+ * 可以通过该接口获取媒体会话的所有权，进行媒体信息设置等操作。
+ *
+ * @param avsession [in] 媒体会话对象。
+ * @param moduleName [in] 抢占媒体会话的模块名。
+ * @return 返回状态码：
+ *         <ul>
+ *           <li>{@link AV_SESSION_ERR_SUCCESS}: 函数执行成功。</li>
+ *           <li>{@link AV_SESSION_ERR_INVALID_PARAMETER}:</li>
+ *                                         <li>1. 参数avsession为nullptr。</li>
+ *                                         <li>2. 参数moduleName为nullptr。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession *avsession,
+    char *moduleName);
 
 #ifdef __cplusplus
 }

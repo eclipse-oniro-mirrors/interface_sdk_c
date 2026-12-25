@@ -20,7 +20,7 @@
  * @addtogroup NetConnection
  * @{
  *
- * @brief 为网络管理数据网络连接模块提供C接口数据结构。
+ * @brief 为网络管理数据网络连接模块的C接口提供数据结构。
  *
  * @since 11
  * @version 1.0
@@ -28,7 +28,7 @@
 
 /**
  * @file net_connection_type.h
- * @brief 定义网络管理数据网络连接模块的C接口数据结构。
+ * @brief 为网络管理数据网络连接模块的C接口提供数据结构。
  *
  * @library libnet_connection.so
  * @kit NetworkKit
@@ -109,33 +109,33 @@ extern "C" {
  * @version 1.0
  */
 typedef enum NetConn_NetCap {
-    /**
-     * MMS.
+/**
+     * MMS。
      */
     NETCONN_NET_CAPABILITY_MMS = 0,
 /**
-     * 非计量网络
+     * 非计量网络。
      */
     NETCONN_NET_CAPABILITY_NOT_METERED = 11,
-    /**
-     * Internet.
+/**
+     * Internet。
      */
     NETCONN_NET_CAPABILITY_INTERNET = 12,
 /**
-     * 非VPN
+     * 非VPN。
      */
     NETCONN_NET_CAPABILITY_NOT_VPN = 15,
 /**
-     * 已验证
+     * 已验证。
      */
     NETCONN_NET_CAPABILITY_VALIDATED = 16,
     /**
-     * Portal.
+     * @brief Portal。
      * @since 12
      */
     NETCONN_NET_CAPABILITY_PORTAL = 17,
     /**
-     * 检测连通性中。
+     * @brief 检测连通性中。
      * @since 12
      */
     NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY = 31
@@ -149,24 +149,24 @@ typedef enum NetConn_NetCap {
  */
 typedef enum NetConn_NetBearerType {
 /**
-     * 蜂窝网络
+     * 蜂窝网络类型。
      */
     NETCONN_BEARER_CELLULAR = 0,
     /**
-     * Wi-Fi.
+     * Wi-Fi类型。
      */
     NETCONN_BEARER_WIFI = 1,
     /**
-     * 蓝牙
+     * @brief 蓝牙类型。
      * @since 12
      */
     NETCONN_BEARER_BLUETOOTH = 2,
     /**
-     * Ethernet.
+     * 以太网类型。
      */
     NETCONN_BEARER_ETHERNET = 3,
     /**
-     * VPN.
+     * @brief VPN类型。
      * @since 12
      */
     NETCONN_BEARER_VPN = 4
@@ -179,19 +179,19 @@ typedef enum NetConn_NetBearerType {
  */
 typedef enum NetConn_ErrorCode {
 /**
-     * 成功
+     * 成功。
      */
     NETCONN_SUCCESS = 0,
 /**
-     * 缺少权限
+     * 缺少权限。
      */
     NETCONN_PERMISSION_DENIED = 201,
 /**
-     * 参数错误
+     * 参数错误。
      */
     NETCONN_PARAMETER_ERROR = 401,
 /**
-     * 无法连接到服务
+     * 无法连接到服务。
      */
     NETCONN_OPERATION_FAILED = 2100002,
     /**
@@ -244,7 +244,7 @@ typedef struct NetConn_NetCapabilities {
      * 下行带宽。
      */
     uint32_t linkDownBandwidthKbps;
-/**
+    /**
      * 网络能力列表。
      */
     NetConn_NetCap netCaps[NETCONN_MAX_CAP_SIZE];
@@ -252,7 +252,7 @@ typedef struct NetConn_NetCapabilities {
      * 网络能力列表的实际size。
      */
     int32_t netCapsSize;
-/**
+    /**
      * 承载类型列表。
      */
     NetConn_NetBearerType bearerTypes[NETCONN_MAX_BEARER_TYPE_SIZE];
@@ -281,7 +281,7 @@ typedef struct NetConn_NetAddr {
      * 端口号。
      */
     uint8_t port;
-/**
+    /**
      * 地址。
      */
     char address[NETCONN_MAX_STR_LEN];
@@ -294,24 +294,24 @@ typedef struct NetConn_NetAddr {
  * @version 1.0
  */
 typedef struct NetConn_Route {
-/**
+    /**
      * 网络接口。
      */
     char iface[NETCONN_MAX_STR_LEN];
-/**
-     * 目标地址
+    /**
+     * 目标地址。
      */
     NetConn_NetAddr destination;
-/**
-     * 网关地址
+    /**
+     * 网关地址。
      */
     NetConn_NetAddr gateway;
-/**
-     * 是否存在网关
+    /**
+     * 是否存在网关。
      */
     int32_t hasGateway;
-/**
-     * 是否是默认路由
+    /**
+     * 是否是默认路由。
      */
     int32_t isDefaultRoute;
 } NetConn_Route;
@@ -323,9 +323,13 @@ typedef struct NetConn_Route {
  * @version 1.0
  */
 typedef struct NetConn_HttpProxy {
-/** Host name */
+    /**
+     * 主机名。
+     */
     char host[NETCONN_MAX_STR_LEN];
-/** Exclusion list of proxy servers */
+    /**
+     * 代理服务器的排除列表。
+     */
     char exclusionList[NETCONN_MAX_EXCLUSION_SIZE][NETCONN_MAX_STR_LEN];
 /**
      * 排除列表的实际大小。
@@ -344,21 +348,21 @@ typedef struct NetConn_HttpProxy {
  * @version 1.0
  */
 typedef struct NetConn_ConnectionProperties {
-/**
-     * 网络接口名称。
+    /**
+     * 网络接口的名称。
      */
     char ifaceName[NETCONN_MAX_STR_LEN];
-/**
-     * 网络连接的域名。
+    /**
+     * 网络连接的域名信息。
      */
     char domain[NETCONN_MAX_STR_LEN];
-/**
+    /**
      * TCP缓冲区大小。
      */
     char tcpBufferSizes[NETCONN_MAX_STR_LEN];
 /** MTU */
     uint16_t mtu;
-/**
+    /**
      * 地址列表。
      */
     NetConn_NetAddr netAddrList[NETCONN_MAX_ADDR_SIZE];
@@ -366,7 +370,7 @@ typedef struct NetConn_ConnectionProperties {
      * 地址列表的实际size。
      */
     int32_t netAddrListSize;
-/**
+    /**
      * DNS列表。
      */
     NetConn_NetAddr dnsList[NETCONN_MAX_ADDR_SIZE];
@@ -374,7 +378,7 @@ typedef struct NetConn_ConnectionProperties {
      * DNS列表的实际size。
      */
     int32_t dnsListSize;
-/**
+    /**
      * 路由列表。
      */
     NetConn_Route routeList[NETCONN_MAX_ROUTE_SIZE];
@@ -395,7 +399,7 @@ typedef struct NetConn_ConnectionProperties {
  * @version 1.0
  */
 typedef struct NetConn_NetHandleList {
-/**
+    /**
      * 网络句柄列表。
      */
     NetConn_NetHandle netHandles[NETCONN_MAX_NET_SIZE];
@@ -429,15 +433,11 @@ typedef void (*OH_NetConn_AppHttpProxyChange)(NetConn_HttpProxy *proxy);
 
 /**
  * @brief 全局HTTP代理重新认证结果的回调。
- *
  * @param result 重新认证的结果。0表示成功，其他值表示失败。
- * @param proxy The refreshed global HTTP proxy information when result is 0. If re-authentication
- *     fails, proxy is NULL.<br>
- *     The proxy object is owned by the system and is valid only during this callback
- *     invocation. The caller must not free or modify it. If the caller needs to use the
- *     proxy information after the callback returns, the caller must make a deep copy.
- * @param userContext The user-defined data passed to OH_NetConn_RefreshGlobalHttpProxyWithCallback. The system
- *     does not access, copy, or release it.
+ * @param proxy 当重新认证成功（result为0）时，表示刷新后的全局HTTP代理信息。当重新认证失败（result非0）时，proxy为NULL。
+ *     该proxy对象由系统持有，仅在该回调函数内部有效。调用者不得释放或修改它。
+ *     如果调用者需要在回调返回后继续使用该代理信息，必须进行深拷贝。
+ * @param userContext 用户自定义数据。系统不会访问、拷贝或释放该数据。
  *
  * @since 26.0.0
  */
@@ -453,7 +453,7 @@ typedef void (*OH_NetConn_GlobalHttpProxyRefreshCallback)(
  * @version 1.0
  */
 typedef struct NetConn_NetSpecifier {
-/**
+    /**
      * 网络能力集。
      */
     NetConn_NetCapabilities caps;
@@ -528,19 +528,19 @@ typedef void (*OH_NetConn_NetBlockStatusChange)(NetConn_NetHandle *netHandle, bo
  * @version 1.0
  */
 typedef struct NetConn_NetConnCallback {
-/**
+    /**
      * 网络可用回调。
      */
     OH_NetConn_NetworkAvailable onNetworkAvailable;
-/**
+    /**
      * 网络能力集变更回调。
      */
     OH_NetConn_NetCapabilitiesChange onNetCapabilitiesChange;
-/**
+    /**
      * 网络连接属性变更回调。
      */
     OH_NetConn_NetConnectionPropertiesChange onConnetionProperties;
-/**
+    /**
      * 网络断开回调。
      */
     OH_NetConn_NetLost onNetLost;
@@ -548,7 +548,7 @@ typedef struct NetConn_NetConnCallback {
      * 网络不可用回调，在指定的超时时间内网络未激活时触发该回调，如果未设置超时时间则不会触发该回调。
      */
     OH_NetConn_NetUnavailable onNetUnavailable;
-/**
+    /**
      * 网络阻塞状态变更回调。
      */
     OH_NetConn_NetBlockStatusChange onNetBlockStatusChange;
@@ -560,13 +560,13 @@ typedef struct NetConn_NetConnCallback {
  * @since 20
  */
 typedef struct NetConn_ProbeResultInfo {
-/**
+    /**
     * 丢包率，百分制，值100表示100%丢包；50表示50%丢包。
     */
     uint8_t lossRate;
-/**
-    * 往返时间RTT，单位微秒，包含最小值/平均值/最大值/标准差。
-    */
+    /**
+     * 时延结果（单位：ms），包含最小、最大、平均、标准差。
+     */
     uint32_t rtt[NETCONN_MAX_RTT_NUM];
 } NetConn_ProbeResultInfo;
 
@@ -576,11 +576,11 @@ typedef struct NetConn_ProbeResultInfo {
  * @since 20
  */
 typedef struct NetConn_TraceRouteOption {
-/**
+    /**
      * 探测结果最大跳数，需要和TraceRouteInfo设置一致，最大可设置30跳，默认为30跳。
      */
     uint8_t maxJumpNumber;
-/**
+    /**
      * 探测包协议类型，默认为NETCONN_PACKETS_ICMP。
      */
     NetConn_PacketsType packetsType;
@@ -596,13 +596,13 @@ typedef struct NetConn_TraceRouteInfo {
      * 跳数。
      */
     uint8_t jumpNo;
-/**
+    /**
     * 主机名或地址。
     */
     char address[NETCONN_MAX_STR_LEN];
-/**
-    * 往返时间RTT，单位微秒，包含最小值/平均值/最大值/标准差。
-    */
+    /**
+     * 往返时间（单位：毫秒），包含最大、最小、平均、标准差。
+     */
     uint32_t rtt[NETCONN_MAX_RTT_NUM];
 } NetConn_TraceRouteInfo;
 

@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
+* Copyright (c) 2024-2026 Huawei Device Co., Ltd.
 * Licensed under the Apache License, Version 2.0 (the "License");
 * you may not use this file except in compliance with the License.
 * You may obtain a copy of the License at
@@ -31,14 +31,14 @@
  *     <br>
  *     <br>生命周期管理：本模块遵循严格的创建/销毁配对原则和绑定/解绑配对原则：
  *     <br>
- *     <br>- 绑定/解绑配对：OH_InputMethodController_Attach必须与OH_InputMethodController_Detach配对调用，未解绑会导致输入法
+ *     <br>- 绑定/解绑配对：{@link OH_InputMethodController_Attach}必须与{@link OH_InputMethodController_Detach}配对调用，未解绑会导致输入法
  * 资源泄漏。
  *     <br>- 创建/销毁配对：所有Create函数创建的对象必须通过对应的Destroy函数销毁，否则会导致内存泄漏。
  *     <br>- 调用顺序：先创建依赖对象（TextEditorProxy、AttachOptions），再执行Attach绑定，绑定成功后使用InputMethodProxy交
  * 互，最后Detach解绑并销毁所有创建的对象。
  *     <br>
  *     <br>线程安全：本模块的API非线程安全，建议在主线程调用。TextEditorProxy的回调执行线程可通过
- * OH_TextEditorProxy_SetCallbackInMainThread配置。
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}配置。
  *
  *     <br>模块架构: 本模块由9个头文件组成，按职责分为四层：
  *     <br>
@@ -87,7 +87,7 @@
 extern "C"{
 #endif /* __cplusplus */
 /**
- * @brief 键盘状态枚举，定义软键盘的显示和隐藏状态。该枚举用于在OH_TextEditorProxy_SendKeyboardStatusFunc回调中标识当前键盘的
+ * @brief 键盘状态枚举，定义软键盘的显示和隐藏状态。该枚举用于在{@link OH_TextEditorProxy_SendKeyboardStatusFunc}回调中标识当前键盘的
  * 状态变化，编辑框客户端可根据键盘状态调整界面布局（
  * 如键盘弹起时避让编辑框区域）。
  *     <br>
@@ -185,7 +185,7 @@ typedef enum InputMethod_EnterKeyType {
 
 /**
  * @brief 移动方向枚举，定义了在编辑框中光标或选择区域的移动方向，用于支持输入法应用实现光标移动、文本选择等编辑操作。该枚举作为
- * OH_TextEditorProxy_MoveCursorFunc回调的参数传入，指示输入法请求光标移动的方向。
+ * {@link OH_TextEditorProxy_MoveCursorFunc}回调的参数传入，指示输入法请求光标移动的方向。
  *     <br>
  *     <br>用途：指定光标在编辑框中的移动方向，用于输入法应用控制光标位置。
  *     <br>
@@ -226,7 +226,7 @@ typedef enum InputMethod_Direction {
 
 /**
  * @brief 编辑框中文本的扩展编辑操作类型枚举，定义了可以对编辑框文本执行的常用编辑操作，包括全选、剪切、复制和粘贴。这些操作与系统
- * 剪贴板协同工作，用于实现输入法应用的文本编辑功能。该枚举作为OH_TextEditorProxy_HandleExtendActionFunc回调的参数传入，指示输
+ * 剪贴板协同工作，用于实现输入法应用的文本编辑功能。该枚举作为{@link OH_TextEditorProxy_HandleExtendActionFunc}回调的参数传入，指示输
  * 入法请求执行的编辑操作。
  *     <br>
  *     <br>用途：指定输入法请求编辑框执行的文本编辑操作类型。
@@ -268,7 +268,7 @@ typedef enum InputMethod_ExtendAction {
 /**
  * @brief 文本输入类型枚举，用于指定文本编辑框支持的输入类型，以便系统适配相应的输入法键盘。不同的TextInputType将触发输入法框架展
  * 示不同的键盘布局（如数字键盘、邮箱键盘、URL键盘等），并设置相应的输入过滤规则。
- * 该枚举作为InputMethod_TextConfig的inputType属性，通过OH_TextConfig_SetInputType设置，通过OH_TextConfig_GetInputType获
+ * 该枚举作为InputMethod_TextConfig的inputType属性，通过{@link OH_TextConfig_SetInputType}设置，通过{@link OH_TextConfig_GetInputType}获
  * 取。
  *     <br>
  *     <br>用途：指定编辑框的文本输入类型，影响输入法键盘布局和输入过滤规则。
@@ -369,16 +369,16 @@ typedef enum InputMethod_TextInputType {
 
 /**
  * @brief 私有数据类型枚举，定义了InputMethod_PrivateCommand中value的数据类型，用于支持输入法应用与客户端之间的私有参数传递。每
- * 个PrivateCommand实例只能持有一种类型的value，通过OH_PrivateCommand_GetValueType获取当前value的类型后，再调用对应的GetValue
+ * 个PrivateCommand实例只能持有一种类型的value，通过{@link OH_PrivateCommand_GetValueType}获取当前value的类型后，再调用对应的GetValue
  * 函数获取实际值。
  *     <br>
  *     <br>用途：标识PrivateCommand实例中value的数据类型，指导接收方选择正确的GetValue函数。
  *     <br>
- *     <br>取值建议：在获取PrivateCommand的value值之前，必须先通过OH_PrivateCommand_GetValueType获取类型，再根据类型选择对应
+ *     <br>取值建议：在获取PrivateCommand的value值之前，必须先通过{@link OH_PrivateCommand_GetValueType}获取类型，再根据类型选择对应
  * 的GetValue函数：
- * IME_COMMAND_VALUE_TYPE_BOOL调用OH_PrivateCommand_GetBoolValue，IME_COMMAND_VALUE_TYPE_INT32调用
- * OH_PrivateCommand_GetIntValue，IME_COMMAND_VALUE_TYPE_STRING
- * 调用OH_PrivateCommand_GetStrValue。IME_COMMAND_VALUE_TYPE_NONE表示未设置value，此时不应调用任何GetValue函数。
+ * IME_COMMAND_VALUE_TYPE_BOOL调用{@link OH_PrivateCommand_GetBoolValue}，IME_COMMAND_VALUE_TYPE_INT32调用
+ * {@link OH_PrivateCommand_GetIntValue}，IME_COMMAND_VALUE_TYPE_STRING
+ * 调用{@link OH_PrivateCommand_GetStrValue}。IME_COMMAND_VALUE_TYPE_NONE表示未设置value，此时不应调用任何GetValue函数。
  *     <br>
  *     <br>枚举值间关系：枚举值从0开始连续递增（0-3），共4个枚举项。NONE（0）为初始状态，表示PrivateCommand创建后尚未设置
  * value。STRING/BOOL/INT32三个值类型互斥，
@@ -393,28 +393,27 @@ typedef enum InputMethod_CommandValueType {
      */
     IME_COMMAND_VALUE_TYPE_NONE = 0,
     /**
-     * @brief 字符串类型，表示PrivateCommand实例的value为字符串数据。对应的设置函数为OH_PrivateCommand_SetStrValue，获取函数
-     * 为OH_PrivateCommand_GetStrValue。适用于传递文本配置、URL、JSON格式参数等字符串语义的数据。
+     * @brief 字符串类型，表示PrivateCommand实例的value为字符串数据。对应的设置函数为{@link OH_PrivateCommand_SetStrValue}，获取函数
+     * 为{@link OH_PrivateCommand_GetStrValue}。适用于传递文本配置、URL、JSON格式参数等字符串语义的数据。
      */
     IME_COMMAND_VALUE_TYPE_STRING = 1,
     /**
      * @brief 布尔类型，表示PrivateCommand实例的value为布尔数据（true或false）。对应的设置函数为
-     * OH_PrivateCommand_SetBoolValue，
-     * 获取函数为OH_PrivateCommand_GetBoolValue。适用于传递开关状态、是否启用某功能等布尔语义的数据。
+     * {@link OH_PrivateCommand_SetBoolValue}，
+     * 获取函数为{@link OH_PrivateCommand_GetBoolValue}。适用于传递开关状态、是否启用某功能等布尔语义的数据。
      */
     IME_COMMAND_VALUE_TYPE_BOOL = 2,
     /**
      * @brief 32位带符号整数类型，表示PrivateCommand实例的value为int32_t整数数据。对应的设置函数为
-     * OH_PrivateCommand_SetIntValue，
-     * 获取函数为OH_PrivateCommand_GetIntValue。适用于传递数值参数、计数、版本号等整数语义的数据。
+     * {@link OH_PrivateCommand_SetIntValue}，
+     * 获取函数为{@link OH_PrivateCommand_GetIntValue}。适用于传递数值参数、计数、版本号等整数语义的数据。
      */
     IME_COMMAND_VALUE_TYPE_INT32 = 3,
 } InputMethod_CommandValueType;
 
 /**
  * @brief 输入法错误码枚举，定义了输入法框架中可能出现的错误码，涵盖了参数检查失败、包管理异常、输入法应用异常、输入框客户端异常等
- * 各种错误场景。开发者应根据具体的错误码判断错误类型并采取相应的错误处理措施。详细错误处理说明请参见[输入法框架错误码]
- * (errorcode-inputmethod-framework.md)。
+ * 各种错误场景。开发者应根据具体的错误码判断错误类型并采取相应的错误处理措施。详细错误处理说明请参见[输入法框架错误码](errorcode-inputmethod-framework.md)。
  *     <br>
  *     <br>用途：标识输入法框架中各类操作的执行结果和错误类型，用于接口返回值判断和错误处理。
  *     <br>
@@ -422,7 +421,7 @@ typedef enum InputMethod_CommandValueType {
  * 理：IME_ERR_NULL_POINTER检查参数是否为NULL；IME_ERR_PARAMCHECK检查参数类型和范围；IME_ERR_IMCLIENT/IME_ERR_DETACHED检查输
  * 入框与输入法服务的连接状态；IME_ERR_IMENGINE检查输入法应用运行状态；IME_ERR_QUERY_FAILED检查查询条件和数据状态。
  *     <br>
- *     <br>枚举值间关系：枚举值分为三组：通用错误码（0, 1, 401）、框架服务错误码（12800001-12800009）、C API专用错误码
+ *     <br>枚举值间关系：枚举值分为三组：通用错误码（0, 1, 401）、框架服务错误码（12800001-12800031）、C API专用错误码
  * （12802000-12802001）。通用错误码适用于所有接口；
  * 框架服务错误码与系统服务状态相关；C API专用错误码针对C语言接口特有的空指针和查询失败场景。IME_ERR_OK（0）为成功标识，其余值为
  * 错误标识。
@@ -442,10 +441,20 @@ typedef enum InputMethod_ErrorCode {
      */
     IME_ERR_UNDEFINED = 1,
     /**
+     * @brief 权限校验失败。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_PERMISSION_DENIED = 201,
+    /**
      * @brief 参数检查失败。可能是参数类型、范围或格式不正确，请检查输入参数是否符合接口要求。该错误码在传入参数不符合接口规格（如
      * 参数类型错误、字符串长度超出限制等）时返回。
      */
     IME_ERR_PARAMCHECK = 401,
+    /**
+     * @brief 当前设备不支持此接口。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED = 801,
     /**
      * @brief 包管理异常。可能是输入法应用未正确安装或包信息异常，请检查输入法应用状态并重新安装。该错误码在系统包管理服务无法正确
      * 获取输入法应用信息时返回。
@@ -483,9 +492,33 @@ typedef enum InputMethod_ErrorCode {
     IME_ERR_IMMS = 12800008,
     /**
      * @brief 输入框未绑定。可能是输入框与输入法服务未建立连接，请调用绑定接口重新建立连接。该错误码在编辑框未通过
-     * OH_InputMethodController_Attach绑定输入法服务时调用需要绑定关系的接口时返回。
+     * {@link OH_InputMethodController_Attach}绑定输入法服务时调用需要绑定关系的接口时返回。
      */
     IME_ERR_DETACHED = 12800009,
+    /**
+     * @brief 当前输入法应用非系统预置的默认输入法。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010,
+    /**
+     * @brief 输入框处于非编辑态。输入框可能仍已绑定，不能将此错误等同于已解绑。
+     */
+    IME_ERR_EDITABLE = 12800016,
+    /**
+     * @brief 输入能力类型不支持。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED = 12800029,
+    /**
+     * @brief 指定窗口不存在。 请检查传入的窗口ID是否正确。该错误码在目标窗口不存在时返回。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST = 12800030,
+    /**
+     * @brief 指定窗口不支持此操作。可能原因：同一应用进程内存在多个窗口。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION = 12800031,
     /**
      * @brief 空指针异常。可能是传入的参数为空指针，请检查输入参数是否正确初始化。该错误码在C API接口收到NULL指针参数时返回，属于
      * C语言特有的参数错误类型。开发者应在调用接口前确保所有指针参数均为非NULL。
@@ -494,14 +527,14 @@ typedef enum InputMethod_ErrorCode {
     /**
      * @brief 查询失败。可能是查询条件无效或目标数据不存在，请检查查询参数和数据状态。该错误码在Get类接口的查询条件与实际数据不匹
      * 配时返回，典型场景：
-     * OH_PrivateCommand_GetBoolValue在value实际类型为int32_t时调用，将返回此错误码表示类型不匹配——命令中没有布尔值。
+     * {@link OH_PrivateCommand_GetBoolValue}在value实际类型为int32_t时调用，将返回此错误码表示类型不匹配——命令中没有布尔值。
      */
     IME_ERR_QUERY_FAILED = 12802001,
 } InputMethod_ErrorCode;
 
 /**
  * @brief 请求键盘输入原因枚举，定义了触发键盘请求的不同触发源，用于区分不同的键盘触发场景，以便输入法进行针对性适配。该枚举作为
- * InputMethod_AttachOptions的requestKeyboardReason属性，通过OH_InputMethodProxy_ShowTextInput传递给输入法框架。区分触发原
+ * InputMethod_AttachOptions的requestKeyboardReason属性，通过{@link OH_InputMethodProxy_ShowTextInput}传递给输入法框架。区分触发原
  * 因可以帮助输入法应用针对不同的交互场景优化键盘行为和输入体验。
  *     <br>
  *     <br>用途：标识触发键盘弹出的原因（鼠标点击、触摸操作或其他），用于输入法应用针对性优化。
@@ -539,6 +572,48 @@ typedef enum InputMethod_RequestKeyboardReason {
      */
     IME_REQUEST_REASON_OTHER = 20
 } InputMethod_RequestKeyboardReason;
+
+/**
+ * @brief 预上屏文本下划线样式枚举。
+ *
+ * @since 26.1.0
+ */
+typedef enum OH_InputMethod_UnderlineStyle {
+    /**
+     * @brief 无下划线。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_NONE = 0,
+    /**
+     * @brief 实线下划线。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_SOLID = 1,
+    /**
+     * @brief 波浪线下划线。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_WAVY = 2,
+    /**
+     * @brief 虚线下划线。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_UNDERLINE_STYLE_DASHED = 3,
+} OH_InputMethod_UnderlineStyle;
+
+/**
+ * @brief 枚举输入能力类型。
+ *
+ * @since 26.1.0
+ */
+typedef enum OH_InputMethod_InputCapabilityType {
+    /**
+     * @brief 系统输入能力。
+     * @since 26.1.0
+     */
+    OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_SYSTEM = 0,
+} OH_InputMethod_InputCapabilityType;
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

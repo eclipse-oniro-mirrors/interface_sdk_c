@@ -14,10 +14,25 @@
  */
 
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
- * @brief Provide the definition of the C interface for the camera module.
+ * @brief 为相机模块提供C接口的定义。
+ *
+ * 开发者可根据实际的开发需求，参考对应的开发指南及样例：
+ *
+ * - [相机管理](docroot://media/camera/native-camera-device-management.md)
+ * - [设备输入](docroot://media/camera/native-camera-device-input.md)
+ * - [会话管理](docroot://media/camera/native-camera-session-management.md)
+ * - [预览](docroot://media/camera/native-camera-preview.md)
+ * - [预览流二次处理](docroot://media/camera/native-camera-preview-imageReceiver.md)
+ * - [拍照](docroot://media/camera/native-camera-shooting.md)
+ * - [分段式拍照](docroot://media/camera/native-camera-deferred-capture.md)
+ * - [录像](docroot://media/camera/native-camera-recording.md)
+ * - [元数据](docroot://media/camera/native-camera-metadata.md)
+ * - [手电筒使用](docroot://media/camera/native-camera-torch-use.md)
+ * - [压力管控](docroot://media/camera/native-camera-system-pressure.md)
+ * <!--RP1--><!--RP1End-->
  *
  * @since 11
  * @version 1.0
@@ -133,6 +148,18 @@ typedef enum Camera_ErrorCode {
     * @since 26.0.0
     */
     CAMERA_ERROR_CAPABILITY_NOT_SUPPORTED = 7400114,
+
+    /**
+     * @brief 不支持的多摄组合。当因为硬件限制或驱动约束而尝试使用不支持的多摄组合时会返回此错误。请考虑使用其他相机组合，或查看设备支持的相机配置。
+     * @since 26.0.1
+     */
+    CAMERA_ERROR_UNSUPPORTED_MULTI_CAMERA_COMBINATION = 7400115,
+
+    /**
+     * @brief 参数超出范围。当参数值（如ISO、曝光时间或对焦距离）超出有效范围时会返回此错误。请确保取值在当前相机配置支持的范围内。
+     * @since 26.0.1
+     */
+    CAMERA_ERROR_PARAM_OUT_OF_RANGE = 7400116,
 } Camera_ErrorCode;
 
 /**
@@ -985,7 +1012,14 @@ typedef enum Camera_HostDeviceType {
     /**
      * 平板设备。
      */
-    HOST_DEVICE_TYPE_TABLET = 0x11
+    HOST_DEVICE_TYPE_TABLET = 0x11,
+
+    /**
+     * @brief 眼镜设备。
+     *
+     * @since 26.0.1
+     */
+    HOST_DEVICE_TYPE_GLASSES = 0xA31
 } Camera_HostDeviceType;
 
 /**
@@ -1488,6 +1522,25 @@ typedef enum Camera_QualityPrioritization {
 } Camera_QualityPrioritization;
 
 /**
+ * @brief 辅助图类型的枚举。在用于拍摄皮肤健康评估的辅助图时，使用该枚举类型来指定检测目标。
+ *
+ * @since 26.0.1
+ */
+typedef enum OH_Camera_AuxiliaryPhotoType {
+    /**
+     * @brief 血氧图。
+     * @since 26.0.1
+     */
+    OH_CAMERA_AUXILIARY_PHOTO_TYPE_OXYGEN = 0,
+ 
+    /**
+     * @brief 色斑图。
+     * @since 26.0.1
+     */
+    OH_CAMERA_AUXILIARY_PHOTO_TYPE_PIGMENTATION = 1,
+} OH_Camera_AuxiliaryPhotoType;
+
+/**
  * @brief 相机并发状态的枚举。
  *
  * @since 18
@@ -1587,7 +1640,13 @@ typedef enum Camera_PhotoQualityPrioritization {
     /**
      * 性能优先，会降低画质来提升拍照的速度。
      */
-    CAMERA_PHOTO_QUALITY_PRIORITIZATION_SPEED = 1
+    CAMERA_PHOTO_QUALITY_PRIORITIZATION_SPEED = 1,
+
+    /**
+     * 低画质优先，以最短的拍摄时间为目标，同时降低图片质量以最小化系统开销。
+     * @since 26.1.0
+     */
+    CAMERA_PHOTO_QUALITY_PRIORITIZATION_LOW_QUALITY = 2
 } Camera_PhotoQualityPrioritization;
 
 /**

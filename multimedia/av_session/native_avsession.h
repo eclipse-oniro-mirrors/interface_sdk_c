@@ -553,6 +553,52 @@ AVSession_ErrCode OH_AVSession_RegisterOutputDeviceChangeCallback(OH_AVSession* 
     OH_AVSessionCallback_OutputDeviceChange callback);
 
 /**
+ * @brief Sets the callback for listening on whether the current media session is preempted.
+ *
+ * @param session [in] Media session object.
+ * @param moduleName [in] Name of the module that preempts the media session.
+ * @since 26.1.0
+ */
+typedef AVSessionCallback_Result (*OH_AVSessionCallback_SessionOccupiedLost)(
+    OH_AVSession *session, const char* moduleName);
+
+/**
+ * @brief This command is used to set whether the current media session is preempted.
+ *
+ * @param avsession [in] Media session object.
+ * @param callback [in] Callback when a media session is preempted.
+ * @return Returned status code:
+ *     <ul>
+ *     <li>{@link AV_SESSION_ERR_SUCCESS}: The function is executed successfully. </li>
+ *     <li>{@link AV_SESSION_ERR_SERVICE_EXCEPTION}: The session service is abnormal. </li>
+ *     <li>{@link AV_SESSION_ERR_INVALID_PARAMETER}:</li>
+ *     <li>1. The value of avsession is nullptr. </li>
+ *     <li>2. The callback parameter is nullptr. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+AVSession_ErrCode OH_AVSession_RegisterOccupiedLost(OH_AVSession *avsession,
+    OH_AVSessionCallback_SessionOccupiedLost callback);
+
+/**
+ * @brief This command is used to cancel the monitoring on whether the current media session is preempted.
+ *
+ * @param avsession [in] Media session object.
+ * @param callback [in] Callback when a media session is preempted.
+ * @return Returned status code:
+ *     <ul>
+ *     <li>{@link AV_SESSION_ERR_SUCCESS}: The function is executed successfully. </li>
+ *     <li>{@link AV_SESSION_ERR_SERVICE_EXCEPTION}: The session service is abnormal. </li>
+ *     <li>{@link AV_SESSION_ERR_INVALID_PARAMETER}:</li>
+ *     <li>1. The value of avsession is nullptr. </li>
+ *     <li>2. The callback parameter is nullptr. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+AVSession_ErrCode OH_AVSession_UnregisterOccupiedLost(OH_AVSession *avsession,
+    OH_AVSessionCallback_SessionOccupiedLost callback);
+
+/**
  * @brief Request to unregister output device change callback.
  *
  * @param avsession The avsession instance pointer
@@ -653,6 +699,27 @@ AVSession_ErrCode OH_AVSession_AcquireOutputDevice(OH_AVSession* avsession,
  */
 AVSession_ErrCode OH_AVSession_ReleaseOutputDevice(OH_AVSession* avsession,
     AVSession_OutputDeviceInfo *outputDeviceInfo);
+
+/**
+ * @brief Preempts a media session object. If a process has a media session, the process cannot create a new media
+ * session. If other media information needs to be set for a media session created by the process and the module that
+ * creates the media session cannot be notified through intra-process communication to destroy the media session, this
+ * interface can be used to obtain the ownership of the media session and perform operations such as media information
+ * setting.
+ *
+ * @param avsession [in] Media session object.
+ * @param moduleName [in] Name of the module that preempts the media session.
+ * @return Returned status code:
+ *     <ul>
+ *     <li>{@link AV_SESSION_ERR_SUCCESS}: The function is executed successfully. </li>
+ *     <li>{@link AV_SESSION_ERR_INVALID_PARAMETER}:</li>
+ *     <li>1. The value of avsession is nullptr. </li>
+ *     <li>2. The moduleName parameter is nullptr. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+AVSession_ErrCode OH_AVSession_Occupy(OH_AVSession *avsession,
+    char *moduleName);
 
 #ifdef __cplusplus
 }

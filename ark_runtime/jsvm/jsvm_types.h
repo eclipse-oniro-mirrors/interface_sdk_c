@@ -960,6 +960,17 @@ typedef struct {
 } JSVM_DefineClassOptions;
 
 /**
+ * @brief Raw heap snapshot output format. The JSVM default is v4.
+ * @since 26.1.0
+ */
+typedef enum {
+    /** Legacy rawheap v3 format, for consumers that require v3 output. */
+    JSVM_RAW_HEAP_V3 = 3,
+    /** Optimized rawheap v4 format, used by default. Requires a v4-capable reader. */
+    JSVM_RAW_HEAP_V4 = 4,
+} JSVM_RawHeapSnapshotFormat;
+
+/**
  * @brief The property-handler used to define class.
  *
  * @since 18
@@ -1058,6 +1069,13 @@ typedef enum {
     /** Scope check. */
     JSVM_SCOPE_CHECK,
 } JSVM_DebugOption;
+
+/**
+ * @brief To represent a SharedArrayBuffer BackingStore, which can be shared across multiple VM environments.
+ *
+ * @since 26.1.0
+ */
+typedef struct JSVM_BackingStore__* JSVM_BackingStore;
 
 /**
  * @brief Function pointer type for heap threshold callback.

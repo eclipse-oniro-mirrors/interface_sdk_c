@@ -234,7 +234,7 @@ int32_t OH_Sensor_DestroyInfos(Sensor_Info **sensors, uint32_t count);
  * sensor name string, and the **length** parameter returns the length of the string (including the terminator).
  *
  * @param sensor Pointer to the sensor information.
- * @param sensorName Pointer to the sensor data.
+ * @param sensorName Pointer to the sensor name.
  * @param length Pointer to the length, in bytes. Before the call, set this parameter to the buffer size. After the
  *     call, the actual name length is returned.
  * @return Operation result. If the operation is successful, <b>SENSOR_SUCCESS</b> is returned, indicating that the

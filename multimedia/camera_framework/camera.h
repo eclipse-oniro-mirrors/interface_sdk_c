@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief Provide the definition of the C interface for the camera module.
@@ -26,9 +26,10 @@
  *
  * @brief Defines the basic APIs of the camera.
  * 
+ * @syscap SystemCapability.Multimedia.Camera.Core
+ * @include <ohcamera/camera.h>
  * @library libohcamera.so
  * @kit CameraKit
- * @syscap SystemCapability.Multimedia.Camera.Core
  * @since 11
  * @version 1.0
  */
@@ -143,9 +144,9 @@ typedef enum Camera_ErrorCode {
     CAMERA_ERROR_UNSUPPORTED_MULTI_CAMERA_COMBINATION = 7400115,
 
     /**
-     * @brief The parameter is out of range. This error is returned when a parameter value exceeds the valid range,
-     * such as ISO, exposure time, or focus distance. Check the parameter constraints in the API documentation
-     * and ensure the value is within the supported range for the current camera configuration.
+     * @brief The parameter is out of range. This error is returned when the parameter value(such as ISO, exposure time,
+     * or focus distance) is outside the valid range. Ensure that the value is within the range supported by the current
+     * camera configuration.
      * @since 26.0.1
      */
     CAMERA_ERROR_PARAM_OUT_OF_RANGE = 7400116,
@@ -1031,7 +1032,14 @@ typedef enum Camera_HostDeviceType {
     /**
      * Indicates tablet camera.
      */
-    HOST_DEVICE_TYPE_TABLET = 0x11
+    HOST_DEVICE_TYPE_TABLET = 0x11,
+    
+    /**
+     * @brief Indicates glasses camera.
+     * 
+     * @since 26.0.1
+     */
+    HOST_DEVICE_TYPE_GLASSES = 0xA31
 } Camera_HostDeviceType;
 
 /**
@@ -1668,7 +1676,14 @@ typedef enum Camera_PhotoQualityPrioritization {
     /**
      * Focuses on performance, trading off image quality for faster capture times.
      */
-    CAMERA_PHOTO_QUALITY_PRIORITIZATION_SPEED = 1
+    CAMERA_PHOTO_QUALITY_PRIORITIZATION_SPEED = 1,
+
+    /**
+     * Low image quality first, targeting the shortest shooting time, while reducing image quality to minimize system
+     * overhead.
+     * @since 26.1.0
+     */
+    CAMERA_PHOTO_QUALITY_PRIORITIZATION_LOW_QUALITY = 2
 } Camera_PhotoQualityPrioritization;
 
 /**

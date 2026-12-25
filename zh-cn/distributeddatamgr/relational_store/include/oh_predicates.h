@@ -76,7 +76,7 @@ typedef struct OH_Predicates OH_Predicates;
  *
  * @since 10
  */
-typedef struct OH_Predicates {
+struct OH_Predicates {
     /**
      * OH_Predicates结构体的唯一标识符。
      */
@@ -272,7 +272,7 @@ typedef struct OH_Predicates {
      *
      * @param predicates 表示指向{@link OH_Predicates}实例的指针。
      * @param field 表示数据库表中的列名。
-     * @param type 排序类型。
+     * @param type 表示排序类型{@link OH_OrderType}。
      * @return 返回与指定字段匹配的谓词。
      * @see OH_Predicates, OH_OrderType.
      * @since 10
@@ -364,10 +364,10 @@ typedef struct OH_Predicates {
     OH_Predicates *(*clear)(OH_Predicates *predicates);
 
     /**
-     * @brief 销毁OH_Predicates对象，并回收该对象占用的内存。
+     * @brief 销毁{@link OH_Predicates}对象，并回收该对象占用的内存。
      *
      * @param predicates 表示指向{@link OH_Predicates}实例的指针。
-     * @return 返回操作是否成功，出错时返回对应的错误码。详细信息请参阅{@link OH_Rdb_ErrCode}。
+     * @return 返回操作是否成功，出错时返回对应的错误码。详细信息请参阅OH_Rdb_ErrCode。
      * @see OH_Predicates.
      * @since 10
      */
@@ -378,12 +378,12 @@ typedef struct OH_Predicates {
  * @brief 设置OH_Predicates以匹配数据类型为字符串且值不类似于指定值的字段。
  * <br>此方法类似于SQL语句中的“Not like”。
  *
- * @param predicates 表示指向{@link OH_Predicates}实例的指针。
+ * @param predicates 表示指向OH_Predicates实例的指针。
  * @param field 表示数据库表中的列名，不能为空。
  * @param pattern 表示要比较的指定值，不能为空。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
 */
 int OH_Predicates_NotLike(OH_Predicates *predicates, const char *field, const char *pattern);
@@ -392,12 +392,12 @@ int OH_Predicates_NotLike(OH_Predicates *predicates, const char *field, const ch
  * @brief 设置OH_Predicates以匹配指定字段（数据类型为字符串）且值包含通配符的字段。
  * <br>与like方法不同，此方法的输入参数区分大小写。
  *
- * @param predicates 表示指向{@link OH_Predicates}实例的指针。
+ * @param predicates 表示指向OH_Predicates实例的指针。
  * @param field 表示数据库表中的列名，不能为空。
  * @param pattern 表示与谓词匹配的值，不能为空。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
 */
 int OH_Predicates_Glob(OH_Predicates *predicates, const char *field, const char *pattern);
@@ -406,12 +406,12 @@ int OH_Predicates_Glob(OH_Predicates *predicates, const char *field, const char 
  * @brief 设置OH_Predicates以不匹配指定字段（数据类型为字符串）且值包含通配符的字段。
  * <br>与Not Like方法不同，此方法的输入参数区分大小写。
  *
- * @param predicates 表示指向{@link OH_Predicates}实例的指针。
+ * @param predicates 表示指向OH_Predicates实例的指针。
  * @param field 表示数据库表中的列名，不能为空。
  * @param pattern 表示要比较的指定值，不能为空。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
 */
 int OH_Predicates_NotGlob(OH_Predicates *predicates, const char *field, const char *pattern);
@@ -419,12 +419,12 @@ int OH_Predicates_NotGlob(OH_Predicates *predicates, const char *field, const ch
 /**
  * @brief 设置OH_Predicates以指定条件来过滤分组结果，这些结果将出现在最终结果中。
  *
- * @param predicates 表示指向{@link OH_Predicates}实例的指针。
+ * @param predicates 表示指向OH_Predicates实例的指针。
  * @param conditions 表示having子句中的过滤条件，不能为空且不能为空字符串。
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
 */
 int OH_Predicates_Having(OH_Predicates *predicates, const char *conditions, const OH_Data_Values *values);

@@ -16,13 +16,13 @@
 /**
  * @addtogroup CryptoArchitectureKit
  * @{
- * @brief Provides a unified entry point for crypto header files for developer convenience.
+ * @brief Provides a unified entry for crypto header files.
  * @since 12
  */
 
 /**
  * @file crypto_architecture_kit.h
- * @brief Provides a unified entry point for crypto header files for developer convenience.
+ * @brief Provides a unified entry for crypto header files.
  * @syscap SystemCapability.Security.CryptoFramework
  * @include <CryptoArchitectureKit/crypto_architecture_kit.h>
  * @library libohcrypto.so

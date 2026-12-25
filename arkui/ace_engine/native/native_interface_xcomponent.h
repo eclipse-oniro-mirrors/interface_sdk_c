@@ -1271,18 +1271,22 @@ int32_t OH_ArkUI_XComponent_UnregisterOnFrameCallback(ArkUI_NodeHandle node);
 int32_t OH_ArkUI_XComponent_SetNeedSoftKeyboard(ArkUI_NodeHandle node, bool needSoftKeyboard);
 
 /**
- * @brief Create a <b>ArkUI_AccessibilityProvider</b> object from an XComponent node.
+ * @brief Creates an {@link ArkUI_AccessibilityProvider} instance for this **XComponent** instance.
+ * Only supports being called on the UI thread.
  *
- * @param node Indicates the pointer to the XComponent node.
- * @return Returns the created <b>ArkUI_AccessibilityProvider</b> object's pointer.
+ * @param node XComponent instance.
+ * @return Pointer to the created {@link ArkUI_AccessibilityProvider} object, which is used for accessibility access.
  * @since 20
  */
 ArkUI_AccessibilityProvider* OH_ArkUI_AccessibilityProvider_Create(ArkUI_NodeHandle node);
 
 /**
- * @brief Disposes of an <b>ArkUI_AccessibilityProvider</b> object.
+ * @brief Disposes of the {@link ArkUI_AccessibilityProvider} instance created using
+ * {@link OH_ArkUI_AccessibilityProvider_Create}.
+ * Only supports being called on the UI thread.
  *
- * @param provider Indicates the pointer to <b>ArkUI_AccessibilityProvider</b> object needed to dispose.
+ * @param provider {@link ArkUI_AccessibilityProvider} instance created using
+ *     {@link OH_ArkUI_AccessibilityProvider_Create}.
  * @since 20
  */
 void OH_ArkUI_AccessibilityProvider_Dispose(ArkUI_AccessibilityProvider* provider);
@@ -1356,6 +1360,39 @@ void OH_ArkUI_XComponentSurfaceConfig_SetIsOpaque(ArkUI_XComponentSurfaceConfig*
 int32_t OH_ArkUI_SurfaceHolder_SetSurfaceConfig(
     OH_ArkUI_SurfaceHolder *surfaceHolder,
     ArkUI_XComponentSurfaceConfig *config);
+
+/**
+ * @brief Enables the surface visibility lifecycle for an XComponent.
+ * Only supports being called on the UI thread.
+ *
+ * @param component [in] Indicates the pointer to the XComponent.
+ * @param isVisibilityLifecycle [in] Indicates whether to enable the surface visibility lifecycle.
+ * @return Returns the status code of the execution.
+ *         <ul>
+ *         <li>{@link ARKUI_ERROR_CODE_NO_ERROR} the execution is successful.</li>
+ *         <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+int32_t OH_ArkUI_XComponent_EnableSurfaceVisibilityLifecycle(
+    OH_NativeXComponent *component, bool isVisibilityLifecycle);
+
+/**
+ * @brief This interface is used to report the node path information of the XComponent component.
+ *
+ * @param component [in] indicates the pointer to the {@link OH_NativeXComponent} instance. The value cannot be NULL.
+ * @param path [in] indicates the component node path, which cannot be null or empty.
+ * @return The execution result is returned.
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} - Execution succeeded. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} - Input parameter exception. The component is a null pointer, or the
+ *     path is a null pointer or a null string. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED} - The current XComponent does not support node path
+ *     reporting. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent *component, const char *path);
 #ifdef __cplusplus
 };
 #endif

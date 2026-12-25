@@ -1172,27 +1172,79 @@
         "name": "OH_PhotoNative_ReleaseImage"
     },
     {
-        "first_introduced": "26.0.1",
+        "first_introduced": "26.1.0",
         "name": "OH_PhotoOutput_IsC2PASignatureSupported"
     },
     {
-        "first_introduced": "26.0.1",
+        "first_introduced": "26.1.0",
         "name": "OH_Camera_C2PASignatureConfig_Create"
     },
     {
-        "first_introduced": "26.0.1",
+        "first_introduced": "26.1.0",
         "name": "OH_Camera_C2PASignatureConfig_Destroy"
     },
     {
-        "first_introduced": "26.0.1",
+        "first_introduced": "26.1.0",
         "name": "OH_Camera_C2PASignatureConfig_SetAuthorName"
     },
     {
-        "first_introduced": "26.0.1",
+        "first_introduced": "26.1.0",
         "name": "OH_Camera_C2PASignatureConfig_SetAuthorID"
     },
     {
-        "first_introduced": "26.0.1",
+        "first_introduced": "26.1.0",
         "name": "OH_PhotoOutput_ConfigureC2PASignature"
+    },
+    {
+        "first_introduced": "26.0.1",
+        "name": "OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled"
+    },
+    {
+        "first_introduced": "26.0.1",
+        "name": "OH_MetadataOutput_IsInFrameMetadataForEncoderSupported"
+    },
+    {
+        "first_introduced": "26.0.1",
+        "name": "OH_CaptureSession_RegisterCameraDeviceSwitchRequestCallback"
+    },
+    {
+        "first_introduced": "26.0.1",
+        "name": "OH_CaptureSession_UnregisterCameraDeviceSwitchRequestCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_CaptureSession_GetSceneDetection"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneDetection_IsSceneFeatureSupported"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneDetection_SetSceneFeatureEnabled"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneDetection_RegisterSceneFeatureDetectionResultCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneDetection_UnregisterSceneFeatureDetectionCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneFeatureDetectionResult_GetFeatureType"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneFeatureDetectionResult_IsSceneDetected"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_VideoOutput_IsAutoVideoFrameRateSupported"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_VideoOutput_SetAutoVideoFrameRateEnabled"
     }
 ]

@@ -1,4 +1,3 @@
-
 /*
  * Copyright (c) 2025 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,7 +20,6 @@
  * @brief 定义通用密钥库（HUKS）针对外部密钥管理扩展使用的宏、枚举值和数据结构。
  *
  * @since 22
- * @version 1.0
  */
 
 /**
@@ -29,13 +27,11 @@
  *
  * @brief 定义面向外部密钥管理扩展的结构体、枚举类型与宏定义。
  *
- * @library libhuks_external_crypto.z.so
  * @syscap SystemCapability.Security.Huks.CryptoExtension
- *
  * @include <huks/native_huks_external_crypto_type.h>
+ * @library libhuks_external_crypto.z.so
  * @kit UniversalKeystoreKit
  * @since 22
- * @version 1.0
  */
 
 #ifndef NATIVE_HUKS_EXTERNAL_CRYPTO_TYPE_H
@@ -73,6 +69,13 @@ typedef struct OH_Huks_ExternalCryptoParam {
      * @since 22
      */
     uint32_t tag;
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wc11-extensions"
+#elif defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
+#endif
     /**
      * @brief 标签内容。
      *
@@ -110,6 +113,11 @@ typedef struct OH_Huks_ExternalCryptoParam {
          */
         struct OH_Huks_Blob blob;
     };
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 } OH_Huks_ExternalCryptoParam;
 
 /**
@@ -119,22 +127,22 @@ typedef struct OH_Huks_ExternalCryptoParam {
  */
 typedef struct OH_Huks_ExternalCryptoParamSet {
     /**
-    * @brief 参数集合所占内存大小，单位：Byte。
-    *
-    * @since 22
-    */
+     * @brief 参数集合所占内存大小，单位：Byte。
+     *
+     * @since 22
+     */
     uint32_t paramSetSize;
     /**
-    * @brief 参数集合中的参数数量。
-    *
-    * @since 22
-    */
+     * @brief 参数集合中的参数数量。
+     *
+     * @since 22
+     */
     uint32_t paramsCnt;
     /**
-    * @brief 参数数组，大小由paramSetSize与paramsCnt决定。
-    *
-    * @since 22
-    */
+     * @brief 参数数组，大小由paramSetSize与paramsCnt决定。
+     *
+     * @since 22
+     */
     OH_Huks_ExternalCryptoParam params[];
 } OH_Huks_ExternalCryptoParamSet;
 
@@ -188,7 +196,7 @@ typedef enum OH_Huks_ExternalCryptoTag {
 } OH_Huks_ExternalCryptoTag;
 
 /**
- * @brief 列举Ukey PIN码认证状态。
+ * @brief 列举UKey PIN码认证状态。
  *
  * @since 22
  */

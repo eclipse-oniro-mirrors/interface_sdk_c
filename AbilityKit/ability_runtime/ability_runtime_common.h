@@ -24,9 +24,10 @@
  *
  * @brief The file declares the error codes of the AbilityRuntime module.
  *
+ * @syscap SystemCapability.Ability.AbilityRuntime.Core
+ * @include <AbilityKit/ability_runtime/ability_runtime_common.h>
  * @library libability_runtime.so
  * @kit AbilityKit
- * @syscap SystemCapability.Ability.AbilityRuntime.Core
  * @since 13
  */
 
@@ -260,6 +261,24 @@ typedef enum {
      * @since 26.0.1
      */
     ABILITY_RUNTIME_ERROR_CODE_BUFFER_TOO_SMALL = 16000179,
+    /**
+     * @brief The child process does not exist or is not created by the caller.
+     *
+     * @since 26.1.0
+     */
+    ABILITY_RUNTIME_ERROR_CODE_CHILD_PROCESS_NOT_EXIST = 16000206,
+    /**
+     * @brief The specified service has already been published.
+     *
+     * @since 26.1.0
+     */
+    ABILITY_RUNTIME_ERROR_CODE_ALREADY_PUBLISHED = 16000217,
+    /**
+     * @brief The specified service is invalid.
+     *
+     * @since 26.1.0
+     */
+    ABILITY_RUNTIME_ERROR_CODE_INVALID_SERVICE = 16000218,
 } AbilityRuntime_ErrorCode;
 
 #ifdef __cplusplus

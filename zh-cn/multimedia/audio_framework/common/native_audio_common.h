@@ -124,19 +124,19 @@ typedef enum {
     AUDIOCOMMON_RESULT_ERROR_SYSTEM = 6800301,
 
     /**
-     * @brief 系统服务进程死亡。
+     * @brief 系统服务进程终止。
      * @since 26.0.1
      */
     AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED = 6800302,
 
     /**
-     * @brief 网络条件不满足接口要求。
+     * @brief 网络条件不满足。
      * @since 26.0.1
      */
     AUDIOCOMMON_RESULT_ERROR_NETWORK_CONDITION_NOT_MET = 6800501,
 
     /**
-     * @brief 设备存储空间不足。
+     * @brief 存储空间不足。
      * @since 26.0.1
      */
     AUDIOCOMMON_RESULT_ERROR_STORAGE_NOT_ENOUGH = 6800502
@@ -149,25 +149,25 @@ typedef enum {
  */
 typedef enum {
     /**
-     * 默认音频场景。
+     * @brief 默认音频场景。
      * @since 12
      */
     AUDIO_SCENE_DEFAULT = 0,
 
     /**
-     * 响铃场景。
+     * @brief 响铃场景。
      * @since 12
      */
     AUDIO_SCENE_RINGING = 1,
 
     /**
-     * 电话场景。
+     * @brief 电话场景。
      * @since 12
      */
     AUDIO_SCENE_PHONE_CALL = 2,
 
     /**
-     * 语音聊天场景。
+     * @brief 语音聊天场景。
      * @since 12
      */
     AUDIO_SCENE_VOICE_CHAT = 3
@@ -180,17 +180,17 @@ typedef enum {
  */
 typedef enum {
     /**
-     * 静音模式。
+     * @brief 静音模式。
      * @since 20
      */
     AUDIO_RINGER_MODE_SILENT = 0,
     /**
-     * 振动模式。
+     * @brief 振动模式。
      * @since 20
      */
     AUDIO_RINGER_MODE_VIBRATE = 1,
     /**
-     * 响铃模式。
+     * @brief 响铃模式。
      * @since 20
      */
     AUDIO_RINGER_MODE_NORMAL = 2
@@ -223,6 +223,36 @@ typedef enum {
      */
     AUDIO_NOISE_REDUCTION_MODE_STANDARD = 2
 } OH_AudioNoiseReductionMode;
+
+/**
+ * @brief 降噪模式变更原因枚举。
+ * @since 26.1.0
+ */
+typedef enum OH_Audio_NoiseReductionModeChangeReason {
+    /**
+     * @brief 用户通过系统录音控制面板UX界面手动切换导致降噪模式变更。
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER = 0,
+
+    /**
+     * @brief 应用调用OH_AudioCapturer_SetNoiseReductionMode接口设置降噪模式，用户可能并不感知应用有调用设置。
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING = 1,
+
+    /**
+     * @brief 因音频输入设备变更导致降噪模式变更。
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE = 2,
+
+    /**
+     * @brief 因录音流并发冲突导致降噪模式变更。
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_STREAM_CONCURRENCY = 3
+} OH_Audio_NoiseReductionModeChangeReason;
 
 #ifdef __cplusplus
 }

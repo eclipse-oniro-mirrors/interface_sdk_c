@@ -52,7 +52,7 @@ extern "C" {
  * @return 如果创建成功返回指向OH_AVTranscoder_Config实例的指针，否则返回空指针。
  * @since 20
  */
-OH_AVTranscoder_Config *OH_AVTranscoderConfig_Create();
+OH_AVTranscoder_Config *OH_AVTranscoderConfig_Create(void);
 
 /**
  * @brief 释放转码配置参数资源。<br>
@@ -173,8 +173,14 @@ OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoBitrate(OH_AVTranscoder_Config *co
  * 
  * @param config 指向OH_AVTranscoder_Config实例的指针。
  * 传入的config指针必须为[OH_AVTranscoderConfig_Create](#oh_avtranscoderconfig_create)创建的实例。
- * @param width 输出视频帧的宽，支持范围[240, 3840]，默认设置为源视频帧的宽。
- * @param height 输出视频帧的高，支持范围[240, 2160]，默认设置为源视频帧的高。
+ * @param width 输出视频帧的宽。<br>
+ * 在API版本26.0.1之前，取值范围为[240, 3840]。<br>
+ * 在API版本26.0.1及之后，取值范围为[240, 设备最大编码宽度]。<br>
+ * 默认设置为源视频帧的宽。
+ * @param height 输出视频帧的高。<br>
+ * 在API版本26.0.1之前，取值范围为[240, 2160]。<br>
+ * 在API版本26.0.1及之后，取值范围为[240, 设备最大编码高度]。<br>
+ * 默认设置为源视频帧的高。
  * @return AV_ERR_OK：设置成功。<br>
  * AV_ERR_INVALID_VAL：输入的config为空指针，或者width、height值是无效的。
  * @since 20

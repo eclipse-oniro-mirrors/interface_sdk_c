@@ -123,35 +123,35 @@ typedef enum Rdb_KdfAlgo {
 typedef struct OH_Rdb_CryptoParam OH_Rdb_CryptoParam;
 
 /**
- * @brief 创建一个{@link OH_Rdb_CryptoParam}实例对象。
+ * @brief 创建一个OH_Rdb_CryptoParam实例对象。
  *
- * @return 成功时返回指向{@link OH_Rdb_CryptoParam}实例的指针。
- *     <br>否则返回nullptr。使用完成后，必须通过{@link OH_Rdb_DestroyCryptoParam}接口释放内存。
+ * @return 成功时返回指向OH_Rdb_CryptoParam实例的指针。
+ *     <br>否则返回nullptr。使用完成后，必须通过OH_Rdb_DestroyCryptoParam接口释放内存。
  * @see OH_Rdb_DestroyCryptoParam.
  * @since 20
  */
 OH_Rdb_CryptoParam *OH_Rdb_CreateCryptoParam(void);
 
 /**
- * @brief 销毁一个{@link OH_Rdb_CryptoParam}实例对象。
+ * @brief 销毁一个OH_Rdb_CryptoParam实例对象。
  *
- * @param param 表示指向{@link OH_Rdb_CryptoParam}实例的指针。
+ * @param param 表示指向OH_Rdb_CryptoParam实例的指针。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
  */
 int OH_Rdb_DestroyCryptoParam(OH_Rdb_CryptoParam *param);
 
 /**
- * @brief 设置{@link OH_Rdb_CryptoParam}对象的密钥数据。
+ * @brief 设置OH_Rdb_CryptoParam对象的密钥数据。
  *
- * @param param 表示指向{@link OH_Rdb_CryptoParam}实例的指针。
+ * @param param 表示指向OH_Rdb_CryptoParam实例的指针。
  * @param key 表示指向密钥数据的指针。
  * @param length 表示密钥数组的大小。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
  */
 int OH_Crypto_SetEncryptionKey(OH_Rdb_CryptoParam *param, const uint8_t *key, int32_t length);
@@ -159,11 +159,11 @@ int OH_Crypto_SetEncryptionKey(OH_Rdb_CryptoParam *param, const uint8_t *key, in
 /**
  * @brief 设置打开加密数据库时使用的KDF算法迭代次数。
  *
- * @param param 表示指向{@link OH_Rdb_CryptoParam}实例的指针。
+ * @param param 表示指向OH_Rdb_CryptoParam实例的指针。
  * @param iteration 表示迭代次数。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
  */
 int OH_Crypto_SetIteration(OH_Rdb_CryptoParam *param, int64_t iteration);
@@ -171,11 +171,11 @@ int OH_Crypto_SetIteration(OH_Rdb_CryptoParam *param, int64_t iteration);
 /**
  * @brief 设置打开加密数据库时使用的加密算法。
  *
- * @param param 表示指向{@link OH_Rdb_CryptoParam}实例的指针。
+ * @param param 表示指向OH_Rdb_CryptoParam实例的指针。
  * @param algo 表示加密算法。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
  */
 int OH_Crypto_SetEncryptionAlgo(OH_Rdb_CryptoParam *param, int32_t algo);
@@ -183,11 +183,11 @@ int OH_Crypto_SetEncryptionAlgo(OH_Rdb_CryptoParam *param, int32_t algo);
 /**
  * @brief 设置打开加密数据库时使用的HMAC算法。
  *
- * @param param 表示指向{@link OH_Rdb_CryptoParam}实例的指针。
+ * @param param 表示指向OH_Rdb_CryptoParam实例的指针。
  * @param algo 表示HMAC算法。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
  */
 int OH_Crypto_SetHmacAlgo(OH_Rdb_CryptoParam *param, int32_t algo);
@@ -195,11 +195,11 @@ int OH_Crypto_SetHmacAlgo(OH_Rdb_CryptoParam *param, int32_t algo);
 /**
  * @brief 设置打开加密数据库时使用的KDF算法。
  *
- * @param param 表示指向{@link OH_Rdb_CryptoParam}实例的指针。
+ * @param param 表示指向OH_Rdb_CryptoParam实例的指针。
  * @param algo 表示KDF算法。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
  */
 int OH_Crypto_SetKdfAlgo(OH_Rdb_CryptoParam *param, int32_t algo);
@@ -207,11 +207,11 @@ int OH_Crypto_SetKdfAlgo(OH_Rdb_CryptoParam *param, int32_t algo);
 /**
  * @brief 设置打开加密数据库时使用的页大小。
  *
- * @param param 表示指向{@link OH_Rdb_CryptoParam}实例的指针。
+ * @param param 表示指向OH_Rdb_CryptoParam实例的指针。
  * @param size 表示页大小，单位为字节，取值应为2的幂值，最小值为1024，最大值65536。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @since 20
  */
 int OH_Crypto_SetCryptoPageSize(OH_Rdb_CryptoParam *param, int64_t size);

@@ -17,18 +17,15 @@
  * @addtogroup AssetApi
  * @{
  *
- * @brief Provides APIs for storing and managing short sensitive data of users, including adding, deleting, updating,
- * and querying the data.
- * The short sensitive data refers to sensitive data shorter than 1024 bytes, including the user passwords
- * (accounts/passwords), token data (application credentials), and critical data in plaintext (bank card numbers).
+ * @brief 提供用户短敏感数据的安全存储及管理能力，包括新增、删除、更新、查询等。
+ * 短敏感数据是指长度小于1024字节的敏感数据，包括用户密码（账号/密码）、Token类数据（应用凭据）、关键明文数据（如银行卡号）。
  *
  * @since 11
  */
-
 /**
  * @file asset_api.h
  *
- * @brief Declares the APIs for accessing assets.
+ * @brief 声明用于访问关键资产的接口。
  *
  * @library libasset_ndk.z.so
  * @kit AssetStoreKit
@@ -150,6 +147,7 @@ int32_t OH_Asset_Update(const Asset_Attr *query, uint32_t queryCnt,
  *     {@link ASSET_ACCESS_TOKEN_ERROR} 24000013 - 访问控制服务异常。
  *     {@link ASSET_LIMIT_EXCEEDED} 24000016 - 缓存数量超限。
  *     {@link ASSET_UNSUPPORTED} 24000017 - 该子功能不支持。
+ * @release OH_Asset_FreeBlob {challenge}
  * @since 11
  */
 int32_t OH_Asset_PreQuery(const Asset_Attr *query, uint32_t queryCnt, Asset_Blob *challenge);
@@ -178,6 +176,7 @@ int32_t OH_Asset_PreQuery(const Asset_Attr *query, uint32_t queryCnt, Asset_Blob
  *     {@link ASSET_ACCOUNT_ERROR} 24000012 - 账号系统服务异常。
  *     {@link ASSET_ACCESS_TOKEN_ERROR} 24000013 - 访问控制服务异常。
  *     {@link ASSET_UNSUPPORTED} 24000017 - 该子功能不支持。
+ * @release OH_Asset_FreeResultSet {resultSet}
  * @since 11
  */
 int32_t OH_Asset_Query(const Asset_Attr *query, uint32_t queryCnt, Asset_ResultSet *resultSet);

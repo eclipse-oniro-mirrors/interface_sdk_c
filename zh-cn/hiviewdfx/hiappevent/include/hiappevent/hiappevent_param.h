@@ -42,6 +42,7 @@
  * </pre>
  *
  * @syscap SystemCapability.HiviewDFX.HiAppEvent
+ * @include <hiappevent/hiappevent_param.h>
  * @library libhiappevent_ndk.z.so
  * @kit PerformanceAnalysisKit
  * @since 8
@@ -118,6 +119,13 @@ extern "C" {
 #define MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING "auto_stop_sampling"
 
 /**
+ * @brief 用于MAIN_THREAD_JANK_V2事件，主线程超时发生时，是否采集EventHandler任务队列信息。
+ *
+ * @since 26.1.0
+ */
+#define MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP "enable_event_handler_dump"
+
+/**
  * @brief 用于设置APP_CRASH事件中的CPP_CRASH类型的日志规格，是否打印PC、LR寄存器扩展字节范围的内存内容。
  *
  * @since 24
@@ -146,7 +154,7 @@ extern "C" {
 #define OH_APP_CRASH_PARAM_MERGE_CPPCRASH_APP_LOG "merge_cppcrash_app_log"
 
 /**
- * @brief 用于APP_CRASH事件，是否使能minidump。
+ * @brief <!--RP1-->用于APP_CRASH事件，是否使能minidump。<!--RP1End-->
  *
  * @since 26.0.0
  */
@@ -155,9 +163,16 @@ extern "C" {
 /**
  * @brief 用于APP_CRASH事件，是否使能固定在重启后收到事件回调。
  *
- * @since 26.2.0
+ * @since 26.1.0
  */
 #define OH_APP_CRASH_PARAM_PUBLISH_ON_NEXT_LAUNCH "publish_on_next_launch"
+
+/**
+ * @brief 用于SCROLL_JANK事件，设置滑动卡顿检测上报阈值。
+ *
+ * @since 26.1.0
+ */
+#define OH_SCROLL_JANK_PARAM_THRESHOLD "scroll_jank_threshold"
 
 #ifdef __cplusplus
 }

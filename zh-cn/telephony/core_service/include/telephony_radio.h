@@ -14,12 +14,21 @@
  */
 
 /**
+ * @addtogroup Telephony
+ * @{
+ *
+ * @brief Provides C interface for the telephony radio.
+ *
+ * @since 13
+ */
+ 
+/**
  * @file telephony_radio.h
  *
  * @brief Provides C interface for the telephony radio.
  *
  * @kit TelephonyKit
- * @include <telephony/core_service/telephony_radio_type.h>
+ * @include <telephony/core_service/telephony_radio.h>
  * @syscap SystemCapability.Telephony.CoreService
  * @library libtelephony_radio.so
  * @since 13
@@ -73,3 +82,4 @@ Telephony_RadioResult OH_Telephony_GetNetworkStateForSlot(int32_t slotId, Teleph
 #endif
 
 #endif // NATIVE_TELEPHONY_RADIO_API_H
+/** @} */

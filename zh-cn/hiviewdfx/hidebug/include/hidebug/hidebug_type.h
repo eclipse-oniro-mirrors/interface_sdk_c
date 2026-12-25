@@ -19,9 +19,9 @@
  * @addtogroup HiDebug
  * @{
  *
- * @brief Provides debug code define.
+ * @brief 提供调试错误码定义。
  *
- * For example, you can use these code for check result or parameter of HiDebug function.
+ * 例如，可以使用这些错误码校验HiDebug函数的返回结果或参数。
  *
  * @since 12
  */
@@ -29,7 +29,7 @@
 /**
  * @file hidebug_type.h
  *
- * @brief Defines the code of the HiDebug module.
+ * @brief HiDebug模块代码结构体定义。
  *
  * @kit PerformanceAnalysisKit
  * @library libohhidebug.so
@@ -52,146 +52,159 @@ extern "C" {
  */
 typedef enum HiDebug_ErrorCode {
 /**
-     * 成功。
+     * @brief 成功。
      */
     HIDEBUG_SUCCESS = 0,
 /**
-     * 无效参数，可能的原因： 1.参数传值问题；2.参数类型问题。
+     * @brief 无效参数，可能的原因： 1.参数传值问题；2.参数类型问题。
      */
     HIDEBUG_INVALID_ARGUMENT = 401,
 /**
-     * 重复采集。
+     * @brief 重复采集。
      */
     HIDEBUG_TRACE_CAPTURED_ALREADY = 11400102,
 /**
-     * 没有写文件的权限。
+     * @brief 没有写文件的权限。
      */
     HIDEBUG_NO_PERMISSION = 11400103,
 /**
-     * 系统内部错误。
+     * @brief 系统内部错误。
      */
     HIDEBUG_TRACE_ABNORMAL = 11400104,
 /**
-     * 当前没有trace正在运行。
+     * @brief 当前没有trace正在运行。
      */
     HIDEBUG_NO_TRACE_RUNNING = 11400105,
     /**
-     * trace文件存储达到限制。
+     * @brief trace文件存储达到限制。
      * @since 24
      */
     OH_HIDEBUG_TRACE_STORAGE_LIMIT = 11400120,
     /**
-     * 传入符号解析函数的pc地址是无效的。
+     * @brief 传入符号解析函数的pc地址是无效的。
      * @since 20
      */
     HIDEBUG_INVALID_SYMBOLIC_PC_ADDRESS = 11400200,
     /**
-     * 当前设备不支持。
+     * @brief 当前设备不支持。
      * @since 22
      */
     HIDEBUG_NOT_SUPPORTED = 11400300,
     /**
-     * 当前进程正在采样。
+     * @brief 当前进程正在采样。
      * @since 22
      */
     HIDEBUG_UNDER_SAMPLING = 11400301,
     /**
-     * 采样资源不可用。
+     * @brief 采样资源不可用。
      * @since 22
      */
     HIDEBUG_RESOURCE_UNAVAILABLE = 11400302,
     /**
-     * 资源采集启动/停止成功。
+     * @brief 资源采集启动/停止成功。
      * @since 24
      */
     HIDEBUG_RES_PROF_SUCCESS = 11400400,
     /**
-     * 资源采集参数无效。
+     * @brief 资源采集参数无效。
      * @since 24
      */
     HIDEBUG_RES_PROF_INVALID_ARG = 11400410,
     /**
-     * 资源采集最大持续时间参数无效。
+     * @brief 资源采集最大持续时间参数无效。
      * @since 24
      */
     HIDEBUG_RES_PROF_INVALID_MAX_DURATION = 11400411,
     /**
-     * 资源采集过滤大小参数无效。
+     * @brief 资源采集过滤大小参数无效。
      * @since 24
      */
     HIDEBUG_RES_PROF_INVALID_FILTER_SIZE = 11400412,
     /**
-     * 资源采集最大回栈深度参数无效。
+     * @brief 资源采集最大回栈深度参数无效。
      * @since 24
      */
     HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH = 11400413,
     /**
-     * 资源采集统计间隔参数无效。
+     * @brief 资源采集统计间隔参数无效。
      * @since 24
      */
     HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL = 11400414,
     /**
-     * 资源采集采样大小参数无效。
+     * @brief 资源采集采样大小参数无效。
      * @since 24
      */
     HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL = 11400415,
     /**
-     * 资源采集资源类型参数无效。
+     * @brief 资源采集资源类型参数无效。
      * @since 24
      */
     HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE = 11400416,
     /**
-     * 资源采集权限不足，采集资源的目标进程仅支持调用接口进程本身。
+     * @brief 资源采集权限不足，采集资源的目标进程仅支持调用接口进程本身。
      * @since 24
      */
     HIDEBUG_RES_PROF_PERMISSION_DENIED = 11400420,
     /**
-     * 资源采集重复启动。
+     * @brief 资源采集重复启动。
      * @since 24
      */
     HIDEBUG_RES_PROF_ALREADY_STARTED = 11400421,
     /**
-     * 资源采集未启动，停止失败。
+     * @brief 资源采集未启动，停止失败。
      * @since 24
      */
     HIDEBUG_RES_PROF_NOT_STARTED = 11400422,
     /**
-     * 资源采集进程数超出 4 个限制。
+     * @brief 资源采集进程数超过4个上限。
+     * 仅对发布签名应用生效，调试签名应用不受此限制，
+     * 用于开发和调试目的。已有采集任务停止后限制释放。[since 26.0.1]
+     * API版本26.0.0及以下，该限制对所有应用生效。[since 24 - 26.0.0]
      * @since 24
      */
     HIDEBUG_RES_PROF_PROCESS_OVERLIMIT = 11400423,
     /**
-     * 资源采集与命令行工具或系统采集任务冲突。
+     * @brief 资源采集与命令行工具或系统采集任务冲突。
      * @since 24
      */
     HIDEBUG_RES_PROF_CONFLICT = 11400424,
     /**
-     * 资源采集到达指定最大持续时间限制自动停止。
+     * @brief 资源采集到达指定最大持续时间限制自动停止。
      * @since 24
      */
     HIDEBUG_RES_PROF_AUTO_STOPPED_BY_DURATION = 11400425,
     /**
-     * 资源采集每日配额超出 10 次限制。
+     * @brief 资源采集每日配额超出限制。
+     * 发布签名应用：每应用每日限制采集2次，整机每日限制采集4次；
+     * 调试签名应用：采集不受限制，用于开发和调试目的。配额每日重置。[since 26.0.1]
+     * API版本26.0.0及以下，仅调试签名应用支持采集，每日限10次。[since 24 - 26.0.0]
      * @since 24
      */
     HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED = 11400426,
     /**
-     * 系统 CPU 处于高负载状态，CPU 占用率超过 70%。
+     * @brief 系统CPU处于高负载状态，禁止资源采集。
+     * CPU占用率超过70%。CPU使用率恢复后可重试。
      * @since 24
      */
     HIDEBUG_RES_PROF_CPU_OVERLOADED = 11400427,
     /**
-     * 内存可用空间紧张，可用空间少于 15%。
+     * @brief 系统内存可用空间紧张，禁止资源采集。
+     * 可用空间不足2GB，该阈值为固定值，不随设备容量变化。
+     * 可用内存恢复后可重试。[since 26.0.1]
+     * API版本26.0.0及以下，可用空间少于15%。[since 24 - 26.0.0]
      * @since 24
      */
     HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL = 11400428,
     /**
-     * 存储可用空间紧张，可用空间少于 15%。
+     * @brief 系统存储可用空间紧张，禁止资源采集。
+     * 可用空间不足总容量的3%与15GB中的较大值。
+     * 可用存储恢复后可重试。[since 26.0.1]
+     * API版本26.0.0及以下，可用空间少于15%。[since 24 - 26.0.0]
      * @since 24
      */
     HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL = 11400429,
     /**
-     * 资源采集启动/停止失败。
+     * @brief 资源采集启动/停止失败。可检查系统条件后重试。
      * @since 24
      */
     HIDEBUG_RES_PROF_FAILURE = 11400430,
@@ -237,7 +250,7 @@ typedef struct HiDebug_ThreadCpuUsage {
 } HiDebug_ThreadCpuUsage;
 
 /**
- * @brief Defines pointer of HiDebug_ThreadCpuUsage.
+ * @brief 定义HiDebug_ThreadCpuUsage的指针类型。
  *
  * @since 12
  */
@@ -323,11 +336,11 @@ typedef struct HiDebug_MemoryLimit {
  */
 typedef enum HiDebug_TraceFlag {
 /**
-     * 只采集当前应用主线程。
+     * @brief 只采集当前应用主线程。
      */
     HIDEBUG_TRACE_FLAG_MAIN_THREAD = 1,
 /**
-     * 采集当前应用下所有线程。
+     * @brief 采集当前应用下所有线程。
      */
     HIDEBUG_TRACE_FLAG_ALL_THREADS = 2
 } HiDebug_TraceFlag;
@@ -377,11 +390,29 @@ typedef void (*OH_HiDebug_RequestTraceCallback)(HiDebug_ErrorCode errorCode, con
  * @since 20
  */
 typedef struct HiDebug_MallocDispatch {
+    /**
+     * 开发者自定义malloc函数指针。用于替代系统默认的内存分配函数，在分配内存时记录分配信息或执行自定义逻辑，可用于内存泄漏追踪和性能监控。
+     */
     void* (*malloc)(size_t);
+    /**
+     * 开发者自定义calloc函数指针。用于替代系统默认的calloc函数，在分配并初始化零内存时记录分配信息或执行自定义逻辑，可用于追踪大块内存分配和内存初始化监控。
+     */
     void* (*calloc)(size_t, size_t);
+    /**
+     * 开发者自定义realloc函数指针。用于替代系统默认的realloc函数，在调整已分配内存大小时记录操作信息或执行自定义逻辑，可用于监控内存重分配行为和内存碎片分析。
+     */
     void* (*realloc)(void*, size_t);
+    /**
+     * 开发者自定义free函数指针。用于替代系统默认的free函数，在释放内存时记录释放信息，或执行自定义处理逻辑。使用时需确保传入的指针有效，避免重复释放或释放野指针。
+     */
     void  (*free)(void*);
+    /**
+     * 开发者自定义mmap函数指针。用于替代系统默认的mmap函数，在内存映射时记录映射信息或执行自定义逻辑，可用于监控大块内存映射操作和共享内存使用情况。
+     */
     void* (*mmap)(void*, size_t, int, int, int, off_t);
+    /**
+     * 开发者自定义munmap函数指针。用于替代系统默认的munmap函数，在取消内存映射时记录操作信息或执行自定义逻辑，可配合mmap函数进行映射内存的生命周期管理。
+     */
     int   (*munmap)(void*, size_t);
 } HiDebug_MallocDispatch;
 
@@ -471,11 +502,11 @@ typedef struct HiDebug_NativeStackFrame {
  */
 typedef enum HiDebug_StackFrameType {
 /**
-     * js类型栈帧。
+     * @brief js类型栈帧。
      */
     HIDEBUG_STACK_FRAME_TYPE_JS = 1,
 /**
-     * native类型栈帧。
+     * @brief native类型栈帧。
      */
     HIDEBUG_STACK_FRAME_TYPE_NATIVE = 2
 } HiDebug_StackFrameType;
@@ -487,15 +518,15 @@ typedef enum HiDebug_StackFrameType {
  */
 typedef struct HiDebug_StackFrame {
     /**
-     * 当前栈的类型。
+     * @brief 当前栈的类型。
      */
     HiDebug_StackFrameType type;
 
-    /** frame content. */
+    /** 栈帧内容。 */
     union {
-        /** Js stack frame defined in {@link HiDebug_JsStackFrame} */
+        /** js栈帧，见{@link HiDebug_JsStackFrame}。 */
         struct HiDebug_JsStackFrame js;
-        /** Native frame defined in {@link HiDebug_NativeStackFrame} */
+        /** native栈帧，见{@link HiDebug_NativeStackFrame}。 */
         struct HiDebug_NativeStackFrame native;
     } frame;
 } HiDebug_StackFrame;
@@ -563,27 +594,27 @@ typedef struct HiDebug_ProcessSamplerConfig {
  */
 typedef enum HiDebug_CrashObjType {
 /**
-      * 字符串
+      * @brief 字符串
       */
     HIDEBUG_CRASHOBJ_STRING = 0,
 /**
-      * 64字节内存块
+      * @brief 64字节内存块
       */
     HIDEBUG_CRASHOBJ_MEMORY_64B = 1,
 /**
-      * 256字节内存块
+      * @brief 256字节内存块
       */
     HIDEBUG_CRASHOBJ_MEMORY_256B = 2,
 /**
-     * 1024字节内存块
+     * @brief 1024字节内存块
      */
     HIDEBUG_CRASHOBJ_MEMORY_1024B = 3,
 /**
-      * 2048字节内存块
+      * @brief 2048字节内存块
       */
     HIDEBUG_CRASHOBJ_MEMORY_2048B = 4,
 /**
-     * 4096字节内存块
+     * @brief 4096字节内存块
      */
     HIDEBUG_CRASHOBJ_MEMORY_4096B = 5
 } HiDebug_CrashObjType;
@@ -595,27 +626,27 @@ typedef enum HiDebug_CrashObjType {
  */
 typedef enum OH_HiDebug_ResourceType {
     /**
-     * 文件描述符
+     * @brief 文件描述符
      * @since 24
      */
     OH_RES_TYPE_FD,
     /**
-     * 线程
+     * @brief 线程
      * @since 24
      */
     OH_RES_TYPE_THREAD,
     /**
-     * Native 内存
+     * @brief Native 内存
      * @since 24
      */
     OH_RES_TYPE_NATIVE,
     /**
-     * GPU 内存
+     * @brief GPU 内存
      * @since 24
      */
     OH_RES_TYPE_GPU,
     /**
-     * 全局句柄
+     * @brief 全局句柄
      * @since 24
      */
     OH_RES_TYPE_GLOBAL_HANDLE,
@@ -648,12 +679,12 @@ typedef enum OH_HiDebug_ResourceType {
  */
 typedef struct OH_HiDebug_ProfilingResult {
     /**
-     * Profiled resource type.
+     * @brief 采集的资源类型。
      * @since 24
      */
     OH_HiDebug_ResourceType resourceType;
     /**
-     * File path of the profiling result data. Null if the profiling fails.
+     * @brief 资源采集结果文件路径，如果采集失败则结果文件路径指针为空。
      * @since 24
      */
     const char* filePath;
@@ -709,17 +740,17 @@ typedef struct OH_HiDebug_ResProfilerConfig {
  */
 typedef enum OH_HiDebug_MemListenerType {
     /**
-     * 无特定操作，仅通知回调。
+     * @brief 无特定操作，仅通知回调。
      * @since 26.0.0
      */
     OH_HIDEBUG_DO_NOTHING = 0,
     /**
-     * 垃圾回收（GC）操作。
+     * @brief 垃圾回收（GC）操作。
      * @since 26.0.0
      */
     OH_HIDEBUG_RUNNING_GC = 1,
     /**
-     * 导出内存快照。
+     * @brief 导出内存快照。
      * @since 26.0.0
      */
     OH_HIDEBUG_DUMP_SNAPSHOT = 2
@@ -748,193 +779,193 @@ typedef enum {
 #endif // __cplusplus
 
 /**
- * @brief FFRT tasks.
+ * @brief FFRT任务标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_FFRT (1ULL << 13)
 /**
- * @brief Common library subsystem tag.
+ * @brief 公共库子系统标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_COMMON_LIBRARY (1ULL << 16)
 /**
- * @brief HDF subsystem tag.
+ * @brief HDF子系统标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_HDF (1ULL << 18)
 /**
- * @brief Net tag.
+ * @brief 网络标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_NET (1ULL << 23)
 /**
- * @brief NWeb tag.
+ * @brief NWeb标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_NWEB (1ULL << 24)
 /**
- * @brief Distributed audio tag.
+ * @brief 分布式音频标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_DISTRIBUTED_AUDIO (1ULL << 27)
 /**
- * @brief File management tag.
+ * @brief 文件管理标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_FILE_MANAGEMENT (1ULL << 29)
 /**
- * @brief OHOS generic tag.
+ * @brief OHOS通用标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_OHOS (1ULL << 30)
 /**
- * @brief Ability Manager tag.
+ * @brief Ability Manager标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_ABILITY_MANAGER (1ULL << 31)
 /**
- * @brief Camera module tag.
+ * @brief 相机模块标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_CAMERA (1ULL << 32)
 /**
- * @brief Media module tag.
+ * @brief 媒体模块标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_MEDIA (1ULL << 33)
 /**
- * @brief Image module tag.
+ * @brief 图像模块标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_IMAGE (1ULL << 34)
 /**
- * @brief Audio module tag.
+ * @brief 音频模块标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_AUDIO (1ULL << 35)
 /**
- * @brief Distributed data manager module tag.
+ * @brief 分布式数据管理器模块标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_DISTRIBUTED_DATA (1ULL << 36)
 /**
- * @brief Graphics module tag.
+ * @brief 图形模块标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_GRAPHICS (1ULL << 38)
 /**
- * @brief ARKUI development framework tag.
+ * @brief ArkUI开发框架标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_ARKUI (1ULL << 39)
 /**
- * @brief Notification module tag.
+ * @brief 通知模块标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_NOTIFICATION (1ULL << 40)
 /**
- * @brief MISC module tag.
+ * @brief MISC模块标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_MISC (1ULL << 41)
 /**
- * @brief Multimodal input module tag.
+ * @brief 多模态输入模块标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_MULTIMODAL_INPUT (1ULL << 42)
 /**
- * @brief RPC tag.
+ * @brief RPC标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_RPC (1ULL << 46)
 /**
- * @brief ARK tag.
+ * @brief JSVM虚拟机标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_ARK (1ULL << 47)
 /**
- * @brief Window manager tag.
+ * @brief 窗口管理器标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_WINDOW_MANAGER (1ULL << 48)
 /**
- * @brief Distributed screen tag.
+ * @brief 分布式屏幕标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_DISTRIBUTED_SCREEN (1ULL << 50)
 /**
- * @brief Distributed camera tag.
+ * @brief 分布式相机标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_DISTRIBUTED_CAMERA (1ULL << 51)
 /**
- * @brief Distributed hardware framework tag.
+ * @brief 分布式硬件框架标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_FRAMEWORK (1ULL << 52)
 /**
- * @brief Global resource manager tag.
+ * @brief 全局资源管理器标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_GLOBAL_RESOURCE_MANAGER (1ULL << 53)
 /**
- * @brief Distributed hardware device manager tag.
+ * @brief 分布式硬件设备管理器标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_DEVICE_MANAGER (1ULL << 54)
 /**
- * @brief SA tag.
+ * @brief SA标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_SAMGR (1ULL << 55)
 /**
- * @brief Power manager tag.
+ * @brief 电源管理器标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_POWER_MANAGER (1ULL << 56)
 /**
- * @brief Distributed scheduler tag.
+ * @brief 分布式调度程序标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_DISTRIBUTED_SCHEDULER (1ULL << 57)
 /**
- * @brief Distributed input tag.
+ * @brief 分布式输入标签。
  *
  * @since 12
  */
 #define HIDEBUG_TRACE_TAG_DISTRIBUTED_INPUT (1ULL << 59)
 /**
- * @brief bluetooth tag.
+ * @brief 蓝牙标签。
  *
  * @since 12
  */

@@ -54,22 +54,22 @@ extern "C" {
 typedef struct OH_Data_Values OH_Data_Values;
 
 /**
- * @brief 创建{@link OH_Data_Values}实例，用于存储多个数据值。
+ * @brief 创建OH_Data_Values实例，用于存储多个数据值。
  *
- * @return 执行成功时返回指向{@link OH_Data_Values}实例的指针，否则返回nullptr。
- *     <br>使用完成后，必须通过{@link OH_Values_Destroy}接口释放内存。
+ * @return 执行成功时返回指向OH_Data_Values实例的指针，否则返回nullptr。
+ *     <br>使用完成后，必须通过OH_Values_Destroy接口释放内存。
  * @see OH_Values_Destroy.
  * @since 18
  */
 OH_Data_Values *OH_Values_Create(void);
 
 /**
- * @brief 销毁{@link OH_Data_Values}对象。
+ * @brief 销毁OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_Destroy(OH_Data_Values *values);
@@ -77,11 +77,11 @@ int OH_Values_Destroy(OH_Data_Values *values);
 /**
  * @brief 添加OH_Data_Value类型数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
- * @param val 表示指向{@link OH_Data_Value}对象的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
+ * @param val 表示指向OH_Data_Value对象的指针。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_Put(OH_Data_Values *values, const OH_Data_Value *val);
@@ -89,10 +89,10 @@ int OH_Values_Put(OH_Data_Values *values, const OH_Data_Value *val);
 /**
  * @brief 添加空数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_PutNull(OH_Data_Values *values);
@@ -100,11 +100,11 @@ int OH_Values_PutNull(OH_Data_Values *values);
 /**
  * @brief 添加整型数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param val 表示整型数据。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_PutInt(OH_Data_Values *values, int64_t val);
@@ -112,11 +112,11 @@ int OH_Values_PutInt(OH_Data_Values *values, int64_t val);
 /**
  * @brief 添加REAL类型数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param val 表示REAL类型数据。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_PutReal(OH_Data_Values *values, double val);
@@ -124,11 +124,11 @@ int OH_Values_PutReal(OH_Data_Values *values, double val);
 /**
  * @brief 添加字符串类型数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param val 表示字符串类型数据。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_PutText(OH_Data_Values *values, const char *val);
@@ -136,12 +136,12 @@ int OH_Values_PutText(OH_Data_Values *values, const char *val);
 /**
  * @brief 添加BLOB类型数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param val 表示BLOB类型数据。
  * @param length 该参数为输入参数，表示开发者传入的BLOB类型数据的大小。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_PutBlob(OH_Data_Values *values, const unsigned char *val, size_t length);
@@ -149,11 +149,11 @@ int OH_Values_PutBlob(OH_Data_Values *values, const unsigned char *val, size_t l
 /**
  * @brief 添加ASSET类型数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
- * @param val 表示指向{@link Data_Asset}对象的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
+ * @param val 表示指向Data_Asset对象的指针。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_PutAsset(OH_Data_Values *values, const Data_Asset *val);
@@ -161,12 +161,12 @@ int OH_Values_PutAsset(OH_Data_Values *values, const Data_Asset *val);
 /**
  * @brief 添加ASSETS类型数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
- * @param val 表示指向{@link Data_Asset}对象的指针。
- * @param length 该参数为输入参数，表示开发者传入的{@link Data_Asset}对象数组元素的个数。
+ * @param values 表示指向OH_Data_Values实例的指针。
+ * @param val 表示指向Data_Asset对象的指针。
+ * @param length 该参数为输入参数，表示开发者传入的Data_Asset对象数组元素的个数。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_PutAssets(OH_Data_Values *values, const Data_Asset * const * val, size_t length);
@@ -174,12 +174,12 @@ int OH_Values_PutAssets(OH_Data_Values *values, const Data_Asset * const * val, 
 /**
  * @brief 添加float数组类型数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param val 表示指向float数组对象的指针。
  * @param length 该参数为输入参数，表示开发者传入的float数组的长度。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_PutFloatVector(OH_Data_Values *values, const float *val, size_t length);
@@ -187,13 +187,13 @@ int OH_Values_PutFloatVector(OH_Data_Values *values, const float *val, size_t le
 /**
  * @brief 添加任意长度的整型数组数据给OH_Data_Values对象。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param sign 表示正负数，0表示正整数，1表示负整数。
  * @param trueForm 表示指向整型数组的指针。
  * @param length 该参数为输入参数，表示开发者传入的整型数组的大小。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_PutUnlimitedInt(OH_Data_Values *values, int sign, const uint64_t *trueForm, size_t length);
@@ -201,11 +201,11 @@ int OH_Values_PutUnlimitedInt(OH_Data_Values *values, int sign, const uint64_t *
 /**
  * @brief 获取数据个数。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param count 一个输出参数，表示values中数据的个数。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_Count(OH_Data_Values *values, size_t *count);
@@ -213,12 +213,12 @@ int OH_Values_Count(OH_Data_Values *values, size_t *count);
 /**
  * @brief 获取数据类型。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param type 一个输出参数，表示数据类型。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_GetType(OH_Data_Values *values, int index, OH_ColumnType *type);
@@ -226,13 +226,13 @@ int OH_Values_GetType(OH_Data_Values *values, int index, OH_ColumnType *type);
 /**
  * @brief 获取OH_Data_Value类型数据。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
- * @param val 一个输出参数，表示指向{@link OH_Data_Value}实例的指针。
+ * @param val 一个输出参数，表示指向OH_Data_Value实例的指针。
  *     <br>无需申请内存和释放内存。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_Get(OH_Data_Values *values, int index, OH_Data_Value **val);
@@ -240,12 +240,12 @@ int OH_Values_Get(OH_Data_Values *values, int index, OH_Data_Value **val);
 /**
  * @brief 检查数据是否为空。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param val 一个输出参数，true表示空，false表示不为空。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
  * @since 18
  */
 int OH_Values_IsNull(OH_Data_Values *values, int index, bool *val);
@@ -253,14 +253,14 @@ int OH_Values_IsNull(OH_Data_Values *values, int index, bool *val);
 /**
  * @brief 获取整型数据。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param val 一个输出参数，表示指向整型数据的指针。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @since 18
  */
 int OH_Values_GetInt(OH_Data_Values *values, int index, int64_t *val);
@@ -268,14 +268,14 @@ int OH_Values_GetInt(OH_Data_Values *values, int index, int64_t *val);
 /**
  * @brief 获取REAL类型数据。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param val 一个输出参数，表示指向REAL类型数据的指针。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @since 18
  */
 int OH_Values_GetReal(OH_Data_Values *values, int index, double *val);
@@ -283,16 +283,16 @@ int OH_Values_GetReal(OH_Data_Values *values, int index, double *val);
 /**
  * @brief 获取字符串类型数据。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param val 一个输出参数，表示指向字符串类型数据的指针。
  *     <br>无需申请内存和释放内存。
  *     <br>val的生命周期遵循values中index的值。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @since 18
  */
 int OH_Values_GetText(OH_Data_Values *values, int index, const char **val);
@@ -300,17 +300,17 @@ int OH_Values_GetText(OH_Data_Values *values, int index, const char **val);
 /**
  * @brief 获取BLOB类型数据。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param val 一个输出参数，表示指向BLOB类型数据的指针。
  *     <br>无需申请内存和释放内存。
  *     <br>val的生命周期遵循values中index的值。
  * @param length 该参数为输出参数，表示BLOB类型数组的大小。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @since 18
  */
 int OH_Values_GetBlob(OH_Data_Values *values, int index, const uint8_t **val, size_t *length);
@@ -318,16 +318,16 @@ int OH_Values_GetBlob(OH_Data_Values *values, int index, const uint8_t **val, si
 /**
  * @brief 获取ASSET类型数据。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
- * @param val 表示指向{@link Data_Asset}对象的指针。
+ * @param val 表示指向Data_Asset对象的指针。
  *     <br>需要申请数据内存。
  *     <br>此函数仅填充数据，否则执行失败。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @since 18
  */
 int OH_Values_GetAsset(OH_Data_Values *values, int index, Data_Asset *val);
@@ -335,14 +335,14 @@ int OH_Values_GetAsset(OH_Data_Values *values, int index, Data_Asset *val);
 /**
  * @brief 获取ASSETS类型数据的大小。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param length 该参数为输出参数，表示ASSETS类型数据的大小。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @since 18
  */
 int OH_Values_GetAssetsCount(OH_Data_Values *values, int index, size_t *length);
@@ -350,18 +350,18 @@ int OH_Values_GetAssetsCount(OH_Data_Values *values, int index, size_t *length);
 /**
  * @brief 获取ASSETS类型数据。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
- * @param val 表示指向{@link Data_Asset}对象的指针。
+ * @param val 表示指向Data_Asset对象的指针。
  *     <br>使用时需要申请数据内存。
  *     <br>此函数仅填充数据，否则执行失败。
- * @param inLen 表示val的大小。可以通过{@link OH_Values_GetAssetsCount}获取。
+ * @param inLen 表示val的大小。可以通过OH_Values_GetAssetsCount获取。
  * @param outLen 一个输出参数，表示实际获取的数据大小。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @see OH_Values_GetAssetsCount.
  * @since 18
  */
@@ -370,14 +370,14 @@ int OH_Values_GetAssets(OH_Data_Values *values, int index, Data_Asset **val, siz
 /**
  * @brief 获取float数组类型数据的大小。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param length 该参数为输出参数，表示float数组类型数据的大小。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @since 18
  */
 int OH_Values_GetFloatVectorCount(OH_Data_Values *values, int index, size_t *length);
@@ -385,18 +385,18 @@ int OH_Values_GetFloatVectorCount(OH_Data_Values *values, int index, size_t *len
 /**
  * @brief 获取float数组类型数据。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param val 表示指向float数组的指针。
  *     <br>需要申请数据内存。
  *     <br>此函数仅填充数据，否则执行失败。
- * @param inLen 表示val的大小。可以通过{@link OH_Values_GetFloatVectorCount}获取。
+ * @param inLen 表示val的大小。可以通过OH_Values_GetFloatVectorCount获取。
  * @param outLen 一个输出参数，表示实际获取的数据大小。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @see OH_Values_GetFloatVectorCount.
  * @since 18
  */
@@ -405,14 +405,14 @@ int OH_Values_GetFloatVector(OH_Data_Values *values, int index, float *val, size
 /**
  * @brief 获取任意长度的整型数据的大小。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param length 该参数为输出参数，表示整型数组的大小。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @since 18
  */
 int OH_Values_GetUnlimitedIntBand(OH_Data_Values *values, int index, size_t *length);
@@ -420,19 +420,19 @@ int OH_Values_GetUnlimitedIntBand(OH_Data_Values *values, int index, size_t *len
 /**
  * @brief 获取任意长度的整型数据。
  *
- * @param values 表示指向{@link OH_Data_Values}实例的指针。
+ * @param values 表示指向OH_Data_Values实例的指针。
  * @param index 表示values中目标数据的从零开始的索引。
  * @param sign 一个输出参数，表示正负数，0表示正整数，1表示负整数。
  * @param trueForm 表示指向整型数组的指针。
  *     <br>需要申请数据内存。
  *     <br>此函数仅填充数据，否则执行失败。
- * @param inLen 表示trueForm的大小。可以通过{@link OH_Values_GetUnlimitedIntBand}获取。
+ * @param inLen 表示trueForm的大小。可以通过OH_Values_GetUnlimitedIntBand获取。
  * @param outLen 一个输出参数，表示实际获取的数据大小。
  * @return 返回错误码。
- *     <br>返回RDB_OK表示成功。
- *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
- *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
- *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ *     <br>返回{@link RDB_OK}表示成功。
+ *     <br>返回{@link RDB_E_INVALID_ARGS}表示无效参数。
+ *     <br>返回{@link RDB_E_DATA_TYPE_NULL}表示存储数据为空。
+ *     <br>返回{@link RDB_E_TYPE_MISMATCH}表示数据类型不匹配。
  * @see OH_Values_GetUnlimitedIntBand.
  * @since 18
  */

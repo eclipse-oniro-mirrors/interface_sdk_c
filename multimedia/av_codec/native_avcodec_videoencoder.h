@@ -85,67 +85,68 @@ OH_AVCodec *OH_VideoEncoder_CreateByMime(const char *mime);
 OH_AVCodec *OH_VideoEncoder_CreateByName(const char *name);
 
 /**
- * @brief Creates a primary video encoder with preprocessor.
+ * @brief Creates a primary video encoder instance that supports pre-processing.
+ * The encoder provides the following capabilities:
  *
- * Creates a primary video encoder instance that supports:
- * 1. Preprocessing features (downsampling, cropping, drop frame)
- * 2. Creating a secondary encoder for one-input-dual-output encoding
+ * 1. Pre-processing features (downsampling, cropping, and frame dropping).
  *
- * @param mime Mime type description string, refer to {@link AVCODEC_MIME_TYPE}.
- *             Cannot be NULL, must be a supported MIME type
- *             (e.g., {@link OH_AVCODEC_MIMETYPE_VIDEO_AVC}, {@link OH_AVCODEC_MIMETYPE_VIDEO_HEVC}).
- * @param codec Double pointer to an OH_AVCodec instance, used to receive the created encoder.
- *              Cannot be NULL. If creation is successful, the encoder needs to be released
- *              by calling {@link OH_VideoEncoder_Destroy}.
+ * 2. Creation of a secondary encoder from this primary encoder to enable dual-output encoding with one input.
  *
- * @return Returns {@link AV_ERR_OK} if the execution is successful.
- *         For other error codes, refer to {@link OH_AVErrCode}.
- *         Returns {@link AV_ERR_INVALID_VAL} if:
- *         - mime is NULL.
- *         - codec is NULL.
- *         - mime type is not supported.
- *         Returns {@link AV_ERR_NO_MEMORY} if memory allocation fails.
+ * The encoder created via this API supports only the surface mode, and does not support the buffer mode or synchronous
+ * mode. After the encoder is successfully created, it must be destroyed via {@link OH_VideoEncoder_Destroy}.
+ *
+ * @param mime MIME type string, which cannot be **NULL**.
+ *     It must be a supported type. refer to {@link AVCODEC_MIME_TYPE}.
+ * @param codec Double pointer used to receive the created codec instance. It cannot be **NULL**.
+ *     Once successfully created, the instance must be destroyed via {@link OH_VideoEncoder_Destroy}.
+ * @return {@link AV_ERR_OK}:The operation is successful.
+ *     <br>{@link AV_ERR_INVALID_VAL}: The **mime** parameter is **NULL**, the **codec** parameter is **NULL**,
+ *     or the MIME type is not supported.
+ *     <br>{@link AV_ERR_NO_MEMORY}: Memory allocation fails.
  *
  * @since 26.0.0
  */
 OH_AVErrCode OH_VideoEncoder_CreatePrimaryWithPreproc(const char *mime, OH_AVCodec **codec);
 
 /**
- * @brief Creates a secondary video encoder from a primary video encoder.
+ * @brief Creates a secondary video encoder instance from the primary encoder. The secondary encoder:
  *
- * Creates a secondary video encoder instance from a primary encoder created by
- * {@link OH_VideoEncoder_CreatePrimaryWithPreproc}. The secondary encoder:
- * 1. Shares the input source with the primary encoder
- * 2. Can be configured with independent encoding parameters
- * 3. Can use different preprocessing parameters
- * 4. Can be started/stopped independently from the primary encoder
- * 5. The lifecycle of primary encoder must be longer than secondary encoder
- * 6. One primary encoder can only have one secondary encoder at the same time
+ * 1. Shares the input source with the primary encoder.
  *
- * @param primary Pointer to a primary OH_AVCodec instance created by
- *                {@link OH_VideoEncoder_CreatePrimaryWithPreproc}. Cannot be NULL.
- * @param codec Double pointer to an OH_AVCodec instance, used to receive the created encoder.
- *              Cannot be NULL. If creation is successful, the encoder needs to be released
- *              by calling {@link OH_VideoEncoder_Destroy}.
+ * 2. Can be configured with independent encoding parameters.
  *
- * @return Returns {@link AV_ERR_OK} if the execution is successful.
- *         For other error codes, refer to {@link OH_AVErrCode}.
- *         Returns {@link AV_ERR_INVALID_VAL} if:
- *         - primary is NULL.
- *         - codec is NULL.
- *         - primary is not a valid primary encoder.
- *         Returns {@link AV_ERR_OPERATE_NOT_PERMIT} if primary encoder already has an existing secondary encoder.
- *         Returns {@link AV_ERR_NO_MEMORY} if memory allocation fails.
+ * 3. Supports different pre-processing parameters.
+ *
+ * 4. Can be started and stopped independently (not dependent on the start/stop state of the primary encoder).
+ *
+ * 5. Has a lifecycle shorter than that of the primary encoder.
+ *
+ * 6. A primary encoder can have only one secondary encoder at a time.
+ *
+ * A secondary encoder must be created after the primary encoder is successfully created. Once a secondary encoder is
+ * successfully created, it must be destroyed via {@link OH_VideoEncoder_Destroy}.
+ * You are advised to destroy the secondary encoder before destroying the primary encoder.
+ *
+ * @param primary Handle to the primary encoder, which must be created via
+ *     {@link OH_VideoEncoder_CreatePrimaryWithPreproc} and cannot be **NULL**.
+ * @param codec Double pointer used to receive the created secondary encoder instance. It cannot be **NULL**.
+ *     Once successfully created, the instance must be destroyed via {@link OH_VideoEncoder_Destroy}.
+ *
+ * @return {@link AV_ERR_OK}:The operation is successful.
+ *     <br>{@link AV_ERR_INVALID_VAL}: The **primary** parameter is **NULL**, the **codec** parameter is **NULL**,
+ *     or the encoder corresponding to **primary** is not a valid primary encoder.
+ *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The primary encoder already has an associated secondary encoder.
+ *     <br>{@link AV_ERR_NO_MEMORY}: Memory allocation fails.
  *
  * @note Lifecycle management:
- *       - The lifecycle of primary encoder must be longer than secondary encoder.
- *       - Recommended destruction order: destroy secondary encoder first, then primary encoder.
- *       - If primary encoder is destroyed before secondary encoder, the system will automatically
- *         destroy the secondary encoder before releasing the primary encoder.
- *       - Both encoders must be destroyed by calling {@link OH_VideoEncoder_Destroy}.
- *       - One primary encoder can only have one secondary encoder at the same time.
- *         After the secondary encoder is destroyed, a new secondary encoder can be created
- *         from the same primary encoder again.
+ *     - The lifecycle of primary encoder must be longer than secondary encoder.
+ *     - Recommended destruction order: destroy secondary encoder first, then primary encoder.
+ *     - If primary encoder is destroyed before secondary encoder, the system will automatically
+ *     destroy the secondary encoder before releasing the primary encoder.
+ *     - Both encoders must be destroyed by calling {@link OH_VideoEncoder_Destroy}.
+ *     - One primary encoder can only have one secondary encoder at the same time.
+ *     After the secondary encoder is destroyed, a new secondary encoder can be created
+ *     from the same primary encoder again.
  *
  * @since 26.0.0
  */
@@ -179,7 +180,7 @@ OH_AVErrCode OH_VideoEncoder_Destroy(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to an encoder instance.
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
- * @deprecated since 11
+ * @deprecated 11
  * @useinstead OH_VideoEncoder_RegisterCallback
  * @since 9
  */
@@ -203,9 +204,9 @@ OH_AVErrCode OH_VideoEncoder_SetCallback(OH_AVCodec *codec, OH_AVCodecAsyncCallb
 OH_AVErrCode OH_VideoEncoder_RegisterCallback(OH_AVCodec *codec, OH_AVCodecCallback callback, void *userData);
 
 /**
- * @brief Registers an input parameter callback so that your application can respond to events
- * generated by a video encoder. In surface encoding mode, this function must be called when frame parameters need to
- * be set, and it must be called before {@link OH_VideoEncoder_Configure}.
+ * @brief Registers the OH_VideoEncoder_OnNeedInputParameter input parameter callback so that your application
+ * can respond to events generated by a video encoder. In surface encoding mode, this function must be called when frame
+ * parameters need to be set, and it must be called before {@link OH_VideoEncoder_Configure}.
  *
  * @param codec Pointer to a video encoder instance.
  * @param onInputParameter Pointer to the input parameter callback.
@@ -216,7 +217,7 @@ OH_AVErrCode OH_VideoEncoder_RegisterCallback(OH_AVCodec *codec, OH_AVCodecCallb
  *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to an encoder instance.
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
- *     <br>{@link AV_ERR_INVALID_STATE}: The function is not called prior to {@link OH_VideoEncoder_Prepare}.
+ *     <br>{@link AV_ERR_INVALID_STATE}: The function is not called prior to {@link OH_VideoEncoder_Configure}.
  * @since 12
  */
 OH_AVErrCode OH_VideoEncoder_RegisterParameterCallback(OH_AVCodec *codec,
@@ -265,7 +266,7 @@ OH_AVErrCode OH_VideoEncoder_RegisterParameterCallback(OH_AVCodec *codec,
  *
  * @param codec Pointer to a video encoder instance.
  * @param format Pointer to an OH_AVFormat instance, which provides the description information about the video track
- * to be encoded.
+ *     to be encoded.
  * @return {@link AV_ERR_OK}: The operation is successful.
  *     <br>{@link AV_ERR_NO_MEMORY}: An internal exception occurs in the encoder instance, for example,
  *     an unexpected nullptr.
@@ -274,7 +275,7 @@ OH_AVErrCode OH_VideoEncoder_RegisterParameterCallback(OH_AVCodec *codec,
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_INVALID_STATE}: The function is not called prior to {@link OH_VideoEncoder_Prepare}.
-  *    <br>{@link AV_ERR_UNSUPPORT}: The pixel format is not supported.
+ *     <br>{@link AV_ERR_UNSUPPORT}: The pixel format is not supported.
  * @since 9
  */
 OH_AVErrCode OH_VideoEncoder_Configure(OH_AVCodec *codec, OH_AVFormat *format);
@@ -425,7 +426,7 @@ OH_AVErrCode OH_VideoEncoder_GetSurface(OH_AVCodec *codec, OHNativeWindow **wind
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current encoder state.
- * @deprecated since 11
+ * @deprecated 11
  * @useinstead OH_VideoEncoder_FreeOutputBuffer
  * @since 9
  */
@@ -462,7 +463,7 @@ OH_AVErrCode OH_VideoEncoder_NotifyEndOfStream(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current encoder state.
- * @deprecated since 11
+ * @deprecated 11
  * @useinstead OH_VideoEncoder_PushInputBuffer
  * @since 10
  */
@@ -472,7 +473,7 @@ OH_AVErrCode OH_VideoEncoder_PushInputData(OH_AVCodec *codec, uint32_t index, OH
  * @brief Pushes the OH_AVBuffer corresponding to the index to a video encoder in buffer mode.
  *
  * @param codec Pointer to an OH_AVCodec instance
- * @param index Enter the index value corresponding to the Buffer
+ * @param index Index of the input buffer. It is provided by {@link OH_AVCodecOnNeedInputBuffer}.
  * @return {@link AV_ERR_OK}: The operation is successful.
  *     <br>{@link AV_ERR_NO_MEMORY}: An internal exception occurs in the encoder instance,
  *     for example, an unexpected nullptr.
@@ -535,7 +536,7 @@ OH_AVErrCode OH_VideoEncoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index)
  * @param codec Pointer to a video encoder instance.
  * @param index Pointer to the index of the input buffer.
  * @param timeoutUs Timeout duration, in microseconds. A negative value means to wait infinitely. The value **0** means
- *  to return immediately. A positive value means to wait for the specified time before exiting.
+ *     to return immediately. A positive value means to wait for the specified time before exiting.
  * @return {@link AV_ERR_OK}: The operation is successful.
  *     <br>{@link AV_ERR_NO_MEMORY}: The encoder instance has been destroyed.
  *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to an encoder instance.
@@ -609,11 +610,11 @@ OH_AVBuffer *OH_VideoEncoder_GetOutputBuffer(struct OH_AVCodec *codec, uint32_t 
 OH_AVFormat *OH_VideoEncoder_GetInputDescription(OH_AVCodec *codec);
 
 /**
- * @brief Checks whether the encoder service is valid when an encoder instance exists.
+ * @brief Check whether the current codec instance is valid.
  *
  * @param codec Pointer to a video encoder instance.
- * @param isValid Pointer of the Boolean type. The value indicates the validity of the encoder service only when the
- *     function returns {@link AV_ERR_OK}. The value **true** means that the encoder service is valid,
+ * @param isValid Pointer of the Boolean type. The value indicates the validity of the encoder instance only when the
+ *     function returns {@link AV_ERR_OK}. The value **true** means that the encoder instance is valid,
  *     and **false** means the opposite. It is recommended that you initialize **isValid** to **false**.
  * @return {@link AV_ERR_OK}: The operation is successful.
  *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to an encoder instance.
@@ -624,28 +625,37 @@ OH_AVErrCode OH_VideoEncoder_IsValid(OH_AVCodec *codec, bool *isValid);
 /**
  * @brief Enumerates the bit rate modes of a video encoder.
  *
- * @deprecated since 14
+ * @deprecated 14
  * @useinstead OH_BitrateMode
  * @since 9
  */
 typedef enum OH_VideoEncodeBitrateMode {
-    /** constant bit rate mode.
-     * @deprecated since 14
+    /**
+     * @brief constant bit rate mode.
+     *
+     * @deprecated 14
      * @useinstead BITRATE_MODE_CBR
+     *
      * @since 9
      */
     CBR = 0,
 
-    /** variable bit rate mode.
-     * @deprecated since 14
+    /**
+     * @brief variable bit rate mode.
+     *
+     * @deprecated 14
      * @useinstead BITRATE_MODE_VBR
+     *
      * @since 9
      */
     VBR = 1,
 
-    /** constant quality mode.
-     * @deprecated since 14
+    /**
+     * @brief constant quality mode.
+     *
+     * @deprecated 14
      * @useinstead BITRATE_MODE_CQ
+     *
      * @since 9
      */
     CQ = 2

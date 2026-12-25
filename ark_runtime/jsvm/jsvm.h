@@ -2541,6 +2541,25 @@ JSVM_EXTERN JSVM_Status OH_JSVM_TakeRawHeapSnapshot(JSVM_VM vm,
     void *streamData);
 
 /**
+ * @brief Takes a raw heap snapshot using the format selected for this call.
+ * The stream callback and VM access requirements are the same as for
+ * OH_JSVM_TakeRawHeapSnapshot, which outputs v4. Use this API to explicitly
+ * select v3 or v4.
+ *
+ * @param vm [in] The VM whose heap snapshot is taken.
+ * @param stream [in] The output stream callback for receiving the binary data.
+ * @param streamData [in] Optional data to be passed to the stream callback.
+ * @param format [in] Output format: JSVM_RAW_HEAP_V3 or JSVM_RAW_HEAP_V4.
+ * @return Returns JSVM_INVALID_ARG if vm or stream is NULL, or the format is unsupported. <br>
+ *         Returns JSVM_OK in all other cases.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_TakeRawHeapSnapshotWithFormat(JSVM_VM vm,
+    JSVM_OutputStream stream,
+    void *streamData,
+    JSVM_RawHeapSnapshotFormat format);
+
+/**
  * @brief Set a heap threshold callback for vm and the vm can only have one heap
  * threshold callback. The registered callback should be cleared by
  * OH_JSVM_ClearHeapThresholdCallback when it is no longer needed.
@@ -3815,6 +3834,147 @@ JSVM_EXTERN JSVM_Status OH_JSVM_BackgroundDeserialize(
  * @since 24
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_ReleaseDeserializeResult(JSVM_DeserializeResult result);
+
+/**
+ * @brief Creates an engine-managed JavaScript SharedArrayBuffer.
+ *
+ * @param env [in] The environment that the API is invoked under.
+ * @param byteLength [in] Size of the shared buffer in bytes.
+ * @param data [out] Optional output for the backing-store data address.
+ * @param result [out] A JSVM_Value representing the created SharedArrayBuffer.
+ * @return Returns JSVM funtions result code.
+ *         {@link JSVM_OK } on success.<br>
+ *         {@link JSVM_INVALID_ARG } for invalid arguments.<br>
+ *         {@link JSVM_GENERIC_FAILURE } if allocation fails.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_CreateSharedArrayBuffer(JSVM_Env env,
+                                                        size_t byteLength,
+                                                        void** data,
+                                                        JSVM_Value* result);
+
+/**
+ * @brief Checks whether a value is a JavaScript SharedArrayBuffer.
+ *
+ * @param env [in] The environment that the API is invoked under.
+ * @param value [in] The JavaScript value to check.
+ * @param result [out] Receives true when value is a SharedArrayBuffer.
+ * @return Returns JSVM funtions result code.
+ *         {@link JSVM_OK } on success.<br>
+ *         {@link JSVM_INVALID_ARG } for invalid arguments.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_IsSharedArrayBuffer(JSVM_Env env, JSVM_Value value, bool* result);
+
+/**
+ * @brief Gets information from a JavaScript SharedArrayBuffer.
+ *
+ * All output parameters are optional.
+ *
+ * @param env [in]The environment that the API is invoked under.
+ * @param sharedArrayBuffer [in] The SharedArrayBuffer to inspect.
+ * @param data [out] Optional output for the backing-store data address.
+ * @param byteLength [out] Optional output for the current length in bytes.
+ * @param maxByteLength [out] Optional output for the maximum length in bytes.
+ * @return Returns JSVM funtions result code.
+ *         {@link JSVM_OK } on success.<br>
+ *         {@link JSVM_INVALID_ARG } if the value is not a SharedArrayBuffer or an argument is invalid.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_GetSharedArrayBufferInfo(JSVM_Env env,
+                                                         JSVM_Value sharedArrayBuffer,
+                                                         void** data,
+                                                         size_t* byteLength,
+                                                         size_t* maxByteLength);
+
+/**
+ * @brief Acquires the backing store of a SharedArrayBuffer.
+ *
+ * The returned handle owns a shared reference and remains valid after the
+ * source SharedArrayBuffer or its JSVM instance is destroyed. Release it with
+ * OH_JSVM_ReleaseBackingStore.
+ *
+ * @param env [in] The environment that owns sharedArrayBuffer.
+ * @param sharedArrayBuffer [in] The SharedArrayBuffer whose backing store is acquired.
+ * @param result [out] Receives a new VM-independent backing-store handle.
+ * @return Returns JSVM funtions result code.
+ *         {@link JSVM_OK } on success.<br>
+ *         {@link JSVM_INVALID_ARG } for invalid arguments.<br>
+ *         {@link JSVM_GENERIC_FAILURE } if the handle cannot be allocated.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_GetSharedArrayBufferBackingStore(JSVM_Env env,
+                                                                 JSVM_Value sharedArrayBuffer,
+                                                                 JSVM_BackingStore* result);
+
+/**
+ * @brief Creates an independent native handle that shares ownership of a backing store.
+ *
+ * @param backingStore [in] The backing-store handle to retain.
+ * @param result [out] Receives a new handle. It must be released independently.
+ * @return Returns JSVM funtions result code.
+ *         {@link JSVM_OK } on success.<br>
+ *         {@link JSVM_INVALID_ARG } for invalid arguments.<br>
+ *         {@link JSVM_GENERIC_FAILURE } if the handle cannot be allocated.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_RetainBackingStore(JSVM_BackingStore backingStore,
+                                                   JSVM_BackingStore* result);
+
+/**
+ * @brief Releases one native backing-store handle.
+ *
+ * JavaScript ArrayBuffer objects and other native handles that reference the
+ * same backing store remain valid.
+ *
+ * @param backingStore [in] The handle to release.
+ * @return Returns JSVM funtions result code.
+ *         {@link JSVM_OK } on success.<br>
+ *         {@link JSVM_INVALID_ARG } if backingStore is NULL.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_ReleaseBackingStore(JSVM_BackingStore backingStore);
+
+/**
+ * @brief Gets information directly from a VM-independent backing-store handle.
+ *
+ * All output parameters are optional.
+ *
+ * @param backingStore [in] The backing store to inspect.
+ * @param data [out] Optional output for the data address.
+ * @param byteLength [out] Optional output for the current length in bytes.
+ * @param maxByteLength [out] Optional output for the maximum length in bytes.
+ * @param isShared [out] Optional output indicating whether this is shared storage.
+ * @param isResizable [out] Optional output indicating whether JavaScript can resize or grow it.
+ * @return Returns JSVM funtions result code.
+ *         {@link JSVM_OK } on success.<br>
+ *         {@link JSVM_INVALID_ARG } for an invalid handle.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_GetBackingStoreInfo(JSVM_BackingStore backingStore,
+                                                    void** data,
+                                                    size_t* byteLength,
+                                                    size_t* maxByteLength,
+                                                    bool* isShared,
+                                                    bool* isResizable);
+
+/**
+ * @brief Creates a SharedArrayBuffer in an environment using an existing shared backing store.
+ *
+ * The new SharedArrayBuffer and backingStore share ownership of the same memory.
+ * This function does not consume backingStore.
+ *
+ * @param env [in] The target environment.
+ * @param backingStore [in] A backing store for which isShared is true.
+ * @param result [out] Receives the new SharedArrayBuffer.
+ * @return Returns JSVM funtions result code.
+ *         {@link JSVM_OK } on success.<br>
+ *         {@link JSVM_INVALID_ARG } if an argument is invalid or backingStore is not shared.
+ * @since 26.1.0
+ */
+JSVM_EXTERN JSVM_Status OH_JSVM_CreateSharedArrayBufferFromBackingStore(JSVM_Env env,
+                                                                        JSVM_BackingStore backingStore,
+                                                                        JSVM_Value* result);
 
 #ifdef JSVM_EXPERIMENTAL
 /**

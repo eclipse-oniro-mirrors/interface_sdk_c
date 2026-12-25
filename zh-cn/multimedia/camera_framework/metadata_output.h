@@ -17,7 +17,22 @@
  * @addtogroup OH_Camera
  * @{
  *
- * @brief Provide the definition of the C interface for the camera module.
+ * @brief 为相机模块提供C接口的定义。
+ *
+ * 开发者可根据实际的开发需求，参考对应的开发指南及样例：
+ *
+ * - [相机管理](docroot://media/camera/native-camera-device-management.md)
+ * - [设备输入](docroot://media/camera/native-camera-device-input.md)
+ * - [会话管理](docroot://media/camera/native-camera-session-management.md)
+ * - [预览](docroot://media/camera/native-camera-preview.md)
+ * - [预览流二次处理](docroot://media/camera/native-camera-preview-imageReceiver.md)
+ * - [拍照](docroot://media/camera/native-camera-shooting.md)
+ * - [分段式拍照](docroot://media/camera/native-camera-deferred-capture.md)
+ * - [录像](docroot://media/camera/native-camera-recording.md)
+ * - [元数据](docroot://media/camera/native-camera-metadata.md)
+ * - [手电筒使用](docroot://media/camera/native-camera-torch-use.md)
+ * - [压力管控](docroot://media/camera/native-camera-system-pressure.md)
+ * <!--RP1--><!--RP1End-->
  *
  * @since 11
  * @version 1.0
@@ -291,6 +306,28 @@ Camera_ErrorCode OH_MetadataOutput_LockMetadataObjectTracking(Camera_MetadataOut
  * @since 26.0.0
  */
 Camera_ErrorCode OH_MetadataOutput_UnlockMetadataObjectTracking(Camera_MetadataOutput* metadataOutput);
+
+/**
+ * @brief 启用或关闭编码器传递帧内元数据。
+ * @param metadataOutput [入参] 元数据输出实例的指针。
+ * @param enable [入参] 是否启用编码器传递帧内元数据。
+ *     **true**表示启用，**false**表示禁用。
+ * @return CAMERA_OK：操作成功。
+ *     <br>CAMERA_INVALID_ARGUMENT：参数缺失或参数类型错误。
+ *     <br>CAMERA_SERVICE_FATAL_ERROR：相机服务异常。
+ * @since 26.0.1
+ */
+Camera_ErrorCode OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled(Camera_MetadataOutput* metadataOutput,
+    bool enable);
+
+/**
+ * @brief 查询相机设备是否支持编码器帧内元数据。
+ * @param metadataOutput [入参] 元数据输出实例的指针。
+ * @return true表示支持该功能。
+ *     <br>false表示不支持该功能。
+ * @since 26.0.1
+ */
+bool OH_MetadataOutput_IsInFrameMetadataForEncoderSupported(const Camera_MetadataOutput* metadataOutput);
 #ifdef __cplusplus
 }
 #endif

@@ -24,7 +24,7 @@
 /**
  * @file oh_archive_errcode.h
  *
- * @brief 提供压缩解压模块错误码的声明。
+ * @brief 提供压缩解压缩模块错误码的声明。
  * @kit CoreFileKit
  * @include <filemanagement/archive/oh_archive_errcode.h>
  * @library liboharchive.so
@@ -38,7 +38,7 @@
 extern "C" {
 #endif
 /**
- * @brief 压缩解压模块错误码。
+ * @brief 压缩解压缩模块错误码。
  * @since 26.0.0
  */
 typedef enum {
@@ -73,7 +73,7 @@ typedef enum {
      */
     OH_ARCHIVE_MEM_ERROR = 13900103,
     /**
-     * @brief 打开压缩包文件失败。
+     * @brief 打开归档文件失败。
      * @since 26.0.0
      */
     OH_ARCHIVE_OPEN_ERROR = 13900104,

@@ -58,7 +58,7 @@ typedef struct OH_VBucket OH_VBucket;
  *
  * @since 10
  */
-typedef struct OH_VBucket {
+struct OH_VBucket {
     /**
      * OH_VBucket结构体的唯一标识符。
      */
@@ -70,49 +70,49 @@ typedef struct OH_VBucket {
     uint16_t capability;
 
     /**
-     * @brief 将char*值放入给定列名的OH_VBucket对象中。
+     * @brief 将char*值放入给定列名的{@link OH_VBucket}对象中。
      *
      * @param bucket 表示指向{@link OH_VBucket}实例的指针。
      * @param field 表示数据库表中的列名，不能为空指针。
      * @param value 数据库表中指定列名对应的值。
      * @return 返回操作是否成功，出错时返回对应的错误码。
      *     <br>RDB_OK 表示成功。
-     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
      * @see OH_VBucket.
      * @since 10
      */
     int (*putText)(OH_VBucket *bucket, const char *field, const char *value);
 
     /**
-     * @brief 将int64_t值放入给定列名的OH_VBucket对象中。
+     * @brief 将int64_t值放入给定列名的{@link OH_VBucket}对象中。
      *
      * @param bucket 表示指向{@link OH_VBucket}实例的指针。
      * @param field 表示数据库表中的列名，不能为空指针。
      * @param value 数据库表中指定列名对应的值。
      * @return 返回操作是否成功，出错时返回对应的错误码。
      *     <br>RDB_OK 表示成功。
-     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
      * @see OH_VBucket.
      * @since 10
      */
     int (*putInt64)(OH_VBucket *bucket, const char *field, int64_t value);
 
     /**
-     * @brief 将double值放入给定列名的OH_VBucket对象中。
+     * @brief 将double值放入给定列名的{@link OH_VBucket}对象中。
      *
      * @param bucket 表示指向{@link OH_VBucket}实例的指针。
      * @param field 表示数据库表中的列名，不能为空指针。
      * @param value 数据库表中指定列名对应的值。
      * @return 返回操作是否成功，出错时返回对应的错误码。
      *     <br>RDB_OK 表示成功。
-     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
      * @see OH_VBucket.
      * @since 10
      */
     int (*putReal)(OH_VBucket *bucket, const char *field, double value);
 
     /**
-     * @brief 将const uint8_t *值放入给定列名的OH_VBucket对象中。
+     * @brief 将const uint8_t *值放入给定列名的{@link OH_VBucket}对象中。
      *
      * @param bucket 表示指向{@link OH_VBucket}实例的指针。
      * @param field 表示数据库表中的列名，不能为空指针。
@@ -120,20 +120,20 @@ typedef struct OH_VBucket {
      * @param size 表示value的长度。
      * @return 返回操作是否成功，出错时返回对应的错误码。
      *     <br>RDB_OK 表示成功。
-     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
      * @see OH_VBucket.
      * @since 10
      */
     int (*putBlob)(OH_VBucket *bucket, const char *field, const uint8_t *value, uint32_t size);
 
     /**
-     * @brief 将NULL值放入给定列名的OH_VBucket对象中。
+     * @brief 将NULL值放入给定列名的{@link OH_VBucket}对象中。
      *
      * @param bucket 表示指向{@link OH_VBucket}实例的指针。
      * @param field 表示数据库表中的列名，不能为空指针。
      * @return 返回操作是否成功，出错时返回对应的错误码。
      *     <br>RDB_OK 表示成功。
-     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
      * @see OH_VBucket.
      * @since 10
      */
@@ -145,7 +145,7 @@ typedef struct OH_VBucket {
      * @param bucket 表示指向{@link OH_VBucket}实例的指针。
      * @return 返回操作是否成功，出错时返回对应的错误码。
      *     <br>RDB_OK 表示成功。
-     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
      * @see OH_VBucket.
      * @since 10
      */
@@ -157,7 +157,7 @@ typedef struct OH_VBucket {
      * @param bucket 表示指向{@link OH_VBucket}实例的指针。
      * @return 返回操作是否成功，出错时返回对应的错误码。
      *     <br>RDB_OK 表示成功。
-     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+     *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
      * @see OH_VBucket.
      * @since 10
      */
@@ -169,10 +169,10 @@ typedef struct OH_VBucket {
  *
  * @param bucket 表示指向{@link OH_VBucket}实例的指针。
  * @param field 数据库表中的列名，不能为空。
- * @param value 数据库表中指定列名对应的值。
+ * @param value 数据库表中指定列名对应的{@link Data_Asset}值。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @see OH_VBucket.
  * @since 11
  */
@@ -186,30 +186,30 @@ int OH_VBucket_PutAsset(OH_VBucket *bucket, const char *field, Data_Asset *value
  * @param value 数据库表中指定列名对应的值。
  * @param count 表示传入的{@link Data_Asset}对象数组元素的个数。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @see OH_VBucket.
  * @since 11
  */
 int OH_VBucket_PutAssets(OH_VBucket *bucket, const char *field, Data_Asset **value, uint32_t count);
 
 /**
- * @brief 将float数组类型对象放入给定列名的{@link OH_VBucket}对象中。
+ * @brief 将float数组类型对象放入给定列名的OH_VBucket对象中。
  *
  * @param bucket 表示指向{@link OH_VBucket}实例的指针。
  * @param field 数据库表中的列名，不能为空。
  * @param vec 表示指向float数组的指针。
  * @param len 表示float数组的大小。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @see OH_VBucket.
  * @since 18
  */
 int OH_VBucket_PutFloatVector(OH_VBucket *bucket, const char *field, const float *vec, size_t len);
 
 /**
- * @brief 将任意长度的整数类型对象放入给定列名的{@link OH_VBucket}对象中。
+ * @brief 将任意长度的整数类型对象放入给定列名的OH_VBucket对象中。
  *
  * @param bucket 表示指向{@link OH_VBucket}实例的指针。
  * @param field 数据库表中的列名，不能为空。
@@ -217,8 +217,8 @@ int OH_VBucket_PutFloatVector(OH_VBucket *bucket, const char *field, const float
  * @param trueForm 表示指向整数类型数组的指针。
  * @param len 表示整数数组的大小。
  * @return 返回操作是否成功，出错时返回对应的错误码。
- *     <br>RDB_OK 表示成功。
- *     <br>RDB_E_INVALID_ARGS 表示无效参数。详细信息请参阅{@link OH_Rdb_ErrCode}。
+ *     <br>{@link RDB_OK} 表示成功。
+ *     <br>{@link RDB_E_INVALID_ARGS} 表示无效参数。详细信息请参阅OH_Rdb_ErrCode。
  * @see OH_VBucket.
  * @since 18
  */
