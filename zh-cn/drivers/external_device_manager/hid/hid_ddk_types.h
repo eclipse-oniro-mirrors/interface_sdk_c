@@ -164,7 +164,7 @@ typedef enum {
      */
     HID_EV_ABS = 0x03,
     /**
-     * 特殊事件。
+     * 杂项事件。
      */
     HID_EV_MSC = 0x04
 } Hid_EventType;
@@ -751,7 +751,7 @@ typedef enum {
      */
     HID_ABS_VOLUME = 0x20,
     /**
-     * 其他类型的绝对坐标轴，用于不适合归入上述分类的特殊轴类型。
+     * 其他类型的绝对坐标轴，用于不适合归入上述分类的杂项轴类型。
      */
     HID_ABS_MISC = 0x28
 } Hid_AbsAxes;
@@ -800,7 +800,7 @@ typedef enum {
      */
     HID_REL_WHEEL = 0x08,
     /**
-     * 其他类型的相对坐标事件，用于不适合归入上述分类的特殊相对坐标事件。
+     * 其他类型的相对坐标事件，用于不适合归入上述分类的杂项相对坐标事件。
      */
     HID_REL_MISC = 0x09,
     /**
@@ -919,14 +919,14 @@ typedef struct Hid_RelAxesArray {
 } Hid_RelAxesArray;
 
 /**
- * @brief 其他特殊事件属性数组，用于存储HID设备支持的特殊事件信息。
+ * @brief 杂项事件属性数组，用于存储HID设备支持的杂项事件信息。
  *
  * @since 11
  * @version 1.0
  */
 typedef struct Hid_MscEventArray {
     /**
-     * 其他特殊事件属性编码数组的指针，指向调用方预先分配的数组（不允许为空指针），数组大小不小于length。
+     * 杂项事件属性编码数组的指针，指向调用方预先分配的数组（不允许为空指针），数组大小不小于length。
      */
     Hid_MscEvent *hidMscEvent;
     /**
@@ -959,7 +959,7 @@ typedef struct Hid_EventProperties {
      */
     struct Hid_RelAxesArray hidRelBits;
     /**
-     * 其他特殊事件属性编码数组，用于配置特殊输入事件（如扫描、手势）。
+     * 杂项事件属性编码数组，用于配置杂项输入事件（如扫描、手势）。
      */
     struct Hid_MscEventArray hidMiscellaneous;
 
