@@ -117,7 +117,7 @@ ohos_ndk_library("libnative_drawing_ndk") {
 
 ohos_ndk_headers("native_drawing_lite_header") {
   dest_dir = "$ndk_lite_headers_out_dir/slim"
-  sources = [ "./slim/canvas_api.h" ]
+  sources = ["./slim/canvas_api.h"]
 }
  
 ohos_ndk_lite_library("libnative_drawing_lite") {
@@ -126,5 +126,5 @@ ohos_ndk_lite_library("libnative_drawing_lite") {
   ndk_description_file = "./slim/libnative_drawing_slim.ndk.json"
   output_extension = "so"
   min_compact_version = "26.1.0"
-  system_capability_headers = [ "./slim/canvas_api.h" ]
+  system_capability_headers = ["./slim/canvas_api.h"]
 }
