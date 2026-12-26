@@ -835,6 +835,7 @@ float OH_Drawing_FontGetMetrics(OH_Drawing_Font* font, OH_Drawing_Font_Metrics* 
  * @return Returns one of the following result codes:
  * **OH_DRAWING_SUCCESS** if the operation is successful.
  * **OH_DRAWING_ERROR_INVALID_PARAMETER** if any of **font**, **glyphs**, or **bounds** is NULL or **count** is **0**.
+ * 
  * @since 18
  * @version 1.0
  */

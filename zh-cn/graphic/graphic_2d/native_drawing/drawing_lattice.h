@@ -118,6 +118,7 @@ OH_Drawing_ErrorCode OH_Drawing_LatticeDestroy(OH_Drawing_Lattice* lattice);
  *     <br>- colors是空指针，且colorCount不等于0。
  *     <br>- lattice是空指针。
  *     <br>返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE，表示rectTypes中的枚举值超过枚举范围。
+ * 
  * @since 23
  */
 OH_Drawing_ErrorCode OH_Drawing_LatticeCreate(const int* xDivs, const int* yDivs, uint32_t xCount, uint32_t yCount,
