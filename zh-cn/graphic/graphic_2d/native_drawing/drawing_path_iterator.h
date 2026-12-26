@@ -94,7 +94,7 @@ typedef enum {
  * @return 函数返回执行结果。
  *     <br>返回OH_DRAWING_SUCCESS，表示执行成功。
  *     <br>返回OH_DRAWING_ERROR_INCORRECT_PARAMETER，表示path或pathIterator是空指针。
- * @release drawing_path_iterator/OH_Drawing_PathIteratorDestroy {pathIterator}
+ * @release native_drawing/drawing_path_iterator.h/OH_Drawing_PathIteratorDestroy {pathIterator}
  * @since 23
  */
 OH_Drawing_ErrorCode OH_Drawing_PathIteratorCreate(const OH_Drawing_Path* path, OH_Drawing_PathIterator** pathIterator);

@@ -102,7 +102,7 @@ OH_Drawing_ErrorCode OH_Drawing_RecordCmdUtilsBeginRecording(OH_Drawing_RecordCm
  *     <br>返回OH_DRAWING_SUCCESS，表示执行成功。
  *     <br>返回OH_DRAWING_ERROR_INVALID_PARAMETER，表示参数recordCmdUtils或者recordCmd为空。
  *     <br>返回OH_DRAWING_ERROR_ALLOCATION_FAILED，表示系统内存不足。
- * @release drawing_record_cmd/OH_Drawing_RecordCmdDestroy {recordCmd}
+ * @release native_drawing/drawing_record_cmd.h/OH_Drawing_RecordCmdDestroy {recordCmd}
  * @since 13
  * @version 1.0
  */

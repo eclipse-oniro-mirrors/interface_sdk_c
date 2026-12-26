@@ -311,7 +311,7 @@ uint32_t OH_Drawing_FontTextToGlyphs(const OH_Drawing_Font* font, const void* te
  *        is returned, font, text, typefaceFallbackInfo, and infosCount are empty, or byteLength is 0.
  *        OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE is returned, indicating that encoding is not in the enumerated range. If
  *        OH_DRAWING_ERROR_ALLOCATION_FAILED is returned, the array memory allocation fails.
- * @release drawing_font/OH_Drawing_FontTypefaceFallbackInfoDestroy {typefaceFallbackInfo}
+ * @release native_drawing/drawing_font.h/OH_Drawing_FontTypefaceFallbackInfoDestroy {typefaceFallbackInfo}
  * @since 26.0.1
  */
 OH_Drawing_ErrorCode OH_Drawing_FontTextToGlyphsWithFallback(const OH_Drawing_Font *font, const void *text,
@@ -831,7 +831,7 @@ float OH_Drawing_FontGetMetrics(OH_Drawing_Font* font, OH_Drawing_Font_Metrics* 
  * @param font Pointer to the {@link OH_Drawing_Font} object.
  * @param glyphs Pointer to a glyph array.
  * @param count Length of the glyph array.
- * @param bounds Rectangle boundary array, which stores the obtained glyph rectangle boundary and is used as an
+ * @param bounds [out] Rectangle boundary array, which stores the obtained glyph rectangle boundary and is used as an
  *     output parameter. The number of elements in the array must be greater than or equal to count. Otherwise,
  *     OH_DRAWING_ERROR_INVALID_PARAMETER is returned.
  * @return The function returns the execution error code. If OH_DRAWING_SUCCESS is returned, the execution is
