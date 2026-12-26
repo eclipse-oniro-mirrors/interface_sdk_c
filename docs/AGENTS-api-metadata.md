@@ -92,7 +92,6 @@ apis:
 | `declaration` | 是 | 原始声明文本 |
 | `filePath` | 是 | 头文件路径 |
 | `startLine` / `endLine` | 是 | 声明位置 |
-| `changeKind` | 否 | `added` / `modified` / `removed` / `deprecated` |
 | `isExported` | 否 | 是否进入公开头文件或 NDK 符号列表 |
 | `accessLevel` | 否 | `public` / `system` / `inner` |
 | `kit` | 否 | 所属 Kit |
@@ -235,11 +234,13 @@ message:
 | `@permission` | `permissions` |
 | `@syscap` | `syscap` |
 | `@since` | `since` |
-| NDK 符号版本 | `since` / `changeKind` |
+| NDK 符号版本 | `since` |
 
 ## 8. 生成与校验边界
 
 - 生成 `.h` 时必须逐字段消费本元数据。
+- `changeKind` 不属于当前 API 规格：新增/修改/删除/废弃等变更类型由独立的
+  diff/变更清单表达，不得写入 API metadata。
 - C API 只建模 C 语言实体；不建模 C++ `class` 或 `namespace`。
 - `declaration` 只作为原始文本和兜底比对，不得替代参数、返回值、错误码结构。
 - `since`、权限、库、syscap、设备差异等事实性字段必须保留 `confirmation`。

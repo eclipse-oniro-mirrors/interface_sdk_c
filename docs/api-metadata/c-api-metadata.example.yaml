@@ -34,7 +34,6 @@ apis:
     filePath: sensors/sensor/oh_sensor.h
     startLine: 48
     endLine: 49
-    changeKind: added
     isExported: true
     accessLevel: public
     kit: SensorServiceKit
@@ -162,7 +161,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 134
     endLine: 160
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -190,7 +188,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 139
     endLine: 141
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -215,7 +212,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 149
     endLine: 151
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -241,7 +237,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 144
     endLine: 146
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -266,7 +261,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 158
     endLine: 160
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -290,7 +284,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 421
     endLine: 422
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -313,7 +306,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 425
     endLine: 442
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -343,7 +335,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 544
     endLine: 545
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"

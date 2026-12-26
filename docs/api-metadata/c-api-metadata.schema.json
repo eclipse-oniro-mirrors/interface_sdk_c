@@ -202,14 +202,6 @@
         "language": {
           "const": "c"
         },
-        "changeKind": {
-          "enum": [
-            "added",
-            "modified",
-            "removed",
-            "deprecated"
-          ]
-        },
         "isExported": {
           "type": "boolean"
         },
