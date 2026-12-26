@@ -95,7 +95,8 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
     int32_t samplingRate;
     /**
      * @brief Audio channel layout. The options are as follows: 1 Channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_MONO
-     * 2 Channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO, {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO_DOWNMIX
+     * 2 Channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO_DOWNMIX
      * 3 Channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_SURROUND 4 Channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT0, {@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD_SIDE,
@@ -315,8 +316,8 @@ OH_AudioConverter_Result OH_AudioConverter_Create(
  * The converter uses this state to determine how to handle subsequent conversion logic. For example, continue fetching
  * data, pause or clear cached data.
  * <br>**Note: ** Even if the callback returns AUDIOCONVERTER_INPUT_DATA_FINISHED, OH_AudioConverter_Process must be
- * invoked repeatedly, until {@link OH_AudioConverter_Process} returns AUDIOCONVERTER_SUCCESS and outputSize=0(indicating that all cached
- * data has been processed).
+ * invoked repeatedly, until {@link OH_AudioConverter_Process} returns AUDIOCONVERTER_SUCCESS and
+ * outputSize=0(indicating that all cached data has been processed).
  *
  * @since 26.0.0
  */
