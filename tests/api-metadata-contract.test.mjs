@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
 import YAML from 'yaml';
+import { hasDuplicateCounterpartTarget } from '../docs/api-metadata/counterpart-rules.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const schemaPath = join(root, 'docs/api-metadata/c-api-metadata.schema.json');
@@ -33,18 +34,6 @@ function expectInvalid(name, value) {
   const instance = clone(example);
   instance.apis[0].counterpart = value;
   assert.equal(validate(instance), false, `${name} should be rejected`);
-}
-
-function hasDuplicateCounterpartTarget(targets) {
-  const seen = new Set();
-  return targets.some((target) => {
-    const key = `${target.language}:${target.apiId}`;
-    if (seen.has(key)) {
-      return true;
-    }
-    seen.add(key);
-    return false;
-  });
 }
 
 test('schema and example stay synchronized', () => {
@@ -91,7 +80,7 @@ test('counterpart accepts valid states and is required', () => {
   assert.equal(validate(missing), false, 'missing counterpart must be rejected');
 });
 
-test('counterpart rejects duplicate targets', () => {
+test('counterpart schema accepts composite duplicates but the executable rule rejects them', () => {
   assert.equal(
     schema.$defs.counterpartTarget.properties.language.const,
     'arkts',
