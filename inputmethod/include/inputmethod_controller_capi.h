@@ -124,6 +124,7 @@ extern "C" {
  *     cannot be used. <br>**Restriction on related parameters: * * This pointer is valid only when
  *     OH_InputMethodController_Attach returns IME_ERR_OK. After OH_InputMethodController_Detach, this pointer becomes
  *     invalid immediately and cannot be used any more. Otherwise, undefined behavior or crash may occur.
+ * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. In this case, *inputMethodProxy is valid and can be used for
@@ -199,6 +200,7 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
  *     pointer. The meaning/function, application scenario, dual pointer description, NULL pointer processing, memory
  *     management, and related parameter restrictions are the same as those of inputMethodProxy in
  *     OH_InputMethodController_Attach.
+ * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. In this case, *inputMethodProxy is valid and can be used for
