@@ -51,6 +51,7 @@
 #define NATIVE_AUDIOCAPTURER_H
 
 #include <stdbool.h>
+#include <sys/types.h>
 #include <time.h>
 #include "native_audiostream_base.h"
 #include "native_audio_device_base.h"
