@@ -801,11 +801,12 @@ float OH_Drawing_FontGetMetrics(OH_Drawing_Font* font, OH_Drawing_Font_Metrics* 
  * @param font 指向字型对象OH_Drawing_Font的指针。
  * @param glyphs 字形索引数组。
  * @param count 字形数组的长度。
- * @param bounds 矩形边界数组，用于存储得到的字形矩形边界，作为出参使用。
+ * @param bounds 矩形边界数组，用于存储得到的字形矩形边界，作为出参使用。数组元素个数必须不少于count，
+ * 否则返回OH_DRAWING_ERROR_INVALID_PARAMETER。
  * @return 函数返回执行错误码。
  *     <br>返回OH_DRAWING_SUCCESS，表示执行成功。
- *     <br>返回OH_DRAWING_ERROR_INVALID_PARAMETER，表示参数font、glyphs或bounds为空，或者count为零。
- * 
+ *     <br>返回OH_DRAWING_ERROR_INVALID_PARAMETER，表示参数font、glyphs或bounds为空，或者count为零，
+ * 或者bounds数组元素个数少于count。
  * @since 18
  * @version 1.0
  */
