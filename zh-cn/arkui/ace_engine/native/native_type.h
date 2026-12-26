@@ -906,58 +906,94 @@ typedef enum {
 } ArkUI_AccessibilityActionType;
 
 /**
- * @brief Defines the translation options for component transition.
+ * @brief 定义组件转场时平移效果的配置选项，用于设置组件在转场过程中横向、纵向和深度方向的平移距离。
  *
  * @since 12
  */
 typedef struct {
-    /** Translation distance along the x-axis. */
+    /**
+     * 横向的平移距离，单位为vp。取值原则：正值表示向右平移，负值表示向左平移，0表示不平移。默认值：0
+     */
     float x;
-    /** Translation distance along the y-axis. */
+    /**
+     * 纵向的平移距离，单位为vp。取值原则：正值表示向下平移，负值表示向上平移，0表示不平移。默认值：0
+     */
     float y;
-    /** Translation distance along the z-axis. */
+    /**
+     * 深度方向的平移距离，单位为vp。取值原则：正值表示向靠近观察者方向平移，负值表示向远离观察者方向平移，0表示不平移。z轴方向移动时由于观察点位置不变，z的值接近观察点组件会有放大效果，远离则缩小。默认值：0
+     */
     float z;
 } ArkUI_TranslationOptions;
 
 /**
- * @brief Defines the scaling options for component transition.
+ * @brief 定义组件转场时的缩放选项。
  *
  * @since 12
  */
 typedef struct {
-    /** Scale ratio along the x-axis. */
+    /**
+     * x轴的缩放倍数，默认值1.0。x>1时沿x轴方向放大，0<x<1时沿x轴方向缩小，x<0时沿x轴方向反向，缩放倍数为|x|。缩放以centerX为锚点进行。注意：x=0时组件在x轴方向完全消失，使用时需留意特殊值的影响。
+     */
     float x;
-    /** Scale ratio along the y-axis. */
+    /**
+     * y轴的缩放倍数，默认值1.0。y>1时沿y轴方向放大，0<y<1时沿y轴方向缩小，y<0时沿y轴方向反向，缩放倍数为|y|。注意：y=0时组件在y轴方向完全消失，使用时需留意特殊值的影响。
+     */
     float y;
-    /** Scale factor along the z-axis (not effective for the current 2D graphics). */
+    /**
+     * z轴的缩放倍数，默认值1.0。在二维显示模式下，该参数无效。
+     */
     float z;
-    /** X coordinate of the center point. */
+    /**
+     * 组件变换中心点（即锚点）的x轴坐标，单位为百分比，0表示组件左边缘，1表示组件右边缘，0.5表示组件水平中心。默认值0.5。x轴缩放效果以该点为锚点进行，不同centerX值决定缩放锚点的x方向位置。
+     * 取值为0时缩放从组件左边缘展开，取值为0.5时缩放从水平中心展开，取值为1时缩放从右边缘展开。
+     */
     float centerX;
-    /** Y coordinate of the center point. */
+    /**
+     * 组件变换中心点（即锚点）的y轴坐标，单位为百分比，0表示组件顶部边缘，1表示组件底部边缘，0.5表示组件垂直中心。默认值0.5。y轴缩放效果以该点为锚点进行，不同centerY值决定缩放锚点的y方向位置。
+     * 取值为0时缩放从组件顶部边缘展开，取值为0.5时缩放从垂直中心展开，取值为1时缩放从底部边缘展开。
+     */
     float centerY;
 } ArkUI_ScaleOptions;
 
 /**
- * @brief Defines the rotation options for component transition.
+ * @brief 定义组件转场时的旋转配置选项。
  *
  * @since 12
  */
 typedef struct {
-    /** X-component of the rotation vector. */
+    /**
+     * 横向的旋转向量分量，与y、z共同定义旋转轴方向。取值范围：(-∞, +∞)。
+     */
     float x;
-    /** Y-component of the rotation vector. */
+    /**
+     * 纵向的旋转向量分量，与x、z共同定义旋转轴方向。取值范围：(-∞, +∞)。
+     */
     float y;
-    /** Z-component of the rotation vector. */
+    /**
+     * 深度方向的旋转向量分量，与x、y共同定义旋转轴方向。取值范围：(-∞, +∞)。
+     */
     float z;
-    /** Rotation angle. */
+    /**
+     * 旋转角度，单位为度（°）。取值范围：(-∞, +∞)。取值为正时沿由(x,y,z)确定的旋转轴方向顺时针转动，取值为负时沿该旋转轴方向逆时针转动。
+     */
     float angle;
-    /** X coordinate of the center point. */
+    /**
+     * 组件变换中心点（即锚点）的x轴坐标，单位为百分比，0表示组件左边缘，1表示组件右边缘，0.5表示组件水平中心。默认值0.5。x轴缩放效果以该点为锚点进行，不同centerX值决定缩放锚点的x方向位置。
+     * 取值为0时缩放从组件左边缘展开，取值为0.5时缩放从水平中心展开，取值为1时缩放从右边缘展开。
+     */
     float centerX;
-    /** Y coordinate of the center point. */
+    /**
+     * 组件变换中心点（即锚点）的y轴坐标，单位为百分比，0表示组件顶部边缘，1表示组件底部边缘，0.5表示组件垂直中心。默认值0.5。y轴缩放效果以该点为锚点进行，不同centerY值决定缩放锚点的y方向位置。
+     * 取值为0时缩放从组件顶部边缘展开，取值为0.5时缩放从垂直中心展开，取值为1时缩放从底部边缘展开。
+     */
     float centerY;
-    /** Z-axis anchor, that is, the z-component of the 3D rotation center point. */
+    /**
+     * 3D旋转中心点的z轴分量，单位为百分比，0表示组件所在平面，正值表示旋转中心向观察者方向偏移，负值表示旋转中心向远离观察者方向偏移。3D旋转效果的呈现受perspective参数影响。
+     */
     float centerZ;
-    /** Distance from the user to the z=0 plane. */
+    /**
+     * 视距，即视点到z=0平面的距离，相机放置的z轴坐标，单位为px。数值大小表示视距，即相机到z=0平面的距离。取值的正负决定了相机观察的方向。当perspective=0，系统会自动计算适合的相机z轴位置，取值为负数。
+     */
     float perspective;
 } ArkUI_RotationOptions;
 
