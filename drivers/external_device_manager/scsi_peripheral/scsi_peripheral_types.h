@@ -113,7 +113,7 @@ typedef enum {
 } ScsiPeripheral_DdkErrCode;
 
 /**
- * @brief Enumerates the SCSI status codes used for the response.
+ * @brief Enumerates the SCSI statuses used for the response.
  *
  * @since 18
  */
@@ -252,11 +252,13 @@ typedef struct ScsiPeripheral_IORequest {
  * @since 18
  */
 typedef struct ScsiPeripheral_Request {
-    /** Command descriptor block. */
+    /**
+     * Command descriptor block.
+     */
     uint8_t commandDescriptorBlock[SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN];
     /**
-     * Length of the command descriptor block. Ensure that the length matches
-     * the actual command. The maximum length cannot exceed {@link SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN}.
+     * Length of the command descriptor block. Ensure that the length matches  the actual command.
+     * The maximum length cannot exceed {@link SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN}.
      */
     uint8_t cdbLength;
     /**
@@ -355,10 +357,10 @@ typedef struct ScsiPeripheral_TestUnitReadyRequest {
  */
 typedef struct ScsiPeripheral_InquiryRequest {
     /**
-     * **Page code** field. Set this field if you want to obtain certain types of device information. When an **Inquiry*
-     * * command with a specific page code is run, the device returns details related to the page code. If the page
-     * code is set to **0x00**, it indicates that the standard inquiry data rather than the data of specific pages is
-     * requested.
+     * **Page code** field. Set this field if you want to obtain certain types of device information. When an
+     * **Inquiry** command with a specific page code is run, the device returns details related to the page code. If
+     * the page code is set to **0x00**, it indicates that the standard inquiry data rather than the data of specific
+     * pages is requested.
      */
     uint8_t pageCode;
     /**

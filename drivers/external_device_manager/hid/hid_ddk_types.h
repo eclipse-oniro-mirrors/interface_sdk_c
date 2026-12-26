@@ -94,7 +94,7 @@ typedef enum {
      */
     HID_PROP_BUTTON_PAD = 0x02,
     /**
-     * Semi-multitouch device. 
+     * Semi-multitouch device.
      */
     HID_PROP_SEMI_MT = 0x03,
     /**
@@ -665,7 +665,7 @@ typedef enum {
  */
 typedef enum {
     /**
-     * X axis. 
+     * X axis.
      */
     HID_ABS_X = 0x00,
     /**
@@ -1114,6 +1114,7 @@ typedef enum {
 
 /**
  * @brief Defines the maximum size of the report buffer.
+ * 
  * @since 18
  */
 #define HID_MAX_REPORT_BUFFER_SIZE (16 * 1024 - 1)

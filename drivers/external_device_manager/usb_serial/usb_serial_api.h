@@ -80,15 +80,15 @@ int32_t OH_UsbSerial_Init(void);
 int32_t OH_UsbSerial_Release(void);
 
 /**
- * @brief Opens the USB serial port device based on the specified **deviceId** and **interfaceIndex**. This API
- * establishes a connection with the specified USB serial port device and returns the device handle for follow-up
- * procedures. After using the device, call {@link OH_UsbSerial_Close} to close the device. Otherwise, device resources
- * may not be correctly released.
+ * @brief Opens a USB serial port device specified by **deviceId** and **interfaceIndex**. This API establishes a
+ * connection with the specified USB serial port device and returns a device handle for subsequent operations.
+ * After use or if the API call fails and **dev** output parameter has been assigned with a value, call
+ * {@link OH_UsbSerial_Close} to close the device. Otherwise, the device resources may not be released correctly.
  *
  * @permission ohos.permission.ACCESS_DDK_USB_SERIAL
  * @param deviceId ID of the device to be operated, which can be obtained by calling {@link OH_Usb_GetDevices}.
  * @param interfaceIndex Interface index, which corresponds to **bInterfaceNumber** in the USB protocol.
- * @param dev Device handle, which is an output parameter used to return the handle of the opened USB serial port
+ * @param dev Device handle, which is an output parameter used to return the handle to the opened USB serial port
  *     device. After the handle is used, call {@link OH_UsbSerial_Close} to release it.
  * @return {@link USB_SERIAL_DDK_SUCCESS}: The operation is successful.
  *     <br>{@link USB_SERIAL_DDK_NO_PERM}: The permission verification fails. Check whether you have obtained the
@@ -193,7 +193,7 @@ int32_t OH_UsbSerial_Write(UsbSerial_Device *dev, uint8_t *buff, uint32_t buffer
  *
  * @permission ohos.permission.ACCESS_DDK_USB_SERIAL
  * @param dev Device handle, which must be opened and obtained by calling {@link OH_UsbSerial_Open}.
- * @param baudRate Baud rate of the USB serial port device, in bit/s.
+ * @param baudRate Baud rate of the USB serial port device, in baud.
  * @return {@link USB_SERIAL_DDK_SUCCESS}: The operation is successful.
  *     <br>{@link USB_SERIAL_DDK_NO_PERM}: The permission verification fails. Check whether you have obtained the
  *     **ohos.permission.ACCESS_DDK_USB_SERIAL** permission.
@@ -249,8 +249,7 @@ int32_t OH_UsbSerial_SetParams(UsbSerial_Device *dev, UsbSerial_Params *params);
  *     is **0**, data is returned immediately without waiting. If the value is **-1**, data is read in blocking mode.
  *     That is, data is returned only after the data of the specified length is read. For details, see
  *     {@link OH_UsbSerial_Read}. The value **0** is recommended in polling scenarios, the value range (0, 25500] is
- *     recommended when timeout control is required, and the value **-1** is recommended when all integer data must be
- *     read.
+ *     recommended when timeout control is required, and the value **-1** is recommended when all data must be read.
  * @return {@link USB_SERIAL_DDK_SUCCESS}: The operation is successful.
  *     <br>{@link USB_SERIAL_DDK_NO_PERM}: The permission verification fails. Check whether you have obtained the
  *     **ohos.permission.ACCESS_DDK_USB_SERIAL** permission.
