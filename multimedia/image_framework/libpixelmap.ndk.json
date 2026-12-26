@@ -310,5 +310,21 @@
     {
         "first_introduced": "22",
         "name": "OH_PixelmapNative_IsReleased"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_PixelmapNative_PinPurgeableMemory"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_PixelmapNative_UnpinPurgeableMemory"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_PixelmapNative_IsPurgeable"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_PixelmapNative_DisablePurgeable"
     }
 ]

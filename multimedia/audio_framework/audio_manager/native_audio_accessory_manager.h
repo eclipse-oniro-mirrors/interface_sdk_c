@@ -21,7 +21,6 @@
  *
  * @since 26.0.0
  */
-
 /**
  * @file native_audio_accessory_manager.h
  *
@@ -38,6 +37,7 @@
 
 #include <stdbool.h>
 #include "native_audio_accessory_input_stream_manager.h"
+#include "native_audio_accessory_output_stream_manager.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -67,7 +67,7 @@ typedef bool (*OH_AudioAccessory_SetNoiseReductionCallback)(
  * @param outManager [out] Returns a pointer to the manager handle.
  *     Note that the handle is managed by the system and must not be released
  *     by the caller, otherwise an exception may occur.
- * @return <ul>
+ * @return <ul> 
  *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds.</li>
  *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if manager is null.</li>
  *         </ul>
@@ -79,49 +79,45 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
 /**
  * @brief Creates an input audio accessory instance and registers its capabilities.
  *
- * This function creates only the audio accessory instance. It does not create
- * any input stream immediately.
+ * This function creates only the audio accessory instance. It does not create any input stream immediately.<br>* The
+ * framework performs a deep copy of the accessoryName, manufacturer,<br>* modelNumber, and macAddress fields. The
+ * caller may free these buffers<br>* after this function returns.<br>* The framework also performs a deep copy of the
+ * streamProperties array<br>* in capabilities. The caller may free this array after this function returns.
+ * On success, the framework allocates an {@link OH_AudioAccessory} handle and returns it through accessory pointer.
+ * <br>* Input streams are created lazily by the framework when an application<br>* actually starts recording from this
+ * accessory. At that time, the framework<br>* creates a new {@link OH_AudioAccessoryInputStream} handle and
+ * invokes<br>* open stream. The callback receives the newly created stream handle<br>* and the requested stream
+ * information, and is where the caller must register<br>* the required stream callbacks.
+ * The stream handle is managed by the framework and must not be released by<br>* the caller. A stream remains valid
+ * until the framework invokes<br>* {@link OH_AudioAccessoryInputStream_ReleaseCallback} for that stream. After<br>* the
+ * release callback returns, the stream handle becomes invalid and must not<br>* be used again.
+ * During the lifetime of one accessory handle, input streams may be created and released multiple times.
+ * To release **outOwnedAccessory**, call {@link OH_AudioAccessoryManager_Disconnected}
+ * to disconnect the connected audio accessory first.
+ * Then, call {@link OH_AudioAccessoryManager_Destroy} to destroy the audio accessory handle.
+ * After the audio accessory handle is destroyed successfully, the handle becomes invalid and cannot be used anymore.
  *
- * The framework performs a deep copy of the accessoryName, manufacturer,
- * modelNumber, and macAddress fields. The caller may free these buffers
- * after this function returns.
- * The framework also performs a deep copy of the streamProperties array
- * in capabilities. The caller may free this array after this function returns.
- *
- * On success, the framework allocates an {@link OH_AudioAccessory} handle and
- * returns it through accessory pointer.
- *
- * Input streams are created lazily by the framework when an application
- * actually starts recording from this accessory. At that time, the framework
- * creates a new {@link OH_AudioAccessoryInputStream} handle and invokes
- * open stream. The callback receives the newly created stream handle
- * and the requested stream information, and is where the caller must register
- * the required stream callbacks.
- *
- * The stream handle is managed by the framework and must not be released by
- * the caller. A stream remains valid until the framework invokes
- * {@link OH_AudioAccessoryInputStream_ReleaseCallback} for that stream. After
- * the release callback returns, the stream handle becomes invalid and must not
- * be used again. During the lifetime of one accessory handle, input streams
- * may be created and released multiple times.
- *
- * @param manager [in] Pointer to the audio accessory manager.
- * @param info [in] Pointer to the accessory basic information. Must not be null.
- * @param capabilities [in] Pointer to the accessory capabilities. Must not be null.
- * @param openInputStream [in] Callback invoked when the framework opens an input stream.
- *     Must not be null. The callback is invoked only when the framework creates
- *     a stream for this accessory, not when this function is called.
- * @param outOwnedAccessory [out] Returns the created accessory handle.
- * @release Call {@link OH_AudioAccessoryManager_Disconnected} to disconnect
- *     the accessory first if it has been connected, and then call
- *     {@link OH_AudioAccessoryManager_Destroy} to destroy the accessory handle.
- *     After a successful destroy, the accessory handle becomes invalid and must
- *     not be used again.
+ * @param manager [in] Pointer to the audio accessory manager instance obtained by calling
+ *     {@link OH_AudioManager_GetAccessoryManager}.
+ * @param info [in] Pointer to the basic accessory information. This parameter cannot be null.
+ * @param capabilities [in] Pointer to the accessory capabilities. This parameter cannot be null.
+ * @param openInputStream [in] Callback used to return the result of opening the input stream of the audio
+ *     accessory. This parameter cannot be null.
+ *     This callback is called only when the app requests to collect audio from the audio accessory, not when this
+ *     function is called.
+ * @param outOwnedAccessory [out] Pointer to the address of the **OH_AudioAccessory** pointer, which is used to
+ *     receive the created audio accessory instance.
  * @return <ul>
- *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if any parameter is null.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the manager is not initialized.</li>
- *         </ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if any parameter is invalid. For example, **info**,
+ *     **capabilities**
+ *     **openInputStream**, or **outOwnedAccessory** is **NULL**; **info** or
+ *     **capabilities** is not complete; or **outOwnedAccessory**
+ *     is created by calling {@link OH_AudioAccessoryManager_CreateInput}. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the **manager** parameter is not
+ *     initialized using {@link OH_AudioManager_GetAccessoryManager}. </li>
+ *     </ul>
+ * @release OH_AudioAccessoryManager_Destroy {outOwnedAccessory}
  * @since 26.0.0
  */
 OH_AudioCommon_Result OH_AudioAccessoryManager_CreateInput(
@@ -129,6 +125,51 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_CreateInput(
     const OH_AudioAccessoryInfo *info,
     const OH_AudioAccessoryCapabilities *capabilities,
     OH_AudioAccessory_OpenInputStreamCallback openInputStream,
+    OH_AudioAccessory **outOwnedAccessory);
+
+/**
+ * @brief Creates an audio accessory output instance and registers its capabilities.
+ *
+ * This function is used only to create an audio accessory instance in the output(rendering sink) direction. It does not
+ * create any output stream immediately.
+ * After the function is executed successfully, the system returns the created {@link OH_AudioAccessory} handle through
+ * the **outOwnedAccessory** pointer.
+ * When an app plays audio routed to the virtual output accessory, the system triggers the **openOutputStream** callback
+ * function.
+ * Creates a new {@link OH_AudioAccessoryOutputStream} handle and opens the output stream.
+ * The callback receives the new stream handle and requested stream information. The caller must register the required
+ * stream callback here.
+ * The stream handle is managed by the framework and cannot be released by the caller. The stream handle remains valid
+ * before the framework calls
+ * {@link OH_AudioAccessoryOutputStreamManager_RegisterReleaseCallback}.
+ * After this callback is returned, the stream handle becomes invalid and cannot be used anymore. During the lifetime of
+ * an accessory handle, the output stream may be created and released multiple times.
+ * For a bidirectional accessory that supports both input and output, create an instance for each direction using
+ * {@link OH_AudioAccessoryManager_CreateInput}
+ * and this function. The two instances are independent of each other and can be connected and disconnected separately.
+ * @param manager [in] Pointer to the audio accessory manager instance obtained by calling
+ *     {@link OH_AudioManager_GetAccessoryManager}.
+ * @param info [in] Pointer to the basic accessory information. This parameter cannot be null.
+ * @param capabilities [in] Pointer to the accessory capabilities. This parameter cannot be null.
+ * @param openOutputStream [in] Callback invoked when the framework opens the output stream. This parameter cannot
+ *     be null.
+ *     This callback is called only when the framework creates a stream for the accessory, not when this function is
+ *     called.
+ * @param outOwnedAccessory [out] Pointer to the address of the **OH_AudioAccessory** pointer, which is used to
+ *     receive the created audio accessory instance.
+ * @return <ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: The **manager** parameter is not
+ *     initialized using {@link OH_AudioManager_GetAccessoryManager}. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_AudioCommon_Result OH_AudioAccessoryManager_CreateOutput(
+    OH_AudioAccessoryManager *manager,
+    const OH_AudioAccessoryInfo *info,
+    const OH_AudioAccessoryCapabilities *capabilities,
+    OH_AudioAccessory_OpenOutputStreamCallback openOutputStream,
     OH_AudioAccessory **outOwnedAccessory);
 
 /**
@@ -169,6 +210,39 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_SetAssociatedMacAddresses(
     OH_AudioAccessory *accessory,
     const char **macAddresses,
     uint32_t count);
+
+/**
+ * @brief Sets the distributed device type of an audio accessory. For details, see
+ * {@link OH_Audio_AccessoryDmDeviceType}.
+ *
+ * This function can be called only when **type** is set to {@link OH_AUDIO_ACCESSORY_TYPE_WLAN} in
+ * {@link OH_AudioAccessoryInfo} of the audio accessory.
+ * This function can be called to update the distributed device type only before
+ * {@link OH_AudioAccessoryManager_Connected} is called or after {@link OH_AudioAccessoryManager_Disconnected} is
+ * called.
+ * If it is called at other times, the update will fail.
+ *
+ * @param manager [in] Pointer to the audio accessory manager instance obtained by calling
+ *     {@link OH_AudioManager_GetAccessoryManager}.
+ * @param accessory [in] Handle to the audio accessory.
+ * @param dmDeviceType [in] Distributed device type to set. The value must be a valid type defined in
+ *     {@link OH_Audio_AccessoryDmDeviceType}.
+ * @return <ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if a parameter is invalid. For example, **manager** is null;
+ *     **manager** is not initialized using {@link OH_AudioManager_GetAccessoryManager};
+ *     **accessory** is null, or **dmDeviceType** is invalid. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the accessory instance is not created
+ *     using {@link OH_AudioAccessoryManager_CreateInput}
+ *     or {@link OH_Audio_AccessoryManager_CreateOutput}. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_UNSUPPORTED} if the distributed device type is not supported. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_AudioCommon_Result OH_AudioAccessoryManager_SetDmDeviceType(
+    OH_AudioAccessoryManager *manager,
+    OH_AudioAccessory *accessory,
+    OH_Audio_AccessoryDmDeviceType dmDeviceType);
 
 /**
  * @brief Registers the noise reduction capability of an audio accessory.
@@ -222,29 +296,36 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_SetNoiseReductionMode(
     OH_AudioAccessoryManager *manager,
     OH_AudioAccessory *accessory,
     OH_AudioNoiseReductionMode mode);
-
 /**
- * @brief Connects the audio accessory to the audio framework.
+ * @brief Connects an audio accessory to the audio system.
+ * Before calling this function, you must obtain the audio accessory manager instance by calling
+ * {@link OH_AudioManager_GetAccessoryManager} and create an accessory instance by calling
+ * {@link OH_AudioAccessoryManager_CreateInput}.
+ * For an output(virtual speaker) accessory created by calling {@link OH_AudioAccessoryManager_CreateOutput}, you must
+ * have obtained user authorization by calling {@link OH_AudioAccessoryManager_RequestOutputAuthorization} before
+ * calling this function.
+ * ({@link OH_AudioAccessory_OnOutputAuthorizationCallback} reports
+ * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}).
  *
- * All required capabilities must be registered before calling this function.
- *
- * <b>Recommendation:</b> It is recommended that third-party audio accessories
- * prioritize integration with the Smart Life app. This ensures a consistent
- * user experience for device discovery and connection, allowing the accessory
- * service to avoid direct permission management.
- *
+ * <b>Suggestion:</b> It is recommended that the audio accessory manager be connected to the AI Life app first to
+ * provide users with consistent device discovery and connection experience.
+ * If an independent audio accessory manager app is used, you need to apply for the ACL permission
+ * **ohos.permission.MANAGE_AUDIO_ACCESSORY**.
  * @permission ohos.permission.MANAGE_AUDIO_ACCESSORY
- * @param manager [in] Pointer to the audio accessory manager.
- * @param accessory [in] Pointer to the accessory handle to connect.
- * @return <ul>
- *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_PERMISSION_DENIED} if the caller does not have the
- *                  required permission.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if accessory is null.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if capabilities are not registered or
- *                  the accessory is already connected.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_SYSTEM} if audio server process die.</li>
- *         </ul>
+ * @param manager Pointer to the audio accessory manager instance obtained by calling
+ *     **OH_AudioManager_GetAccessoryManager**.
+ * @param accessory Pointer to the audio accessory instance obtained by calling
+ *     **OH_AudioAccessoryManager_CreateInput**.
+ * @return **AUDIOCOMMON_RESULT_SUCCESS**: The function is executed successfully.
+ * <br>**AUDIOCOMMON_RESULT_ERROR_PERMISSION_DENIED**: The caller does not have the
+ * **ohos.permission.MANAGE_AUDIO_ACCESSORY** permission.
+ *     <br>**AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM**: A parameter is invalid. For example, **manager** is null;
+ *     **manager** is not initialized by calling **OH_AudioManager_GetAccessoryManager**, or **accessory** is null.
+ *     <br>**AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE**: The **accessory** parameter is not created by calling
+ *     **OH_AudioAccessoryManager_CreateInput** or **OH_AudioAccessoryManager_CreateOutput**.
+ *     **accessory** has been connected by calling **OH_AudioAccessoryManager_Connected**; or user authorization has not
+ *     been obtained(for the output accessory).
+ *     <br>**AUDIOCOMMON_RESULT_ERROR_SYSTEM**: The audio service process is dead.
  * @since 26.0.0
  */
 OH_AudioCommon_Result OH_AudioAccessoryManager_Connected(
@@ -278,7 +359,7 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Disconnected(
  *
  * @param manager [in] Pointer to the audio accessory manager.
  * @param accessory [in] Pointer to the accessory handle to destroy.
- * @return <ul>
+ * @return <ul> 
  *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds.</li>
  *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if accessory is null.</li>
  *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the accessory is still connected.</li>
@@ -289,6 +370,41 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Destroy(
     OH_AudioAccessoryManager *manager,
     OH_AudioAccessory *accessory);
 
+/**
+ * @brief Asynchronously requests user authorization to connect the virtual speaker (output accessory).
+ *
+ * This function is non-blocking. After receiving the request, the system asynchronously processes the user
+ * authorization. The final authorization result is returned through
+ * {@link OH_AudioAccessory_OnOutputAuthorizationCallback}. Only when the callback reports
+ * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}, the caller can call
+ * {@link OH_AudioAccessoryManager_Connected} to connect the virtual speaker. If **Connected** is called for an
+ * unauthorized output accessory,
+ * {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
+ * This authorization is required only for output accessories created using
+ * {@link OH_AudioAccessoryManager_CreateOutput}, not input accessories.
+ * If this authorization is required for an input accessory, {@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} will be
+ * returned.
+ * @param manager [in] Pointer to the audio accessory manager instance obtained by calling
+ *     {@link OH_AudioManager_GetAccessoryManager}.
+ * @param accessory [in] Pointer to the output accessory instance created by calling
+ *     {@link OH_AudioAccessoryManager_CreateOutput}.
+ * @param callback [in] Callback invoked when the user authorization result is available. This parameter cannot be null.
+ * @param userData [in] Pointer to the app data passed to the callback. This parameter can be null.
+ * @return <ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The request is accepted. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null or the accessory is not an output
+ *     accessory. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: The accessory is not created or it has been connected or
+ *     authorized. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_SYSTEM}: The audio service process is dead. </li>
+ *     </ul>
+ * @since 26.1.0
+ */	
+OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
+    OH_AudioAccessoryManager *manager,
+    OH_AudioAccessory *accessory,
+    OH_AudioAccessory_OnOutputAuthorizationCallback callback,
+    void *userData);
 #ifdef __cplusplus
 }
 #endif

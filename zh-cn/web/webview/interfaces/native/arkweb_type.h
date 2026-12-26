@@ -571,7 +571,7 @@ typedef struct {
      * @brief 创建消息。用于在Native代码与HTML页面之间进行postMessage通信前，创建待发送的消息对象。调用createWebMessage()后，必须在使用完毕后调用destroyWebMessage()
      * 释放消息资源，未调用destroyWebMessage()会导致消息资源泄漏，影响系统内存管理。
      *
-     *  @return 创建的消息结构体指针。
+     * @return 创建的消息结构体指针。
      */
     ArkWeb_WebMessagePtr (*createWebMessage)();
     /**
@@ -581,10 +581,10 @@ typedef struct {
      */
     void (*destroyWebMessage)(ArkWeb_WebMessagePtr* webMessage);
     /**
-     *  @brief 设置消息类型。
+     * @brief 设置消息类型。
      *
      * @param webMessage 消息结构体指针。
-     * @param 消息的类型。
+     * @param type 消息的类型。
      */
     void (*setType)(ArkWeb_WebMessagePtr webMessage, ArkWeb_WebMessageType type);
     /**
@@ -615,7 +615,7 @@ typedef struct {
 
 /**
  * @brief ArkWeb_CookieManagerAPI是Cookie管理相关Native API结构体。该结构体提供了Cookie的读取、设置、清除和同步等操作能力，适用于需要在WebView组件中管理用户会话、
- * 跟踪用户首选项等场景，能够帮助开发者便捷地实现数据持久化和状态同步。<br>CookieManager相关接口需在UI线程中调用OH_ArkWeb_GetNativeAPI方法获取，调用前建议通过
+ * 跟踪用户首选项等场景，能够帮助开发者便捷地实现数据持久化和状态同步。<br>默认情况下，CookieManager相关接口需在UI线程中调用OH_ArkWeb_GetNativeAPI方法获取，调用前建议通过
  * {@link ARKWEB_MEMBER_MISSING}校验函数指针的可用性，避免SDK与设备ROM不匹配导致崩溃。从API版本26.0.1开始，
  * 调用{@link OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager}设置为true后，CookieManager相关接口支持在非UI线程使用。
  *
@@ -628,7 +628,7 @@ typedef struct {
     size_t size;
 
     /**
-     * @brief 获取指定URL对应的cookie值。用于用户登录状态维护、会话管理、个性化配置读取等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。
+     * @brief 获取指定URL对应的cookie值。用于用户登录状态维护、会话管理、个性化配置读取等场景。默认情况下，该方法需在UI线程调用，调用前建议校验函数指针的可用性。
      * 从API版本26.0.1开始，调用{@link OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager}设置为true后，支持在非UI线程调用。
      *
      * @param url 要获取的cookie所属的URL，建议使用完整的URL。
@@ -645,7 +645,7 @@ typedef struct {
     ArkWeb_ErrorCode (*fetchCookieSync)(const char* url, bool incognito, bool includeHttpOnly, char** cookieValue);
 
     /**
-     * @brief 设置指定URL的cookie值。用于保存用户偏好设置、维持登录状态、会话信息保存等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。
+     * @brief 设置指定URL的cookie值。用于保存用户偏好设置、维持登录状态、会话信息保存等场景。默认情况下，该方法需在UI线程调用，调用前建议校验函数指针的可用性。
      * 从API版本26.0.1开始，调用{@link OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager}设置为true后，支持在非UI线程调用。
      *
      * @param url 指定cookie所属的URL，建议填写完整的URL。
@@ -664,7 +664,7 @@ typedef struct {
         const char* cookieValue, bool incognito, bool includeHttpOnly);
 
     /**
-     * @brief 检查cookie是否存在。用于判断用户是否已登录、检查会话是否有效、验证身份状态等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。
+     * @brief 检查cookie是否存在。用于判断用户是否已登录、检查会话是否有效、验证身份状态等场景。默认情况下，该方法需在UI线程调用，调用前建议校验函数指针的可用性。
      * 从API版本26.0.1开始，调用{@link OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager}设置为true后，支持在非UI线程调用。
      *
      * @param incognito true表示隐私模式下是否存在cookie，false表示非隐私模式下是否存在cookie。
@@ -674,7 +674,7 @@ typedef struct {
 
     /**
      * @brief 清除所有cookies（包括持久化cookies和会话cookies）。用于用户退出登录、清除隐私数据、重置用户状态等场景。若仅需清除会话cookies，建议使用
-     * {@link clearSessionCookiesSync}。该方法需在UI线程调用，调用前建议校验函数指针的可用性。
+     * {@link clearSessionCookiesSync}。默认情况下，该方法需在UI线程调用，调用前建议校验函数指针的可用性。
      * 从API版本26.0.1开始，调用{@link OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager}设置为true后，支持在非UI线程调用。
      *
      * @param incognito true表示清除隐私模式下的所有cookies，false表示清除非隐私模式下的所有cookies。
@@ -682,7 +682,7 @@ typedef struct {
     void (*clearAllCookiesSync)(bool incognito);
 
     /**
-     * @brief 清除所有会话cookies。用于清除临时会话数据、关闭所有会话、会话超时清理等场景。该方法需在UI线程调用，调用前建议校验函数指针的可用性。
+     * @brief 清除所有会话cookies。用于清除临时会话数据、关闭所有会话、会话超时清理等场景。默认情况下，该方法需在UI线程调用，调用前建议校验函数指针的可用性。
      * 从API版本26.0.1开始，调用{@link OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager}设置为true后，支持在非UI线程调用。
      *
      */

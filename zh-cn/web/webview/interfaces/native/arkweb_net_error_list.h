@@ -106,7 +106,7 @@ typedef enum ArkWeb_NetError {
     ARKWEB_ERR_INSUFFICIENT_RESOURCES = -12,
 
     /**
-     * @error 内存溢出。
+     * @error 内存分配失败。
      */
     ARKWEB_ERR_OUT_OF_MEMORY = -13,
 
@@ -557,6 +557,7 @@ typedef enum ArkWeb_NetError {
 
     /**
      * @error 服务器响应了一个证书，其通用名称与主机名不匹配。这可能意味着：1. 攻击者已将我们的流量重定向到他们的服务器，并呈现了一个他们知道私钥的证书。
+     * 2. 服务器配置错误，使用错误的证书进行响应。3. 用户在无线网络上，并被重定向到网络的登录页面。4. 操作系统使用了DNS搜索后缀，服务器在地址栏中没有缩写名称的证书。
      */
     ARKWEB_ERR_CERT_COMMON_NAME_INVALID = -200,
 
@@ -1197,7 +1198,7 @@ typedef enum ArkWeb_NetError {
 
     /**
      * @error DNS服务器失败。对于以下所有错误情况，都会返回此错误：1 - 格式错误 - 名称服务器无法解释查询。
-     * 2 - 服务器故障 - 名称服务器由于自身问题无法处理这个查询。4 - 未实现 - 名称服务器不支持请求的查询类型。
+     * 2 - 服务器故障 - 名称服务器由于自身问题无法处理这个查询。4 - 未实现 - 名称服务器不支持请求的查询类型。5 - 拒绝 - 名称服务器出于策略原因拒绝执行指定的操作。
      */
     ARKWEB_ERR_DNS_SERVER_FAILED = -802,
 

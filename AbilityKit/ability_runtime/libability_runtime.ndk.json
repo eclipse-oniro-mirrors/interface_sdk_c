@@ -746,5 +746,21 @@
     {
         "first_introduced": "26.1.0",
         "name": "OH_AbilityRuntime_NotifyChildProcessState"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AbilityRuntime_LaunchService_Create"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AbilityRuntime_LaunchService_RegisterOnConnectFunc"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AbilityRuntime_LaunchService_RegisterOnDisconnectFunc"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_AbilityRuntime_LaunchService_Publish"
     }
 ]

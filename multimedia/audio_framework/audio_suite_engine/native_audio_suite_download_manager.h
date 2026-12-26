@@ -67,7 +67,7 @@ typedef struct OH_AudioSuite_DownloadStatusInfo {
      */
     char installPath[256];
     /**
-     * @brief Download progress [0-100].
+     * @brief Download progress, in the range of [0, 100].
      *
      * @since 26.0.0
      */
@@ -113,7 +113,7 @@ typedef struct OH_AudioSuite_FeatureVersionInfo {
      */
     char featureName[256];
     /**
-     * @brief Download status.
+     * @brief Current status of the feature.
      *
      * @since 26.0.1
      */
@@ -125,7 +125,7 @@ typedef struct OH_AudioSuite_FeatureVersionInfo {
      */
     char version[128];
     /**
-     * @brief Feature size in bytes, unit is byte.
+     * @brief Size of the space occupied by the feature module, in bytes.
      *
      * @since 26.0.1
      */
@@ -299,20 +299,31 @@ int32_t OH_AudioSuite_UninstallCloudRom(
     OH_AudioSuite_DownloadManager *downloadManager, const char *featureName);
 
 /**
- * @brief Get install status of features in batch.
+ * @brief Obtains the feature installation statuses.
+ * If the operation is successful, the valid number of **installStatus** is **count**. If the operation fails, the valid
+ * number of **installStatus** is **0**.
  * @systemapi
- * @param downloadManager [in] Download manager handle.
+ * @param downloadManager [in] Handle to the download manager.
  * @param featureNames [in] Array of feature names.
- * @param count [in] Number of feature names in the input array.
- * @param installStatus [out] Caller-allocated boolean array to receive install status.
- * @param installStatusSize [in] Capacity of the caller-allocated output array. Must be at least count.
+ * @param count [in] Number of feature names in the **featureNames** array. The value range is [1, 5].
+ * @param installStatus [out] Array of the installation statuses allocated by the caller. The value is of the
+ *     Boolean type. The value is **true** indicates that the feature corresponding to the index of **featureNames** has
+ *     been installed. The value **false** indicates that the feature has not been installed.
+ * @param installStatusSize [in] Size of the **installStatus** array allocated by the caller. The value must be
+ *     greater than or equal to that of **count**.
  * @return <ul>
- *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS} If the execution is successful.</li>
- *         <li>202 Permission verification failed. A non-system application calls a system API.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} If downloadManager, featureNames,
- *             installStatus is nullptr, count is 0, or installStatusSize is less than count.</li>
- *        <li>{@link AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED} If IPC communication fails.</li>
- *         </ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if the operation is successful. </li>
+ *     <li>202 if the permission verification fails. A non-system application calls a system API. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if a parameter is nullptr or invalid. Possible causes are as
+ *     follows:
+ *     <br>1. The **downloadManager** parameter is a null pointer.
+ *     <br>2. The **featureNames** parameter is a null pointer.
+ *     <br>3. The value of the **featureNames** parameter is a null pointer.
+ *     <br>4. The **installStatus** parameter is a null pointer.
+ *     <br>5. The value of the **count** parameter is **0** or greater than 5.
+ *     <br>6. The value of **installStatusSize** is less than that of **count**. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED} if IPC failed. </li>
+ *     </ul>
  * @since 26.0.1
  */
 int32_t OH_AudioSuite_IsFeatureInstalled(OH_AudioSuite_DownloadManager *downloadManager,
@@ -320,20 +331,29 @@ int32_t OH_AudioSuite_IsFeatureInstalled(OH_AudioSuite_DownloadManager *download
     bool *installStatus, uint32_t installStatusSize);
 
 /**
- * @brief Get download status of features in batch.
+ * @brief Obtains the current statuses of features.
+ * If the operation is successful, the valid number of **statusInfos** is **count**. If the operation fails, the valid
+ * number of **statusInfos** is **0**.
  * @systemapi
- * @param downloadManager [in] Download manager handle.
+ * @param downloadManager [in] Handle to the download manager.
  * @param featureNames [in] Array of feature names.
- * @param count [in] Number of feature names in the input array.
- * @param statusInfos [out] Caller-allocated array to receive download status.
- * @param statusInfosSize [in] Capacity of the caller-allocated output array. Must be at least count.
+ * @param count [in] Number of feature names in the **featureNames** array. The value range is [1, 5].
+ * @param statusInfos [out] Array of feature statuses allocated by the caller.
+ * @param statusInfosSize [in] Size of the **statusInfos** array allocated by the caller. The value must be greater
+ *     than or equal to that of **count**.
  * @return <ul>
- *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS} If the execution is successful.</li>
- *         <li>202 Permission verification failed. A non-system application calls a system API.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} If downloadManager, featureNames, statusInfos is nullptr,
- *             count is 0, or statusInfosSize is less than count.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED} If IPC communication fails.</li>
- *         </ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if the operation is successful. </li>
+ *     <li>202 if the permission verification fails. A non-system application calls a system API. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if a parameter is nullptr or invalid. Possible causes are as
+ *     follows:
+ *     <br>1. The **downloadManager** parameter is a null pointer.
+ *     <br>2. The **featureNames** parameter is a null pointer.
+ *     <br>3. The value of the **featureNames** parameter is a null pointer.
+ *     <br>4. The **statusInfos** parameter is a null pointer.
+ *     <br>5. The value of the **count** parameter is **0** or greater than 5.
+ *     <br>6. The value of **statusInfosSize** is less than that of **count**. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED} if IPC failed. </li>
+ *     </ul>
  * @since 26.0.1
  */
 int32_t OH_AudioSuite_GetFeatureStatus(
@@ -342,22 +362,31 @@ int32_t OH_AudioSuite_GetFeatureStatus(
     OH_AudioSuite_DownloadStatusInfo *statusInfos, uint32_t statusInfosSize);
 
 /**
- * @brief Get new version information of features in batch.
+ * @brief Obtains the new version information of features.
+ * If the operation is successful, the valid number of **versionInfos** is **count**. If the operation fails, the valid
+ * number of **versionInfos** is **0**.
  * @systemapi
- * @param downloadManager [in] Download manager handle.
+ * @param downloadManager [in] Handle to the download manager.
  * @param featureNames [in] Array of feature names.
- * @param count [in] Number of feature names in the input array.
- * @param versionInfos [out] Caller-allocated array to receive version info.
- * @param versionInfosSize [in] Capacity of the caller-allocated output array. Must be at least count.
+ * @param count [in] Number of feature names in the **featureNames** array. The value range is [1, 5].
+ * @param versionInfos [out] Array of version information allocated by the caller.
+ * @param versionInfosSize [in] Size of the version information allocated by the caller. The value must be greater
+ *     than or equal to that of **count**.
  * @return <ul>
- *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS} If the execution is successful.</li>
- *         <li>202 Permission verification failed. A non-system application calls a system API.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} If downloadManager, featureNames, versionInfos is nullptr,
- *             count is 0, or versionInfosSize is less than count.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED} If IPC communication fails.</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_NETWORK_CONDITION_NOT_MET} Required network conditions not met.
- *             The current network status is unavailable.</li>
- *         </ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if the operation is successful. </li>
+ *     <li>202 if the permission verification fails. A non-system application calls a system API. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if a parameter is nullptr or invalid. Possible causes are as
+ *     follows:
+ *     <br>1. The **downloadManager** parameter is a null pointer.
+ *     <br>2. The **featureNames** parameter is a null pointer.
+ *     <br>3. The value of the **featureNames** parameter is a null pointer.
+ *     <br>4. The **versionInfos** parameter is a null pointer.
+ *     <br>5. The value of the **count** parameter is **0** or greater than 5.
+ *     <br>6. The value of **versionInfosSize** is less than that of **count**. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED} if IPC failed. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_NETWORK_CONDITION_NOT_MET} if the current network status is unavailable.
+ *     </li>
+ *     </ul>
  * @since 26.0.1
  */
 int32_t OH_AudioSuite_GetNewVersionInfo(

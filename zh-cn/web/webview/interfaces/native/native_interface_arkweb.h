@@ -285,7 +285,7 @@ void OH_NativeArkWeb_RegisterAsyncThreadJavaScriptProxy(const char* webTag,
  * - 页面的加载必须在调用本套接口的组件中进行。
  * - 当相似度较低时，系统将判定为跳变过大，启用插帧会失败。
  *
- * @permission ohos.permission.INTERNET and ohos.permission.GET_NETWORK_INFO
+ * @permission ohos.permission.INTERNET 和 ohos.permission.GET_NETWORK_INFO
  * @param webTag Web组件名称。
  * @param key 唯一标识本页面的key值。必须与{@link OH_NativeArkWeb_GetBlanklessInfoWithKey}接口的key值相同。
  *     <br>合法取值范围：非空，长度不超过2048个字符。
@@ -328,7 +328,7 @@ void OH_NativeArkWeb_ClearBlanklessLoadingCache(const char* key[], uint32_t size
  * - 启用无白屏加载的页面会带来一定的资源开销，开销的大小与Web组件的分辨率相关。假设分辨率的宽度和高度分别为：w, h。页面在打开阶段会增加峰值内存，增加量约为12*w*h B。
  * 页面打开后，内存会被回收，不影响稳态内存。增加固态应用缓存的大小，每个页面增加的缓存约w*h/10 B，缓存位于应用缓存的位置。
  *
- * @permission ohos.permission.INTERNET and ohos.permission.GET_NETWORK_INFO
+ * @permission ohos.permission.INTERNET 和 ohos.permission.GET_NETWORK_INFO
  * @param webTag Web组件名称。
  * @param key 唯一标识本页面的key值。
  *     <br>合法取值范围：非空，长度不超过2048个字符。
@@ -398,7 +398,7 @@ ArkWebEngineVersion OH_NativeArkWeb_GetActiveWebEngineVersion();
  * @brief 设置是否延后初始化ArkWeb内核，不调用该方法时，默认不延后初始化ArkWeb内核。典型使用场景：应用启动时暂不需要使用Web功能，希望延迟内核初始化以节省启动资源；
  * 应用只需要使用CookieManager而暂时不需要Web组件渲染等。
  *
- * > **NOTE**
+ * > **说明：**
  * >
  * > - 该接口为全局静态方法，须在使用ArkWeb组件和初始化ArkWeb内核前调用，否则该设置无效。
  * > - 该接口仅适用于调用后会初始化CookieManager的接口，比如{@link ArkWeb_CookieManagerAPI}模块中的接口。调用本接口后，再调用适用的接口，

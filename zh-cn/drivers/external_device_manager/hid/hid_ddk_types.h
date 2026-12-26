@@ -49,7 +49,6 @@ extern "C" {
  * @brief 表示HID事件信息结构体，包含事件类型、事件编码和事件值，用于描述输入设备的上报事件。在驱动开发场景中，该结构体用于传递和识别各类HID设备产生的事件。
  *
  * @since 11
- * @version 1.0
  */
 typedef struct Hid_EmitItem {
     /**
@@ -70,7 +69,6 @@ typedef struct Hid_EmitItem {
  * @brief 输入设备特性定义。
  *
  * @since 11
- * @version 1.0
  */
 typedef enum {
     /**
@@ -107,7 +105,6 @@ typedef enum {
  * @brief 设备基本信息，用于表示HID设备的名称、厂商ID、产品ID等基本属性，在创建和操作HID设备时作为设备标识使用。
  *
  * @since 11
- * @version 1.0
  */
 typedef struct Hid_Device {
     /**
@@ -144,7 +141,6 @@ typedef struct Hid_Device {
  * @brief 事件类型。用于标识HID设备产生的事件类别，在驱动开发中用于事件分类和处理。
  *
  * @since 11
- * @version 1.0
  */
 typedef enum {
     /**
@@ -173,7 +169,6 @@ typedef enum {
  * @brief 同步事件编码。
  *
  * @since 11
- * @version 1.0
  */
 typedef enum {
     /**
@@ -198,7 +193,6 @@ typedef enum {
  * @brief 键值编码。包括键盘、鼠标、触摸屏等输入设备的按键和事件编码。
  *
  * @since 11
- * @version 1.0
  */
 typedef enum {
     /**
@@ -647,7 +641,6 @@ typedef enum {
  * @brief 绝对坐标编码。
  * 
  * @since 11
- * @version 1.0
  */
 typedef enum {
     /**
@@ -760,7 +753,6 @@ typedef enum {
  * @brief 相对坐标编码。
  *
  * @since 11
- * @version 1.0
  */
 typedef enum {
     /**
@@ -821,7 +813,6 @@ typedef enum {
  * @brief 不适合其他类型的输入事件编码。
  *
  * @since 11
- * @version 1.0
  */
 typedef enum {
     /**
@@ -854,7 +845,6 @@ typedef enum {
  * @brief 事件类型编码数组，用于存储HID设备支持的事件类型信息。
  *
  * @since 11
- * @version 1.0
  */
 typedef struct Hid_EventTypeArray {
     /**
@@ -871,7 +861,6 @@ typedef struct Hid_EventTypeArray {
  * @brief 键值属性编码数组，用于存储HID设备支持的键值编码信息。
  *
  * @since 11
- * @version 1.0
  */
 typedef struct Hid_KeyCodeArray {
     /**
@@ -888,7 +877,6 @@ typedef struct Hid_KeyCodeArray {
  * @brief 绝对坐标属性数组，用于存储HID设备的多个绝对坐标轴的属性信息，支持描述如触摸屏、游戏摇杆等输入设备的坐标特征，适用于需要精确读取和处理多维输入数据的驱动开发场景，例如在手柄、触摸板等输入设备中记录轴位数据。
  *
  * @since 11
- * @version 1.0
  */
 typedef struct Hid_AbsAxesArray {
     /**
@@ -905,7 +893,6 @@ typedef struct Hid_AbsAxesArray {
  * @brief 相对坐标属性编码数组，用于存储HID设备支持的相对坐标属性信息。
  *
  * @since 11
- * @version 1.0
  */
 typedef struct Hid_RelAxesArray {
     /**
@@ -922,7 +909,6 @@ typedef struct Hid_RelAxesArray {
  * @brief 其他特殊事件属性数组，用于存储HID设备支持的特殊事件信息。
  *
  * @since 11
- * @version 1.0
  */
 typedef struct Hid_MscEventArray {
     /**
@@ -939,7 +925,6 @@ typedef struct Hid_MscEventArray {
  * @brief 设备事件属性，包括事件类型、键值、绝对坐标、相对坐标等各类事件属性编码及取值范围。用于HID设备的属性配置，适用于需要精细化管理输入事件的场景。使用结构体前，需根据HID设备规范初始化所有成员变量。
  *
  * @since 11
- * @version 1.0
  */
 typedef struct Hid_EventProperties {
     /**
@@ -985,7 +970,6 @@ typedef struct Hid_EventProperties {
  * @brief HID DDK错误码定义。
  *
  * @since 11
- * @version 1.0
  */
 typedef enum {
     /**

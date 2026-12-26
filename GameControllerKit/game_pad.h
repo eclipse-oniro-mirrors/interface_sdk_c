@@ -17,7 +17,8 @@
  * @addtogroup GameController
  * @{
  *
- * @brief Provides APIs for game controller capability.
+ * @brief Provides game controller APIs for adapting games to controller peripherals, enabling features such as
+ * peripheral connection and disconnection detection, button event listening, and axis event listening.
  *
  * @since 21
  */
@@ -25,10 +26,10 @@
 /**
  * @file game_pad.h
  * @brief Defines APIs for gamepads.
- *
- * @kit GameControllerKit
- * @library libohgame_controller.z.so
  * @syscap SystemCapability.Game.GameController
+ * @include <GameControllerKit/game_pad.h>
+ * @library libohgame_controller.z.so
+ * @kit GameControllerKit
  * @since 21
  */
 
@@ -309,20 +310,20 @@ GameController_ErrorCode OH_GamePad_ButtonC_RegisterButtonInputMonitor(
 GameController_ErrorCode OH_GamePad_ButtonC_UnregisterButtonInputMonitor(void);
 
 /**
- * @brief Registers a callback for nonstandard button events.
+ * @brief Registers a callback for the nonstandard button event.
  *
- * @param inputMonitorCallback [in] Callback function {@link GamePad_ButtonInputMonitorCallback}, which cannot be null.
- * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned.</li>     <li>If **
- *     inputMonitorCallback** is null, {@link GAME_CONTROLLER_PARAM_ERROR} is returned.</li></ul>
+ * @param inputMonitorCallback Callback function {@link GamePad_ButtonInputMonitorCallback}, which cannot be null.
+ * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned. </li>
+ *     <li>If **inputMonitorCallback** is null, {@link GAME_CONTROLLER_PARAM_ERROR} is returned. </li></ul>
  * @since 26.0.1
- * @see {@link OH_GamePad_ButtonNonstandard_UnregisterButtonInputMonitor} unregisters the callback for nonstandard 
- *     button events.
+ * @see {@link OH_GamePad_ButtonNonstandard_UnregisterButtonInputMonitor} Unregisters the callback for the
+ *     nonstandard button event.
  */
 GameController_ErrorCode OH_GamePad_ButtonNonstandard_RegisterButtonInputMonitor(
     GamePad_ButtonInputMonitorCallback inputMonitorCallback);
 
 /**
- * @brief Unregisters the callback for nonstandard button events.
+ * @brief Unregisters the callback for the nonstandard button event.
  *
  * @return If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned.
  * @since 26.0.1

@@ -13,6 +13,9 @@
  * limitations under the License.
  */
 
+#ifndef NET_SSL_C_TYPE_H
+#define NET_SSL_C_TYPE_H
+
 /**
  * @addtogroup netstack
  * @{
@@ -33,9 +36,6 @@
  * @since 11
  * @version 1.0
  */
-
-#ifndef NET_SSL_C_TYPE_H
-#define NET_SSL_C_TYPE_H
 
 #include <stdint.h>
 #ifdef __cplusplus
@@ -98,7 +98,7 @@ struct NetStack_CertBlob {
  */
 typedef enum NetStack_CertificatePinningKind {
     /**
-     * Public key lock type.
+     * Public key pinning type.
      */
     PUBLIC_KEY
 } NetStack_CertificatePinningKind;
@@ -111,7 +111,7 @@ typedef enum NetStack_CertificatePinningKind {
  */
 typedef enum NetStack_HashAlgorithm {
     /**
-     * Sha256
+     * Sha256.
      */
     SHA_256
 } NetStack_HashAlgorithm;
@@ -123,14 +123,30 @@ typedef enum NetStack_HashAlgorithm {
  * @version 1.0
  */
 typedef struct NetStack_CertificatePinning {
-    /** Certificate lock type */
+    /**
+     * Certificate lock type.
+     */
     NetStack_CertificatePinningKind kind;
-    /** Hash algorithm */
+    /**
+     * Hash algorithm.
+     */
     NetStack_HashAlgorithm hashAlgorithm;
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wc11-extensions"
+#elif defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
+#endif
     /** Hash value */
     union {
         char *publicKeyHash;
     };
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 } NetStack_CertificatePinning;
 
 /**
@@ -155,4 +171,5 @@ typedef struct NetStack_Certificates {
 #endif
 
 /** @} */
+
 #endif // NET_SSL_C_TYPE_H

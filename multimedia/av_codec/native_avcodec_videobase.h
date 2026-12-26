@@ -124,6 +124,42 @@ extern const char *OH_MD_KEY_VIDEO_METADATA_ROI_SEM_LABEL;
 extern const char *OH_MD_KEY_VIDEO_ENCODER_WITH_LOWPOWER_CAMERA;
 
 /**
+ * @brief Key for enabling openGOP encoding. The value type is int32_t (0 or 1).
+ * - **1**: OpenGOP (The key frame can be CRA (H.265), and subsequent frames can be referenced across GOPs.)
+ * - **0** is closedGOP (The key frame is IDR, and subsequent frames cannot be referenced across GOPs.)
+ * This key is optional and applies only to the video encoder. The default value is 0 (closed GOP).
+ * OpenGOP is valid only on platforms that have the B-frame encoding {@link OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME}
+ * capability.
+ * If the key is configured on unsupported platforms, {@link AV_ERR_INVALID_VAL} is returned.
+ * It is recommended that developers reconfigure encoding parameters.
+ * Or use the {@link OH_AVCapability_IsFeatureSupported} first.
+ * Query the {@link OH_AVCapabilityFeature::VIDEO_ENCODER_OPEN_GOP} and configure the encoder
+ * after confirming that the platform capability is supported.
+ *
+ * This key is optional for H.265 encoding and takes effect only in the {@link OH_VideoEncoder_Configure} configuration
+ * phase.
+ *
+ * @since 26.1.0
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_OPEN_GOP;
+
+/**
+ * @brief Configures the key for decoding only I-frames. Value type: int32_t (0 or 1)
+ * - **1**: The video decoder decodes only I frames.
+ * - **0** (default value): The video decoder decodes all frames.
+ * This key is an optional parameter for video decoding and applies only to video decoders.
+ *
+ * Returns {@link AV_ERR_INVALID_VAL} if the key is configured on an unsupported platform.
+ * R&D engineers are advised to reconfigure decoding parameters.
+ * Or use {@link OH_AVCapability_IsFeatureSupported} first.
+ * Query the {@link OH_AVCapabilityFeature::VIDEO_DECODER_ONLY_I_FRAME} and configure the decoder,
+ * This key takes effect only in the {@link OH_VideoDecoder_Configure} configuration.
+ * Phase.
+ * @since 26.1.0
+ */
+extern const char *OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME;
+
+/**
  * @brief The semantic labels for Region of Interest (ROI) in video encoding.
  *
  * @since 26.0.0

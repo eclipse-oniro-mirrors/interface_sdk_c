@@ -206,6 +206,11 @@ typedef enum OH_AudioSuite_SystemNodeType {
      * @since 26.0.0
      */
     OH_AUDIOSUITE_EFFECT_NODE_SYSTEM_TYPE_VOICE_BEAUTIFIER = 302,
+    /**
+     * @brief The metronome effect node.
+     * @since 26.1.0
+     */
+    OH_AUDIOSUITE_EFFECT_NODE_SYSTEM_TYPE_METRONOME = 303,
 } OH_AudioSuite_SystemNodeType;
 
 /**
@@ -338,6 +343,11 @@ typedef enum {
      * @since 22
      */
     AUDIOSUITE_ERROR_MEMORY_ALLOC_FAILED = 13,
+    /**
+     * @brief Permission verification failed. A non-system application uses the system API.
+     * @since 26.1.0
+     */
+    AUDIOSUITE_ERROR_NOT_SYSTEM_APP = 202,
 } OH_AudioSuite_Result;
 /**
  * @brief Define the audio sample format.
@@ -1112,6 +1122,94 @@ typedef enum {
      */
     GENERAL_VOICE_CHANGE_TYPE_WAR = 10,
 } OH_AudioSuite_GeneralVoiceChangeType;
+
+/**
+ * @brief Maximum length of a metronome style name, including the terminator, in bytes.
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+#define OH_AUDIO_SUITE_METRONOME_STYLE_NAME_MAX_LEN 128
+
+/**
+ * @brief Maximum number of metronome styles.
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+#define OH_AUDIO_SUITE_METRONOME_STYLE_MAX_COUNT 128
+
+/**
+ * @brief Defines a list of metronome style names. The style name list is obtained through
+ * {@link OH_AudioSuite_GetSupportedMetronomeStyles}.
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+typedef struct OH_AudioSuite_MetronomeStyleNames {
+    /**
+     * @brief Actual number of styles, that is, the number of valid elements in styleNames. The value range is
+     * [0, OH_AUDIO_SUITE_METRONOME_STYLE_MAX_COUNT].
+     * @since 26.1.0
+     */
+    uint32_t styleCount;
+    /**
+     * @brief Style name list. Each line contains a style name.
+     * @since 26.1.0
+     */
+    char styleNames[OH_AUDIO_SUITE_METRONOME_STYLE_MAX_COUNT][OH_AUDIO_SUITE_METRONOME_STYLE_NAME_MAX_LEN];
+} OH_AudioSuite_MetronomeStyleNames;
+
+/**
+ * @brief Defines the types of resources that can be installed on the audio editing node.
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+typedef enum OH_AudioSuite_ResourceType {
+    /**
+     * @brief The metronome default style resource.
+     * @since 26.1.0
+     */
+    OH_AUDIO_SUITE_RESOURCE_TYPE_METRONOME_DEFAULT = 0,
+    /**
+     * @brief A metronome custom style resource.
+     * @since 26.1.0
+     */
+    OH_AUDIO_SUITE_RESOURCE_TYPE_METRONOME_CUSTOM = 1,
+} OH_AudioSuite_ResourceType;
+
+/**
+ * @brief Maximum length of a resource file name, including the terminator. The unit is byte.
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+#define OH_AUDIO_SUITE_RESOURCE_FILE_NAME_MAX_LEN 256
+
+/**
+ * @brief Define the resource file to be installed.
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+typedef struct OH_AudioSuite_ResourceFileInfo {
+    /**
+     * @brief Resource file name, which cannot contain the path separator.
+     * @since 26.1.0
+     */
+    char fileName[OH_AUDIO_SUITE_RESOURCE_FILE_NAME_MAX_LEN];
+    /**
+     * @brief File descriptor of the resource file.
+     * @since 26.1.0
+     */
+    int32_t fd;
+    /**
+     * @brief Size of a resource file, in bytes.
+     * @since 26.1.0
+     */
+    int64_t fileSize;
+} OH_AudioSuite_ResourceFileInfo;
 
 #ifdef __cplusplus
 }

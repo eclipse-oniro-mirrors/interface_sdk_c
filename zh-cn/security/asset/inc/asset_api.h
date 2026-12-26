@@ -22,7 +22,6 @@
  *
  * @since 11
  */
-
 /**
  * @file asset_api.h
  *
@@ -148,6 +147,7 @@ int32_t OH_Asset_Update(const Asset_Attr *query, uint32_t queryCnt,
  *     {@link ASSET_ACCESS_TOKEN_ERROR} 24000013 - 访问控制服务异常。
  *     {@link ASSET_LIMIT_EXCEEDED} 24000016 - 缓存数量超限。
  *     {@link ASSET_UNSUPPORTED} 24000017 - 该子功能不支持。
+ * @release OH_Asset_FreeBlob {challenge}
  * @since 11
  */
 int32_t OH_Asset_PreQuery(const Asset_Attr *query, uint32_t queryCnt, Asset_Blob *challenge);
@@ -176,6 +176,7 @@ int32_t OH_Asset_PreQuery(const Asset_Attr *query, uint32_t queryCnt, Asset_Blob
  *     {@link ASSET_ACCOUNT_ERROR} 24000012 - 账号系统服务异常。
  *     {@link ASSET_ACCESS_TOKEN_ERROR} 24000013 - 访问控制服务异常。
  *     {@link ASSET_UNSUPPORTED} 24000017 - 该子功能不支持。
+ * @release OH_Asset_FreeResultSet {resultSet}
  * @since 11
  */
 int32_t OH_Asset_Query(const Asset_Attr *query, uint32_t queryCnt, Asset_ResultSet *resultSet);

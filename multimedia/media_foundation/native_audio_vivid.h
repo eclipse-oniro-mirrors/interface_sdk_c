@@ -220,6 +220,7 @@ typedef struct OH_AudioVividMetaBuilderStruct OH_AudioVividMetaBuilder;
  *     <br>{@link AV_ERR_INVALID_VAL}: The **builder** or **format** parameter is a null pointer or invalid.
  *     <br>{@link AV_ERR_UNSUPPORT}: This function is not supported on the device.
  *     <br>{@link AV_ERR_UNKNOWN}: Failed to create the builder. This is an unknown error. Check the log for details.
+ * @release OH_AudioVividMetaBuilder_Destroy {builder}
  * @since 26.0.0
  */
 OH_AVErrCode OH_AudioVividMetaBuilder_Create(OH_AudioVividMetaBuilder **builder, const OH_AVFormat *format);
@@ -322,6 +323,7 @@ OH_AVErrCode OH_AudioVividMetaBuilder_Destroy(OH_AudioVividMetaBuilder *builder)
  *     <br>{@link AV_ERR_INVALID_VAL}: builder is nullptr.
  *     <br>{@link AV_ERR_UNSUPPORT}: current device not support this function.
  *     <br>{@link AV_ERR_UNKNOWN}: create builder fail with unknown error. For details, check logs.
+ * @release OH_AudioVividMetaBuilder_Destroy {builder}
  * @since 26.0.0
  */
 OH_AVErrCode OH_AudioVividMetaBuilder_CreateEmptyBuilder(OH_AudioVividMetaBuilder **builder);

@@ -31,14 +31,14 @@
  *     <br>
  *     <br>生命周期管理：本模块遵循严格的创建/销毁配对原则和绑定/解绑配对原则：
  *     <br>
- *     <br>- 绑定/解绑配对：OH_InputMethodController_Attach必须与OH_InputMethodController_Detach配对调用，未解绑会导致输入法
+ *     <br>- 绑定/解绑配对：{@link OH_InputMethodController_Attach}必须与{@link OH_InputMethodController_Detach}配对调用，未解绑会导致输入法
  * 资源泄漏。
  *     <br>- 创建/销毁配对：所有Create函数创建的对象必须通过对应的Destroy函数销毁，否则会导致内存泄漏。
  *     <br>- 调用顺序：先创建依赖对象（TextEditorProxy、AttachOptions），再执行Attach绑定，绑定成功后使用InputMethodProxy交
  * 互，最后Detach解绑并销毁所有创建的对象。
  *     <br>
  *     <br>线程安全：本模块的API非线程安全，建议在主线程调用。TextEditorProxy的回调执行线程可通过
- * OH_TextEditorProxy_SetCallbackInMainThread配置。
+ * {@link OH_TextEditorProxy_SetCallbackInMainThread}配置。
  *
  *     <br>模块架构: 本模块由9个头文件组成，按职责分为四层：
  *     <br>
@@ -75,7 +75,7 @@
  *     <br>
  *     <br>InputMethod_TextAvoidInfo描述了编辑框在屏幕上的位置和高度信息，输入法框架根据这些信息计算避让区域，使编辑框在键盘弹起
  * 时能够自动上移或调整布局，确保用户可见并可操作输入区域。该结构体作为InputMethod_TextConfig的子属性，通过
- * OH_TextConfig_GetTextAvoidInfo从TextConfig中获取，用于向输入法框架传递编辑框的避让参数。
+ * {@link OH_TextConfig_GetTextAvoidInfo}从TextConfig中获取，用于向输入法框架传递编辑框的避让参数。
  *
  * @include <inputmethod/inputmethod_text_avoid_info_capi.h>
  * @library libohinputmethod.so
@@ -100,30 +100,27 @@ extern "C" {
  * 取值原则：大于0的有效高度值）确定编辑框在屏幕上的完整垂直范围（positionY到positionY+height），并与键盘占据的屏幕区域进行比较，
  * 计算是否需要避让以及避让的偏移量。
  *     <br>
- *     <br>使用场景：在编辑框与输入法服务绑定后（通过OH_InputMethodController_Attach），编辑框客户端通过
+ *     <br>使用场景：在编辑框与输入法服务绑定后（通过{@link OH_InputMethodController_Attach}），编辑框客户端通过
  * InputMethod_TextConfig将TextAvoidInfo传递给输入法框架。输入法框架在键盘弹起时读取避让信息，判断编辑框是否处于键盘遮挡区域，并
  * 触发相应的避让调整。该结构体也可由输入法应用读取，用于了解编辑框的屏幕位置以优化键盘布局。
  *     <br>
  *     <br>相关函数：<br>
  * | 函数 | 说明 |
  * | --- | --- |
- * | [OH_TextAvoidInfo_Create](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_create) | 创建
+ * | {@link OH_TextAvoidInfo_Create} | 创建
  * InputMethod_TextAvoidInfo实例 |
- * | [OH_TextAvoidInfo_Destroy](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_destroy) | 销毁
+ * | {@link OH_TextAvoidInfo_Destroy} | 销毁
  * InputMethod_TextAvoidInfo实例 |
- * | [OH_TextAvoidInfo_SetPositionY](capi-inputmethod-text-avoid-info-capi-h.
- *md#oh_textavoidinfo_setpositiony) | 设置Y坐标值 |
- * | [OH_TextAvoidInfo_SetHeight](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_setheight) | 设置高度值 |
- * | [OH_TextAvoidInfo_GetPositionY](capi-inputmethod-text-avoid-info-capi-h.
- *md#oh_textavoidinfo_getpositiony) | 获取Y坐标值 |
- * | [OH_TextAvoidInfo_GetHeight](capi-inputmethod-text-avoid-info-capi-h.md#oh_textavoidinfo_getheight) | 获取高度值 |
- * | [OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h.
- *md#oh_textconfig_gettextavoidinfo) | 从TextConfig中获取TextAvoidInfo |
+ * | {@link OH_TextAvoidInfo_SetPositionY} | 设置Y坐标值 |
+ * | {@link OH_TextAvoidInfo_SetHeight} | 设置高度值 |
+ * | {@link OH_TextAvoidInfo_GetPositionY} | 获取Y坐标值 |
+ * | {@link OH_TextAvoidInfo_GetHeight} | 获取高度值 |
+ * | {@link OH_TextConfig_GetTextAvoidInfo} | 从TextConfig中获取TextAvoidInfo |
  *     <br>
  *     <br>相关结构体：<br>
  * | 结构体 | 说明 |
  * | --- | --- |
- * | [InputMethod_TextConfig](capi-inputmethod-inputmethod-textconfig.md) | 文本输入框配置结构体，TextAvoidInfo作
+ * | {@link InputMethod_TextConfig} | 文本输入框配置结构体，TextAvoidInfo作
  * 为其子属性被包含 |
  *     <br>
  *     <br>句柄与所有权：仅可使用本API创建的有效句柄或框架提供的借用句柄；仅可销毁独立创建的对象。
@@ -144,7 +141,7 @@ typedef struct InputMethod_TextAvoidInfo InputMethod_TextAvoidInfo;
  * 过InputMethod_TextConfig将该信息传递给输入法框架。输入法框架根据避让信息计算键盘弹起后的编辑框调整区域。
  *     <br>
  *     <br>使用后效果：成功调用后返回一个新创建的InputMethod_TextAvoidInfo实例指针，该实例包含指定的positionY和height值。调用
- * 方需负责该实例的生命周期管理，在使用完毕后必须调用OH_TextAvoidInfo_Destroy销毁实例以释放内存。
+ * 方需负责该实例的生命周期管理，在使用完毕后必须调用{@link OH_TextAvoidInfo_Destroy}销毁实例以释放内存。
  *
  * @param positionY 表示输入框位置的Y坐标值，单位px。Y坐标值即输入框顶点与物理屏幕上侧距离的绝对值，单位px。取值范围≥0，建议使用
  * 物理屏幕的实际坐标值。若传入负值，创建仍会成功，但该值在实际避让计算中无意义。
@@ -164,10 +161,10 @@ InputMethod_TextAvoidInfo *OH_TextAvoidInfo_Create(double positionY, double heig
  *     <br>使用场景：当TextAvoidInfo实例不再使用时，调用此函数销毁实例。必须在Create函数成功返回后、且实例不再被任何其他对象引用
  * 时调用。
  *     <br>
- *     <br>生命周期管理：OH_TextAvoidInfo_Create和OH_TextAvoidInfo_Destroy必须配对使用，每个Create创建的实例必须有对应的
+ *     <br>生命周期管理：{@link OH_TextAvoidInfo_Create}和{@link OH_TextAvoidInfo_Destroy}必须配对使用，每个Create创建的实例必须有对应的
  * Destroy调用，否则会导致内存泄漏。调用Destroy后，原指针变为无效指针，不应再被使用。
  *     <br>
- *     <br>前置条件：info参数应为OH_TextAvoidInfo_Create成功返回的非NULL指针。
+ *     <br>前置条件：info参数应为{@link OH_TextAvoidInfo_Create}成功返回的非NULL指针。
  *     <br>仅独立创建的对象归调用者所有。TextConfig获取接口返回的是借用视图，不可将其传入本接口。
  *     对借用视图的销毁请求会被拒绝，且不会释放其所属的TextConfig。销毁后不可继续使用原指针。
  *     <br>
@@ -184,7 +181,7 @@ void OH_TextAvoidInfo_Destroy(InputMethod_TextAvoidInfo *info);
  *     <br>使用场景：当编辑框位置发生变化时（如窗口移动、布局调整），需要更新避让信息中的Y坐标值，使输入法框架能够根据最新位置重新
  * 计算避让区域。
  *     <br>
- *     <br>前置条件：info参数必须为OH_TextAvoidInfo_Create成功返回的非NULL指针，
+ *     <br>前置条件：info参数必须为{@link OH_TextAvoidInfo_Create}成功返回的非NULL指针，
  *     或TextConfig返回且仍有效的借用视图。
  *
  * @param info 指向即将被设置值的{@link InputMethod_TextAvoidInfo}实例的指针。不允许传入NULL指针，否则返回
@@ -207,7 +204,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_SetPositionY(InputMethod_TextAvoidInfo *i
  *     <br>使用场景：当编辑框高度发生变化时（如布局调整、窗口缩放），需要更新避让信息中的高度值，使输入法框架能够根据最新高度重新
  * 计算避让区域。避让区域计算依赖于positionY和height的组合，确保编辑框在键盘弹起时不被遮挡。
  *     <br>
- *     <br>前置条件：info参数必须为OH_TextAvoidInfo_Create成功返回的非NULL指针，
+ *     <br>前置条件：info参数必须为{@link OH_TextAvoidInfo_Create}成功返回的非NULL指针，
  *     或TextConfig返回且仍有效的借用视图。
  *
  * @param info 指向即将被设置值的{@link InputMethod_TextAvoidInfo}实例的指针。不允许传入NULL指针，否则返回
@@ -229,7 +226,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_SetHeight(InputMethod_TextAvoidInfo *info
  *     <br>使用场景：输入法应用在处理避让逻辑时，需要获取编辑框的Y坐标值，以确定编辑框在屏幕上的垂直位置，从而判断是否需要调整编辑
  * 框位置或布局。
  *     <br>
- *     <br>前置条件：info参数必须为OH_TextAvoidInfo_Create成功返回的非NULL指针，
+ *     <br>前置条件：info参数必须为{@link OH_TextAvoidInfo_Create}成功返回的非NULL指针，
  *     或TextConfig返回且仍有效的借用视图；positionY输出参数必须为非NULL的double类型指
  * 针，且由调用方分配内存。
  *
@@ -253,7 +250,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_GetPositionY(InputMethod_TextAvoidInfo *i
  *     <br>使用场景：输入法应用在处理避让逻辑时，需要获取编辑框的高度值，结合Y坐标值确定编辑框在屏幕上的完整垂直范围（positionY到
  * positionY+height），从而判断编辑框是否会被键盘遮挡。
  *     <br>
- *     <br>前置条件：info参数必须为OH_TextAvoidInfo_Create成功返回的非NULL指针，
+ *     <br>前置条件：info参数必须为{@link OH_TextAvoidInfo_Create}成功返回的非NULL指针，
  *     或TextConfig返回且仍有效的借用视图；height输出参数必须为非NULL的double类型指针，且
  * 由调用方分配内存。
  *

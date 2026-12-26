@@ -443,19 +443,19 @@ extern const char *OH_AVCODEC_MIMETYPE_IMAGE_BMP;
 
 /* 枚举音频编解码器的MIME类型。 */
 /**
- * @brief Audio Vivid音频解码器的MIME类型。
+ * @brief Audio Vivid音频编解码器的MIME类型。
  *
  * @since 11
  */
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VIVID;
 /**
- * @brief AMR_NB音频解码器的MIME类型。
+ * @brief AMR_NB音频编解码器的MIME类型。
  *
  * @since 11
  */
 extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB;
 /**
- * @brief AMR_WB音频解码器的MIME类型。
+ * @brief AMR_WB音频<!--RP4--><!--RP4End-->解码器的MIME类型。
  *
  * @since 11
  */
@@ -1063,6 +1063,21 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_LAYER_ID;
  * @since 12
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
+
+/**
+ * @brief 用于查询视频编码器支持的最大ROI数量的键，值类型为int32_t。
+ * 本键值仅支持查询，不支持设置；配置ROI区域请使用{@link OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS}。
+ *
+ * 获取本键值的步骤如下：
+ * 1. 通过{@link OH_AVCapability_IsFeatureSupported}查询{@link VIDEO_ENCODER_ROI}：
+ * 返回true表示支持ROI编码，继续步骤2；返回false表示不支持，查询结束。
+ * 2. 以{@link VIDEO_ENCODER_ROI}为入参，通过{@link OH_AVCapability_GetFeatureProperties}获取{@link OH_AVFormat}。
+ * 3. 通过{@link OH_AVFormat_GetIntValue}读取本键值：
+ * 返回true表示获取成功，最大ROI数量写入出参；返回false表示获取失败，出参不被修改。建议将出参初始化为0。
+ *
+ * @since 26.1.0
+ */
+extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_ROI_COUNT;
 
 /**
  * @brief 标记当前帧为长期参考帧（LTR）的键，值类型为int32_t，

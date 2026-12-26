@@ -3383,6 +3383,317 @@ typedef enum {
     OH_ARKUI_ARCDIRECTION_NINE_CLOCK_DIRECTION = 2
 } OH_ArkUI_ArcDirection;
 
+
+/**
+ * @brief Defines the color space enumeration.
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief Unknown color space.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_UNKNOWN = 0,
+    /**
+     * @brief Color space based on Adobe RGB.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_ADOBE_RGB = 1,
+    /**
+     * @brief Color space based on SMPTE RP 431-2-2007 and IEC 61966-2.1:1999.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_DCI_P3 = 2,
+    /**
+     * @brief Color space based on SMPTE RP 431-2-2007 and IEC 61966-2.1:1999.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_DISPLAY_P3 = 3,
+    /**
+     * @brief Standard red-green-blue (SRGB) color space based on IEC 61966-2.1:1999.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_SRGB = 4,
+    /**
+     * @brief Color space defined by developers.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_CUSTOM = 5,
+    /**
+     * @brief The color space is based on ITU-R BT.709.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT709 = 6,
+    /**
+     * @brief The color space is based on ITU-R BT.601.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT601_EBU = 7,
+    /**
+     * @brief The color space is based on ITU-R BT.601.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C = 8,
+    /**
+     * @brief The color space is based on ITU-R BT.2020.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_HLG = 9,
+    /**
+     * @brief The color space is based on ITU-R BT.2020.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_PQ = 10,
+    /**
+     * @brief Color space with P3_D65 as the primary color, HLG as the transfer characteristic, and Full as the color
+     * range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_P3_HLG = 11,
+    /**
+     * @brief Color space with P3_D65 as the primary color, PQ as the transfer characteristic, and Full as the color
+     * range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_P3_PQ = 12,
+    /**
+     * @brief Color space whose primary color is ADOBE_RGB, transfer characteristic is ADOBE_RGB, and color range is
+     * Limit.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_ADOBE_RGB_LIMIT = 13,
+    /**
+     * @brief Color space with P3_D65 as the primary color, SRGB as the transfer characteristic, andLimit as the color
+     * range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_DISPLAY_P3_LIMIT = 14,
+    /**
+     * @brief Color space with SRGB as the primary color, SRGB as the transfer characteristic, andLimit as the color
+     * range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_SRGB_LIMIT = 15,
+    /**
+     * @brief Color space with BT.709 as the primary color, BT.709 as the transfer characteristic, and Limit as the
+     * color range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT709_LIMIT = 16,
+    /**
+     * @brief Color space with BT.601_P as the primary color, BT.709 as the transfer characteristic, and Limit as the
+     * color range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT601_EBU_LIMIT = 17,
+    /**
+     * @brief Color space with BT.601_N as the primary color, BT.709 as the transfer characteristic, and Limit as the
+     * color range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C_LIMIT = 18,
+    /**
+     * @brief Color space with BT.2020 as the primary color, HLG as the transfer characteristic, and Limit as the color
+     * range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_HLG_LIMIT = 19,
+    /**
+     * @brief Color space with BT.2020 as the primary color, PQ as the transfer characteristic, and Limit as the color
+     * range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_PQ_LIMIT = 20,
+    /**
+     * @brief Color space with P3_D65 as the primary color, HLG as the transfer characteristic, and Limit as the color
+     * range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_P3_HLG_LIMIT = 21,
+    /**
+     * @brief Color space with P3_D65 as the primary color, PQ as the transfer characteristic, and Limit as the color
+     * range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_P3_PQ_LIMIT = 22,
+    /**
+     * @brief Color space with P3_D65 as the primary color and LINEAR as the transfer characteristic.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_LINEAR_P3 = 23,
+    /**
+     * @brief Color space with SRGB as the primary color and LINEAR as the transfer characteristic.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_LINEAR_SRGB = 24,
+    /**
+     * @brief The color primary color is BT.2020 and the transmission characteristic is LINEAR color space.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_LINEAR_BT2020 = 25,
+    /**
+     * @brief Color space whose primary color is BT2020, transfer characteristic is PRIV_LOG, and color range is Full.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_LOG_FULL = 27,
+    /**
+     * @brief Color space with BT2020 as the primary color, PRIV_LOG as the transfer characteristic, and Limit as the
+     * color range.
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_COLOR_SPACE_BT2020_LOG_LIMIT = 28
+} OH_ArkUI_ColorSpace;
+
+/**
+ * @brief Defines the coloring result.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_ArkUI_PickedColorInfo OH_ArkUI_PickedColorInfo;
+
+/**
+ * @brief Obtains the transparency of the coloring result.
+ *
+ * @param info [in] Pointer to the coloring result.
+ * @return <ul>
+ *     <li>Transparency. The value is an integer ranging from 0 to 255. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+uint32_t OH_ArkUI_PickedColorInfo_GetAlpha(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief Obtains the red region of the coloring result.
+ *
+ * @param info [in] Pointer to the coloring result.
+ * @return <ul>
+ *     <li>In the red field, the value is an integer ranging from 0 to 255. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+uint32_t OH_ArkUI_PickedColorInfo_GetRed(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief Obtains the green field of the coloring result.
+ *
+ * @param info [in] Pointer to the coloring result.
+ * @return <ul>
+ *     <li>The value in the green field is an integer ranging from 0 to 255. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+uint32_t OH_ArkUI_PickedColorInfo_GetGreen(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief Obtains the blue field of the coloring result.
+ *
+ * @param info [in] Pointer to the coloring result.
+ * @return <ul>
+ *     <li>In the blue field, the value is an integer ranging from 0 to 255. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+uint32_t OH_ArkUI_PickedColorInfo_GetBlue(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief Obtains the color space of the color selection result.
+ *
+ * @param info [in] Pointer to the coloring result.
+ * @return <ul>
+ *     <li>Color space. For details, see {@link OH_ArkUI_ColorSpace}. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_ArkUI_ColorSpace OH_ArkUI_PickedColorInfo_GetColorSpace(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief Obtains the timestamp of the coloring result.
+ *
+ * @param info [in] Pointer to the coloring result.
+ * @return <ul>
+ *     <li>Time stamp, which is the elapsed time since the system is started, in ms. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+uint64_t OH_ArkUI_PickedColorInfo_GetTimestamp(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief Obtains the color luminance of the color selection result. When the color pixel is the SDR content, the value
+ * is 0. When the color pixel is the HDR content, the color luminance is returned.
+ *
+ * @param info [in] Pointer to the coloring result.
+ * @return <ul>
+ *     <li>Color luminance (unit: nit) </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+float OH_ArkUI_PickedColorInfo_GetBrightness(const OH_ArkUI_PickedColorInfo *info);
+
+/**
+ * @brief Defines the color obtaining result callback. This callback is invoked in the main thread. If the callback is
+ * successful, the color obtaining result is returned. If the callback fails, the result is a null pointer.
+ *
+ * @param errCode [in] Error code. The value is the same as that of ArkUI_ErrorCode.
+ *     {@link ARKUI_ERROR_CODE_NO_ERROR} indicates success. Other values indicate failure.
+ * @param result [in] Pointer to the coloring result. This parameter is valid only during the callback execution and
+ *     cannot be retained after the callback is returned. If errCode is not {@link ARKUI_ERROR_CODE_NO_ERROR}, this
+ *     parameter is a null pointer. Use the getter function of {@link OH_ArkUI_PickedColorInfo} to obtain the color
+ *     component, for example, {@link OH_ArkUI_PickedColorInfo_GetAlpha}.
+ * @since 26.1.0
+ */
+typedef void (*OH_ArkUI_PickForResultCallback)(
+    int32_t errCode, const OH_ArkUI_PickedColorInfo *result);
+
+/**
+ * @brief Performs global color selection in SDR and HDR formats. After the interface is called, a color ring is
+ * displayed at the specified initial position on the screen and follows the movement of the user's finger or stylus.
+ * When the user lifts the finger or stylus, the color value of the last point is returned through callback.
+ *
+ * @param x [in] x-axis coordinate of the initial position of the color finder. Value range:
+ *     [0, actual screen width]. Unit: px. Default value: 1/2 screen width.
+ * @param y [in] Y-axis coordinate of the initial position of the color finder. Value range:
+ *     [0, actual screen height]. Unit: px. Default value: 1/2 screen height.
+ * @param showValue [in] Indicates whether to display the RGB value in real time. true: yes; false: no.
+ * @param callback [in] Callback for receiving the color obtaining result.
+ * @return <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR}Operation succeeded. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} Parameter error. The callback function is returned when the value is
+ *     null or x or y exceeds the screen range. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_ColorPickerController_PickForResult(
+    int32_t x, int32_t y, bool showValue, OH_ArkUI_PickForResultCallback callback);
+
 #ifdef __cplusplus
 };
 #endif

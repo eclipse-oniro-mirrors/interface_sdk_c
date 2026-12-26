@@ -17,7 +17,8 @@
  * @addtogroup GameController
  * @{
  *
- * @brief Provides APIs for game controller capability.
+ * @brief Provides game controller APIs for adapting games to controller peripherals, enabling features such as
+ * peripheral connection and disconnection detection, button event listening, and axis event listening.
  *
  * @since 21
  */
@@ -25,10 +26,10 @@
 /**
  * @file game_device_event.h
  * @brief Defines APIs for game device events.
- *
- * @kit GameControllerKit
- * @library libohgame_controller.z.so
  * @syscap SystemCapability.Game.GameController
+ * @include <GameControllerKit/game_device_event.h>
+ * @library libohgame_controller.z.so
+ * @kit GameControllerKit
  * @since 21
  */
 
@@ -132,10 +133,11 @@ GameController_ErrorCode OH_GameDevice_DeviceEvent_GetChangedType(
  *
  * @param deviceEvent Pointer to the {@link GameDevice_DeviceEvent} instance. The pointer cannot be null.
  * @param deviceInfo Output parameter. Double pointer to the device information.
- * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned.</li>     <li>If **
- *     deviceEvent** is null, {@link GAME_CONTROLLER_PARAM_ERROR} is returned.</li></ul>
+ * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned. </li>
+ *     <li>If **deviceEvent** is null, {@link GAME_CONTROLLER_PARAM_ERROR} is returned. </li></ul>
+ * @release OH_GameDevice_DestroyDeviceInfo {deviceInfo}
  * @since 21
- * @see {@link OH_GameDevice_DestroyDeviceInfo} destroys a device information instance.
+ * @see {@link OH_GameDevice_DestroyDeviceInfo} Destroys a device information instance.
  */
 GameController_ErrorCode OH_GameDevice_DeviceEvent_GetDeviceInfo(
     const struct GameDevice_DeviceEvent* deviceEvent,
@@ -183,7 +185,7 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetName(const struct GameDevic
  * @param deviceInfo Pointer to the {@link GameDevice_DeviceInfo} instance. The pointer cannot be null.
  * @param product Output parameter. Product information.
  * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned. </li>
- *     <li>If **deviceInfo** or **product** is null, {@link GAME_CONTROLLER_PARAM_ERROR} is returned. </li></ul>
+ * <li>If **deviceInfo** or **product** is null, {@link GAME_CONTROLLER_PARAM_ERROR} is returned. </li></ul>
  * @since 21
  */
 GameController_ErrorCode OH_GameDevice_DeviceInfo_GetProduct(const struct GameDevice_DeviceInfo* deviceInfo,
@@ -206,8 +208,9 @@ GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVendor(const struct GameDev
  *
  * @param deviceInfo Pointer to the {@link GameDevice_DeviceInfo} instance. The pointer cannot be null.
  * @param version Output parameter. Version information.
- * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned.</li>     <li>If the **
- *     deviceInfo** parameter is null, {@link GAME_CONTROLLER_PARAM_ERROR} is returned.</li></ul>
+ * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned. </li> <li>If
+ *     **deviceInfo** or **version** is null,
+ *     {@link GAME_CONTROLLER_PARAM_ERROR} is returned. </li></ul>
  * @since 21
  */
 GameController_ErrorCode OH_GameDevice_DeviceInfo_GetVersion(const struct GameDevice_DeviceInfo* deviceInfo,

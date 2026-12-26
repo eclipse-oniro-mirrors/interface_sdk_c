@@ -23,12 +23,16 @@ ohos_ndk_library("libohcert_manager") {
   system_capability_headers = [
     "device_certificate/certmanager/cm_native_api.h",
     "device_certificate/certmanager/cm_native_type.h",
+    "device_certificate/certmanager/cm_dialog_api.h",
+    "device_certificate/certmanager/cm_dialog_type.h",
   ]
 }
 
 ohos_ndk_headers("cm_header") {
   dest_dir = "$ndk_headers_out_dir/device_certificate/certmanager"
   sources = [
+    "include/cm_dialog_api.h",
+    "include/cm_dialog_type.h",
     "include/cm_native_api.h",
     "include/cm_native_type.h",
   ]

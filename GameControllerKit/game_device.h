@@ -17,7 +17,8 @@
  * @addtogroup GameController
  * @{
  *
- * @brief Provides APIs for game controller capability.
+ * @brief Provides game controller APIs for adapting games to controller peripherals, enabling features such as
+ * peripheral connection and disconnection detection, button event listening, and axis event listening.
  *
  * @since 21
  */
@@ -25,10 +26,10 @@
 /**
  * @file game_device.h
  * @brief Defines APIs for game devices.
- *
- * @kit GameControllerKit
- * @library libohgame_controller.z.so
  * @syscap SystemCapability.Game.GameController
+ * @include <GameControllerKit/game_device.h>
+ * @library libohgame_controller.z.so
+ * @kit GameControllerKit
  * @since 21
  */
 
@@ -54,14 +55,16 @@ typedef struct GameDevice_AllDeviceInfos GameDevice_AllDeviceInfos;
 /**
  * @brief Obtains information about all online devices.
  *
- * @param allDeviceInfos Output parameter. Double pointer to the {@link GameDevice_AllDeviceInfos} instance. The
- *     pointer cannot be null.
- * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned.</li>     <li>If the **
- *     allDeviceInfos** parameter is null, {@link GAME_CONTROLLER_PARAM_ERROR} is returned.</li>     <li>If querying
- *     all device information in multimodal input fails, {@link GAME_CONTROLLER_MULTIMODAL_INPUT_ERROR} is returned.
- *     </li></ul>
+ * @param allDeviceInfos [out] Double pointer to the {@link GameDevice_AllDeviceInfos} instance. The pointer cannot
+ *     be null.
+ * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned. </li> <li>If the
+ *     **allDeviceInfos** parameters is null,
+ *     {@link GAME_CONTROLLER_PARAM_ERROR} is returned. </li> <li>If querying all device information in multimodal input
+ *     fails,
+ *     {@link GAME_CONTROLLER_MULTIMODAL_INPUT_ERROR} is returned. </li></ul>
+ * @release OH_GameDevice_DestroyAllDeviceInfos {allDeviceInfos}
  * @since 21
- * @see {@link OH_GameDevice_DestroyAllDeviceInfos} destroys all device information instances.
+ * @see {@link OH_GameDevice_DestroyAllDeviceInfos} Destroys all device information instances.
  */
 GameController_ErrorCode OH_GameDevice_GetAllDeviceInfos(GameDevice_AllDeviceInfos** allDeviceInfos);
 
@@ -113,10 +116,12 @@ GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetCount(
  *
  * @param allDeviceInfos Pointer to the {@link GameDevice_AllDeviceInfos} instance. The pointer cannot be null.
  * @param index Index of the device.
- * @param deviceInfo Output parameter. Double pointer to the device information.
- * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned.</li>     <li>If **
- *     allDeviceInfos** is null, or **index** is less than 0 or greater than or equal to the total number of devices,
- *     {@link GAME_CONTROLLER_PARAM_ERROR} is returned.</li></ul>
+ * @param deviceInfo [out] Double pointer to the device information.
+ * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned. </li> <li>If
+ *     **allDeviceInfos** is null or the value of **index** is less than 0 or greater than or equal to the total number
+ *     of devices,
+ *     {@link GAME_CONTROLLER_PARAM_ERROR} is returned. </li></ul>
+ * @release OH_GameDevice_DestroyDeviceInfo {deviceInfo}
  * @since 21
  */
 GameController_ErrorCode OH_GameDevice_AllDeviceInfos_GetDeviceInfo(

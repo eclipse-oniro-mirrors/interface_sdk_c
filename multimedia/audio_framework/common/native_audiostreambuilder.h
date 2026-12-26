@@ -272,50 +272,61 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerCallback(OH_AudioStreamBu
     OH_AudioCapturer_Callbacks callbacks, void* userData);
 
 /**
- * Create the audio renderer client.
+ * @brief Creates an audio renderer instance.
+ * <br>The created audio renderer uses all the configured audio parameters and callbacks. The valid ranges and
+ * permission requirements of relevant parameters are validated at this time.
  *
- * The AudioRenderer instance is used to play streaming audio data.
- * When using AudioRenderer apis, there are many instructions for application
- * to achieve better performance and lower power consumption:
- * In music or audiobook background playback situation, you can have low power
- * consumption by following this best practices document **Low-Power Rules in Music Playback Scenarios**.
- * And for navigation situation, you can follow **Low-Power Rules in Navigation and Positioning Scenarios**.
+ * In API version 26.1.0 and later, your application can create ultra-low-latency audio streams. To create such an audio
+ * stream,
+ * your application must hold the `ohos.permission.USE_ULTRA_FAST_AUDIO_STREAM` permission.
+ * If the permission is not granted, the function returns {@link AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED}.
+ * If the current hardware does not support the ultra-low-latency mode, {@link AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY} is
+ * returned.
  *
- * Application developer should also be careful when app goes to background, please check if your audio playback
- * is still needed, see **Audio Resources** in best practices document.
- * And avoiding to send silence audio data continuously to waste system resources, otherwise system will take
- * control measures when this behavior is detected, see **Audio Playback** in best practices document.
- *
- * If you want to use AudioRenderer api to implement a music playback application, there are also many interactive
- * scenes to consider, see **Developing an Audio Application** in best practices document.
- *
+ * @param builder [in] Pointer to the builder instance created by calling {@link OH_AudioStreamBuilder_Create}.
+ * @param audioRenderer [out] Pointer to a variable that receives the created audio renderer instance.
+ * @return <ul>
+ *     <li>{@link AUDIOSTREAM_SUCCESS}: The function is executed successfully. </li>
+ *     <li>{@link AUDIOSTREAM_ERROR_INVALID_PARAM}:
+ *     1. The **builder** parameter is a null pointer. 2. The stream created by **builder** is not of the renderer type.
+ *     3. The **OHAudioRenderer** instance fails to be created. The possible cause is that the audio service is abnormal
+ *     or the system resources are insufficient. </li>
+ *     <li>{@link AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED}: The required permission is not granted. [since 26.1.0]
+ *     </li>
+ *     <li>{@link AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY}: The current hardware does not support the ultra-low-latency
+ *     mode. [since 26.1.0]</li>
+ *     </ul>
  * @since 10
- *
- * @param builder Reference provided by OH_AudioStreamBuilder_Create()
- * @param audioRenderer Pointer to a viriable to receive the stream client.
- * @return Function result code:
- *         {@link AUDIOSTREAM_SUCCESS} If the execution is successful.
- *         {@link AUDIOSTREAM_ERROR_INVALID_PARAM}:
- *                                                 1.The param of builder is nullptr;
- *                                                 2.StreamType invalid;
- *                                                 3.Create OHAudioRenderer failed.
  */
 OH_AudioStream_Result OH_AudioStreamBuilder_GenerateRenderer(OH_AudioStreamBuilder* builder,
     OH_AudioRenderer** audioRenderer);
 
 /**
- * Create the audio capturer client.
+ * @brief Creates an audio capturer instance.
+ * <br>The created audio capturer uses all the configured audio parameters and callbacks. The valid ranges and
+ * permission requirements of relevant parameters are validated at this time.
  *
+ * In API version 26.1.0 and later, your application can create ultra-low-latency audio streams. To create such an audio
+ * stream,
+ * your application must hold the `ohos.permission.USE_ULTRA_FAST_AUDIO_STREAM` permission.
+ * If the permission is not granted, the function returns {@link AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED}.
+ * If the current hardware does not support the ultra-low-latency mode, {@link AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY} is
+ * returned.
+ *
+ * @param builder [in] Pointer to the builder instance created by calling {@link OH_AudioStreamBuilder_Create}.
+ * @param audioCapturer [out] Pointer to a variable that receives the created audio capturer instance.
+ * @return <ul>
+ *     <li>{@link AUDIOSTREAM_SUCCESS}: The function is executed successfully. </li>
+ *     <li>{@link AUDIOSTREAM_ERROR_INVALID_PARAM}:
+ *     1. The **builder** parameter is a null pointer. 2. The stream created by **builder** is not of the capturer type.
+ *     3. The **OHAudioCapturer** instance fails to be created. The possible cause is that the audio service is
+ *     abnormal, the system resources are insufficient, or the required permission is not granted. </li>
+ *     <li>{@link AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED}: The required permission is not granted. [since 26.1.0]
+ *     </li>
+ *     <li>{@link AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY}: The current hardware does not support the ultra-low-latency
+ *     mode. [since 26.1.0]</li>
+ *     </ul>
  * @since 10
- *
- * @param builder Reference provided by OH_AudioStreamBuilder_Create()
- * @param audioCapturer Pointer to a variable to receive the stream client.
- * @return Function result code:
- *         {@link AUDIOSTREAM_SUCCESS} If the execution is successful.
- *         {@link AUDIOSTREAM_ERROR_INVALID_PARAM}:
- *                                                 1.The param of builder is nullptr;
- *                                                 2.StreamType invalid;
- *                                                 3.Create OHAudioRenderer failed.
  */
 OH_AudioStream_Result OH_AudioStreamBuilder_GenerateCapturer(OH_AudioStreamBuilder* builder,
     OH_AudioCapturer** audioCapturer);

@@ -13,24 +13,23 @@
  * limitations under the License.
  */
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief Provide the definition of the C interface for the camera module.
  *
  * @since 11
- * @version 1.0
  */
 /**
  * @file capture_session.h
  *
  * @brief The file declares the capture session concepts.
  * 
+ * @syscap SystemCapability.Multimedia.Camera.Core
+ * @include <ohcamera/capture_session.h>
  * @library libohcamera.so
  * @kit CameraKit
- * @syscap SystemCapability.Multimedia.Camera.Core
  * @since 11
- * @version 1.0
  */
 
 #ifndef NATIVE_INCLUDE_CAMERA_CAMERA_SESSION_H
@@ -45,6 +44,7 @@
 #include "photo_output.h"
 #include "video_output.h"
 #include "metadata_output.h"
+#include "scene_detection.h"
 #include "native_buffer/native_buffer.h"
 
 #ifdef __cplusplus
@@ -1828,6 +1828,22 @@ Camera_ErrorCode OH_CaptureSession_LockFocusTracking(Camera_CaptureSession* sess
  * @since 26.0.0
  */
 Camera_ErrorCode OH_CaptureSession_UnlockFocusTracking(Camera_CaptureSession* session);
+
+/**
+ * @brief Obtains the SceneDetection object. This object is held by CaptureSession and does not need to be released by
+ * the caller.
+ *
+ * @param session [in] Pointer to the {@link Camera_CaptureSession} instance.
+ * @param sceneDetection [out] Second-level pointer to the {@link OH_Camera_SceneDetection} instance.
+ * @return <ul>
+ *     <li>{@link CAMERA_OK}: Operation succeeded. </li>
+ *     <li>{@link CAMERA_INVALID_ARGUMENT}: The parameter is missing or the parameter type is incorrect. </li>
+ *     <li>{@link CAMERA_ERROR_CAPABILITY_NOT_SUPPORTED}: The feature is not supported. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+Camera_ErrorCode OH_Camera_CaptureSession_GetSceneDetection(const Camera_CaptureSession *session,
+    OH_Camera_SceneDetection **sceneDetection);
 
 #ifdef __cplusplus
 }

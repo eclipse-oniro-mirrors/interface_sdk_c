@@ -26,8 +26,8 @@
 /**
  * @file oh_cursor.h
  *
- * @include database/rdb/oh_cursor.h
  * @brief 提供通过查询数据库生成的数据库结果集的访问方法。结果集是指用户调用关系型数据库查询接口之后返回的结果集合，提供了多种灵活的数据访问方式，以便用户获取各项数据。
+ * @include database/rdb/oh_cursor.h
  *
  * @kit ArkData
  * @library libnative_rdb_ndk.z.so
@@ -60,7 +60,7 @@ typedef struct OH_Cursor OH_Cursor;
  *
  * @since 10
  */
-typedef struct OH_Cursor {
+struct OH_Cursor {
     /**
      * OH_Cursor结构体的唯一标识符。
      */
@@ -219,7 +219,7 @@ typedef struct OH_Cursor {
     int (*destroy)(OH_Cursor *cursor);
 
     /**
-     * @brief 函数指针，以资产的形式获取当前行中指定列的值。
+     * @brief 函数指针，以{@link Data_Asset}资产的形式获取当前行中指定列的值。
      *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。
      * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
@@ -231,7 +231,7 @@ typedef struct OH_Cursor {
     int (*getAsset)(OH_Cursor *cursor, int32_t columnIndex, Data_Asset *value);
 
     /**
-     * @brief 函数指针，以资产数组的形式获取当前行中指定列的值。
+     * @brief 函数指针，以{@link Data_Asset}资产数组的形式获取当前行中指定列的值。
      *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。
      * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
@@ -248,7 +248,7 @@ typedef struct OH_Cursor {
 /**
  * @brief 获取当前行中指定列的浮点数数组大小。
  *
- * @param cursor 表示指向{@link OH_Cursor}实例的指针。
+ * @param cursor 表示指向OH_Cursor实例的指针。
  * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
  * @param length 该参数是输出参数，结果集中指定列的浮点数数组大小会写入该变量。
  * @return 返回执行结果。
@@ -272,7 +272,7 @@ int OH_Cursor_GetFloatVectorCount(OH_Cursor *cursor, int32_t columnIndex, size_t
 /**
  * @brief 以浮点数数组的形式获取当前行中指定列的值。
  *
- * @param cursor 表示指向{@link OH_Cursor}实例的指针。
+ * @param cursor 表示指向OH_Cursor实例的指针。
  * @param columnIndex 表示结果集中指定列的索引，索引值从0开始。
  * @param val 该参数是输出参数，结果集中指定列的值会以浮点数数组形式写入该变量，调用者需要申请数组内存。
  * @param inLen 表示申请的浮点数数组大小。

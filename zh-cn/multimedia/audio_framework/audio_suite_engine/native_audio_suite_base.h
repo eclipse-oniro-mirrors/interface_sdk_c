@@ -166,6 +166,11 @@ typedef enum OH_AudioSuite_SystemNodeType {
      * @since 26.0.0
      */
     OH_AUDIOSUITE_EFFECT_NODE_SYSTEM_TYPE_VOICE_BEAUTIFIER = 302,
+    /**
+     * @brief 节拍器效果节点。
+     * @since 26.1.0
+     */
+    OH_AUDIOSUITE_EFFECT_NODE_SYSTEM_TYPE_METRONOME = 303,
 } OH_AudioSuite_SystemNodeType;
 
 /**
@@ -283,6 +288,11 @@ typedef enum {
      * @since 22
      */
     AUDIOSUITE_ERROR_MEMORY_ALLOC_FAILED = 13,
+    /**
+     * @brief 权限校验失败，非系统应用使用了系统API。
+     * @since 26.1.0
+     */
+    AUDIOSUITE_ERROR_NOT_SYSTEM_APP = 202,
 } OH_AudioSuite_Result;
 /**
  * @brief 定义音频编创节点音频流的位深度。
@@ -1005,6 +1015,92 @@ typedef enum {
      */
     GENERAL_VOICE_CHANGE_TYPE_WAR = 10,
 } OH_AudioSuite_GeneralVoiceChangeType;
+
+/**
+ * @brief 节拍器风格名的最大长度，包含结束符，单位为字节（Byte）。
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+#define OH_AUDIO_SUITE_METRONOME_STYLE_NAME_MAX_LEN 128
+
+/**
+ * @brief 节拍器风格的最大数量。
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+#define OH_AUDIO_SUITE_METRONOME_STYLE_MAX_COUNT 128
+
+/**
+ * @brief 定义节拍器风格名列表。风格名列表通过{@link OH_AudioSuite_GetSupportedMetronomeStyles}获取。
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+typedef struct OH_AudioSuite_MetronomeStyleNames {
+    /**
+     * @brief 实际风格数，即styleNames中的有效元素个数。取值范围为[0, OH_AUDIO_SUITE_METRONOME_STYLE_MAX_COUNT]。
+     * @since 26.1.0
+     */
+    uint32_t styleCount;
+    /**
+     * @brief 风格名列表，每行一个风格名。
+     * @since 26.1.0
+     */
+    char styleNames[OH_AUDIO_SUITE_METRONOME_STYLE_MAX_COUNT][OH_AUDIO_SUITE_METRONOME_STYLE_NAME_MAX_LEN];
+} OH_AudioSuite_MetronomeStyleNames;
+
+/**
+ * @brief 定义音频编创节点可安装的资源类型。
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+typedef enum OH_AudioSuite_ResourceType {
+    /**
+     * @brief 节拍器默认风格资源。
+     * @since 26.1.0
+     */
+    OH_AUDIO_SUITE_RESOURCE_TYPE_METRONOME_DEFAULT = 0,
+    /**
+     * @brief 节拍器自定义风格资源。
+     * @since 26.1.0
+     */
+    OH_AUDIO_SUITE_RESOURCE_TYPE_METRONOME_CUSTOM = 1,
+} OH_AudioSuite_ResourceType;
+
+/**
+ * @brief 资源文件名的最大长度，包含结束符，单位为字节（Byte）。
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+#define OH_AUDIO_SUITE_RESOURCE_FILE_NAME_MAX_LEN 256
+
+/**
+ * @brief 定义待安装的资源文件。
+ *
+ * @systemapi
+ * @since 26.1.0
+ */
+typedef struct OH_AudioSuite_ResourceFileInfo {
+    /**
+     * @brief 资源文件名，不得包含路径分隔符。
+     * @since 26.1.0
+     */
+    char fileName[OH_AUDIO_SUITE_RESOURCE_FILE_NAME_MAX_LEN];
+    /**
+     * @brief 资源文件的文件描述符。
+     * @since 26.1.0
+     */
+    int32_t fd;
+    /**
+     * @brief 资源文件的大小，单位为字节（Byte）。
+     * @since 26.1.0
+     */
+    int64_t fileSize;
+} OH_AudioSuite_ResourceFileInfo;
 
 #ifdef __cplusplus
 }

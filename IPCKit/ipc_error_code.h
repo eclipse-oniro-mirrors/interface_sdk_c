@@ -17,18 +17,18 @@
  * @addtogroup OHIPCErrorCode
  * @{
  *
- * @brief Defines the IPC error codes, which are used to identify and handle various errors that may occur during IPC
- * communication. You can quickly locate the cause of an error based on the returned error code, such as parameter
- * error, serialization failure, memory allocation failure, and remote object death, and then take corresponding
- * measures to rectify the error.
+ * @brief Defines the error codes, which are used to identify various errors that may occur during communication. You
+ * can quickly locate the cause of an error based on the returned error code, such as parameter error, serialization
+ * failure, memory allocation failure, and remote object death, and then take corresponding measures to rectify the
+ * error.
  */
 /**
  * @file ipc_error_code.h
  *
- * @brief Defines the IPC error codes, which are used to identify and handle various errors that may occur during IPC
- * communication. You can quickly locate the cause of an error based on the returned error code, such as parameter
- * error, serialization failure, memory allocation failure, and remote object death, and then take corresponding
- * measures to rectify the error.
+ * @brief Defines the error codes, which are used to identify various errors that may occur during communication. You
+ * can quickly locate the cause of an error based on the returned error code, such as parameter error, serialization
+ * failure, memory allocation failure, and remote object death, and then take corresponding measures to rectify the
+ * error.
  *
  * @syscap SystemCapability.Communication.IPC.Core
  * @include <IPCKit/ipc_error_code.h>
@@ -42,7 +42,7 @@
 
 /**
  * @brief Enumerates the IPC error codes.
- *
+ * 
  * @since 12
  */
 typedef enum {
@@ -76,8 +76,9 @@ typedef enum {
      */
     OH_IPC_MEM_ALLOCATOR_ERROR = OH_IPC_ERROR_CODE_BASE + 3,
     /**
-     * The command word is out of the value range [0x01, 0x00FFFFFF]. This error code is returned when the command word
-     * used for IPC communication is out of the valid range. Check whether the command word meets the specifications.
+     * The command word is out of the value range [0x01,0x00ffffff]. This error code is returned when the command word
+     * used for IPC communication is out of the valid range. Check whether the command word
+     * meets the specifications.
      */
     OH_IPC_CODE_OUT_OF_RANGE = OH_IPC_ERROR_CODE_BASE + 4,
     /**
@@ -106,7 +107,7 @@ typedef enum {
     /**
      * Maximum value for a custom error code.
      */
-    OH_IPC_USER_ERROR_CODE_MAX = 1909999,
+    OH_IPC_USER_ERROR_CODE_MAX = 1909999
 } OH_IPC_ErrorCode;
 
 /** @} */

@@ -71,7 +71,8 @@ int32_t OH_ScsiPeripheral_Release(void);
 
 /**
  * @brief 打开deviceId和interfaceIndex指定的SCSI设备。其中，deviceId可以通过USB设备的总线编号左移32位后，同其设备地址进行或运算得到，
- * interfaceIndex为需要打开的USB接口的索引值。在使用完设备后，须调用OH_ScsiPeripheral_Close关闭设备并释放资源，否则会导致资源泄漏。
+ * interfaceIndex为需要打开的USB接口的索引值。在使用完设备后或接口调用失败且dev输出参数已被赋值时，须调用
+ * OH_ScsiPeripheral_Close关闭设备并释放资源，否则会导致资源泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
  * @param deviceId 设备ID，代表要操作的设备，可通过{@link OH_Usb_GetDevices}查询获取。
@@ -86,6 +87,7 @@ int32_t OH_ScsiPeripheral_Release(void);
  *     <br>{@link SCSIPERIPHERAL_DDK_IO_ERROR} DDK发生I/O错误。请检查设备状态是否正常、参数是否正确。
  *     <br>{@link SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND} 通过deviceId和interfaceIndex找不到设备。
  *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_OPERATION} 不支持该操作。请检查设备规格和状态。
+ * @release OH_ScsiPeripheral_Close {dev}
  * @since 18
  */
 int32_t OH_ScsiPeripheral_Open(uint64_t deviceId, uint8_t interfaceIndex, ScsiPeripheral_Device **dev);
@@ -286,6 +288,7 @@ int32_t OH_ScsiPeripheral_SendRequestByCdb(ScsiPeripheral_Device *dev, ScsiPerip
  * @return {@link SCSIPERIPHERAL_DDK_SUCCESS} 调用接口成功。
  *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER} dev为空、devMmap为空或*devMmap为空。请检查指针参数是否正确。
  *     <br>{@link SCSIPERIPHERAL_DDK_MEMORY_ERROR} 内存操作失败。请检查内存状态以及是否存在越界操作。
+ * @release OH_ScsiPeripheral_DestroyDeviceMemMap {devMmap}
  * @since 18
  */
 int32_t OH_ScsiPeripheral_CreateDeviceMemMap(ScsiPeripheral_Device *dev, size_t size,

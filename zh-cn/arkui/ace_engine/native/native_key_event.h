@@ -1718,7 +1718,7 @@ ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(
  * 如果存在匹配的组件级快捷键，则优先触发组件级快捷键。
  *
  * 每次注册生成一个应用内唯一的正整数注册标识符，即使快捷键和回调相同，标识符也不同。
- * 同一个快捷键的多次注册均被保留，仅最近一次未注销的注册生效。
+ * 同一个快捷键的多次注册均被保留。快捷键触发时，按注册标识符递增的顺序依次调用所有匹配的回调函数。
  * 注册标识符在应用运行期间不复用。
  *
  * @param key [in] 指向键盘快捷键按键对象的指针，不能为<b>nullptr</b>。该对象通过
@@ -1729,7 +1729,7 @@ ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(
  *     仅接受{@link OH_ArkUI_KeyboardShortcutModifierKey}中定义的位，设置其他位时返回
  *     {@link ARKUI_ERROR_CODE_PARAM_INVALID}。
  * @param userData [in] 传递给回调函数的用户自定义数据，可以为<b>nullptr</b>。该值不会被复制，
- *     在快捷键注销前必须保持有效。
+ *     在快捷键注销前必须保持有效。如果在事件分发期间注销快捷键，该数据须保持有效直至本次事件分发结束。
  * @param callback [in] 快捷键触发时调用的回调函数，不能为<b>nullptr</b>。
  * @param registrationId [out] 用于接收本次快捷键绑定注册标识符的输出指针，不能为<b>nullptr</b>。
  *     仅在注册成功时写入，注册失败时保持原值。
@@ -1737,6 +1737,7 @@ ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(
  *     <ul>
  *     <li>如果操作成功，则返回{@link ARKUI_ERROR_CODE_NO_ERROR}。</li>
  *     <li>如果参数无效，则返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。</li>
+ *     <li>如果发生内部错误（如注册标识符耗尽），则返回{@link ARKUI_ERROR_CODE_INTERNAL_ERROR}。</li>
  *     </ul>
  * @since 26.1.0
  */
@@ -1746,8 +1747,8 @@ ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardSho
 /**
  * @brief 注销指定注册标识符对应的应用级键盘快捷键绑定。
  *
- * 仅移除该标识符对应的绑定，其他绑定不受影响。如果移除的是当前生效的绑定，
- * 则最近一次仍未注销的同快捷键绑定恢复生效。标识符不存在或已注销时，不执行任何操作，仍返回成功。
+ * 仅移除该标识符对应的绑定，其他绑定不受影响。当前事件分发时已收集的回调函数仍可能执行。
+ * 标识符不存在或已注销时，不执行任何操作，仍返回成功。
  *
  * @param registrationId [in] 注册快捷键时获得的注册标识符。
  * @return 返回执行结果。

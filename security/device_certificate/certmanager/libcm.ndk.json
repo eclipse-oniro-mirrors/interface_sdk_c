@@ -26,5 +26,9 @@
     {
         "first_introduced": "26.1.0",
         "name": "OH_CertManager_ImportUkeyCert"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_CertManager_OpenAuthDialogForUkeyProvider"
     }
 ]

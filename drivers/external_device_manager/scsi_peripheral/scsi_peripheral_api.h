@@ -108,6 +108,7 @@ int32_t OH_ScsiPeripheral_Release(void);
  *     **interfaceIndex**.
  *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_OPERATION}: The operation is not supported. Check the device
  *     specifications and status.
+ * @release OH_ScsiPeripheral_Close {dev}
  * @since 18
  */
 int32_t OH_ScsiPeripheral_Open(uint64_t deviceId, uint8_t interfaceIndex, ScsiPeripheral_Device **dev);
@@ -389,6 +390,7 @@ int32_t OH_ScsiPeripheral_SendRequestByCdb(ScsiPeripheral_Device *dev, ScsiPerip
  *     whether the pointer parameter is correct.
  *     <br>{@link SCSIPERIPHERAL_DDK_MEMORY_ERROR}: The memory operation fails. Check the memory status and whether
  *     there are out-of-bounds operations.
+ * @release OH_ScsiPeripheral_DestroyDeviceMemMap {devMmap}
  * @since 18
  */
 int32_t OH_ScsiPeripheral_CreateDeviceMemMap(ScsiPeripheral_Device *dev, size_t size,

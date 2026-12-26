@@ -475,39 +475,112 @@ typedef void (*OH_AudioCapturer_SensitiveRecordPermitCallback)(
     bool isPermitted);
 
 /**
- * @brief 设置当前录制流的降噪模式。
- * 建议先调用{@link OH_AudioCapturer_GetSupportedNoiseReductionModes}获取当前录制流支持的降噪模式后，
- * 再通过本接口进行设置。
- * <br>当前仅支持使用{@link AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE}创建的录制流进行降噪模式设置，其他录制流默认仅支持
- * {@link AUDIO_NOISE_REDUCTION_MODE_FIDELITY}。降噪效果受设备平台、音频设备和录音并发情况影响。
- * 存在多个录制流同时运行时，设置的降噪模式可能不生效。
- * <br>该接口仅可在录制流创建后未开始录音，或停止录音后调用；
- * 录制流处于运行态或已释放时调用将返回{@link AUDIOSTREAM_ERROR_ILLEGAL_STATE}。
+ * @brief 降噪模式变更信息。
+ * 该结构体作为{@link OH_AudioCapturer_OnNoiseReductionModeChangeCallback}回调的参数。
  *
+ * <b>版本控制：</b> 调用者必须将structSize设置为sizeof(OH_Audio_NoiseReductionModeChangeInfo)后，再将该结构体传递给框架。
+ *
+ * 使用场景：当录音流的降噪模式发生变更时，该结构体携带最新的降噪模式和变更原因。
+ * @since 26.1.0
+ */
+typedef struct OH_Audio_NoiseReductionModeChangeInfo {
+    /**
+     * @brief 结构体大小（字节）。调用者必须初始化该字段（如：info.structSize = sizeof(OH_Audio_NoiseReductionModeChangeInfo)）。
+     * 框架通过该字段判断调用者使用的结构体版本。
+     * @since 26.1.0
+     */
+    uint32_t structSize;
+
+    /**
+     * @brief 当前降噪模式。默认值为{@link AUDIO_NOISE_REDUCTION_MODE_FIDELITY}。
+     * @since 26.1.0
+     */
+    OH_AudioNoiseReductionMode noiseReductionMode;
+
+    /**
+     * @brief 降噪模式变更原因。
+     * @since 26.1.0
+     */
+    OH_Audio_NoiseReductionModeChangeReason reason;
+} OH_Audio_NoiseReductionModeChangeInfo;
+
+/**
+ * @brief 录音流降噪模式发生变更时的回调函数。
+ * 变更可能由用户通过系统录音控制面板切换、应用调用{@link OH_AudioCapturer_SetNoiseReductionMode}接口设置，或系统因设备变更、录音流并发冲突而调整降噪模式触发。详见{@link OH_Audio_NoiseReductionModeChangeReason}。
+ *
+ * 使用场景：适用于应用需要实时感知降噪模式变更的场景，如AUDIOSTREAM_SOURCE_TYPE_LIVE直播、AUDIOSTREAM_SOURCE_TYPE_MIC录音、AUDIOSTREAM_SOURCE_TYPE_CAMCORDER录像、AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION VoIP、AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE语音消息等。
+ * 应用感知到降噪模式变更后，可根据情况自行决策是否需要关闭应用自身叠加的降噪算法，从而达到端到端的整体降噪体验最佳。
+ * 使用约束：回调运行在音频服务线程上，请勿在回调中调用AudioCapturer相关接口，以免死锁。
+ * @param capturer [in] 指向触发回调的{@link OH_AudioCapturer}实例。
+ * @param userData [in] 指向注册回调时传入的应用自定义数据。
+ * @param changeInfo [in] 指向降噪模式变更信息，该内存由系统管理，仅在回调期间有效。
+ * @since 26.1.0
+ */
+typedef void (*OH_AudioCapturer_OnNoiseReductionModeChangeCallback)(OH_AudioCapturer *capturer,
+    void *userData, OH_Audio_NoiseReductionModeChangeInfo *changeInfo);
+
+/**
+ * @brief 注册录音流降噪模式变更回调。
+ * 注册后，当降噪模式发生变更时将触发回调。
+ * 使用场景：适用于应用需要实时感知降噪模式变更的场景，如AUDIOSTREAM_SOURCE_TYPE_LIVE直播、AUDIOSTREAM_SOURCE_TYPE_MIC录音、AUDIOSTREAM_SOURCE_TYPE_CAMCORDER录像、AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION VoIP、AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE语音消息等。
+ * 应用感知到降噪模式变更后，可根据情况自行决策是否需要关闭应用自身叠加的降噪算法，从而达到端到端的整体降噪体验最佳。
+ * 使用约束：多次订阅时，如果订阅的callback函数对象不同，会记录所有callback函数，按照订阅顺序依次回调。
  * @param capturer [in] 指向{@link OH_AudioStreamBuilder_GenerateCapturer}创建的音频流实例。
- * @param noiseReductionMode [in] 要设置的降噪模式。
+ * @param callback [in] 用于接收降噪模式变更事件的回调函数。
+ * @param userData [in] 指向应用自定义数据的指针，将在回调时传递给应用。
  * @return <ul>
- *         <li>{@link AUDIOSTREAM_SUCCESS} 函数执行成功。</li>
- *         <li>{@link AUDIOSTREAM_ERROR_INVALID_PARAM} 参数capturer为空指针，或参数noiseReductionMode无效。</li>
- *         <li>{@link AUDIOSTREAM_ERROR_ILLEGAL_STATE} 录制流处于运行态或已释放。</li>
- *         <li>{@link AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY} 设置的降噪模式不支持。</li>
- *         <li>{@link AUDIOSTREAM_ERROR_SERVICE_DIED} 音频服务进程异常结束。</li>
- *         </ul>
+ *          <li>{@link AUDIOSTREAM_SUCCESS}函数执行成功。</li>
+ *          <li>{@link AUDIOSTREAM_ERROR_INVALID_PARAM}参数capturer为空指针，或参数callback为空指针。</li>
+ *      </ul>
+ * @see OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback
+ * @since 26.1.0
+ */
+OH_AudioStream_Result OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback(OH_AudioCapturer *capturer,
+    OH_AudioCapturer_OnNoiseReductionModeChangeCallback callback, void *userData);
+
+/**
+ * @brief 取消注册录音流降噪模式变更回调。
+ * 取消注册后，将不再接收降噪模式变更事件。
+ * 使用场景：当应用不再需要感知降噪模式变更时调用。
+ * 使用约束：如果传入callback参数，则仅取消与该callback实例匹配的已注册回调；
+ * 如果不传callback参数（空指针），则取消所有已注册的降噪模式变更回调。
+ * @param capturer [in] 指向{@link OH_AudioStreamBuilder_GenerateCapturer}创建的音频流实例。
+ * @param callback [in] 之前注册的回调函数。传空指针时取消所有已注册的回调。
+ * @return <ul>
+ *          <li>{@link AUDIOSTREAM_SUCCESS}函数执行成功。</li>
+ *          <li>{@link AUDIOSTREAM_ERROR_INVALID_PARAM}参数capturer为空指针。</li>
+ *      </ul>
+ * @see OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback
+ * @since 26.1.0
+ */
+OH_AudioStream_Result OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback(OH_AudioCapturer* capturer,
+    OH_AudioCapturer_OnNoiseReductionModeChangeCallback callback);
+
+/**
+ * @brief 设置当前录制流的降噪模式。建议先调用{@link OH_AudioCapturer_GetSupportedNoiseReductionModes}获取当前录制流支持的降噪模式后，再通过本接口进行设置。
+ * <br>当前仅支持使用{@link AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE}创建的录制流进行降噪模式设置，其他录制流默认仅支持
+ * {@link AUDIO_NOISE_REDUCTION_MODE_FIDELITY}。降噪效果受设备平台、音频设备和录音并发情况影响。存在多个录制流同时运行时，设置的降噪模式可能不生效。
+ * <br>该接口仅可在录制流创建后未开始录音，或停止录音后调用；录制流处于运行态或已释放时调用将返回{@link AUDIOSTREAM_ERROR_ILLEGAL_STATE}。
+ *
+ * @param capturer 输入参数，指向{@link OH_AudioStreamBuilder_GenerateCapturer}创建的音频流实例。
+ * @param noiseReductionMode 输入参数，要设置的降噪模式。
+ * @return AUDIOSTREAM_SUCCESS：函数执行成功。
+ *     <br>AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为空指针，或参数noiseReductionMode无效。
+ *     <br>AUDIOSTREAM_ERROR_ILLEGAL_STATE：录制流处于运行态或已释放。
+ *     <br>AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY：设置的降噪模式不支持。
+ *     <br>AUDIOSTREAM_ERROR_SERVICE_DIED：音频服务进程异常结束。
  * @since 26.0.0
  */
 OH_AudioStream_Result OH_AudioCapturer_SetNoiseReductionMode(OH_AudioCapturer* capturer,
     OH_AudioNoiseReductionMode noiseReductionMode);
 
 /**
- * @brief 获取当前录制流的降噪模式。返回结果仅反映当前录制流的降噪模式。
- * 默认值为{@link AUDIO_NOISE_REDUCTION_MODE_FIDELITY}。
+ * @brief 获取当前录制流的降噪模式。返回结果仅反映当前录制流的降噪模式。默认值为{@link AUDIO_NOISE_REDUCTION_MODE_FIDELITY}。
  *
- * @param capturer [in] 指向{@link OH_AudioStreamBuilder_GenerateCapturer}创建的音频流实例。
- * @param noiseReductionMode [out] 用于接收获取的录制流降噪模式。
- * @return <ul>
- *         <li>{@link AUDIOSTREAM_SUCCESS} 函数执行成功。</li>
- *         <li>{@link AUDIOSTREAM_ERROR_INVALID_PARAM} 参数capturer为空指针，或参数noiseReductionMode为空指针。</li>
- *         </ul>
+ * @param capturer 输入参数，指向{@link OH_AudioStreamBuilder_GenerateCapturer}创建的音频流实例。
+ * @param noiseReductionMode 输出参数，用于接收获取的录制流降噪模式。
+ * @return AUDIOSTREAM_SUCCESS：函数执行成功。
+ *     <br>AUDIOSTREAM_ERROR_INVALID_PARAM：参数capturer为空指针，或参数noiseReductionMode为空指针。
  * @since 26.0.0
  */
 OH_AudioStream_Result OH_AudioCapturer_GetNoiseReductionMode(OH_AudioCapturer* capturer,

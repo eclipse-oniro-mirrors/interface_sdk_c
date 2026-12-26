@@ -1210,5 +1210,41 @@
     {
         "first_introduced": "26.0.1",
         "name": "OH_CaptureSession_UnregisterCameraDeviceSwitchRequestCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_CaptureSession_GetSceneDetection"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneDetection_IsSceneFeatureSupported"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneDetection_SetSceneFeatureEnabled"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneDetection_RegisterSceneFeatureDetectionResultCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneDetection_UnregisterSceneFeatureDetectionCallback"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneFeatureDetectionResult_GetFeatureType"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_SceneFeatureDetectionResult_IsSceneDetected"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_VideoOutput_IsAutoVideoFrameRateSupported"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_Camera_VideoOutput_SetAutoVideoFrameRateEnabled"
     }
 ]

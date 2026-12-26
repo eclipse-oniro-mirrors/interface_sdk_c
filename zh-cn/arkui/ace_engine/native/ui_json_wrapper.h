@@ -83,7 +83,7 @@ typedef struct OH_ArkUI_NativeModule_UIJsonWrapper OH_ArkUI_NativeModule_UIJsonW
  * 不使用默认版本。示例如下：
  * { "schemaVersion": 1, ... }
  *
- * 注意：传入的data字符串仍归调用方所有。销毁本接口返回的JSON封装对象，
+ * 注意：传入的data字符串仍归调用方所有。销毁本接口返回的JSON数据对象，
  * 不会代替调用方释放data所指向的内存。
  * 参数错误需要修正输入后再重试。大小溢出或内存分配失败时，应减小输入或释放资源后再重试，避免忙循环。
  * 失败时不会转移任何对象的所有权，有效的输出参数所指向的对象指针为NULL。
@@ -152,10 +152,10 @@ uint32_t OH_ArkUI_NativeModule_UIJsonWrapperGetSize(const OH_ArkUI_NativeModule_
  * 传入NULL时不执行任何操作。调用本函数后，
  * {@link OH_ArkUI_NativeModule_UIJsonWrapperGetData}返回的所有指针均失效。
  *
- * 注意：仅可对调用方明确拥有所有权的JSON封装对象调用本函数，
+ * 注意：仅可对调用方明确拥有所有权的JSON数据对象调用本函数，
  * 例如通过{@link OH_ArkUI_NativeModule_UIJsonWrapperCreate}创建的对象，
  * 或通过所有权转移函数明确取得所有权的对象。
- * 不得使用本函数释放由系统构造并传出的JSON封装对象，
+ * 不得使用本函数释放由系统构造并传出的JSON数据对象，
  * 例如通过{@link OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback}传入的对象。
  *
  * @param json [in] 要销毁的JSON数据对象，可以为NULL；传入NULL时不执行任何操作。

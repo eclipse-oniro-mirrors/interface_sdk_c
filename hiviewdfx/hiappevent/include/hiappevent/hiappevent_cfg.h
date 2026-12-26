@@ -24,7 +24,6 @@
  * applications.
  *
  * @since 8
- * @version 1.0
  */
 
 /**
@@ -39,14 +38,15 @@
  *     bool res = OH_HiAppEvent_Configure(MAX_STORAGE, "100M");
  * </pre>
  *
- * @kit PerformanceAnalysisKit
- * @library libhiappevent_ndk.z.so
  * @syscap SystemCapability.HiviewDFX.HiAppEvent
+ * @include <hiappevent/hiappevent_cfg.h>
+ * @library libhiappevent_ndk.z.so
+ * @kit PerformanceAnalysisKit
  * @since 8
- * @version 1.0
  */
 #ifndef HIVIEWDFX_HIAPPEVENT_CONFIG_H
 #define HIVIEWDFX_HIAPPEVENT_CONFIG_H
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -56,7 +56,6 @@ extern "C" {
  * logging function, and the value false means the opposite.
  *
  * @since 8
- * @version 1.0
  */
 #define DISABLE "disable"
 
@@ -64,7 +63,6 @@ extern "C" {
  * @brief Event file directory storage quota size. The default value is 10MB.
  *
  * @since 8
- * @version 1.0
  */
 #define MAX_STORAGE "max_storage"
 
