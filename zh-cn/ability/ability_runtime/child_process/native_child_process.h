@@ -264,6 +264,10 @@ typedef void (*OH_Ability_OnNativeChildProcessStarted)(int errCode, OHIPCRemoteP
  * <br>7. onProcessStartedCallback(ipcRemote, errCode)
  * <br>子进程：
  * <br>8. 在NativeChildProcess_MainProc()函数返回后子进程退出。
+ * <br>API version 14及之前版本，单个进程只能启动1个Native子进程。从API version 15开始，单个进程使用该接口最多支持启动50个
+ * Native子进程。从API version 20开始，单个进程使用该接口和{@link OH_Ability_CreateNativeChildProcessWithConfigs}
+ * 接口一共最多支持启动50个Native子进程。超过这个限制再调用该接口会返回
+ * {@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED}错误码。
  *
  * @param libName 子进程中加载的动态库文件名称，不能为nullptr。
  * @param onProcessStarted 通知子进程启动结果的回调函数指针，不能为nullptr。详见{@link OH_Ability_OnNativeChildProcessStarted}。
@@ -298,6 +302,8 @@ int OH_Ability_CreateNativeChildProcess(const char* libName,
  * <br>7. onProcessStartedCallback(ipcRemote, errCode)
  * <br>子进程：
  * <br>8. 在NativeChildProcess_MainProc()函数返回后子进程退出。
+ * <br>单个进程使用该接口和{@link OH_Ability_CreateNativeChildProcess}接口一共最多支持启动50个Native子进程，
+ * 超过这个限制再调用该接口会返回{@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED}错误码。
  *
  * @param libName 子进程中加载的动态库文件名称，不能为nullptr。
  * @param configs 子进程的配置信息参数，不能为nullptr。

@@ -327,6 +327,12 @@ typedef void (*OH_Ability_OnNativeChildProcessStarted)(int errCode, OHIPCRemoteP
  * Child process:
  *     8. The child process exits after the NativeChildProcess_MainProc() function is returned.
  *
+ * Note: For API versions 14 and earlier, a process can start only 1 native child process. Starting from API version 15,
+ * a process can start a maximum of 50 native child processes using this API. Starting from API version 20, a process
+ * can start a maximum of 50 native child processes in total using this API and
+ * {@link OH_Ability_CreateNativeChildProcessWithConfigs}. If the limit is exceeded, calling this API returns
+ * {@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED}.
+ *
  * @param libName Pointer to the name of the dynamic library file loaded in the child process. The value cannot be
  *      nullptr.
  * @param onProcessStarted Pointer to the callback function for notifying the child process startup result. The value
@@ -352,6 +358,10 @@ int OH_Ability_CreateNativeChildProcess(const char* libName,
  * @brief Creates a child process based on a child process configuration object and loads the specified dynamic library
  * file. The startup result is asynchronously communicated to the caller via a callback. The callback runs in a
  * separate thread. You must ensure thread synchronization and avoid time-consuming operations to prevent delays.
+ *
+ * Note: A process can start a maximum of 50 native child processes in total using this API and
+ * {@link OH_Ability_CreateNativeChildProcess}. If the limit is exceeded, calling this API returns
+ * {@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED}.
  *
  * @param libName Pointer to the name of the dynamic library file loaded in the child process. The value cannot be
  *      nullptr.
