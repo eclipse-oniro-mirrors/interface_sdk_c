@@ -117,7 +117,7 @@ typedef enum Rdb_SecurityArea {
  * @since 10
  */
 #pragma pack(1)
-typedef struct {
+typedef struct OH_Rdb_Config {
     /**
      * 该{@link OH_Rdb_Config}结构体的大小。
      */
@@ -159,7 +159,7 @@ typedef struct {
  *
  * @since 10
  */
-typedef struct {
+typedef struct OH_Rdb_Store {
     /**
      * OH_Rdb_Store结构体的唯一标识符。
      */

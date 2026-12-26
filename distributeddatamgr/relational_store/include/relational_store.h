@@ -115,7 +115,7 @@ typedef enum Rdb_SecurityArea {
  * @since 10
  */
 #pragma pack(1)
-typedef struct {
+typedef struct OH_Rdb_Config {
     /**
      * Indicates the size of the {@link OH_Rdb_Config}. It is mandatory.
      */
@@ -158,7 +158,7 @@ typedef struct {
  *
  * @since 10
  */
-typedef struct {
+typedef struct OH_Rdb_Store {
     /**
      * The id used to uniquely identify the OH_Rdb_Store struct.
      */
