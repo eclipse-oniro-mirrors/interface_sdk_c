@@ -121,39 +121,48 @@
     },
     {
         "first_introduced": "22",
-        "name": "OH_EQUALIZER_PARAM_DEFAULT"
+        "name": "OH_EQUALIZER_PARAM_DEFAULT",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_EQUALIZER_PARAM_BALLADS"
+        "name": "OH_EQUALIZER_PARAM_BALLADS",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_EQUALIZER_PARAM_CHINESE_STYLE"
+        "name": "OH_EQUALIZER_PARAM_CHINESE_STYLE",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_EQUALIZER_PARAM_CLASSICAL"
+        "name": "OH_EQUALIZER_PARAM_CLASSICAL",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_EQUALIZER_PARAM_DANCE_MUSIC"
+        "name": "OH_EQUALIZER_PARAM_DANCE_MUSIC",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_EQUALIZER_PARAM_JAZZ"
+        "name": "OH_EQUALIZER_PARAM_JAZZ",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_EQUALIZER_PARAM_POP"
+        "name": "OH_EQUALIZER_PARAM_POP",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_EQUALIZER_PARAM_RB"
+        "name": "OH_EQUALIZER_PARAM_RB",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_EQUALIZER_PARAM_ROCK"
+        "name": "OH_EQUALIZER_PARAM_ROCK",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
@@ -351,5 +360,55 @@
         "api_type":"system",
         "first_introduced": "26.1.0",
         "name": "OH_AudioSuite_ConverterFlush"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_GetSupportedMetronomeStyles"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_SetMetronomeProfile"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_SetMetronomeStyle"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_GetMetronomeStyle"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_SetMetronomeBpm"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_GetMetronomeBpm"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_SetMetronomeInputLoudness"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_IsSystemNodeTypeSupported"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_InstallResource"
+    },
+    {
+        "api_type":"system",
+        "first_introduced": "26.1.0",
+        "name": "OH_AudioSuite_GetSystemNodeLatency"
     }
 ]

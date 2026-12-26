@@ -16,27 +16,30 @@
  * @addtogroup DeviceInfo
  * @{
  *
- * @brief Provides APIs for querying device information.
- * This module provides the capability of obtaining basic device information, such as the device type,
- * manufacturer, brand, model, and version. It can be used to adapt device features, collect device
- * information, or manage devices. These APIs obtain device information by reading system properties.
- * The return value is a pointer to a constant string. The pointer points to the data stored in the
- * system. The caller does not need to release the memory.
+ * @brief Declares the APIs for querying terminal device information.
+ * This module provides the capability to obtain basic device information such as the device type, manufacturer,
+ * brand, model, and system version.
+ * It is applicable to scenarios that require adaptation based on device characteristics, device information
+ * statistics, or device management.
+ * These APIs obtain device information by reading system properties. The return value is a pointer to a
+ * constant string.
+ * The pointer points to the data stored in the system. The caller does not need to release the memory.
  *
  * @since 10
  */
 /**
  * @file deviceinfo.h
+ * @brief Declares the APIs for querying terminal device information.
+ * This module provides the capability to obtain basic device information such as the device type, brand, model,
+ * system version, security patch level, and unique device identifier.
+ * It is applicable to scenarios that require adaptation based on device characteristics, device information
+ * statistics, or device management.
+ * These APIs obtain device information by reading system properties. The return value is a pointer to a
+ * constant string.
+ * The pointer points to the data stored in the system. The caller does not need to release the memory.
  * @include <deviceinfo.h>
- * @kit BasicServicesKit
- * @brief Declares the APIs for querying device information.
- * This module provides the capability of obtaining basic device information, such as the device type,
- * manufacturer, brand, model, and version. It can be used to adapt device features, collect device
- * information, or manage devices. These APIs obtain device information by reading system properties.
- * The return value is a pointer to a constant string. The pointer points to the data stored in the
- * system. The caller does not need to release the memory.
- *
  * @library libdeviceinfo_ndk.z.so
+ * @kit BasicServicesKit
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -115,8 +118,9 @@ const char *OH_GetProductSeries(void);
 const char *OH_GetProductModel(void);
 
 /**
- * @brief Obtains the software model. When the same software version is used on different hardware
- * models, this field is used to distinguish different software branches.
+ * @brief Obtains the software model.
+ * When the same software version is used on different hardware models, this field is used to distinguish different
+ * software branches.
  *
  * @return Returns a software model. The value is of the string type.
  * @syscap SystemCapability.Startup.SystemInfo
@@ -143,10 +147,10 @@ const char *OH_GetHardwareModel(void);
 const char *OH_GetBootloaderVersion(void);
 
 /**
- * @brief Obtains the ABI list.
+ * @brief Obtains the application binary interface (ABI) list.
  *
- * @return ABI list supported. The value is of the string type. Multiple values are separated by
- * commas (,). Common values include **arm64-v8a**.
+ * @return ABI list supported. The value is of the string type. Multiple values are separated by commas (,).
+ * Common values include **arm64-v8a**.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -155,8 +159,8 @@ const char *OH_GetAbiList(void);
 /**
  * @brief Obtains the security patch tag.
  *
- * @return Security patch tag. The value is of the string type. The format is **YYYY/MM/DD**, for
- * example, **2023/10/05**, indicating the release date of the security patch.
+ * @return Security patch tag. The value is of the string type. The format is *YYYY/MM/DD*, for example,
+ * **2023/10/05**, indicating the release date of the security patch.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -165,7 +169,7 @@ const char *OH_GetSecurityPatchTag(void);
 /**
  * @brief Obtains the display version.
  *
- * @return Product version of the device. The value is of the string type.
+ * @return Display version of the device. The value is of the string type.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -181,16 +185,15 @@ const char *OH_GetDisplayVersion(void);
 const char *OH_GetIncrementalVersion(void);
 
 /**
- * @brief Obtains the OS release type. This API returns a predefined OS release type in the form of
- * a string.
- * @return OS release type. The options include **Release**, **Beta**, and **Canary**
- *    <br>A specific release type can be **release** or **Beta1**.
- *    <br>-&nbsp;**Canary**: Preliminary release open only to specific developers. This release does
- *    not promise API stability and may require tolerance of instability.
- *    <br>-&nbsp;**Beta**: Release open to all developers. This release does not promise API stability
- *    and may require tolerance of instability.
- *    <br>-&nbsp;**Release**: Official release open to all developers. This release promises that all
- *    APIs are stable.
+ * @brief Obtains the OS release type. This API returns a predefined OS release type in the form of a string.
+ * @return OS release type. The options include **Release**, **Beta**, and **Canary**.
+ *         <br> A specific release type can be **release** or **Beta1**.
+ *         <br>-&nbsp;**Canary**: Preliminary release open only to specific developers. This release does not promise
+ *         API stability and may require tolerance of instability.
+ *         <br>-&nbsp;**Beta**: Release open to all developers. This release does not promise API stability and
+ *         may require tolerance of instability.
+ *         <br>-&nbsp;**Release**: Official release open to all developers. This release promises that all APIs
+ *         are stable.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -208,44 +211,48 @@ const char *OH_GetOSFullName(void);
 /**
  * @brief Obtains the SDK API version.
  *
- * @return SDK API version. The value is an integer. Common values include **12**.
+ * @return SDK API version. The value must be an integer. Common values include **12**.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
 int OH_GetSdkApiVersion(void);
 
 /**
- * @brief Obtains the SDK minor API version. Starting from API version 26.0.0, the minor version is introduced as part
- * of semantic versioning. It is the middle field in the semantic version and is an integer.
- * The complete API version is represented by sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion.
+ * @brief Obtains the system minor version number. Starting from API version 26.0.0, to align with semantic
+ * versioning, the definition of the minor version number is added, that is,
+ * the value of the middle field, which is an integer. The complete version number consists of
+ * sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion.
  *
  * @return <ul>
- *     <li>0 ~ 99 - the sdk minor api version, the value is an integer.</li>
- *     <li>-1 - not found the sdk minor api version number, or failed to invoke the internal interface.</li>
+ *     <li>System minor version number, which is an integer within the range from 0 to 99. </li>
+ *     <li>The value **-1** indicates that the system minor version number is not found, or the internal API
+ *     fails to be called. </li>
  *     </ul>
  * @since 26.0.1
  */
 int OH_GetSdkMinorApiVersion(void);
  
 /**
- * @brief Obtains the SDK patch API version. Starting from API version 26.0.0, the patch version is introduced as part
- * of semantic versioning. It is the third field in the semantic version and is an integer.
- * The complete API version is represented by sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion.
+ * @brief Obtains the system patch version number. Starting from API version 26.0.0, to align with semantic
+ * versioning, the definition of the patch version number is added,
+ * that is, the value of the third field, which is an integer. The complete version number consists of
+ * sdkApiVersion.sdkMinorApiVersion.sdkPatchApiVersion.
  *
  * @return <ul>
- *     <li>0 ~ 99 - the sdk patch api version, the value is an integer.</li>
- *     <li>-1 - not found the sdk patch api version number, or failed to invoke the internal interface.</li>
+ *     <li>System patch version number, which is an integer within the range from 0 to 99. </li>
+ *     <li>The value **-1** indicates that the system patch version number is not found, or the internal API
+ *     fails to be called. </li>
  *     </ul>
  * @since 26.0.1
  */
 int OH_GetSdkPatchApiVersion(void);
 
 /**
- * @brief Obtains the first API version, which is the API version supported by the device when it was
- * first released.
+ * @brief Obtains the first API version, which is the API version supported by the device when it was first released.
  *
- * @return First API version, which is the API version supported by the device when it was first
- * released. The value is an integer. Common values include **3**.
+ * @return First API version, which is the API version supported by the device when it was first released.
+ * The value is an integer.
+ *         Common values include **3**.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -290,8 +297,8 @@ const char *OH_GetBuildHost(void);
 /**
  * @brief Obtains the build time.
  *
- * @return Build time, indicating the timestamp when the OS version is built. The value is of the
- * string type. Common values include **1783430505910**.
+ * @return Build time, indicating the timestamp when the OS version is built. The value is of the string type.
+ * Common values include **1783430505910**.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -330,7 +337,7 @@ const char *OH_GetDistributionOSVersion(void);
  * @brief Obtains the ISV distribution OS API version.
  *
  * @return ISV distribution OS API version.
- *    <br>If no ISV is specified, the value of {@link OH_GetSdkApiVersion} is returned.
+ *     <br>If no ISV is specified, the value of {@link OH_GetSdkApiVersion} is returned.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
@@ -340,20 +347,20 @@ int OH_GetDistributionOSApiVersion(void);
  * @brief Obtains the ISV distribution OS release type.
  *
  * @return ISV distribution OS release type.
- *    <br>If no ISV is specified, the value of {@link OH_GetOsReleaseType} is returned.
+ *     <br>If no ISV is specified, the value of {@link OH_GetOsReleaseType} is returned.
  * @syscap SystemCapability.Startup.SystemInfo
  * @since 10
  */
 const char *OH_GetDistributionOSReleaseType(void);
 
 /**
- * @brief Obtain the disk serial number. The size of the parameter buffer cannot be less than 65 bytes.
+ * @brief Obtains the disk serial number. The buffer capacity must not be less than 65 bytes.
  *
- * @param diskSn [out] Serial number of the disk. The size of the parameter buffer cannot be less than 65 bytes.
+ * @param diskSn [out] Disk serial number. The buffer capacity must not be less than 65 bytes.
  * @return <ul>
- *             <li>0 if the operation is successful.</li>
- *             <li>201 if the caller does not have ohos.permission.ACCESS_DISK_PHY_INFO.</li>
- *             <li>401 If the caller passes null or invalid parameters.</li>
+ *             <li>**0**if the operation is successful. </li>
+ *             <li>**201** If the caller does not have the **ohos.permission.ACCESS_DISK_PHY_INFO** permission. </li>
+ *             <li>**401** If the input parameter passed by the caller is invalid. </li>
  *             </ul>
  * @permission ohos.permission.ACCESS_DISK_PHY_INFO
  * @since 26.1.0
@@ -361,9 +368,9 @@ const char *OH_GetDistributionOSReleaseType(void);
 int32_t OH_GetDiskSN(char *diskSn);
  
 /**
- * @brief Obtains the Open device identifier.
+ * @brief Obtains the developer anonymous device identifier.
  *
- * @return Returns the Open device identifier.
+ * @return Developer anonymous device identifier.
  * @since 26.1.0
  */
 const char *OH_GetOdid(void);

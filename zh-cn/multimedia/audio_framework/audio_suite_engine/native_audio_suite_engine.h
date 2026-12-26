@@ -637,6 +637,49 @@ OH_AudioSuite_Result OH_AudioSuiteEngine_DisconnectNodes(OH_AudioNode* sourceAud
 OH_AudioSuite_Result OH_AudioSuiteEngine_IsNodeTypeSupported(OH_AudioNode_Type nodeType, bool* isSupported);
 
 /**
+ * @brief 查询系统是否支持创建指定的系统效果节点类型。
+ * 可在创建节点前调用本接口，提前处理不支持的节点类型。
+ *
+ * @systemapi
+ * @param nodeType [in] 需要查询的系统效果节点类型。
+ * @param isSupported [out] 查询结果，表示是否支持该系统效果节点类型。true表示支持，false表示不支持。
+ *     无需初始化，调用失败时不会写入内容。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. nodeType不在OH_AudioSuite_SystemNodeType枚举内。
+ *         <br>2. isSupported为空指针。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_IsSystemNodeTypeSupported(OH_AudioSuite_SystemNodeType nodeType, bool *isSupported);
+
+/**
+ * @brief 获取系统效果节点的处理时延。
+ * 节点需要先积累一定时长的输入数据，才开始产出输出数据。输出数据相对输入数据滞后的时长，即为该时延。
+ *
+ * @systemapi
+ * @param audioNode [in] 系统效果节点句柄，通过{@link OH_AudioSuiteEngine_CreateNode}获取，
+ *     节点类型为{@link OH_AudioSuite_SystemNodeType}枚举中的值。
+ * @param latencyMs [out] 返回系统效果节点的处理时延，单位为毫秒（ms）。无需初始化，调用失败时不会写入内容。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. audioNode为空指针。
+ *         <br>2. latencyMs为空指针。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} 节点不存在或已被销毁。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} 节点类型不在
+ *         {@link OH_AudioSuite_SystemNodeType}枚举内。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_GetSystemNodeLatency(OH_AudioNode *audioNode, int32_t *latencyMs);
+
+/**
  * @brief 设置当前均衡器节点的频段增益效果。
  *
  * @param audioNode 音频编创节点句柄。通过{@link OH_AudioSuiteEngine_CreateNode}获取句柄。
@@ -1077,6 +1120,219 @@ int32_t OH_AudioSuiteEngineSystem_GetNodeParam(
  */
 int32_t OH_AudioSuiteEngineSystem_GetNodeInOutSize(
     OH_AudioNode* audioNode, uint32_t* inSize, uint32_t* outSize);
+
+/**
+ * @brief 获取节拍器节点支持的所有风格名。
+ * 在支持节拍器效果节点的设备上，列表始终包含“none”风格。设置为“none”风格时，节点仅对输入音频做变速，
+ * 输出音频数据不包含节拍效果。未通过{@link OH_AudioSuite_InstallResource}安装资源时，列表仅含“none”。
+ * 安装资源后，列表为“none”与已安装风格的并集。
+ *
+ * @systemapi
+ * @param audioNode [in] 节拍器节点句柄，通过{@link OH_AudioSuiteEngine_CreateNode}获取。
+ * @param styleNames [out] 接收支持的节拍器风格名列表，参见{@link OH_AudioSuite_MetronomeStyleNames}。
+ *     无需初始化，调用失败时不会写入内容。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. audioNode为空指针。
+ *         <br>2. styleNames为空指针。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} 节点不存在或已被销毁。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} 节点不是节拍器节点。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_GetSupportedMetronomeStyles(
+    OH_AudioNode *audioNode, OH_AudioSuite_MetronomeStyleNames *styleNames);
+
+/**
+ * @brief 设置节拍器节点的输入音频分析结果。
+ * profile是输入音频的分析结果，包含节拍（beats）、强拍（downbeats）、歌曲结构（song structure）、
+ * 人声活动检测结果（voice activity detection，VAD）。只能在管线状态为
+ * {@link OH_AudioSuite_PipelineState}.AUDIOSUITE_PIPELINE_STOPPED时设置。
+ * 未设置profile时调用{@link OH_AudioSuiteEngine_StartPipeline}返回{@link AUDIOSUITE_ERROR_INVALID_STATE}。
+ *
+ * @systemapi
+ * @param audioNode [in] 节拍器节点句柄，通过{@link OH_AudioSuiteEngine_CreateNode}获取。
+ * @param profile [in] 指向输入音频分析结果的指针。
+ * @param profileSize [in] profile内容的大小，单位为字节（Byte），取值范围为(0, 131072]，即最大128KB。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. audioNode为空指针。
+ *         <br>2. profile为空指针。
+ *         <br>3. profileSize超出取值范围。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} 节点不存在或已被销毁。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} 节点不是节拍器节点，或设备未提供节拍器算法。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_STATE} 管线状态不为
+ *         {@link OH_AudioSuite_PipelineState}.AUDIOSUITE_PIPELINE_STOPPED时调用本接口。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_SetMetronomeProfile(
+    OH_AudioNode *audioNode, const void *profile, int32_t profileSize);
+
+/**
+ * @brief 设置节拍器节点的风格名。
+ * 管线运行或停止期间均可设置，新值在下一帧边界生效。
+ *
+ * @systemapi
+ * @param audioNode [in] 节拍器节点句柄，通过{@link OH_AudioSuiteEngine_CreateNode}获取。
+ * @param styleName [in] 待设置的节拍器风格名，为{@link OH_AudioSuite_GetSupportedMetronomeStyles}返回值之一。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. audioNode为空指针。
+ *         <br>2. styleName为空指针。
+ *         <br>3. styleName不在支持的风格名列表中。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} 节点不存在或已被销毁。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} 节点不是节拍器节点。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_SetMetronomeStyle(OH_AudioNode *audioNode, const char *styleName);
+
+/**
+ * @brief 获取节拍器节点的风格名。
+ * 节拍器节点未通过{@link OH_AudioSuite_SetMetronomeStyle}设置风格名时，返回“none”。
+ *
+ * @systemapi
+ * @param audioNode [in] 节拍器节点句柄，通过{@link OH_AudioSuiteEngine_CreateNode}获取。
+ * @param styleName [out] 返回当前的风格名，包含结束符，
+ *     建议按{@link OH_AUDIO_SUITE_METRONOME_STYLE_NAME_MAX_LEN}字节分配大小。无需初始化，调用失败时不会写入内容。
+ * @param styleNameSize [in] styleName缓冲区的大小，单位为字节（Byte），必须大于0。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. audioNode为空指针。
+ *         <br>2. styleName为空指针。
+ *         <br>3. styleNameSize为0或小于当前风格名含结束符的长度。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} 节点不存在或已被销毁。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} 节点不是节拍器节点。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_GetMetronomeStyle(OH_AudioNode *audioNode, char *styleName, uint32_t styleNameSize);
+
+/**
+ * @brief 设置节拍器节点的速度。
+ * 取值0表示不对输入音频做速度调整。如果节点未通过该接口设置bpm（beats per minute），则默认值为0。
+ * 管线运行或停止期间均可设置，新值在下一帧边界生效。
+ *
+ * @systemapi
+ * @param audioNode [in] 节拍器节点句柄，通过{@link OH_AudioSuiteEngine_CreateNode}获取。
+ * @param bpm [in] 节拍器速度，单位为拍/分钟。有效范围为0或者[100, 200]。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. audioNode为空指针。
+ *         <br>2. bpm不在有效范围内。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} 节点不存在或已被销毁。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} 节点不是节拍器节点。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_SetMetronomeBpm(OH_AudioNode *audioNode, uint32_t bpm);
+
+/**
+ * @brief 获取节拍器节点的速度。
+ * 节拍器节点未通过{@link OH_AudioSuite_SetMetronomeBpm}设置bpm时，返回0。
+ *
+ * @systemapi
+ * @param audioNode [in] 节拍器节点句柄，通过{@link OH_AudioSuiteEngine_CreateNode}获取。
+ * @param bpm [out] 返回节拍器速度，单位为拍/分钟。无需初始化，调用失败时不会写入内容。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. audioNode为空指针。
+ *         <br>2. bpm为空指针。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} 节点不存在或已被销毁。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} 节点不是节拍器节点。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_GetMetronomeBpm(OH_AudioNode *audioNode, uint32_t *bpm);
+
+/**
+ * @brief 设置节拍器节点的输入音频平均响度。
+ * 输入音频的平均响度，生成节拍器的音频响度以此为参考生成。
+ * 只能在管线状态为{@link OH_AudioSuite_PipelineState}.AUDIOSUITE_PIPELINE_STOPPED时设置。
+ *
+ * @systemapi
+ * @param audioNode [in] 节拍器节点句柄，通过{@link OH_AudioSuiteEngine_CreateNode}获取。
+ * @param inputLoudness [in] 输入音频的平均响度，单位为LUFS（Loudness Units relative to Full Scale），
+ *     取值范围为[-80.0, 0.0]。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. audioNode为空指针。
+ *         <br>2. inputLoudness不在[-80.0, 0.0]范围内。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} 节点不存在或已被销毁。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} 节点不是节拍器节点。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_STATE} 管线状态不为
+ *         {@link OH_AudioSuite_PipelineState}.AUDIOSUITE_PIPELINE_STOPPED时调用本接口。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_SetMetronomeInputLoudness(OH_AudioNode *audioNode, float inputLoudness);
+
+/**
+ * @brief 定义资源安装请求完成时的回调方法类型。
+ * {@link OH_AudioSuite_InstallResource}调用成功、框架异步安装完成后，触发回调时调用。
+ * {@link OH_AudioSuite_InstallResource}调用失败时不触发回调。
+ *
+ * @systemapi
+ * @param userData [in] 传递给{@link OH_AudioSuite_InstallResource}的用户数据。
+ * @param type [in] 安装的资源类型。
+ * @param errorCode [in] 安装的整体结果。
+ * @since 26.1.0
+ */
+typedef void (*OH_AudioSuite_ResourceInstallCallback)(
+    void *userData, OH_AudioSuite_ResourceType type, OH_AudioSuite_Result errorCode);
+
+/**
+ * @brief 将节点资源安装到音频编创系统服务。
+ * 安装的资源供管线运行时对应节点的算法使用。接口仅下发任务，最终安装结果通过callback回调上报。
+ * 任一文件失败时，本次已安装的文件会被清理。每个资源类型仅可安装一次，不支持重复安装。
+ *
+ * @systemapi
+ * @param type [in] 待安装的资源类型。
+ * @param files [in] 待安装的资源文件数组。
+ * @param size [in] files数组的元素个数，支持范围(0, 128]。
+ * @param callback [in] 接收整体安装结果的回调。
+ * @param userData [in] 传递给callback的用户数据，可以为空。需要确保在callback调用时有效。
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} 函数执行成功。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP} 权限校验失败，非系统应用使用了系统API。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} 参数无效，可能原因如下：
+ *         <br>1. type无效。
+ *         <br>2. files为空指针。
+ *         <br>3. callback为空指针。
+ *         <br>4. size不在有效范围。
+ *         <br>5. fileName为空、含路径分隔符或长度超过{@link OH_AUDIO_SUITE_RESOURCE_FILE_NAME_MAX_LEN}。
+ *         <br>6. fileSize不大于0。
+ *         <br>7. 所有文件总大小超过52428800字节（50MB）。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_STATE} 该类型已安装过资源。</li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM} 系统发生其他异常。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_InstallResource(OH_AudioSuite_ResourceType type,
+    const OH_AudioSuite_ResourceFileInfo *files, uint32_t size,
+    OH_AudioSuite_ResourceInstallCallback callback, void *userData);
 
 #ifdef __cplusplus
 }

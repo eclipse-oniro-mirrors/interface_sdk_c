@@ -88,7 +88,7 @@ void OH_ArkUI_EmbeddedComponentOption_Dispose(ArkUI_EmbeddedComponentOption* opt
  * EmbeddedComponent组件在运行过程中发生异常时触发本回调。
  *
  * @param option EmbeddedComponent组件选项的对象的指针。
- * @param message) 开发者自定义回调函数。不设置该回调时，EmbeddedComponent组件在运行过程中发生异常时不触发回调。
+ * @param callback 开发者自定义回调函数。不设置该回调时，EmbeddedComponent组件在运行过程中发生异常时不触发回调。
  *         - code：组件运行发生异常时返回的错误码信息。错误码的详细介绍请参考UIExtension错误码。
  *         - name：组件运行发生异常时返回的名称信息。
  *         - message：组件运行发生异常时返回的详细信息。
@@ -103,7 +103,7 @@ void OH_ArkUI_EmbeddedComponentOption_SetOnError(
  * EmbeddedComponent组件正常退出时触发本回调。
  *
  * @param option EmbeddedComponent组件选项的对象的指针。
- * @param want) 开发者自定义回调函数。不设置该回调时，EmbeddedComponent组件正常退出时不触发回调。
+ * @param callback 开发者自定义回调函数。不设置该回调时，EmbeddedComponent组件正常退出时不触发回调。
  *         - code：被拉起的EmbeddedUIExtensionAbility退出时返回的结果码。若EmbeddedUIExtensionAbility通过调用terminateSelfWithResult退出，
  * 结果码为EmbeddedUIExtensionAbility设置的值。若EmbeddedUIExtensionAbility通过调用terminateSelf退出，结果码为默认值"0"。
  *         - want：被拉起的EmbeddedUIExtensionAbility退出时返回的数据。若EmbeddedUIExtensionAbility通过调用terminateSelfWithResult退出，

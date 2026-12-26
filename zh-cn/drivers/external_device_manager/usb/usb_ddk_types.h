@@ -49,7 +49,6 @@ extern "C" {
  * @brief 控制传输setup包，对应USB协议中的Setup Data。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbControlRequestSetup {
     /**
@@ -78,7 +77,6 @@ typedef struct UsbControlRequestSetup {
  * @brief 标准设备描述符，对应USB协议中Standard Device Descriptor。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDeviceDescriptor {
     /**
@@ -143,7 +141,6 @@ typedef struct UsbDeviceDescriptor {
  * @brief 标准配置描述符，对应USB协议中Standard Configuration Descriptor。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbConfigDescriptor {
     /**
@@ -184,7 +181,6 @@ typedef struct UsbConfigDescriptor {
  * @brief 标准接口描述符，对应USB协议中Standard Interface Descriptor。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbInterfaceDescriptor {
     /**
@@ -229,7 +225,6 @@ typedef struct UsbInterfaceDescriptor {
  * @brief 标准端点描述符，对应USB协议中Standard Endpoint Descriptor。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbEndpointDescriptor {
     /**
@@ -270,7 +265,6 @@ typedef struct UsbEndpointDescriptor {
  * @brief 端点描述符，包含标准端点描述符和未做解析的描述符信息。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkEndpointDescriptor {
     /**
@@ -291,7 +285,6 @@ typedef struct UsbDdkEndpointDescriptor {
  * @brief 接口描述符，包含标准接口描述符和端点描述符等信息。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkInterfaceDescriptor {
     /**
@@ -316,7 +309,6 @@ typedef struct UsbDdkInterfaceDescriptor {
  * @brief USB接口，是特定接口下备用设置的集合。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkInterface {
     /**
@@ -333,7 +325,6 @@ typedef struct UsbDdkInterface {
  * @brief 配置描述符，包含标准配置描述符和接口描述符等信息。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDdkConfigDescriptor {
     /**
@@ -358,7 +349,6 @@ typedef struct UsbDdkConfigDescriptor {
  * @brief 请求管道，是USB数据传输请求的抽象，用于描述USB数据传输的基本配置参数，包括接口句柄、端点地址和超时时间。适用于需要进行USB数据传输的场景。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbRequestPipe {
     /**
@@ -379,7 +369,6 @@ typedef struct UsbRequestPipe {
  * @brief 设备内存映射，通过{@link OH_Usb_CreateDeviceMemMap}创建，使用映射后的缓冲区可提升数据传输性能。
  *
  * @since 10
- * @version 1.0
  */
 typedef struct UsbDeviceMemMap {
     /**
@@ -408,7 +397,6 @@ typedef struct UsbDeviceMemMap {
  * @brief USB DDK 错误码定义。
  *
  * @since 10
- * @version 1.0
  */
 typedef enum {
     /**

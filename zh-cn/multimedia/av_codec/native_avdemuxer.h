@@ -113,7 +113,7 @@ OH_AVErrCode OH_AVDemuxer_Destroy(OH_AVDemuxer *demuxer);
  *
  * 注意，通过多次调用接口并传入不同轨道的索引来选中多个轨道。
  *
- * 调用{@link OH_AVDemuxer_ReadSample}时只会读取被选中的轨道中数据，同一轨道被选择多次时，接口会返回AV_ERR_OK，并且只会生效一次。
+ * 调用{@link OH_AVDemuxer_ReadSampleBuffer}时只会读取被选中的轨道中数据，同一轨道被选择多次时，接口会返回AV_ERR_OK，并且只会生效一次。
  *
  * @param demuxer 指向OH_AVDemuxer实例的指针。
  * @param trackIndex 需选择的轨道的索引。

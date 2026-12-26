@@ -78,7 +78,6 @@ extern "C" {
  *     <br>{@link HID_DDK_FAILURE}: The number of devices reaches the maximum value 200.Possible causes: 1. The number
  *     of virtual devices exceeds the upper limit. 2. The device ID fails to be generated.
  * @since 11
- * @version 1.0
  */
 int32_t OH_Hid_CreateDevice(Hid_Device *hidDevice, Hid_EventProperties *hidEventProperties);
 
@@ -109,7 +108,6 @@ int32_t OH_Hid_CreateDevice(Hid_Device *hidDevice, Hid_EventProperties *hidEvent
  *     empty. 2. The device does not exist. Ensure that a valid device ID returned by **OH_Hid_CreateDevice** is used
  *     and the device is not destroyed.
  * @since 11
- * @version 1.0
  */
 int32_t OH_Hid_EmitEvent(int32_t deviceId, const Hid_EmitItem items[], uint16_t length);
 
@@ -130,7 +128,6 @@ int32_t OH_Hid_EmitEvent(int32_t deviceId, const Hid_EmitItem items[], uint16_t 
  *     <br>{@link HID_DDK_NULL_PTR}: The device does not exist. Ensure that a valid device ID returned by
  *     **OH_Hid_CreateDevice** is used and the device is not destroyed.
  * @since 11
- * @version 1.0
  */
 int32_t OH_Hid_DestroyDevice(int32_t deviceId);
 

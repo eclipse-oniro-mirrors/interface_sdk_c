@@ -17,7 +17,7 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief ArkUI Custom Node event type on the native side.
+ * @brief ArkUI在Native侧的自定义节点事件类型。
  *
  * @since 12
  */

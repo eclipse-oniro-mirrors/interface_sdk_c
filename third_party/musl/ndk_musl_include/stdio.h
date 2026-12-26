@@ -122,6 +122,172 @@ int vscanf(const char *__restrict, __isoc_va_list);
 int vfscanf(FILE *__restrict, const char *__restrict, __isoc_va_list);
 int vsscanf(const char *__restrict, const char *__restrict, __isoc_va_list);
 
+/**
+ * @brief Reads formatted input from stdin with C23 scanning extensions.
+ *
+ * Define _OHOS_ISOC23_CONVERSION_SOURCE before including any header to enable
+ * redirection of the ordinary names in this header to the C23 entry points.
+ * Defining it as 0 also enables redirection. Without it, ordinary names keep
+ * their legacy behavior. _GNU_SOURCE, _ALL_SOURCE, _ISOC23_SOURCE,
+ * _ISOC2X_SOURCE and C2x/C23 language modes do not enable this redirection.
+ * Explicit __isoc23_* calls do not require this macro.
+ *
+ * Supports binary input with %b and 0b/0B prefixes with %i, plus the wN and wfN
+ * length modifiers for integer conversions and %n, where N is 8, 16, 32, or 64.
+ * Use the matching integer type from <stdint.h> for each destination. A field
+ * width must fit in int. Assignment suppression and %n do not increase the return count.
+ * The m modifier allocates output for c, s, or [; release assigned buffers with free().
+ * Field widths and %n count input bytes.
+ * Earlier assignments remain valid on a later failure; an encoding error may leave
+ * partial output. Destination values must be representable in their requested types.
+ *
+ * @param format [in] Readable, null-terminated format string. Must not be NULL.
+ * @param ... [out] Destination pointers required by format. Each must be non-NULL,
+ *     correctly typed, and point to enough writable storage, including any required
+ *     terminator. For m conversions, provide the appropriate pointer-to-pointer.
+ * @return <ul>
+ *     <li>The number of counted assignments, possibly 0 for a matching failure. A positive
+ *     count does not imply that errno is unchanged or that every conversion succeeded.</li>
+ *     <li>EOF for input exhaustion or an input-processing failure before any counted assignment.</li>
+ *     <li>The count so far if invalid wN/wfN usage or an excessive field width occurs; errno is
+ *     set to EINVAL. Encoding and allocation failures can set EILSEQ and ENOMEM; numeric range
+ *     errors can set ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int __isoc23_scanf(const char *__restrict format, ...);
+
+/**
+ * @brief Reads formatted input from a stream with C23 scanning extensions.
+ *
+ * Supports binary input with %b and 0b/0B prefixes with %i, plus the wN and wfN
+ * length modifiers for integer conversions and %n, where N is 8, 16, 32, or 64.
+ * Use the matching integer type from <stdint.h> for each destination. A field
+ * width must fit in int. Assignment suppression and %n do not increase the return count.
+ * The m modifier allocates output for c, s, or [; release assigned buffers with free().
+ * Field widths and %n count input bytes.
+ * Earlier assignments remain valid on a later failure; an encoding error may leave
+ * partial output. Destination values must be representable in their requested types.
+ *
+ * @param stream [in] Readable byte-oriented stream, or an unoriented stream.
+ *     Must not be NULL. Consumed input is not restored after a conversion fails.
+ * @param format [in] Readable, null-terminated format string. Must not be NULL.
+ * @param ... [out] Destination pointers required by format. Each must be non-NULL,
+ *     correctly typed, and point to enough writable storage, including any required
+ *     terminator. For m conversions, provide the appropriate pointer-to-pointer.
+ * @return <ul>
+ *     <li>The number of counted assignments, possibly 0 for a matching failure. A positive
+ *     count does not imply that errno is unchanged or that every conversion succeeded.</li>
+ *     <li>EOF for input exhaustion or an input-processing failure before any counted assignment.</li>
+ *     <li>The count so far if invalid wN/wfN usage or an excessive field width occurs; errno is
+ *     set to EINVAL. Encoding and allocation failures can set EILSEQ and ENOMEM; numeric range
+ *     errors can set ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int __isoc23_fscanf(FILE *__restrict stream, const char *__restrict format, ...);
+
+/**
+ * @brief Reads formatted input from a byte string with C23 scanning extensions.
+ *
+ * Supports binary input with %b and 0b/0B prefixes with %i, plus the wN and wfN
+ * length modifiers for integer conversions and %n, where N is 8, 16, 32, or 64.
+ * Use the matching integer type from <stdint.h> for each destination. A field
+ * width must fit in int. Assignment suppression and %n do not increase the return count.
+ * The m modifier allocates output for c, s, or [; release assigned buffers with free().
+ * Field widths and %n count input bytes.
+ * Earlier assignments remain valid on a later failure; an encoding error may leave
+ * partial output. Destination values must be representable in their requested types.
+ *
+ * @param s [in] Readable, null-terminated input string. Must not be NULL.
+ * @param format [in] Readable, null-terminated format string. Must not be NULL.
+ * @param ... [out] Destination pointers required by format. Each must be non-NULL,
+ *     correctly typed, and point to enough writable storage, including any required
+ *     terminator. For m conversions, provide the appropriate pointer-to-pointer.
+ * @return <ul>
+ *     <li>The number of counted assignments, possibly 0 for a matching failure. A positive
+ *     count does not imply that errno is unchanged or that every conversion succeeded.</li>
+ *     <li>EOF for input exhaustion or an input-processing failure before any counted assignment.</li>
+ *     <li>The count so far if invalid wN/wfN usage or an excessive field width occurs; errno is
+ *     set to EINVAL. Encoding and allocation failures can set EILSEQ and ENOMEM; numeric range
+ *     errors can set ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int __isoc23_sscanf(const char *__restrict s, const char *__restrict format, ...);
+
+/**
+ * @brief Reads formatted input from a stream with C23 scanning extensions.
+ *
+ * Supports binary input with %b and 0b/0B prefixes with %i, plus the wN and wfN
+ * length modifiers for integer conversions and %n, where N is 8, 16, 32, or 64.
+ * Use the matching integer type from <stdint.h> for each destination. A field
+ * width must fit in int. Assignment suppression and %n do not increase the return count.
+ * The m modifier allocates output for c, s, or [; release assigned buffers with free().
+ * Field widths and %n count input bytes.
+ * Earlier assignments remain valid on a later failure; an encoding error may leave
+ * partial output. Destination values must be representable in their requested types.
+ *
+ * @param stream [in] Readable byte-oriented stream, or an unoriented stream.
+ *     Must not be NULL. Consumed input is not restored after a conversion fails.
+ * @param format [in] Readable, null-terminated format string. Must not be NULL.
+ * @param ap [in] Initialized argument list containing the destination pointers.
+ *     Each required pointer must be non-NULL, correctly typed, and point to enough
+ *     writable storage, including any required terminator. Use va_copy() to preserve
+ *     a list for reuse and call va_end() after use.
+ * @return <ul>
+ *     <li>The number of counted assignments, possibly 0 for a matching failure. A positive
+ *     count does not imply that errno is unchanged or that every conversion succeeded.</li>
+ *     <li>EOF for input exhaustion or an input-processing failure before any counted assignment.</li>
+ *     <li>The count so far if invalid wN/wfN usage or an excessive field width occurs; errno is
+ *     set to EINVAL. Encoding and allocation failures can set EILSEQ and ENOMEM; numeric range
+ *     errors can set ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int __isoc23_vfscanf(FILE *__restrict stream, const char *__restrict format, __isoc_va_list ap);
+
+/**
+ * @brief Reads formatted input from a byte string with C23 scanning extensions.
+ *
+ * Supports binary input with %b and 0b/0B prefixes with %i, plus the wN and wfN
+ * length modifiers for integer conversions and %n, where N is 8, 16, 32, or 64.
+ * Use the matching integer type from <stdint.h> for each destination. A field
+ * width must fit in int. Assignment suppression and %n do not increase the return count.
+ * The m modifier allocates output for c, s, or [; release assigned buffers with free().
+ * Field widths and %n count input bytes.
+ * Earlier assignments remain valid on a later failure; an encoding error may leave
+ * partial output. Destination values must be representable in their requested types.
+ *
+ * @param s [in] Readable, null-terminated input string. Must not be NULL.
+ * @param format [in] Readable, null-terminated format string. Must not be NULL.
+ * @param ap [in] Initialized argument list containing the destination pointers.
+ *     Each required pointer must be non-NULL, correctly typed, and point to enough
+ *     writable storage, including any required terminator. Use va_copy() to preserve
+ *     a list for reuse and call va_end() after use.
+ * @return <ul>
+ *     <li>The number of counted assignments, possibly 0 for a matching failure. A positive
+ *     count does not imply that errno is unchanged or that every conversion succeeded.</li>
+ *     <li>EOF for input exhaustion or an input-processing failure before any counted assignment.</li>
+ *     <li>The count so far if invalid wN/wfN usage or an excessive field width occurs; errno is
+ *     set to EINVAL. Encoding and allocation failures can set EILSEQ and ENOMEM; numeric range
+ *     errors can set ERANGE.</li>
+ *     </ul>
+ * @since 26.1.0
+ */
+int __isoc23_vsscanf(const char *__restrict s, const char *__restrict format, __isoc_va_list ap);
+
+/**
+ * vscanf and the other scanning functions retain their legacy entry points.
+ */
+#ifdef _OHOS_ISOC23_CONVERSION_SOURCE
+__REDIR(scanf, __isoc23_scanf);
+__REDIR(fscanf, __isoc23_fscanf);
+__REDIR(sscanf, __isoc23_sscanf);
+__REDIR(vfscanf, __isoc23_vfscanf);
+__REDIR(vsscanf, __isoc23_vsscanf);
+#endif
+
 void perror(const char *);
 
 int setvbuf(FILE *__restrict, char *__restrict, int, size_t);

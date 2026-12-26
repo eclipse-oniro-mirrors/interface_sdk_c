@@ -447,6 +447,484 @@ I18n_ErrorCode OH_i18n_GetStartTimeAt(TimeArrayTimeZoneRule* rule, int32_t index
  */
 I18n_ErrorCode OH_i18n_GetStartInYear(AnnualTimeZoneRule* rule, int32_t year, TimeZoneRuleQuery* query);
 
+/**
+ * @brief Indicates a time zone object, which provides time zone-related capabilities, including time zone name
+ * translation, offset obtaining, and transition rule obtaining.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_i18n_TimeZone OH_i18n_TimeZone;
+
+/**
+ * @brief Indicates the array of time zone objects, which provides the capability of querying the number of elements,
+ * accessing elements, and destroying elements. Arrays and the TimeZone objects in them are managed by the system in a
+ * unified manner. The caller does not need to release them one by one.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_i18n_TimeZoneArray OH_i18n_TimeZoneArray;
+
+/**
+ * @brief Indicates a time zone rule object, which provides the capability of querying time zone change rules.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_i18n_ZoneRules OH_i18n_ZoneRules;
+
+/**
+ * @brief Indicates the time zone offset conversion object, which provides the capability of parsing time zone change
+ * rules.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_i18n_ZoneOffsetTransition OH_i18n_ZoneOffsetTransition;
+
+/**
+ * @brief Indicates a character string array, which provides the capability of querying the number of elements,
+ * accessing elements, and destroying elements. Arrays and their character strings are managed by the system in a
+ * unified manner. The caller does not need to release them one by one.
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_i18n_StringArray OH_i18n_StringArray;
+
+/**
+ * @brief Gets the number of elements in a string array.
+ *
+ * @param array [in] Pointer to the string array handle.
+ * @param count [out] indicates the pointer to the number of elements.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_StringArray_GetCount(const OH_i18n_StringArray *array, int32_t *count);
+
+/**
+ * @brief Gets the element in a string array with the specified index.
+ *
+ * @param array [in] Pointer to the string array handle.
+ * @param index [in] indicates the element index. Value range: [0, count - 1].
+ * @param value [out] indicates a pointer to a character string. The string is held by an array handle and is a
+ *     read-only reference; The caller cannot be free. The life cycle of the caller is the same as that of the array.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_StringArray_Get(const OH_i18n_StringArray *array, int32_t index, const char **value);
+
+/**
+ * @brief Destroys the string array handle and frees the array and all the strings in it.
+ *
+ * @param array [in] indicates the handle of the string array to be destroyed. The handle is no longer valid after
+ *     the function returns.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_StringArray_Destroy(OH_i18n_StringArray *array);
+
+/**
+ * @brief Obtains the number of elements in the time zone object array.
+ *
+ * @param timeZoneArray [in] Pointer to the handle of the time zone object array.
+ * @param count [out] indicates the pointer to the number of elements.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZoneArray_GetCount(const OH_i18n_TimeZoneArray *timeZoneArray, int32_t *count);
+
+/**
+ * @brief Gets the element of the specified index in an array of time zone objects.
+ *
+ * @param timeZoneArray [in] Pointer to the handle of the time zone object array.
+ * @param index [in] indicates the element index. Value range: [0, count - 1].
+ * @param timeZone [out] indicates the pointer to the TimeZone object. This object is held by an array handle and is
+ *     a read-only reference; The caller must not call {@link OH_i18n_TimeZone_DestroyTimeZone} free, which has the same
+ *     life cycle as array.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZoneArray_Get(const OH_i18n_TimeZoneArray *timeZoneArray, int32_t index,
+    const OH_i18n_TimeZone **timeZone);
+
+/**
+ * @brief Destroys the time zone object array handle and releases the array and all TimeZone objects in the array.
+ *
+ * @param timeZoneArray [in] indicates the array handle of the time zone object to be destroyed. The handle is no
+ *     longer valid after the function returns.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZoneArray_Destroy(OH_i18n_TimeZoneArray *timeZoneArray);
+
+/**
+ * @brief Creates the TimeZone object corresponding to the specified time zone ID.
+ *
+ * @param zoneID [in] indicates the time zone ID, for example, **Asia/Shanghai**. The value cannot be NULL. If the
+ *     value is an empty string, the system time zone is used.
+ * @param timeZone [out] indicates the pointer to the created TimeZone object. Use
+ *     {@link OH_i18n_TimeZone_DestroyTimeZone} to release.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @release OH_i18n_TimeZone_DestroyTimeZone {timeZone}
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_CreateTimeZoneFromID(const char *zoneID, OH_i18n_TimeZone **timeZone);
+
+/**
+ * @brief Destroys the TimeZone object and frees up memory.
+ *
+ * @param timeZone [in] Pointer to the TimeZone object to be destroyed. After the function is returned, the pointer
+ *     is no longer valid.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_DestroyTimeZone(OH_i18n_TimeZone *timeZone);
+
+/**
+ * @brief Obtains the ID of a specified TimeZone object.
+ *
+ * @param timeZone [in] Pointer to the TimeZone object.
+ * @param zoneID [out] indicates the pointer to the obtained time zone ID. Memory is allocated by malloc(), free(
+ *     *zoneID) is used to free the string, and *zoneID is set to NULL.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     <li>{@link UNEXPECTED_ERROR} 8900050 - Unexpected error, such as a memory error. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_GetID(const OH_i18n_TimeZone *timeZone, char **zoneID);
+
+/**
+ * @brief Gets the display name of a specified TimeZone object in a specified language.
+ *
+ * @param timeZone [in] Pointer to the TimeZone object.
+ * @param locale [in] indicates the system locale, which consists of the language, text, and country/region. If the
+ *     value is blank, the current system locale is used.
+ * @param isDST [in] indicates whether to display the DST information. **true** indicates that the information is
+ *     displayed, and **false** indicates that the information is not displayed. The default value is false.
+ * @param displayName [out] indicates a pointer to the obtained display name. Memory is allocated by malloc(), free(
+ *     *displayName) is used to free the string, and *displayName is set to NULL.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     <li>{@link UNEXPECTED_ERROR} 8900050 - Unexpected error, such as a memory error. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_GetDisplayName(const OH_i18n_TimeZone *timeZone, const char *locale, bool isDST,
+    char **displayName);
+
+/**
+ * @brief Gets the original offset of the specified TimeZone object.
+ *
+ * @param timeZone [in] Pointer to the TimeZone object.
+ * @param rawOffset [out] indicates the pointer to the original offset of the obtained time zone, in milliseconds.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_GetRawOffset(const OH_i18n_TimeZone *timeZone, int32_t *rawOffset);
+
+/**
+ * @brief Obtains the offset of a specified TimeZone object at a specified time.
+ *
+ * @param timeZone [in] Pointer to the TimeZone object.
+ * @param date [in] indicates the specified time, in milliseconds. The default value is the current system time.
+ * @param offset [out] indicates the pointer to the obtained time zone offset, in milliseconds. If the DST is used,
+ *     the offset is the original offset plus the DST offset.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_GetOffset(const OH_i18n_TimeZone *timeZone, double date, int32_t *offset);
+
+/**
+ * @brief Obtains the list of time zone IDs supported by the system.
+ *
+ * @param zoneIDArray [out] indicates the pointer to the handle of the obtained string array. Use
+ *     {@link OH_i18n_StringArray_Destroy} to release.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @release OH_i18n_StringArray_Destroy {zoneIDArray}
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_GetAvailableIDs(OH_i18n_StringArray **zoneIDArray);
+
+/**
+ * @brief This interface is used to obtain the list of time zone city IDs supported by the system.
+ *
+ * @param cityIDArray [out] indicates the pointer to the handle of the obtained string array. Use
+ *     {@link OH_i18n_StringArray_Destroy} to release.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @release OH_i18n_StringArray_Destroy {cityIDArray}
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_GetAvailableZoneCityIDs(OH_i18n_StringArray **cityIDArray);
+
+/**
+ * @brief Obtains the display name of a city in a specified time zone in a specified language.
+ *
+ * @param cityID [in] indicates the city ID of the time zone.
+ * @param locale [in] indicates the system locale, which consists of the language, text, and country/region.
+ * @param displayName [out] indicates the pointer to the display name of the obtained city. Memory is allocated by
+ *     malloc(), free(*displayName) is used to free the string, and *displayName is set to NULL.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     <li>{@link UNEXPECTED_ERROR} 8900050 - Unexpected error, such as a memory error. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_GetCityDisplayName(const char *cityID, const char *locale, char **displayName);
+
+/**
+ * @brief Create a TimeZone object corresponding to the city in the specified time zone.
+ *
+ * @param cityID [in] indicates the city ID of the time zone. The value must be the city ID of the time zone
+ *     supported by the system.
+ * @param timeZone [out] indicates the pointer to the created TimeZone object. Use
+ *     {@link OH_i18n_TimeZone_DestroyTimeZone} to release.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @release OH_i18n_TimeZone_DestroyTimeZone {timeZone}
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_CreateTimeZoneFromCity(const char *cityID, OH_i18n_TimeZone **timeZone);
+
+/**
+ * @brief Creates an array of time zone objects corresponding to the specified location.
+ *
+ * @param longitude [in] indicates the longitude. The value range is[-180, 179.9). A positive value indicates east
+ *     longitude and a negative value indicates west longitude.
+ * @param latitude [in] indicates the latitude. The value range is[-90, 89.9). Positive values indicate north
+ *     latitude and negative values indicate south latitude.
+ * @param timeZoneArray [out] indicates the pointer to the array handle of the obtained time zone object. If no time
+ *     zone is matched, an empty array is returned(the number of elements is 0). NULL is not returned. Use
+ *     {@link OH_i18n_TimeZoneArray_Destroy} to release.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @release OH_i18n_TimeZoneArray_Destroy {timeZoneArray}
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZoneArray_CreateTimeZoneArrayByLocation(double longitude, double latitude,
+    OH_i18n_TimeZoneArray **timeZoneArray);
+
+/**
+ * @brief Sets the default time zone for the current application.
+ *
+ * @param zoneID [in] indicates the time zone ID to be set for the application, for example, **Asia/Shanghai**.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_SetAppDefaultTimeZoneById(const char* zoneID);
+
+/**
+ * @brief Obtains the default time zone object used by the application.
+ *
+ * @param timeZone [out] indicates the pointer to the TimeZone object. The object is a read-only reference managed
+ *     by the system internally. It must not be freed by calling {@link OH_i18n_TimeZone_DestroyTimeZone}, nor free. If
+ *     the default time zone has been set by calling {@link OH_i18n_TimeZone_SetAppDefaultTimeZoneById}, the set time
+ *     zone object is returned. Otherwise, the system time zone object is returned.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     <li>{@link UNEXPECTED_ERROR} 8900050 - Unexpected error, such as a memory error. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_TimeZone_GetAppDefaultTimeZone(OH_i18n_TimeZone **timeZone);
+
+/**
+ * @brief Obtains the time zone conversion rule of a specified TimeZone object.
+ *
+ * @param timeZone [in] Pointer to the TimeZone object.
+ * @param zoneRules [out] indicates the pointer to the obtained time zone conversion rule. Use
+ *     {@link OH_i18n_ZoneRules_DestroyZoneRules} to release.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @release OH_i18n_ZoneRules_DestroyZoneRules {zoneRules}
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_ZoneRules_CreateZoneRules(const OH_i18n_TimeZone *timeZone, OH_i18n_ZoneRules **zoneRules);
+
+/**
+ * @brief Destroys the ZoneRules object and frees up memory.
+ *
+ * @param zoneRules [in] Pointer to the ZoneRules object to be destroyed.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_ZoneRules_DestroyZoneRules(OH_i18n_ZoneRules *zoneRules);
+
+/**
+ * @brief Gets the next transformation object of the specified time zone rule.
+ *
+ * @param zoneRules [in] Pointer to the ZoneRules object.
+ * @param date [in] indicates the timestamp of the next conversion, in milliseconds. The default value is the
+ *     current system time.
+ * @param transition [out] indicates the pointer to the obtained ZoneOffsetTransition object. If no conversion
+ *     exists, the value is NULL. Use {@link OH_i18n_ZoneOffsetTransition_DestroyTransition} to release.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     <li>{@link UNEXPECTED_ERROR} 8900050 - Unexpected error, such as a memory error. </li>
+ *     </ul>
+ * @release OH_i18n_ZoneOffsetTransition_DestroyTransition {transition}
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_ZoneRules_CreateNextTransition(const OH_i18n_ZoneRules *zoneRules, double date,
+    OH_i18n_ZoneOffsetTransition **transition);
+
+/**
+ * @brief Obtains the timestamp of the time zone conversion point.
+ *
+ * @param transition [in] Pointer to the ZoneOffsetTransition object.
+ * @param milliseconds [out] indicates the pointer to the timestamp of the obtained conversion point, in milliseconds.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_ZoneOffsetTransition_GetMilliseconds(const OH_i18n_ZoneOffsetTransition* transition,
+    double* milliseconds);
+
+/**
+ * @brief Destroys the ZoneOffsetTransition object and releases memory.
+ *
+ * @param transition [in] Pointer to the ZoneOffsetTransition object to be destroyed. After the function is
+ *     returned, the pointer is no longer valid.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_ZoneOffsetTransition_DestroyTransition(OH_i18n_ZoneOffsetTransition *transition);
+
+/**
+ * @brief Obtains the offset before time zone conversion.
+ *
+ * @param transition [in] Pointer to the ZoneOffsetTransition object.
+ * @param offsetBefore [out] indicates the pointer to the obtained offset before conversion, in milliseconds.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_ZoneOffsetTransition_GetOffsetBefore(const OH_i18n_ZoneOffsetTransition* transition,
+    int32_t* offsetBefore);
+
+/**
+ * @brief Obtains the offset after time zone conversion.
+ *
+ * @param transition [in] Pointer to the ZoneOffsetTransition object.
+ * @param offsetAfter [out] indicates the pointer to the obtained converted offset, in milliseconds.
+ * @return Return the execution result.
+ *     <ul>
+ *     <li>{@link SUCCESS} 0 - Success. </li>
+ *     <li>{@link ERROR_INVALID_PARAMETER} 8900001 - Parameter verification failed.
+ *     </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+I18n_ErrorCode OH_i18n_ZoneOffsetTransition_GetOffsetAfter(const OH_i18n_ZoneOffsetTransition* transition,
+    int32_t* offsetAfter);
+
 #ifdef __cplusplus
 };
 #endif
