@@ -186,7 +186,7 @@ typedef enum OH_AVCapabilityFeature {
      */
     VIDEO_ENCODER_OPEN_GOP = 11,
     /**
-     * @brief 解码器支持只解码I帧，仅用于视频解码器
+     * @brief 解码器支持只解码I帧，仅用于视频解码器。
      * @since 26.1.0
      */
     VIDEO_DECODER_ONLY_I_FRAME = 12, 
