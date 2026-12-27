@@ -210,6 +210,7 @@ typedef struct OH_AudioVividMetaBuilderStruct OH_AudioVividMetaBuilder;
  *     <br>{@link AV_ERR_INVALID_VAL}：参数builder或format为空指针或无效。
  *     <br>{@link AV_ERR_UNSUPPORT}：当前设备不支持此功能。
  *     <br>{@link AV_ERR_UNKNOWN}：创建构建器失败，属于未知错误，请查看日志获取详细信息。
+ * @release OH_AudioVividMetaBuilder_Destroy {builder}
  * @since 26.0.0
  */
 OH_AVErrCode OH_AudioVividMetaBuilder_Create(OH_AudioVividMetaBuilder **builder, const OH_AVFormat *format);
@@ -295,6 +296,7 @@ OH_AVErrCode OH_AudioVividMetaBuilder_Destroy(OH_AudioVividMetaBuilder *builder)
  *     <br>{@link AV_ERR_INVALID_VAL}：参数builder为空指针或无效。
  *     <br>{@link AV_ERR_UNSUPPORT}：当前设备不支持此功能。
  *     <br>{@link AV_ERR_UNKNOWN}：创建构建器失败，属于未知错误，请查看日志获取详细信息。
+ * @release OH_AudioVividMetaBuilder_Destroy {builder}
  * @since 26.0.0
  */
 OH_AVErrCode OH_AudioVividMetaBuilder_CreateEmptyBuilder(OH_AudioVividMetaBuilder **builder);

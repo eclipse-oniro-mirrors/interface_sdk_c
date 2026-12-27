@@ -66,7 +66,12 @@ typedef struct OH_CryptoDigest OH_CryptoDigest;
 OH_Crypto_ErrCode OH_CryptoDigest_Create(const char *algoName, OH_CryptoDigest **ctx);
 
 /**
- * @brief Updates MD data.
+ * @brief Updates the digest data.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoDigest context. Call order: first call OH_CryptoDigest_Create to create a digest context, then call
+ * OH_CryptoDigest_Update to update the digest data (0 or more times), then call OH_CryptoDigest_Final to finalize the
+ * digest operation (once), and finally call OH_DigestCrypto_Destroy to destroy the digest context (once). Different
+ * OH_CryptoDigest contexts may be used concurrently.
  * @param ctx [in] Digest context. Cannot be NULL.
  * @param in [in] The data whose digest is to be calculated. The value cannot be NULL.
  * @return <ul>
@@ -76,6 +81,7 @@ OH_Crypto_ErrCode OH_CryptoDigest_Create(const char *algoName, OH_CryptoDigest *
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if the digest update fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @see OH_CryptoDigest_Final
  * @since 12
  */
@@ -83,6 +89,11 @@ OH_Crypto_ErrCode OH_CryptoDigest_Update(OH_CryptoDigest *ctx, Crypto_DataBlob *
 
 /**
  * @brief Finalizes the digest operation and outputs the digest result.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoDigest context. Call order: first call OH_CryptoDigest_Create to create a digest context, then call
+ * OH_CryptoDigest_Update to update the digest data (0 or more times), then call OH_CryptoDigest_Final to finalize the
+ * digest operation (once), and finally call OH_DigestCrypto_Destroy to destroy the digest context (once). Different
+ * OH_CryptoDigest contexts may be used concurrently.
  * @param ctx [in] Digest context. Cannot be NULL.
  * @param out [out] A pointer to the **Crypto_DataBlob** struct used to store the digest result. The value
  *     cannot be NULL. Before calling this method, initialize the structure pointed to by **out** to {0}.
@@ -94,6 +105,7 @@ OH_Crypto_ErrCode OH_CryptoDigest_Update(OH_CryptoDigest *ctx, Crypto_DataBlob *
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory operation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if the digest final operation fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {out}
  * @since 12
  */
@@ -101,25 +113,39 @@ OH_Crypto_ErrCode OH_CryptoDigest_Final(OH_CryptoDigest *ctx, Crypto_DataBlob *o
 
 /**
  * @brief Obtains the length of the digest result.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoDigest context. This API can only be called after OH_CryptoDigest_Create and before
+ * OH_DigestCrypto_Destroy. This API can be called 0 or more times while the context is valid. Different
+ * OH_CryptoDigest contexts may be used concurrently.
  * @param ctx [in] Digest context. Cannot be NULL.
  * @return Length of the digest result, in bytes. Returns **401** if the input parameter **ctx** is NULL;
  *     returns **0** in other failure scenarios.
+ * @concurrency unsafe
  * @since 12
  */
 uint32_t OH_CryptoDigest_GetLength(OH_CryptoDigest *ctx);
 
 /**
  * @brief Obtains the name of the algorithm used for generating the digest context.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoDigest context. This API can only be called after OH_CryptoDigest_Create and before
+ * OH_DigestCrypto_Destroy. This API can be called 0 or more times while the context is valid. Different
+ * OH_CryptoDigest contexts may be used concurrently.
  * @param ctx [in] Digest context. Cannot be NULL.
  * @return Name of the digest algorithm, which does not need to be released by the caller. This value cannot
  *     be used after the context is destroyed.
+ * @concurrency unsafe
  * @since 12
  */
 const char *OH_CryptoDigest_GetAlgoName(OH_CryptoDigest *ctx);
 
 /**
  * @brief Destroys the digest context.
+ * This API is not concurrency-safe for the same context. Call this API to release the context when it is no
+ * longer needed. This API can be called only once. After this call, the context is destroyed and must not be used
+ * again.
  * @param ctx [in] Digest context.
+ * @concurrency unsafe
  * @since 12
  */
 void OH_DigestCrypto_Destroy(OH_CryptoDigest *ctx);

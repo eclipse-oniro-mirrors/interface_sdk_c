@@ -17,7 +17,8 @@
  * @addtogroup GameController
  * @{
  *
- * @brief Provides APIs for game controller capability.
+ * @brief Provides game controller APIs for adapting games to controller peripherals, enabling features such as
+ * peripheral connection and disconnection detection, button event listening, and axis event listening.
  *
  * @since 21
  */
@@ -25,10 +26,10 @@
 /**
  * @file game_pad_event.h
  * @brief Defines APIs for gamepad events.
- *
- * @kit GameControllerKit
- * @library libohgame_controller.z.so
  * @syscap SystemCapability.Game.GameController
+ * @include <GameControllerKit/game_pad_event.h>
+ * @library libohgame_controller.z.so
+ * @kit GameControllerKit
  * @since 21
  */
 
@@ -76,7 +77,7 @@ typedef enum GamePad_AxisSourceType {
      * The axis event comes from the right trigger.
      * @since 21
      */
-    RIGHT_TRIGGER = 4,
+    RIGHT_TRIGGER = 4
 } GamePad_AxisSourceType;
 
 /**
@@ -87,15 +88,15 @@ typedef enum GamePad_AxisSourceType {
 typedef enum GamePad_Button_ActionType {
     /**
      * The button is pressed.
-	 * @since 21
+     * @since 21
      */
     DOWN = 0,
 
     /**
      * The button is released.
-	 * @since 21
+     * @since 21
      */
-    UP = 1,
+    UP = 1
 } GamePad_Button_ActionType;
 
 /**
@@ -225,12 +226,14 @@ GameController_ErrorCode OH_GamePad_PressedButtons_GetCount(const struct GamePad
  *
  * @param buttonEvent Pointer to the {@link GamePad_ButtonEvent} instance. The pointer cannot be null.
  * @param index Button index.
- * @param pressedButton Output parameter. Double pointer to the pressed button.
- * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned.</li>     <li>If **
- *     buttonEvent** is null, or **index** is less than 0 or greater than or equal to the total number of keys,
- *     {@link GAME_CONTROLLER_PARAM_ERROR} is returned.</li></ul>
+ * @param pressedButton [] Double pointer to the pressed button.
+ * @return <ul><li>If the operation is successful, {@link GAME_CONTROLLER_SUCCESS} is returned. <li>If
+ *     **buttonEvent** is null or the value of **index** is less than 0 or greater than or equal to the total number of
+ *     buttons,
+ *     {@link GAME_CONTROLLER_PARAM_ERROR} is returned. </li></ul>
+ * @release OH_GamePad_DestroyPressedButton {pressedButton}
  * @since 21
- * @see {@link OH_GamePad_DestroyPressedButton} destroys a pressed button instance.
+ * @see {@link OH_GamePad_DestroyPressedButton} Destroys a pressed button instance.
  */
 GameController_ErrorCode OH_GamePad_PressedButtons_GetButtonInfo(const struct GamePad_ButtonEvent* buttonEvent,
                                                                  const int32_t index,

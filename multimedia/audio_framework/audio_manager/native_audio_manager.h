@@ -78,15 +78,18 @@ typedef void (*OH_AudioManager_OnAudioSceneChangeCallback) (
 OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager);
 
 /**
- * @brief Get audio scene.
+ * @brief Obtains the audio scene.
+ * The audio scene indicates the system status related to audio calls. The caller can check whether the system is in a
+ * voice call or the call ringing state based on the audio scene.
  *
- * @param manager the {@link OH_AudioManager} handle received from {@link OH_GetAudioManager}.
- * @param scene the {@link OH_AudioScene} pointer to receive the result.
- * @return Function result code:
- *         {@link AUDIOCOMMON_RESULT_SUCCESS} If the execution is successful.
- *         {@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}:
- *                                                        1.The param of audioManager is nullptr;
- *                                                        2.The param of scene is nullptr.
+ * @param manager [in] Pointer to the audio manager instance obtained by calling {@link OH_GetAudioManager}.
+ * @param scene [out] Pointer to the obtained audio scene.
+ * @return <ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if the function is executed successfully. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}
+ *     1. The **manager** parameter is a null pointer.
+ *     2. The **scene** parameter is a null pointer. </li>
+ *     </ul>
  * @since 12
  */
 OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *scene);

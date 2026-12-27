@@ -216,6 +216,38 @@ typedef enum {
     AUDIO_NOISE_REDUCTION_MODE_STANDARD = 2,
 } OH_AudioNoiseReductionMode;
 
+/**
+ * @brief Enumerates the reasons for noise reduction mode changes.
+ * @since 26.1.0
+ */
+typedef enum OH_Audio_NoiseReductionModeChangeReason {
+    /**
+     * @brief The noise reduction mode is changed because the user manually switches the mode on the system recording
+     * control panel.
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_USER_SETTING_BY_SYSTEM_RECORD_CONTROLLER = 0,
+
+    /**
+     * @brief The noise reduction mode is changed because the application calls the
+     * **OH_AudioCapturer_SetNoiseReductionMode** API to set the mode. The user may not be aware of the setting.
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_APP_SETTING = 1,
+
+    /**
+     * @brief The noise reduction mode is changed because the audio input device is changed.
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_DEVICE_CHANGE = 2,
+
+    /**
+     * @brief The noise reduction mode is changed due to a concurrent recording stream conflict.
+     * @since 26.1.0
+     */
+    OH_AUDIO_NOISE_REDUCTION_MODE_CHANGE_REASON_STREAM_CONCURRENCY = 3
+} OH_Audio_NoiseReductionModeChangeReason;
+
 #ifdef __cplusplus
 }
 #endif

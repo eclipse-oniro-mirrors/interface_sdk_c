@@ -72,9 +72,13 @@ OH_Crypto_ErrCode OH_CryptoAsymCipher_Create(const char *algoName, OH_CryptoAsym
 
 /**
  * @brief 使用给定的加解密模式和密钥初始化非对称加解密上下文。
+ * 该接口在同一上下文中不具备并发安全性。调用方必须将同一OH_CryptoAsymCipher上下文上的调用串行化。
+ * 调用顺序：先调用OH_CryptoAsymCipher_Create创建上下文（1 次），再调用OH_CryptoAsymCipher_Init初始化（1 次），
+ * 随后调用OH_CryptoAsymCipher_Final完成加解密（1 次或多次），最后调用OH_CryptoAsymCipher_Destroy销毁上下文（1 次）。
+ * 不同OH_CryptoAsymCipher上下文可以并发使用，但不得共享密钥对对象。
  * @param ctx [in] 非对称加解密上下文。不能为NULL。
  * @param mode [in] 加解密模式，加密或解密。
- * @param key [in] 非对称密钥。不能为NULL。
+ * @param key [in] 非对称密钥对。不能为NULL。
  * @return <ul>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_SUCCESS} 操作成功。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_PARAMETER_CHECK_FAILED} ctx或key为NULL。</li>
@@ -82,6 +86,7 @@ OH_Crypto_ErrCode OH_CryptoAsymCipher_Create(const char *algoName, OH_CryptoAsym
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存操作失败。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 加解密初始化失败。</li>
  *     </ul>
+ * @concurrency unsafe
  * @see OH_CryptoAsymCipher_Final
  * @since 20
  */
@@ -89,6 +94,10 @@ OH_Crypto_ErrCode OH_CryptoAsymCipher_Init(OH_CryptoAsymCipher *ctx, Crypto_Ciph
 
 /**
  * @brief 结束加解密操作。
+ * 该接口在同一上下文中不具备并发安全性。调用方必须将同一OH_CryptoAsymCipher上下文上的调用串行化。
+ * 调用顺序：先调用OH_CryptoAsymCipher_Create创建上下文（1 次），再调用OH_CryptoAsymCipher_Init初始化（1 次），
+ * 随后调用OH_CryptoAsymCipher_Final完成加解密（1 次或多次），最后调用OH_CryptoAsymCipher_Destroy销毁上下文（1 次）。
+ * 不同OH_CryptoAsymCipher上下文可以并发使用，但不得共享密钥对对象。
  * @param ctx [in] 非对称加解密上下文。不能为NULL。
  * @param in [in] 待加密或解密的数据。不能为NULL。
  * @param out [out] 指向用于存储加密或解密结果的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配
@@ -101,6 +110,7 @@ OH_Crypto_ErrCode OH_CryptoAsymCipher_Init(OH_CryptoAsymCipher *ctx, Crypto_Ciph
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 加解密完成失败。可能的原因：RSA加密时明文超过密钥长度和填充模式允许
  *     的最大长度；RSA解密时密钥错误或密文损坏；SM2解密时密钥错误或密文损坏；SM2密文的ASN.1结构无效。</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {out}
  * @since 20
  */
@@ -108,7 +118,9 @@ OH_Crypto_ErrCode OH_CryptoAsymCipher_Final(OH_CryptoAsymCipher *ctx, const Cryp
 
 /**
  * @brief 销毁非对称加解密上下文。
+ * 该接口在同一上下文中不具备并发安全性。当不再需要使用该上下文时，应调用该接口释放资源，该接口仅能调用1次。调用该接口后，上下文将被销毁，不能再使用。
  * @param ctx [in] 非对称加解密上下文。
+ * @concurrency unsafe
  * @since 20
  */
 void OH_CryptoAsymCipher_Destroy(OH_CryptoAsymCipher *ctx);
@@ -166,6 +178,10 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_Create(Crypto_DataBlob *sm2Cipherte
 
 /**
  * @brief 获取SM2密文的指定项。
+ * 该接口在同一对象上不具备并发安全性。调用方必须将同一OH_CryptoSm2CiphertextSpec对象上的调用串行化。
+ * 该接口只能在OH_CryptoSm2CiphertextSpec_Create之后、OH_CryptoSm2CiphertextSpec_Destroy之前调用。
+ * 该接口可在对象有效期内调用 0 次或多次。
+ * 不同OH_CryptoSm2CiphertextSpec对象可以并发使用。
  * @param spec [in] SM2密文规格。不能为NULL。
  * @param item [in] SM2密文规格项。
  * @param out [out] 指向用于存储输出数据的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。
@@ -176,6 +192,7 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_Create(Crypto_DataBlob *sm2Cipherte
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存分配失败。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 加解密操作失败。</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {out}
  * @since 20
  */
@@ -184,6 +201,10 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_GetItem(OH_CryptoSm2CiphertextSpec 
 
 /**
  * @brief 设置SM2密文规格的指定项。
+ * 该接口在同一对象上不具备并发安全性。调用方必须将同一OH_CryptoSm2CiphertextSpec对象上的调用串行化。
+ * 该接口只能在OH_CryptoSm2CiphertextSpec_Create之后、OH_CryptoSm2CiphertextSpec_Destroy之前调用。
+ * 该接口可在对象有效期内调用 0 次或多次。
+ * 不同OH_CryptoSm2CiphertextSpec对象可以并发使用。
  * @param spec [in] SM2密文规格。不能为NULL。
  * @param item [in] SM2密文规格项。
  * @param in [in] 输入数据。不能为NULL。本接口会对输入数据进行深拷贝，调用者在接口返回后可立即释放in。
@@ -194,6 +215,7 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_GetItem(OH_CryptoSm2CiphertextSpec 
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 深拷贝的内存分配失败。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 加解密操作失败。</li>
  *     </ul>
+ * @concurrency unsafe
  * @see OH_CryptoSm2CiphertextSpec_Encode
  * @since 20
  */
@@ -202,6 +224,10 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_SetItem(OH_CryptoSm2CiphertextSpec 
 
 /**
  * @brief 将SM2密文规格编码为DER格式密文。
+ * 该接口在同一对象上不具备并发安全性。调用方必须将同一OH_CryptoSm2CiphertextSpec对象上的调用串行化。
+ * 该接口只能在OH_CryptoSm2CiphertextSpec_Create之后、OH_CryptoSm2CiphertextSpec_Destroy之前调用。
+ * 该接口可在对象有效期内调用 0 次或多次。
+ * 不同OH_CryptoSm2CiphertextSpec对象可以并发使用。
  * @param spec [in] SM2密文规格。不能为NULL。
  * @param out [out] 指向用于存储编码数据的Crypto_DataBlob结构体的指针。不能为NULL。调用前需将out初始化为{0}，不要预分配out->data内存。
  * @return <ul>
@@ -212,6 +238,7 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_SetItem(OH_CryptoSm2CiphertextSpec 
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存操作失败。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 编码失败。</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {out}
  * @since 20
  */
@@ -219,7 +246,9 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_Encode(OH_CryptoSm2CiphertextSpec *
 
 /**
  * @brief 销毁SM2密文规格。
+ * 该接口在同一对象上不具备并发安全性。当不再需要使用该对象时，应调用该接口释放资源，该接口仅能调用1次。调用该接口后，对象将被销毁，不能再使用。
  * @param spec [in] SM2密文规格。
+ * @concurrency unsafe
  * @since 20
  */
 void OH_CryptoSm2CiphertextSpec_Destroy(OH_CryptoSm2CiphertextSpec *spec);

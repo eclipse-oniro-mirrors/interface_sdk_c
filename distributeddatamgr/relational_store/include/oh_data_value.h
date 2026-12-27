@@ -29,6 +29,8 @@
  * @file oh_data_value.h
  *
  * @brief Provides functions and enumerations related to the data value.
+ * <br>Since API version 18, OH_ColumnType has been moved from oh_cursor.h to this header file.
+ * This type was already supported before API version 18 and can be used normally in all versions.
  *
  * @kit ArkData
  * @library libnative_rdb_ndk.z.so
@@ -121,8 +123,8 @@ typedef struct OH_Data_Value OH_Data_Value;
  * @brief Creates an OH_Data_Value instance object.
  *
  * @return Returns a pointer to OH_Data_Value instance when the execution is successful.
- * Otherwise, nullptr is returned. The memory must be released through the OH_Value_Destroy
- * interface after the use is complete.
+ *     <br>Otherwise, NULL is returned. The memory must be released through the OH_Value_Destroy
+ *     interface after the use is complete.
  * @see OH_Value_Destroy.
  * @since 18
  */
@@ -133,8 +135,8 @@ OH_Data_Value *OH_Value_Create(void);
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_Destroy(OH_Data_Value *value);
@@ -144,8 +146,8 @@ int OH_Value_Destroy(OH_Data_Value *value);
  *
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_PutNull(OH_Data_Value *value);
@@ -156,8 +158,8 @@ int OH_Value_PutNull(OH_Data_Value *value);
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a integer data.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_PutInt(OH_Data_Value *value, int64_t val);
@@ -168,8 +170,8 @@ int OH_Value_PutInt(OH_Data_Value *value, int64_t val);
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a decimal data.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_PutReal(OH_Data_Value *value, double val);
@@ -180,8 +182,8 @@ int OH_Value_PutReal(OH_Data_Value *value, double val);
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a string data.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_PutText(OH_Data_Value *value, const char *val);
@@ -193,8 +195,8 @@ int OH_Value_PutText(OH_Data_Value *value, const char *val);
  * @param val Represents a binary data.
  * @param length Represents the size of binary data.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_PutBlob(OH_Data_Value *value, const unsigned char *val, size_t length);
@@ -205,8 +207,8 @@ int OH_Value_PutBlob(OH_Data_Value *value, const unsigned char *val, size_t leng
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to an instance of Data_Asset.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_PutAsset(OH_Data_Value *value, const Data_Asset *val);
@@ -218,11 +220,11 @@ int OH_Value_PutAsset(OH_Data_Value *value, const Data_Asset *val);
  * @param val Represents a pointer to multiple Data_Asset.
  * @param length Represents the count of multiple data.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
-int OH_Value_PutAssets(OH_Data_Value *value, const Data_Asset * const * val, size_t length);
+int OH_Value_PutAssets(OH_Data_Value *value, const Data_Asset *const *val, size_t length);
 
 /**
  * @brief Set float array data to the OH_Data_Value object.
@@ -231,8 +233,8 @@ int OH_Value_PutAssets(OH_Data_Value *value, const Data_Asset * const * val, siz
  * @param val Represents a pointer to float array.
  * @param length Represents the size of float array.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_PutFloatVector(OH_Data_Value *value, const float *val, size_t length);
@@ -245,8 +247,8 @@ int OH_Value_PutFloatVector(OH_Data_Value *value, const float *val, size_t lengt
  * @param trueForm Represents a pointer to integer array.
  * @param length Represents the size of integer array.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_PutUnlimitedInt(OH_Data_Value *value, int sign, const uint64_t *trueForm, size_t length);
@@ -257,8 +259,8 @@ int OH_Value_PutUnlimitedInt(OH_Data_Value *value, int sign, const uint64_t *tru
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param type Represents the parameter of the data type. It is an output parameter.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_GetType(OH_Data_Value *value, OH_ColumnType *type);
@@ -270,8 +272,8 @@ int OH_Value_GetType(OH_Data_Value *value, OH_ColumnType *type);
  * @param val Represents empty data flag. It is an output parameter.
  * The value true means that the data is empty, and false means the opposite.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_Value_IsNull(OH_Data_Value *value, bool *val);
@@ -282,10 +284,10 @@ int OH_Value_IsNull(OH_Data_Value *value, bool *val);
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to an integer data. It is an output parameter.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @since 18
  */
 int OH_Value_GetInt(OH_Data_Value *value, int64_t *val);
@@ -296,10 +298,10 @@ int OH_Value_GetInt(OH_Data_Value *value, int64_t *val);
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param val Represents a pointer to an decimal data. It is an output parameter.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @since 18
  */
 int OH_Value_GetReal(OH_Data_Value *value, double *val);
@@ -311,10 +313,10 @@ int OH_Value_GetReal(OH_Data_Value *value, double *val);
  * @param val Represents a pointer to a string data. It is an output parameter.
  * The caller does not need to apply for memory and release memory. The life cycle of val follows value.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @since 18
  */
 int OH_Value_GetText(OH_Data_Value *value, const char **val);
@@ -327,10 +329,10 @@ int OH_Value_GetText(OH_Data_Value *value, const char **val);
  * The caller does not need to apply for memory and release memory. The life cycle of val follows value.
  * @param length Represents the size of binary array.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @since 18
  */
 int OH_Value_GetBlob(OH_Data_Value *value, const uint8_t **val, size_t *length);
@@ -342,10 +344,10 @@ int OH_Value_GetBlob(OH_Data_Value *value, const uint8_t **val, size_t *length);
  * @param val Represents a pointer to an instance of Data_Asset. The caller needs to apply for data memory.
  * This function only fills data. Otherwise, the execution fails.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @since 18
  */
 int OH_Value_GetAsset(OH_Data_Value *value, Data_Asset *val);
@@ -356,10 +358,10 @@ int OH_Value_GetAsset(OH_Data_Value *value, Data_Asset *val);
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param length Represents the size of Data_Asset array. It is an output parameter.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @since 18
  */
 int OH_Value_GetAssetsCount(OH_Data_Value *value, size_t *length);
@@ -373,10 +375,10 @@ int OH_Value_GetAssetsCount(OH_Data_Value *value, size_t *length);
  * @param inLen Represents the size of val. It can be obtained through the OH_Value_GetAssetsCount function.
  * @param outLen Represents the actual amount of data obtained. It is an output parameter.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @see OH_Value_GetAssetsCount.
  * @since 18
  */
@@ -388,10 +390,10 @@ int OH_Value_GetAssets(OH_Data_Value *value, Data_Asset **val, size_t inLen, siz
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param length Represents the size of float array. It is an output parameter.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @since 18
  */
 int OH_Value_GetFloatVectorCount(OH_Data_Value *value, size_t *length);
@@ -405,10 +407,10 @@ int OH_Value_GetFloatVectorCount(OH_Data_Value *value, size_t *length);
  * @param inLen Represents the size of val. It can be obtained through the OH_Value_GetFloatVectorCount function.
  * @param outLen Represents the actual amount of data obtained. It is an output parameter.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @see OH_Value_GetFloatVectorCount.
  * @since 18
  */
@@ -420,10 +422,10 @@ int OH_Value_GetFloatVector(OH_Data_Value *value, float *val, size_t inLen, size
  * @param value Represents a pointer to an instance of OH_Data_Value.
  * @param length Represents the size of integer array. It is an output parameter.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @since 18
  */
 int OH_Value_GetUnlimitedIntBand(OH_Data_Value *value, size_t *length);
@@ -438,10 +440,10 @@ int OH_Value_GetUnlimitedIntBand(OH_Data_Value *value, size_t *length);
  * @param inLen Represents the size of trueForm. It can be obtained through the OH_Value_GetUnlimitedIntBand function.
  * @param outLen Represents the actual amount of data obtained. It is an output parameter.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_DATA_TYPE_NULL} the content stored in parameter value is null.
- *         Returns {@link RDB_E_TYPE_MISMATCH} storage data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
+ *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @see OH_Value_GetUnlimitedIntBand.
  * @since 18
  */

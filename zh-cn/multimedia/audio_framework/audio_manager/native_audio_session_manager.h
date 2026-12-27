@@ -819,6 +819,48 @@ OH_AudioCommon_Result OH_AudioSessionManager_SetCaptureMuteHint(
 OH_AudioCommon_Result OH_AudioSessionManager_SetBehavior(
     OH_AudioSessionManager *audioSessionManager, uint32_t behavior);
 
+/**
+ * @brief 在系统音频焦点被打断、恢复播放场景下，用于启用或禁用系统淡入效果。
+ * <br>当音频流因焦点被抢占而暂停、焦点恢复后继续播放时，系统淡入效果会使音量从0渐变到目标音量。本接口用于禁用或启用系统淡入效果。
+ * <br>默认值为true（启用）。应用进程重启后，状态重置为默认值。
+ * <br>必须在{@link OH_AudioSessionManager_ActivateAudioSession}之前调用此接口，激活后生效，且仅对激活AudioSession之后起的音频流生效。
+ * <br>本接口仅在本应用作为被打断方时调用才生效，用于控制本应用自身的淡入效果，禁用后本应用恢复播放时不会产生淡入效果。
+ * <br>如果同时调用了OH_AudioRenderer_SetSystemFadeInEnabled和本接口，
+ * 则OH_AudioRenderer_SetSystemFadeInEnabled的设置优先生效。
+ * <br>如果应用已调用{@link OH_AudioRenderer_SetVolumeWithRamp}，则无论此设置为何值，系统淡入效果均自动禁用。
+ * <br>是否支持淡入特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+ *
+ * @param audioSessionManager [in] 指向{@link OH_AudioManager_GetAudioSessionManager}创建的音频会话管理实例。
+ * @param enabled [in] 表示是否启用系统淡入效果。true表示启用，false表示禁用，默认为true。
+ * @return AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。
+ *     <br>AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：参数audioSessionManager为空指针。
+ *     <br>AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE：系统当前内部状态异常，例如内部AudioSession对象不存在。
+ * @since 26.1.0
+ */
+OH_AudioCommon_Result OH_AudioSessionManager_SetSystemFadeInEnabled(
+    OH_AudioSessionManager *audioSessionManager, bool enabled);
+
+/**
+ * @brief 在系统音频焦点被打断、暂停场景下，用于启用或禁用系统淡出效果。
+ * <br>当音频焦点被打断时，系统淡出效果会使音量从当前值渐变到0，然后再暂停或停止音频流。本接口用于禁用或启用系统淡出效果。
+ * <br>默认值为true（启用）。应用进程重启后，状态重置为默认值。
+ * <br>必须在{@link OH_AudioSessionManager_ActivateAudioSession}之前调用此接口，激活后生效，且仅对激活AudioSession之后起的音频流生效。
+ * <br>本接口仅在本应用作为打断方时调用才生效，用于控制被打断方的淡出效果，禁用后被打断方不会产生淡出效果。
+ * <br>如果同时调用了OH_AudioRenderer_SetSystemFadeOutEnabled和本接口，
+ * 则OH_AudioRenderer_SetSystemFadeOutEnabled的设置优先生效。
+ * <br>如果应用已调用{@link OH_AudioRenderer_SetVolumeWithRamp}，则无论此设置为何值，系统淡出效果均自动禁用。
+ * <br>是否支持淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+ *
+ * @param audioSessionManager [in] 指向{@link OH_AudioManager_GetAudioSessionManager}创建的音频会话管理实例。
+ * @param enabled [in] 是否启用系统淡出效果。true表示启用，false表示禁用，默认为true。
+ * @return AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。
+ *     <br>AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：参数audioSessionManager为空指针。
+ *     <br>AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE：系统当前内部状态异常，例如内部AudioSession对象不存在。
+ * @since 26.1.0
+ */
+OH_AudioCommon_Result OH_AudioSessionManager_SetSystemFadeOutEnabled(
+    OH_AudioSessionManager *audioSessionManager, bool enabled);
+
 #ifdef __cplusplus
 }
 #endif

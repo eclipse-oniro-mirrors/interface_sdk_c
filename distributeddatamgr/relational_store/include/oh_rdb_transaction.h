@@ -58,20 +58,24 @@ extern "C" {
 typedef enum OH_RDB_TransType {
     /**
      * @brief Indicates the transaction does not actually start until the database is first accessed. It's a default.
+     * @since 18
      */
     RDB_TRANS_DEFERRED = 0,
     /**
      * @brief Indicates the database connection to start a new write immediately, without waiting for a write statement.
+     * @since 18
      */
     RDB_TRANS_IMMEDIATE,
     /**
      * @brief Indicates it is similar to RDB_TRANS_IMMEDIATE in that a write transaction is started immediately.
      * RDB_TRANS_EXCLUSIVE and RDB_TRANS_IMMEDIATE are the same in WAL mode, but in other journaling modes,
      * EXCLUSIVE prevents other database connections from reading the database while the transaction is underway.
+     * @since 18
      */
     RDB_TRANS_EXCLUSIVE,
     /**
      * The largest value for rdb transaction type.
+     * @since 18
      */
     RDB_TRANS_BUTT,
 } OH_RDB_TransType;
@@ -94,8 +98,8 @@ typedef struct OH_Rdb_Transaction OH_Rdb_Transaction;
  * @brief Creates an OH_RDB_TransOptions instance object.
  *
  * @return Returns a pointer to OH_RDB_TransOptions instance when the execution is successful.
- * Otherwise, nullptr is returned. The memory must be released through the OH_RdbTrans_DestroyOptions
- * interface after the use is complete.
+ *     <br>Otherwise, NULL is returned. The memory must be released through the OH_RdbTrans_DestroyOptions
+ *     interface after the use is complete.
  * @see OH_RdbTrans_DestroyOptions.
  * @since 18
  */
@@ -106,8 +110,8 @@ OH_RDB_TransOptions *OH_RdbTrans_CreateOptions(void);
  *
  * @param options Represents a pointer to an instance of OH_RDB_TransOptions.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_RdbTrans_DestroyOptions(OH_RDB_TransOptions *options);
@@ -118,8 +122,8 @@ int OH_RdbTrans_DestroyOptions(OH_RDB_TransOptions *options);
  * @param options Represents a pointer to an instance of OH_RDB_TransOptions.
  * @param type Represents relation database transaction type.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_RdbTransOption_SetType(OH_RDB_TransOptions *options, OH_RDB_TransType type);
@@ -129,17 +133,17 @@ int OH_RdbTransOption_SetType(OH_RDB_TransOptions *options, OH_RDB_TransType typ
  *
  * @param trans Represents a pointer to an instance of OH_Rdb_Transaction.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_READONLY} SQLite: SQLite: Attempt to write a readonly database.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_READONLY SQLite: SQLite: Attempt to write a readonly database.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
  * @since 18
  */
 int OH_RdbTrans_Commit(OH_Rdb_Transaction *trans);
@@ -149,17 +153,17 @@ int OH_RdbTrans_Commit(OH_Rdb_Transaction *trans);
  *
  * @param trans Represents a pointer to an instance of OH_Rdb_Transaction.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_READONLY} SQLite: Attempt to write a readonly database.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
  * @since 18
  */
 int OH_RdbTrans_Rollback(OH_Rdb_Transaction *trans);
@@ -172,21 +176,21 @@ int OH_RdbTrans_Rollback(OH_Rdb_Transaction *trans);
  * @param row Represents the row data to be inserted into the table.
  * @param rowId Represents row line number when insert successfully.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_READONLY} SQLite: Attempt to write a readonly database.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
 
  * @since 18
  */
@@ -201,22 +205,22 @@ int OH_RdbTrans_Insert(OH_Rdb_Transaction *trans, const char *table, const OH_VB
  * @param resolution Represents the resolution when conflict occurs.
  * @param rowId Represents row line number when insert successfully.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_READONLY} SQLite: Attempt to write a readonly database.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
- *         Returns {@link RDB_E_SQLITE_CONSTRAINT} SQLite: Abort due to constraint violation.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
+ *     <br>Returns RDB_E_SQLITE_CONSTRAINT SQLite: Abort due to constraint violation.
  * @since 20
  */
 int OH_RdbTrans_InsertWithConflictResolution(OH_Rdb_Transaction *trans, const char *table, const OH_VBucket *row,
@@ -237,22 +241,22 @@ int OH_RdbTrans_InsertWithConflictResolution(OH_Rdb_Transaction *trans, const ch
  * @param resolution Represents the resolution when conflict occurs.
  * @param changes Represents the number of successful insertions.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_READONLY} SQLite: Attempt to write a readonly database.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
- *         Returns {@link RDB_E_SQLITE_CONSTRAINT} SQLite: Abort due to constraint violation.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
+ *     <br>Returns RDB_E_SQLITE_CONSTRAINT SQLite: Abort due to constraint violation.
  * @since 18
  */
 int OH_RdbTrans_BatchInsert(OH_Rdb_Transaction *trans, const char *table, const OH_Data_VBuckets *rows,
@@ -266,21 +270,21 @@ int OH_RdbTrans_BatchInsert(OH_Rdb_Transaction *trans, const char *table, const 
  * @param predicates Represents the specified update condition by the instance object of OH_Predicates.
  * @param changes Represents the number of successful insertions.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_READONLY} SQLite: Attempt to write a readonly database.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
  * @since 18
  */
 int OH_RdbTrans_Update(OH_Rdb_Transaction *trans, const OH_VBucket *row, const OH_Predicates *predicates,
@@ -295,22 +299,22 @@ int OH_RdbTrans_Update(OH_Rdb_Transaction *trans, const OH_VBucket *row, const O
  * @param resolution Represents the resolution when conflict occurs.
  * @param changes Represents the number of successful insertions.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_READONLY} SQLite: Attempt to write a readonly database.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
- *         Returns {@link RDB_E_SQLITE_CONSTRAINT} SQLite: Abort due to constraint violation.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
+ *     <br>Returns RDB_E_SQLITE_CONSTRAINT SQLite: Abort due to constraint violation.
  * @since 20
  */
 int OH_RdbTrans_UpdateWithConflictResolution(OH_Rdb_Transaction *trans, const OH_VBucket *row,
@@ -323,21 +327,21 @@ int OH_RdbTrans_UpdateWithConflictResolution(OH_Rdb_Transaction *trans, const OH
  * @param predicates Represents the specified update condition by the instance object of OH_Predicates.
  * @param changes Represents the number of successfully Deleted.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_READONLY} SQLite: Attempt to write a readonly database.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
  * @since 18
  */
 int OH_RdbTrans_Delete(OH_Rdb_Transaction *trans, const OH_Predicates *predicates, int64_t *changes);
@@ -350,7 +354,7 @@ int OH_RdbTrans_Delete(OH_Rdb_Transaction *trans, const OH_Predicates *predicate
  * @param columns Represents the columns to query. If the value is empty array, the query applies to all columns.
  * @param len Represents the number of columns elements.
  * @return If the operation is successful, a pointer to the instance of the OH_Cursor structure is returned.
- * If database has closed or the database does not respond, nullptr is returned.
+ *     <br>If database has closed or the database does not respond, NULL is returned.
  * @since 23
  */
 OH_Cursor *OH_RdbTrans_QueryWithoutRowCount(OH_Rdb_Transaction *trans, const OH_Predicates *predicates,
@@ -364,7 +368,7 @@ OH_Cursor *OH_RdbTrans_QueryWithoutRowCount(OH_Rdb_Transaction *trans, const OH_
  * @param columns Represents the columns to query. If the value is empty array, the query applies to all columns.
  * @param len Represents the number of columns elements.
  * @return If the operation is successful, a pointer to the instance of the OH_Cursor structure is returned.
- * If database has closed or the database does not respond, nullptr is returned.
+ *     <br>If database has closed or the database does not respond, NULL is returned.
  * @since 18
  */
 OH_Cursor *OH_RdbTrans_Query(OH_Rdb_Transaction *trans, const OH_Predicates *predicates, const char *columns[],
@@ -377,7 +381,7 @@ OH_Cursor *OH_RdbTrans_Query(OH_Rdb_Transaction *trans, const OH_Predicates *pre
  * @param sql Represents the SQL statement to execute.
  * @param args Represents a pointer to an instance of OH_Data_Values and  it is the selection arguments.
  * @return If the operation is successful, a pointer to the instance of the OH_Cursor structure is returned.
- * If database has closed or the database does not respond, nullptr is returned.
+ *     <br>If database has closed or the database does not respond, NULL is returned.
  * @since 18
  */
 OH_Cursor *OH_RdbTrans_QuerySql(OH_Rdb_Transaction *trans, const char *sql, const OH_Data_Values *args);
@@ -389,7 +393,7 @@ OH_Cursor *OH_RdbTrans_QuerySql(OH_Rdb_Transaction *trans, const char *sql, cons
  * @param sql Represents the SQL statement to execute.
  * @param args Represents a pointer to an instance of OH_Data_Values and  it is the selection arguments.
  * @return If the operation is successful, a pointer to the instance of the OH_Cursor structure is returned.
- * If database has closed or the database does not respond, nullptr is returned.
+ *     <br>If database has closed or the database does not respond, NULL is returned.
  * @since 23
  */
 OH_Cursor *OH_RdbTrans_QuerySqlWithoutRowCount(OH_Rdb_Transaction *trans, const char *sql, const OH_Data_Values *args);
@@ -403,21 +407,21 @@ OH_Cursor *OH_RdbTrans_QuerySqlWithoutRowCount(OH_Rdb_Transaction *trans, const 
  * @param result Represents a pointer to OH_Data_Value instance when the execution is successful.
  * The memory must be released through the OH_Value_Destroy interface after the use is complete.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_READONLY} SQLite: Attempt to write a readonly database.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
  * @see OH_Value_Destroy.
  * @since 18
  */
@@ -428,8 +432,8 @@ int OH_RdbTrans_Execute(OH_Rdb_Transaction *trans, const char *sql, const OH_Dat
  *
  * @param trans Represents a pointer to an instance of OH_Rdb_Transaction.
  * @return Returns the error code.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  * @since 18
  */
 int OH_RdbTrans_Destroy(OH_Rdb_Transaction *trans);
@@ -449,23 +453,23 @@ int OH_RdbTrans_Destroy(OH_Rdb_Transaction *trans);
  * @param resolution Represents the resolution when conflict occurs.
  * @param context Represents a pointer to a pointer to an {@link OH_RDB_ReturningContext} instance.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_NOT_SUPPORTED} The error code for not support.
- *         Returns {@link RDB_E_DATABASE_BUSY} The error code for database busy.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
- *         Returns {@link RDB_E_SQLITE_CONSTRAINT} SQLite: Abort due to constraint violation.
- *         Returns {@link RDB_E_SQLITE_ERROR} SQLite error.
- *             Possible causes: syntax error, such as a table or column not existing.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_NOT_SUPPORTED The error code for not support.
+ *     <br>Returns RDB_E_DATABASE_BUSY The error code for database busy.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
+ *     <br>Returns RDB_E_SQLITE_CONSTRAINT SQLite: Abort due to constraint violation.
+ *     <br>Returns RDB_E_SQLITE_ERROR SQLite error.
+ *     <br>Possible causes: syntax error, such as a table or column not existing.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see OH_Rdb_Transaction, OH_Data_VBuckets, OH_Rdb_ErrCode, OH_RDB_ReturningContext.
  * @since 23
  */
@@ -481,24 +485,24 @@ int OH_RdbTrans_BatchInsertWithReturning(OH_Rdb_Transaction *trans, const char *
  * @param resolution Represents the resolution when conflict occurs.
  * @param context Represents a pointer to a pointer to an {@link OH_RDB_ReturningContext} instance.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_NOT_SUPPORTED} The error code for not support.
- *         Returns {@link RDB_E_EMPTY_VALUES_BUCKET} The error code for a values bucket is empty.
- *         Returns {@link RDB_E_DATABASE_BUSY} The error code for database busy.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
- *         Returns {@link RDB_E_SQLITE_CONSTRAINT} SQLite: Abort due to constraint violation.
- *         Returns {@link RDB_E_SQLITE_ERROR} SQLite error.
- *             Possible causes: syntax error, such as a table or column not existing.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_NOT_SUPPORTED The error code for not support.
+ *     <br>Returns RDB_E_EMPTY_VALUES_BUCKET The error code for a values bucket is empty.
+ *     <br>Returns RDB_E_DATABASE_BUSY The error code for database busy.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
+ *     <br>Returns RDB_E_SQLITE_CONSTRAINT SQLite: Abort due to constraint violation.
+ *     <br>Returns RDB_E_SQLITE_ERROR SQLite error.
+ *     <br>Possible causes: syntax error, such as a table or column not existing.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see OH_Rdb_Transaction, OH_Data_VBuckets, OH_Predicates, OH_Rdb_ErrCode, OH_RDB_ReturningContext.
  * @since 23
  */
@@ -512,22 +516,22 @@ int OH_RdbTrans_UpdateWithReturning(OH_Rdb_Transaction *trans, OH_VBucket *row, 
  * @param predicates Represents a pointer to an {@link OH_Predicates} instance.
  * @param context Represents a pointer to a pointer to an {@link OH_RDB_ReturningContext} instance.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_WAL_SIZE_OVER_LIMIT} the WAL file size over default limit.
- *         Returns {@link RDB_E_NOT_SUPPORTED} The error code for not support.
- *         Returns {@link RDB_E_DATABASE_BUSY} The error code for database busy.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_SQLITE_FULL} SQLite: The database is full.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
- *         Returns {@link RDB_E_SQLITE_ERROR} SQLite error.
- *             Possible causes: syntax error, such as a table or column not existing.
- * Specific error codes can be referenced {@link OH_Rdb_ErrCode}.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
+ *     <br>Returns RDB_E_NOT_SUPPORTED The error code for not support.
+ *     <br>Returns RDB_E_DATABASE_BUSY The error code for database busy.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
+ *     <br>Returns RDB_E_SQLITE_ERROR SQLite error.
+ *     <br>Possible causes: syntax error, such as a table or column not existing.
+ *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see OH_Rdb_Transaction, OH_Predicates, OH_Rdb_ErrCode, OH_RDB_ReturningContext.
  * @since 23
  */

@@ -680,7 +680,8 @@ ImageEffect_ErrorCode OH_EffectFilter_Register(const OH_EffectFilterInfo *info,
  * @brief 查询满足条件的滤镜。
  *
  * @syscap SystemCapability.Multimedia.ImageEffect.Core
- * @param key 查询条件，可根据“Default”关键词查询所有的滤镜。
+ * @param key 查询条件。格式为类型:取值，类型目前支持Format，取值支持default、rgba_8888、nv21、nv12。
+ *        传入Format:default可查询所有滤镜，当key不合法时返回空的滤镜列表。
  * @return 滤镜名列表。
  * @since 12
  */

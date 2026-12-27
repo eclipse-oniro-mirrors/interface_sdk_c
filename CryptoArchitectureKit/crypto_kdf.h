@@ -127,6 +127,11 @@ OH_Crypto_ErrCode OH_CryptoKdfParams_Create(const char *algoName, OH_CryptoKdfPa
 
 /**
  * @brief Sets KDF parameters.
+ * This API is not concurrency-safe for the same object. The caller must serialize calls on the same
+ * OH_CryptoKdfParams object. This API can only be called after OH_CryptoKdfParams_Create and before
+ * OH_CryptoKdfParams_Destroy. This API can be called 0 or more times while the params object is valid,
+ * including between OH_CryptoKdf_Derive calls. Different OH_CryptoKdfParams objects may be used
+ * concurrently.
  * @param params [in] KDF parameters. Cannot be NULL.
  * @param type [in] KDF parameter type.
  * @param value [in] KDF parameter value. This API performs a deep copy of the data in **value**. The
@@ -139,6 +144,7 @@ OH_Crypto_ErrCode OH_CryptoKdfParams_Create(const char *algoName, OH_CryptoKdfPa
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation for param copy fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if crypto operation fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @since 20
  */
 OH_Crypto_ErrCode OH_CryptoKdfParams_SetParam(OH_CryptoKdfParams *params, CryptoKdf_ParamType type,
@@ -146,7 +152,10 @@ OH_Crypto_ErrCode OH_CryptoKdfParams_SetParam(OH_CryptoKdfParams *params, Crypto
 
 /**
  * @brief Destroys KDF parameters.
+ * This API is not concurrency-safe for the same object. Call this API to release the object when it is no longer
+ * needed. This API can be called only once. After this call, the object is destroyed and must not be used again.
  * @param params [in] KDF parameters.
+ * @concurrency unsafe
  * @since 20
  */
 void OH_CryptoKdfParams_Destroy(OH_CryptoKdfParams *params);
@@ -181,6 +190,14 @@ OH_Crypto_ErrCode OH_CryptoKdf_Create(const char *algoName, OH_CryptoKdf **ctx);
 
 /**
  * @brief Derives a key.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same OH_CryptoKdf
+ * context. Call order: first call OH_CryptoKdfParams_Create to create a KDF parameter object, then call
+ * OH_CryptoKdfParams_SetParam to set KDF parameters (0 or more times), then call OH_CryptoKdf_Create to create a KDF
+ * context, then call OH_CryptoKdf_Derive to derive a key (0 or more times), and finally call OH_CryptoKdf_Destroy to
+ * destroy the KDF context (once). Calling OH_CryptoKdfParams_SetParam to set KDF parameters may also occur between two
+ * OH_CryptoKdf_Derive calls, and OH_CryptoKdfParams_Destroy to destroy the KDF parameter object must be called after
+ * the last OH_CryptoKdf_Derive call that uses **params**. Different OH_CryptoKdf contexts may be used concurrently,
+ * provided they do not concurrently use or modify the same OH_CryptoKdfParams object.
  * @param ctx [in] KDF context. Cannot be NULL.
  * @param params [in] KDF parameters. Cannot be NULL.
  * @param keyLen [in] Byte length of the derived key.
@@ -196,6 +213,7 @@ OH_Crypto_ErrCode OH_CryptoKdf_Create(const char *algoName, OH_CryptoKdf **ctx);
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} if memory allocation fails.</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} if the key derivation fails.</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {key}
  * @since 20
  */
@@ -204,7 +222,11 @@ OH_Crypto_ErrCode OH_CryptoKdf_Derive(OH_CryptoKdf *ctx, const OH_CryptoKdfParam
 
 /**
  * @brief Destroys the KDF context.
+ * This API is not concurrency-safe for the same context. Call this API to release the context when it is no
+ * longer needed. This API can be called only once. After this call, the context is destroyed and must not be used
+ * again.
  * @param ctx [in] KDF context.
+ * @concurrency unsafe
  * @since 20
  */
 void OH_CryptoKdf_Destroy(OH_CryptoKdf *ctx);

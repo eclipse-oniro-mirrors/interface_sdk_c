@@ -76,6 +76,10 @@ OH_Crypto_ErrCode OH_CryptoKeyAgreement_Create(const char *algoName, OH_CryptoKe
 
 /**
  * @brief 生成共享秘密值。
+ * 该接口在同一上下文中不具备并发安全性。调用方必须将同一OH_CryptoKeyAgreement上下文上的调用串行化。
+ * 调用顺序：先调用OH_CryptoKeyAgreement_Create创建密钥协商上下文，再调用OH_CryptoKeyAgreement_GenerateSecret生成共享密钥（0 次或多次），
+ * 最后调用OH_CryptoKeyAgreement_Destroy销毁密钥协商上下文（1 次）。
+ * 不同OH_CryptoKeyAgreement上下文可以并发使用，但不得共享密钥对象。
  * @param ctx [in] 密钥协商上下文。不能为NULL。
  * @param privkey [in] 私钥。不能为NULL。
  * @param pubkey [in] 公钥。不能为NULL。
@@ -87,6 +91,7 @@ OH_Crypto_ErrCode OH_CryptoKeyAgreement_Create(const char *algoName, OH_CryptoKe
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_MEMORY_ERROR} 内存分配失败。</li>
  *     <li>{@link OH_Crypto_ErrCode#CRYPTO_OPERTION_ERROR} 密钥协商操作失败。可能的原因：公钥和私钥不属于同一曲线或算法，或公钥数据无效。</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {secret}
  * @since 20
  */
@@ -95,7 +100,9 @@ OH_Crypto_ErrCode OH_CryptoKeyAgreement_GenerateSecret(OH_CryptoKeyAgreement *ct
 
 /**
  * @brief 销毁密钥协商上下文。
+ * 该接口在同一上下文中不具备并发安全性。当不再需要使用该上下文时，应调用该接口释放资源，该接口仅能调用1次。调用该接口后，上下文将被销毁，不能再使用。
  * @param ctx [in] 密钥协商上下文。
+ * @concurrency unsafe
  * @since 20
  */
 void OH_CryptoKeyAgreement_Destroy(OH_CryptoKeyAgreement *ctx);

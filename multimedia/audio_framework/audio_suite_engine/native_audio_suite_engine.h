@@ -655,6 +655,52 @@ OH_AudioSuite_Result OH_AudioSuiteEngine_DisconnectNodes(OH_AudioNode* sourceAud
 OH_AudioSuite_Result OH_AudioSuiteEngine_IsNodeTypeSupported(OH_AudioNode_Type nodeType, bool* isSupported);
 
 /**
+ * @brief Queries whether the system supports the creation of a specified system effect node type. You can call this API
+ * before creating a node to process unsupported node types in advance.
+ *
+ * @systemapi
+ * @param nodeType [in] Type of the system effect node to be queried.
+ * @param isSupported [out] Query result, indicating whether the system effect node type is supported. true:
+ *     supported; false: not supported. No initialization is required, and no content is written when the call fails.
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The nodeType value is not in the OH_AudioSuite_SystemNodeType enumeration.
+ *         <br>2. isSupported is a null pointer. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Other exceptions occur in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_IsSystemNodeTypeSupported(OH_AudioSuite_SystemNodeType nodeType, bool *isSupported);
+
+/**
+ * @brief Obtains the processing delay of the system effect node. A node needs to accumulate input data for a certain
+ * period of time before generating output data. The delay is the delay between the output data and the input data.
+ * @systemapi
+ * @param audioNode [in] Handle of the system effect node, which is obtained through
+ *     {@link OH_AudioSuiteEngine_CreateNode}. The node type is a value in the {@link OH_AudioSuite_SystemNodeType}
+ *     enumeration.
+ * @param latencyMs [out] Returns the processing delay of the system effect node, in milliseconds. No initialization
+ *     is required, and no content is written when the call fails.
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The audioNode is a null pointer.
+ *         <br>2. The latencyMs is a null pointer. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} node does not exist or has been destroyed. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION}Node type is not in
+ *         {@link OH_AudioSuite_SystemNodeType} Enumeration. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Other exceptions occur in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_GetSystemNodeLatency(OH_AudioNode *audioNode, int32_t *latencyMs);
+
+/**
  * @brief Set equalizer frequency band gains of audio node.
  *
  * @param audioNode Reference created by OH_AudioSuiteEngine_CreateNode.
@@ -1063,6 +1109,234 @@ int32_t OH_AudioSuiteEngineSystem_GetNodeParam(
  */
 int32_t OH_AudioSuiteEngineSystem_GetNodeInOutSize(
     OH_AudioNode* audioNode, uint32_t* inSize, uint32_t* outSize);
+
+/**
+ * @brief Gets all style names supported by the metronome node. On devices that support metronome effect nodes, the list
+ * always contains the "none" style. When this parameter is set to none, the node only adjusts the input audio speed,
+ * and the output audio data does not contain the beat effect. When resources are not installed through
+ * {@link OH_AudioSuite_InstallResource}, the list contains only "none". After the resource is installed, the list is a
+ * union of none and the installed style.
+ *
+ * @systemapi
+ * @param audioNode [in] Handle of the metronome node, which is obtained through {@link OH_AudioSuiteEngine_CreateNode}.
+ * @param styleNames [out] Receive a list of supported metronome style names. For details, see
+ *     {@link OH_AudioSuite_MetronomeStyleNames}. No initialization is required, and no content is written when the call
+ *     fails.
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The audioNode is a null pointer.
+ *         <br>2. styleNames is a null pointer. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} node does not exist or has been destroyed. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} node is not a metronome node. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Another exception occurs in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_GetSupportedMetronomeStyles(
+    OH_AudioNode *audioNode, OH_AudioSuite_MetronomeStyleNames *styleNames);
+
+/**
+ * @brief Sets the input audio analysis result for the metronome node. The profile is an analysis result of the input
+ * audio, including beats(beats), downbeats(downbeats), song structure(song structure), and voice activity detection(
+ * voice activity detection, VAD). This can only be set when the pipeline status is {@link OH_AudioSuite_PipelineState}.
+ * AUDIOSUITE_PIPELINE_STOPPED. When the profile is not set, {@link OH_AudioSuiteEngine_StartPipeline} is called to
+ * return {@link AUDIOSUITE_ERROR_INVALID_STATE}.
+ *
+ * @systemapi
+ * @param audioNode [in] Handle of the metronome node, which is obtained through {@link OH_AudioSuiteEngine_CreateNode}.
+ * @param profile [in] Pointer to the input audio analysis result.
+ * @param profileSize [in] Profile content size, in bytes. The value ranges from 0 to 131072. That is, the maximum
+ *     size is 128 KB.
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The audioNode is a null pointer.
+ *         <br>2. The profile is a null pointer.
+ *         <br>3. The value of profileSize is out of range. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} node does not exist or has been destroyed. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} node is not a metronome node, or the device does not
+ *         provide a metronome algorithm. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_STATE}The pipeline status is not
+ *         {@link OH_AudioSuite_PipelineState}.AUDIOSUITE_PIPELINE_STOPPING: This API is invoked. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Other exceptions occur in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_SetMetronomeProfile(
+    OH_AudioNode *audioNode, const void *profile, int32_t profileSize);
+
+/**
+ * @brief Sets the style name of the metronome node. It can be set during pipeline operation or stop, and the new value
+ * takes effect at the next frame boundary.
+ * @systemapi
+ * @param audioNode [in] Handle of the metronome node, which is obtained through {@link OH_AudioSuiteEngine_CreateNode}.
+ * @param styleName [in] name of the metronome style to be set. It is one of the return values of
+ *     {@link OH_AudioSuite_GetSupportedMetronomeStyles}.
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The audioNode is a null pointer.
+ *         <br>2. StyleName is a null pointer.
+ *         <br>3. styleName is not in the list of supported style names. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} node does not exist or has been destroyed. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} node is not a metronome node. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Another exception occurred in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_SetMetronomeStyle(OH_AudioNode *audioNode, const char *styleName);
+
+/**
+ * @brief Gets the style name of the metronome node. Returns "none" when the metronome node does not set the style name
+ * through {@link OH_AudioSuite_SetMetronomeStyle}.
+ *
+ * @systemapi
+ * @param audioNode [in] Handle of the metronome node, which is obtained through {@link OH_AudioSuiteEngine_CreateNode}.
+ * @param styleName [out] Returns the current style name, including the terminator. It is recommended that the size
+ *     be allocated by {@link OH_AUDIO_SUITE_METRONOME_STYLE_NAME_MAX_LEN}byte. No initialization is required, and no
+ *     content is written when the call fails.
+ * @param styleNameSize [in] Size of the styleName buffer, in bytes. The value must be greater than 0.
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The audioNode is a null pointer.
+ *         <br>2. The styleName is a null pointer.
+ *         <br>3. The value of styleNameSize is 0 or less than the length of the current style name containing the
+ *         terminator. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} node does not exist or has been destroyed. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} node is not a metronome node. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Other exceptions occur in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_GetMetronomeStyle(OH_AudioNode *audioNode, char *styleName, uint32_t styleNameSize);
+
+/**
+ * @brief Sets the speed of the metronome node. The value 0 indicates that the input audio speed is not adjusted. If
+ * bpm(beats per minute) is not set for a node through this interface, the default value is 0. It can be set during
+ * pipeline operation or stop, and the new value takes effect at the next frame boundary.
+ *
+ * @systemapi
+ * @param audioNode [in] Handle of the metronome node, which is obtained through {@link OH_AudioSuiteEngine_CreateNode}.
+ * @param bpm [in] Speed of the metronome, in beats/minute. The value range is 0 or [100, 200].
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The audioNode is a null pointer.
+ *         <br>2. The bpm is not in the valid range. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} node does not exist or has been destroyed. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} node is not a metronome node. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Another exception occurs in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_SetMetronomeBpm(OH_AudioNode *audioNode, uint32_t bpm);
+
+/**
+ * @brief Gets the speed of the metronome node. Returns 0 when the metronome node does not set bpm via
+ * {@link OH_AudioSuite_SetMetronomeBpm}.
+ * @systemapi
+ * @param audioNode [in] Handle of the metronome node, which is obtained through {@link OH_AudioSuiteEngine_CreateNode}.
+ * @param bpm [out] Returns the metronome speed in beats per minute. No initialization is required, and no content
+ *     is written when the call fails.
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The audioNode is a null pointer.
+ *         <br>2. bpm is a null pointer. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} node does not exist or has been destroyed. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} node is not a metronome node. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Another exception occurs in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_GetMetronomeBpm(OH_AudioNode *audioNode, uint32_t *bpm);
+
+/**
+ * @brief Sets the average loudness of the input audio for the metronome node. Input the average loudness of the audio,
+ * and generate the audio loudness of the metronome based on the reference. This can only be set when the pipeline
+ * status is {@link OH_AudioSuite_PipelineState}.AUDIOSUITE_PIPELINE_STOPPED.
+ * @systemapi
+ * @param audioNode [in] Handle of the metronome node, which is obtained through {@link OH_AudioSuiteEngine_CreateNode}.
+ * @param inputLoudness [in] Average loudness of the input audio. The unit is LUFS. The value range is [–80.0, 0.0].
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The audioNode is a null pointer.
+ *         <br>2. The inputLoudness is not in the range [-80.0, 0.0]. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_NODE_NOT_EXIST} node does not exist or has been destroyed. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_UNSUPPORTED_OPERATION} node is not a metronome node. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_STATE}The pipeline status is not
+ *         {@link OH_AudioSuite_PipelineState}.AUDIOSUITE_PIPELINE_STOPPING: This API is invoked. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Other exceptions occur in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_SetMetronomeInputLoudness(OH_AudioNode *audioNode, float inputLoudness);
+
+/**
+ * @brief Defines the callback method type when a resource installation request is completed. This interface is invoked
+ * when callback is triggered after {@link OH_AudioSuite_InstallResource} is successfully invoked and the framework is
+ * installed asynchronously. {@link OH_AudioSuite_InstallResource} does not trigger a callback when the call fails.
+ *
+ * @systemapi
+ * @param userData [in] User data transferred to {@link OH_AudioSuite_InstallResource}.
+ * @param type [in] Type of the resource to be installed.
+ * @param errorCode [in] Overall installation result.
+ * @since 26.1.0
+ */
+typedef void (*OH_AudioSuite_ResourceInstallCallback)(
+    void *userData, OH_AudioSuite_ResourceType type, OH_AudioSuite_Result errorCode);
+
+/**
+ * @brief Install node resources to the audio editing system service. Installed resources are used by the algorithm of
+ * the corresponding node when the pipeline is running. The interface delivers only tasks, and the final installation
+ * result is reported through callback. If any file fails, the files that have been installed will be deleted. Each
+ * resource type can be installed only once.
+ *
+ * @systemapi
+ * @param type [in] Type of the resource to be installed.
+ * @param files [in] Array of resource files to be installed.
+ * @param size [in] Number of elements in the files array. The value ranges from 0 to 128.
+ * @param callback [in] Callback for receiving the overall installation result.
+ * @param userData [in] User data transferred to the callback. The value can be empty. Ensure that this parameter is
+ *     valid when callback is invoked.
+ * @return <ul>
+ *         <li>{@link AUDIOSUITE_SUCCESS} Function executed successfully. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system
+ *         application uses the system API. </li>
+ *         The <li>{@link AUDIOSUITE_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *         <br>1. The type is invalid.
+ *         <br>2. Files is a null pointer.
+ *         <br>3. The callback is a null pointer.
+ *         <br>4. The size is out of the valid range.
+ *         <br>5. The fileName field is empty, contains path separators, or exceeds
+ *         {@link OH_AUDIO_SUITE_RESOURCE_FILE_NAME_MAX_LEN}.
+ *         <br>6. The value of fileSize cannot be greater than 0.
+ *         7. The total size of all files exceeds 52428800 bytes (50 MB). </li>
+ *         <li>{@link AUDIOSUITE_ERROR_INVALID_STATE} Resources have been installed for this type. </li>
+ *         <li>{@link AUDIOSUITE_ERROR_SYSTEM}Another exception occurs in the system. </li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioSuite_Result OH_AudioSuite_InstallResource(OH_AudioSuite_ResourceType type,
+    const OH_AudioSuite_ResourceFileInfo *files, uint32_t size,
+    OH_AudioSuite_ResourceInstallCallback callback, void *userData);
 
 #ifdef __cplusplus
 }

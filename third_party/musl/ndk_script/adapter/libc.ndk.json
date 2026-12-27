@@ -20,9 +20,95 @@
     { "name": "__fsetlocking" },
     { "name": "__fwritable" },
     { "name": "__fwriting" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__getpagesize"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_fscanf"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_scanf"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_sscanf"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_strtoimax"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_strtol"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_strtoll"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_strtoll_l"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_strtoul"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_strtoull"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_strtoull_l"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_strtoumax"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_swscanf"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_vfscanf"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_vsscanf"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_wcstol"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_wcstoll"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_wcstoul"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "__isoc23_wcstoull"
+    },
     { "name": "__h_errno_location" },
     { "name": "__libc_current_sigrtmax" },
     { "name": "__libc_current_sigrtmin" },
+    { 
+        "first_introduced": "26.1.0",
+        "name": "__libc_single_threaded", 
+        "type": "variable" 
+    },
+    { 
+        "first_introduced": "26.1.0",
+        "name": "__libc_stack_end", 
+        "type": "variable" 
+    },
     { "name": "__libc_start_main" },
     { "name": "__overflow" },
     { "name": "__sched_cpucount" },
@@ -223,6 +309,14 @@
     { "name": "clogl" },
     { "name": "clone" },
     { "name": "close" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "close_range"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "closefrom"
+    },
     { "name": "closedir" },
     { "name": "closelog" },
     { "name": "cnd_broadcast" },
@@ -402,6 +496,10 @@
     { "name": "fgetln" },
     { "name": "fgetpos" },
     { "name": "fgetpos64" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "fgetpwent_r"
+    },
     { "name": "fgets" },
     { "name": "fgets_unlocked" },
     { "name": "fgetwc" },
@@ -497,6 +595,10 @@
     { "name": "get_nprocs_conf" },
     { "name": "get_phys_pages" },
     { "name": "getaddrinfo" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "getappuid"
+    },
     { "name": "getauxval" },
     { "name": "getc" },
     { "name": "getc_unlocked" },
@@ -513,6 +615,10 @@
     { "name": "geteuid" },
     { "name": "getgid" },
     { "name": "getgrent" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "getgrent_r"
+    },
     { "name": "getgrgid" },
     { "name": "getgrgid_r" },
     { "name": "getgrnam" },
@@ -550,9 +656,25 @@
     { "name": "getppid" },
     { "name": "getpriority" },
     { "name": "getprotobyname" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "getprotobyname_r"
+    },
     { "name": "getprotobynumber" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "getprotobynumber_r"
+    },
     { "name": "getprotoent" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "getprotoent_r"
+    },
     { "name": "getpwent" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "getpwent_r"
+    },
     { "name": "getpwnam" },
     { "name": "getpwnam_r" },
     { "name": "getpwuid" },
@@ -567,6 +689,10 @@
     { "name": "getservbyname" },
     { "name": "getservbyport" },
     { "name": "getservent" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "getservent_r"
+    },
     { "name": "getsid" },
     { "name": "getsockname" },
     { "name": "getsockopt" },
@@ -578,6 +704,10 @@
     { "name": "getwc" },
     { "name": "getwchar" },
     { "name": "getxattr" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "group_member"
+    },
     { "name": "group_sem_open" },
     { "name": "group_sem_unlink" },
     { "name": "group_shm_open" },
@@ -625,6 +755,10 @@
     { "name": "init_module" },
     { "name": "initgroups" },
     { "name": "initstate" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "initstate_r"
+    },
     { "name": "inotify_add_watch" },
     { "name": "inotify_init" },
     { "name": "inotify_init1" },
@@ -896,6 +1030,10 @@
     { "name": "posix_openpt" },
     { "name": "posix_spawn" },
     { "name": "posix_spawn_file_actions_addclose" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "posix_spawn_file_actions_addclosefrom_np"
+    },
     { "name": "posix_spawn_file_actions_adddup2" },
     { "name": "posix_spawn_file_actions_addopen" },
     { "name": "posix_spawn_file_actions_destroy" },
@@ -1017,6 +1155,10 @@
     { "name": "pthread_setschedprio" },
     { "name": "pthread_setspecific" },
     { "name": "pthread_sigmask" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "pthread_sigqueue"
+    },
     { "name": "pthread_spin_destroy" },
     { "name": "pthread_spin_init" },
     { "name": "pthread_spin_lock" },
@@ -1045,6 +1187,10 @@
     { "name": "rand" },
     { "name": "rand_r" },
     { "name": "random" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "random_r"
+    },
     { "name": "read" },
     { "name": "readahead" },
     { "name": "readdir" },
@@ -1093,6 +1239,10 @@
     { "name": "round" },
     { "name": "roundf" },
     { "name": "roundl" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "rpmatch"
+    },
     { "name": "sbrk" },
     { "name": "scalb" },
     { "name": "scalbf" },
@@ -1139,6 +1289,10 @@
     { "name": "sendmmsg" },
     { "name": "sendmsg" },
     { "name": "sendto" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "setappuid"
+    },
     { "name": "setbuf" },
     { "name": "setbuffer" },
     { "name": "setdomainname" },
@@ -1234,6 +1388,10 @@
     { "name": "srand" },
     { "name": "srand48" },
     { "name": "srandom" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "srandom_r"
+    },
     { "name": "sscanf" },
     { "name": "stat" },
     { "name": "stat64" },
@@ -1272,6 +1430,10 @@
     { "name": "strnlen" },
     { "name": "strpbrk" },
     { "name": "strptime" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "strptime_l"
+    },
     { "name": "strrchr" },
     { "name": "strsep" },
     { "name": "strsignal" },
@@ -1285,6 +1447,10 @@
     { "name": "strtok" },
     { "name": "strtok_r" },
     { "name": "strtol" },
+    {
+        "first_introduced": "26.1.0",
+        "name": "strtol_l"
+    },
     { "name": "strtold" },
     { "name": "strtold_l" },
     { "name": "strtoll" },
@@ -1592,6 +1758,10 @@
     { "name": "__umask_chk"},
     { "name": "__openat_chk"},
     { "name": "__openat64_chk"},
+    {
+        "first_introduced": "26.1.0",
+        "name": "__openat64_2"
+    },
     { "name": "__strrchr_chk"},
     { "name": "__open64_chk"},
     { "name": "__send_chk"},

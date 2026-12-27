@@ -17,7 +17,7 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Provides the general key event APIs of ArkUI on the native side.
+ * @brief 提供ArkUI在Native侧的通用按键事件能力。
  *
  * @since 14
  */
