@@ -3166,10 +3166,10 @@ ArkUI_ErrorCode OH_ArkUI_ImageAttachment_GetSupportSvg(const OH_ArkUI_ImageAttac
  * @brief 设置图片样式中的图片拉伸切片。
  *
  * @param imageAttachment [in] 指向{@link OH_ArkUI_ImageAttachment}对象的指针。
- * @param left [in] 左边缘宽度，单位为vp。取值范围：[0, +∞)。传入负数时使用默认值0。
- * @param top [in] 上边缘宽度，单位为vp。取值范围：[0, +∞)。传入负数时使用默认值0。
- * @param right [in] 右边缘宽度，单位为vp。取值范围：[0, +∞)。传入负数时使用默认值0。
- * @param bottom [in] 下边缘宽度，单位为vp。取值范围：[0, +∞)。传入负数时使用默认值0。
+ * @param left [in] 左边缘宽度，单位为vp。
+ * @param top [in] 上边缘宽度，单位为vp。
+ * @param right [in] 右边缘宽度，单位为vp。
+ * @param bottom [in] 下边缘宽度，单位为vp。
  * @return 返回结果码。\n
  *         {@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。\n
  *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
@@ -3182,10 +3182,10 @@ ArkUI_ErrorCode OH_ArkUI_ImageAttachment_SetResizableSlice(OH_ArkUI_ImageAttachm
  * @brief 获取图片样式中的图片拉伸切片。
  *
  * @param imageAttachment [in] 指向{@link OH_ArkUI_ImageAttachment}对象的指针。
- * @param left [out] 输出参数，指向左边缘宽度的指针，单位为vp。取值范围[0, +∞)。
- * @param top [out] 输出参数，指向上边缘宽度的指针，单位为vp。取值范围[0, +∞)。
- * @param right [out] 输出参数，指向右边缘宽度的指针，单位为vp。取值范围[0, +∞)。
- * @param bottom [out] 输出参数，指向下边缘宽度的指针，单位为vp。取值范围[0, +∞)。
+ * @param left [out] 输出参数，指向左边缘宽度的指针，单位为vp。
+ * @param top [out] 输出参数，指向上边缘宽度的指针，单位为vp。
+ * @param right [out] 输出参数，指向右边缘宽度的指针，单位为vp。
+ * @param bottom [out] 输出参数，指向下边缘宽度的指针，单位为vp。
  * @return 返回结果码。\n
  *         {@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。\n
  *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} 函数参数异常。
