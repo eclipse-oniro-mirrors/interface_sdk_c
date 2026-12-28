@@ -124,20 +124,14 @@ extern const char *OH_MD_KEY_VIDEO_METADATA_ROI_SEM_LABEL;
 extern const char *OH_MD_KEY_VIDEO_ENCODER_WITH_LOWPOWER_CAMERA;
 
 /**
- * @brief Key for enabling openGOP encoding. The value type is int32_t (0 or 1).
- * - **1**: OpenGOP (The key frame can be CRA (H.265), and subsequent frames can be referenced across GOPs.)
- * - **0** is closedGOP (The key frame is IDR, and subsequent frames cannot be referenced across GOPs.)
- * This key is optional and applies only to the video encoder. The default value is 0 (closed GOP).
- * OpenGOP is valid only on platforms that have the B-frame encoding {@link OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME}
- * capability.
- * If the key is configured on unsupported platforms, {@link AV_ERR_INVALID_VAL} is returned.
- * It is recommended that developers reconfigure encoding parameters.
- * Or use the {@link OH_AVCapability_IsFeatureSupported} first.
- * Query the {@link OH_AVCapabilityFeature::VIDEO_ENCODER_OPEN_GOP} and configure the encoder
- * after confirming that the platform capability is supported.
- *
- * This key is optional for H.265 encoding and takes effect only in the {@link OH_VideoEncoder_Configure} configuration
- * phase.
+ * @brief Key for enabling Open Group of Pictures(GOP) encoding. This key is optional. The value type is int32_t. The
+ * value can be 0 or 1. The default value is 0. - 1 indicates that Open GOP is enabled. The key frame can be CRA(H.265).
+ * Subsequent frames can be referenced across GOPs. - 0: Closed GOP. The key frame is IDR. Subsequent frames cannot be
+ * referenced across GOPs. This key is valid only for platforms that support H.265 encoding and B-frame encoding. This
+ * key is configured in the {@link OH_VideoEncoder_Configure} phase. If the platform does not support the Open GOP
+ * capability, AV_ERR_INVALID_VAL is returned when this parameter is set. It is recommended that developers use
+ * {@link OH_AVCapability_IsFeatureSupported} and {@link OH_AVCapabilityFeature}::VIDEO_ENCODER_OPEN_GOP to query the
+ * platform capability and configure the encoder only after confirming that the open GOP capability is supported.
  *
  * @since 26.1.0
  */
