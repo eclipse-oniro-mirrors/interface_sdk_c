@@ -5,9 +5,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
 import YAML from 'yaml';
-import { hasDuplicateCounterpartTarget } from '../docs/api-metadata/counterpart-rules.mjs';
+import { hasDuplicateCounterpartTarget } from '../counterpart-rules.mjs';
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
+// tests/ -> api-metadata/ -> docs/ -> repository root
+const root = dirname(dirname(dirname(dirname(fileURLToPath(import.meta.url)))));
 const schemaPath = join(root, 'docs/api-metadata/c-api-metadata.schema.json');
 const examplePath = join(root, 'docs/api-metadata/c-api-metadata.example.yaml');
 const metadataGuidePath = join(root, 'docs/AGENTS-api-metadata.md');

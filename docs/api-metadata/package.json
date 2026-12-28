@@ -1,0 +1,12 @@
+{
+  "name": "c-api-metadata-validation",
+  "private": true,
+  "description": "Pinned dependencies for docs/api-metadata/validate.sh",
+  "scripts": {
+    "test": "bash validate.sh"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "yaml": "2.9.1"
+  }
+}

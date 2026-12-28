@@ -26,6 +26,8 @@ C API 元数据按 C 语言实体建模，而不是把所有声明都塞进一�
 | `docs/api-metadata/c-api-metadata.schema.json` | JSON Schema 2020-12 格式定义 |
 | `docs/api-metadata/c-api-metadata.example.yaml` | 覆盖 C API 主要类型的样例 |
 | `docs/AGENTS-api-metadata.md` | 本说明文档 |
+| `docs/api-metadata/tests/api-metadata-contract.test.mjs` | 契约测试：schema 与示例同步、`counterpart` 正反用例、知识入口一致性 |
+| `docs/api-metadata/validate.sh`、`package.json`、`package-lock.json` | 测试入口与锁定依赖（在临时目录 `npm ci`，仓库根目录不放置 `node_modules`） |
 
 当前版本：
 
@@ -34,6 +36,14 @@ schemaVersion: 2.0.0
 ```
 
 修改不兼容字段时必须递增主版本；新增可选字段可以递增次版本。本版本将 `counterpart` 设为必填，属于不兼容变更，因此由 1.0.0 递增到 2.0.0。
+
+契约测试：
+
+```bash
+npm --prefix docs/api-metadata test
+```
+
+测试与依赖文件必须放在 `docs/` 下：门禁按文件归属组件，`docs/**` 之外的根目录新文件（如根目录 `package-lock.json`、`tests/`）会因无法归属而阻塞编译。
 
 ## 3. 顶层结构
 
