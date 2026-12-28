@@ -240,6 +240,7 @@ Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info **info);
  * @param width Pointer to the image width, in px.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} info is nullptr, or width is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info *info, uint32_t *width);
@@ -251,6 +252,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info *info, uint32_t 
  * @param height Pointer to the image height, in px.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} info is nullptr, or height is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info *info, uint32_t *height);
@@ -262,6 +264,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info *info, uint32_t
  * @param isHdr Pointer to a Boolean that specifies whether the HDR is used.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} info is nullptr, or isHdr is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info *info, bool *isHdr);
@@ -273,6 +276,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info *info, bo
  * @param mimetype Pointer to the MIME type of the image source.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} info is nullptr, or mimeType is nullptr.
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_ImageSourceInfo_GetMimeType(OH_ImageSource_Info *info, Image_MimeType *mimetype);
@@ -317,6 +321,7 @@ Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions **options);
  * @param pixelFormat Pointer to the pixel format. For details about the available options, see {@link PIXEL_FORMAT}.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or pixelFormat is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions *options,
@@ -329,6 +334,7 @@ Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions *options,
  * @param pixelFormat Pixel format. For details about the available options, see {@link PIXEL_FORMAT}.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions *options,
@@ -341,6 +347,7 @@ Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions *options,
  * @param index Pointer to the index of the image.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or index is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions *options, uint32_t *index);
@@ -352,6 +359,7 @@ Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions *options, uint32_
  * @param index Index of the image.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions *options, uint32_t index);
@@ -363,6 +371,7 @@ Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions *options, uint32_
  * @param rotate Pointer to the angle to rotate, in degrees.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or rotate is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions *options, float *rotate);
@@ -374,6 +383,7 @@ Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions *options, float 
  * @param rotate Angle to rotate, in degrees.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions *options, float rotate);
@@ -385,6 +395,7 @@ Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions *options, float 
  * @param desiredSize Pointer to the desired output size.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or desiredSize is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions *options,
@@ -397,6 +408,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions *options,
  * @param desiredSize Pointer to the desired output size.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or desiredSize is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions *options,
@@ -411,6 +423,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions *options,
  * @param desiredRegion Pointer to the region to decode.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or desiredRegion is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions *options,
@@ -425,6 +438,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions *options,
  * @param desiredRegion Pointer to the region to decode.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options or desiredRegion is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions *options,
@@ -438,6 +452,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions *options,
  * {@link IMAGE_DYNAMIC_RANGE}.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or desiredDynamicRange is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions *options,
@@ -451,6 +466,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions *op
  * {@link IMAGE_DYNAMIC_RANGE}.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *options,
@@ -464,6 +480,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *op
  *     **desiredRegion** are both specified.
  * @return {@link IMAGE_SUCCESS}: The execution is successful. 
  *     <br>{@link IMAGE_BAD_PARAMETER}: options or cropAndScaleStrategy is a null pointer.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_DecodingOptions_GetCropAndScaleStrategy(OH_DecodingOptions *options,
@@ -477,6 +494,7 @@ Image_ErrorCode OH_DecodingOptions_GetCropAndScaleStrategy(OH_DecodingOptions *o
  * are both specified.
  * @return {@link IMAGE_SUCCESS} The execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is a null pointer or cropAndScaleStrategy is not in the range of Image_CropAndScaleStrategy.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *options,
@@ -489,6 +507,7 @@ Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *o
  * @param colorSpace Color space. For details, see {@link ColorSpaceName}.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if options is a null pointer or colorSpace is not supported.
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *options, int32_t colorSpace);
@@ -527,6 +546,7 @@ Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options,
  * @param colorSpace Pointer to the color space. For details, see {@link ColorSpaceName}.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if options or colorSpace is null pointer.
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_DecodingOptions_GetDesiredColorSpace(OH_DecodingOptions *options, int32_t *colorSpace);
@@ -538,6 +558,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredColorSpace(OH_DecodingOptions *opti
  * @param cropRegion Pointer to the cropping region.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if options or cropRegion is null pointer.
+ * @concurrency unsafe
  * @since 19
  */
 Image_ErrorCode OH_DecodingOptions_SetCropRegion(OH_DecodingOptions *options, Image_Region *cropRegion);
@@ -549,6 +570,7 @@ Image_ErrorCode OH_DecodingOptions_SetCropRegion(OH_DecodingOptions *options, Im
  * @param cropRegion Pointer to the cropping region.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if options or cropRegion is null pointer.
+ * @concurrency unsafe
  * @since 19
  */
 Image_ErrorCode OH_DecodingOptions_GetCropRegion(OH_DecodingOptions *options, Image_Region *cropRegion);
@@ -640,6 +662,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor *rawFil
  *         <li>{@link OH_IMAGE_ERROR_NOT_SYSTEM_APPLICATION} if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} source is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.1
  */
 Image_ErrorCode OH_ImageSourceNative_SetSvgResourceLimitLevel(OH_ImageSourceNative *source,
@@ -656,6 +679,7 @@ Image_ErrorCode OH_ImageSourceNative_SetSvgResourceLimitLevel(OH_ImageSourceNati
  *         <li>{@link OH_IMAGE_ERROR_NOT_SYSTEM_APPLICATION} if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} source or level is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.1
  */
 Image_ErrorCode OH_ImageSourceNative_GetSvgResourceLimitLevel(OH_ImageSourceNative *source,
@@ -749,6 +773,7 @@ Image_ErrorCode OH_ImageSourceNative_CreatePictureAtIndex(OH_ImageSourceNative *
  * @param size Size of the delay time list. You can use {@link OH_ImageSourceNative_GetFrameCount} to obtain the size.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} source is nullptr, or delayTimeList is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative *source, int32_t *delayTimeList, size_t size);
@@ -763,23 +788,30 @@ Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative *sour
  * For details, see {@link OH_ImageSource_Info}.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} source is nullptr, or info is nullptr, or failed to get image info.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_GetImageInfo(OH_ImageSourceNative *source, int32_t index,
     OH_ImageSource_Info *info);
 
 /**
- * @brief Obtains the value of an image property.
- * 
- * @param source Pointer to an OH_ImageSourceNative object.
- * @param key Pointer to the property key. For details, see {@link Image_String}. For details about the value range of **key**, see the definition of {@link OHOS_IMAGE_PROPERTY_XXX}
- *     . The memory must be released after the image source is used. For details, see {@link OH_ImageSourceNative_Release}.
- * @param value Pointer to the value obtained. You can pass in a null pointer with the size set to zero. In this case,
- *     the system will allocate memory, but you must release the memory after use.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER} source is nullptr, or key is nullptr, or value is nullptr.
- *     <br>{@link IMAGE_ALLOC_FAILED} allocate memory failed.
- *     <br>{@link IMAGE_COPY_FAILED} copy memory failed.
+ * @brief Obtains the value of a specified attribute key of an image. The value.data obtained through this interface
+ * does not contain the character string terminator '\ 0'. Exercise caution when running this command.
+ * @param source Pointer to OH_ImageSourceNative to be operated. OH_ImageSourceNative needs to be released after
+ *     being used. For details, see {@link OH_ImageSourceNative_Release}.
+ * @param key Pointer to the property. For details about the value range of key, see the OHOS_IMAGE_PROPERTY_ series
+ *     variables defined in image_common.h.
+ * @param value Pointer to the obtained value(output parameter). Before calling this MPI, set value->data to a null
+ *     pointer and value->size to 0. The interface automatically allocates the required memory for value->data and
+ *     assigns a value to value->size. After using the memory, you must use the free() function provided by the C
+ *     standard library to release the memory pointed to by value->data. Otherwise, memory leakage occurs.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ALLOC_FAILED} Memory allocation failed. </li>
+ *     <li>{@link IMAGE_COPY_FAILED} Memory copy failed. </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *source, Image_String *key,
@@ -793,6 +825,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *sour
  * @param value Pointer to the property value. Output Parameter.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
+ * @concurrency unsafe
  * @since 19
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyWithNull(OH_ImageSourceNative *source, Image_String *key,
@@ -807,6 +840,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyWithNull(OH_ImageSourceNati
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} source is nullptr, or key is nullptr, or value is nullptr,
  *         or failed to modify image property because of invalid parameters.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *source, Image_String *key,
@@ -819,6 +853,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *s
  * @param frameCount Indicates a pointer to the number of frames obtained.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} source is nullptr, or frameCount is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative *source, uint32_t *frameCount);
@@ -853,6 +888,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_Create(OH_DecodingOptionsForPicture
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, desiredAuxiliaryPictures is nullptr,
  *         or length is invalid.
+ * @concurrency unsafe
  * @since 13
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredAuxiliaryPictures(OH_DecodingOptionsForPicture *options,
@@ -867,6 +903,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredAuxiliaryPictures(OH_Deco
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, desiredAuxiliaryPictures is nullptr,
  *         or length is invalid.
+ * @concurrency unsafe
  * @since 13
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredAuxiliaryPictures(OH_DecodingOptionsForPicture *options,
@@ -882,6 +919,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredAuxiliaryPictures(OH_Deco
  *         <li>202 if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} options or needsDecodeDfxData is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_GetNeedsDecodeDfxData(OH_DecodingOptionsForPicture *options,
@@ -897,6 +935,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetNeedsDecodeDfxData(OH_DecodingOp
  *         <li>202 if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} options is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_SetNeedsDecodeDfxData(OH_DecodingOptionsForPicture *options,
@@ -912,6 +951,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_SetNeedsDecodeDfxData(OH_DecodingOp
  *         <li>202 if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} options is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture *options,
@@ -927,6 +967,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredSizeForMainPixelmap(OH_De
  *         <li>202 if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} options is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredSizeForMainPixelmap(OH_DecodingOptionsForPicture *options,
@@ -942,6 +983,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredSizeForMainPixelmap(OH_De
  *         <li>202 if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} options is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredPixelFormat(OH_DecodingOptionsForPicture *options,
@@ -957,6 +999,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_GetDesiredPixelFormat(OH_DecodingOp
  *         <li>202 if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_SOURCE_INVALID_PARAMETER} options is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_DecodingOptionsForPicture_SetDesiredPixelFormat(OH_DecodingOptionsForPicture *options,
@@ -979,6 +1022,7 @@ Image_ErrorCode OH_DecodingOptionsForPicture_Release(OH_DecodingOptionsForPictur
   * @param length Pointer to the size of the array.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if <b>supportedFormats</b> or <b>length</b> is empty.
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_ImageSourceNative_GetSupportedFormats(Image_MimeType** supportedFormats, size_t* length);
@@ -993,6 +1037,7 @@ Image_ErrorCode OH_ImageSourceNative_GetSupportedFormats(Image_MimeType** suppor
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a short int value.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyShort(OH_ImageSourceNative *source,
@@ -1008,6 +1053,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyShort(OH_ImageSourceNative 
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a long int value.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyLong(OH_ImageSourceNative *source,
@@ -1023,6 +1069,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyLong(OH_ImageSourceNative *
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a double value.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDouble(OH_ImageSourceNative *source,
@@ -1038,6 +1085,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDouble(OH_ImageSourceNative
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or size is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a array\string value.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyArraySize(OH_ImageSourceNative *source,
@@ -1054,6 +1102,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyArraySize(OH_ImageSourceNat
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key, value or size is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a string value.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyString(OH_ImageSourceNative *source,
@@ -1070,6 +1119,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyString(OH_ImageSourceNative
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key, value or size is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a int array.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyIntArray(OH_ImageSourceNative *source,
@@ -1086,6 +1136,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyIntArray(OH_ImageSourceNati
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key, value or size is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a double array.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDoubleArray(OH_ImageSourceNative *source,
@@ -1102,6 +1153,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyDoubleArray(OH_ImageSourceN
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key, value or size is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a blob.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_GetImagePropertyBlob(OH_ImageSourceNative *source, Image_String *key,
@@ -1117,6 +1169,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImagePropertyBlob(OH_ImageSourceNative *
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a short int.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyShort(OH_ImageSourceNative *source, Image_String *key,
@@ -1132,6 +1185,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyShort(OH_ImageSourceNati
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a long int.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyLong(OH_ImageSourceNative *source, Image_String *key,
@@ -1147,6 +1201,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyLong(OH_ImageSourceNativ
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a double.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDouble(OH_ImageSourceNative *source, Image_String *key,
@@ -1163,6 +1218,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDouble(OH_ImageSourceNat
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not an int array.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyIntArray(OH_ImageSourceNative *source, Image_String *key,
@@ -1179,6 +1235,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyIntArray(OH_ImageSourceN
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a double array.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDoubleArray(OH_ImageSourceNative *source, Image_String *key,
@@ -1195,6 +1252,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyDoubleArray(OH_ImageSour
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if source, key or value is nullptr.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} if query image property of current mimetype is not supported.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_METADATA} if indicated metadata doesn't exist, or is not a blob.
+ * @concurrency unsafe
  * @since 23
  */
 Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyBlob(OH_ImageSourceNative *source, Image_String *key,
@@ -1219,6 +1277,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImagePropertyBlob(OH_ImageSourceNativ
  *         <li>{@link IMAGE_SOURCE_ALLOC_FAILED} memory allocation failed.</li>
  *         </ul>
  * @release image_common/OH_PictureMetadatas_Release {outMetadataArray}
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_ImageSourceNative_ReadImageMetadataByType(OH_ImageSourceNative *source, uint32_t index,
@@ -1264,6 +1323,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateImageRawData(const OH_ImageSourceNati
  * @param length Pointer to the length of data obtained.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if the rawData object is invalid.
+ * @concurrency unsafe
  * @since 24
  */
 Image_ErrorCode OH_ImageSourceNative_GetBufferFromRawData(const OH_ImageRawData *rawData,
@@ -1276,6 +1336,7 @@ Image_ErrorCode OH_ImageSourceNative_GetBufferFromRawData(const OH_ImageRawData 
  * @param bitsPerPixel Pointer to the bitsPerPixel obtained.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if the rawData object is invalid.
+ * @concurrency unsafe
  * @since 24
  */
 Image_ErrorCode OH_ImageSourceNative_GetBitsPerPixelFromRawData(const OH_ImageRawData *rawData, uint8_t *bitsPerPixel);

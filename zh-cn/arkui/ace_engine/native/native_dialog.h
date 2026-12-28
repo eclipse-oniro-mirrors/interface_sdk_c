@@ -25,7 +25,9 @@
 /**
  * @file native_dialog.h
  *
- * @brief 提供ArkUI在Native侧的自定义弹窗接口定义集合。
+ * @brief 提供ArkUI在Native侧的自定义弹窗接口定义集合，支持创建、显示、更新、关闭自定义弹窗，
+ * 以及设置弹窗样式、背景、边框、阴影等属性，支持注册弹窗生命周期事件监听，适用于需要在Native侧
+ * 实现灵活弹窗交互的场景。
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -205,7 +207,12 @@ typedef enum {
 typedef bool (*ArkUI_OnWillDismissEvent)(int32_t reason);
 
 /**
- * @brief 定义弹窗关闭事件对象。
+ * @brief 定义弹窗关闭事件对象，用于在弹窗被关闭时通知开发者，适用于需要监听弹窗关闭事件的场景。
+ * 该事件对象采用回调机制，当弹窗触发关闭操作时，系统会创建并传递此事件对象到开发者注册的回调函数中，
+ * 开发者可通过该对象获取关闭原因、设置是否拦截关闭或传递自定义数据。该事件对象不暴露内部成员，
+ * 需通过对应的接口（如{@link OH_ArkUI_DialogDismissEvent_SetShouldBlockDismiss}、
+ * {@link OH_ArkUI_DialogDismissEvent_GetUserData}、{@link OH_ArkUI_DialogDismissEvent_GetDismissReason}）
+ * 获取或设置相关信息。
  *
  * @since 12
  */

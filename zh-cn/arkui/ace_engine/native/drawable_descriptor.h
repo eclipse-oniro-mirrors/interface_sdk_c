@@ -73,13 +73,6 @@ struct OH_PixelmapNative;
 typedef struct OH_PixelmapNative* OH_PixelmapNativeHandle;
 
 /**
- * @brief 定义ArkUI Native组件实例对象，供ArkUI_NodeHandle指针在Native接口中标识和传递组件实例。
- *
- * @since 22
- */
-struct ArkUI_Node;
-
-/**
  * @brief 定义DrawableDescriptor动图的播放状态。
  *
  * @since 22

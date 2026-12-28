@@ -75,5 +75,28 @@ FFRT_C_API ffrt_timer_t ffrt_timer_start(ffrt_qos_t qos, uint64_t timeout, void*
  */
 FFRT_C_API int ffrt_timer_stop(ffrt_qos_t qos, ffrt_timer_t handle);
 
+/**
+ * @brief 在FFRT工作线程上异步停止定时器。
+ *
+ * 该接口为非阻塞接口。如果当前正在执行与`handle`关联的回调，
+ * `clean_cb`将在正在运行的回调执行完成后被调用；否则，将在移除定时器数据后立即调用`clean_cb`。
+ * 与{@link ffrt_timer_stop}()不同，该函数可以在定时器回调内部安全调用，例如在重复定时器的回调中停止自身。
+ *
+ * 约束条件：
+ * - `handle`必须来源于此前对{@link ffrt_timer_start}()的调用。
+ * - 同一个`handle`不得多次传入`ffrt_timer_stop_async()`。
+ * - 请勿在该`handle`对应的`clean_cb`内部对该`handle`调用`ffrt_timer_stop_async()`。
+ *
+ * @param handle [in] 表示由{@link ffrt_timer_start}()返回的目标定时器句柄。
+ * @param clean_cb [in] 表示定时器停止后将执行的清理回调函数。
+ * @param data [in] 表示传入clean_cb的用户数据。
+ * @return 成功返回`0`；
+ *         否则返回`-1`。
+ * @see ffrt_timer_start
+ * @see ffrt_timer_stop
+ * @since 26.1.0
+ */
+FFRT_C_API int ffrt_timer_stop_async(ffrt_timer_t handle, ffrt_timer_cb clean_cb, void* data);
+
 #endif // FFRT_API_C_TIMER_H
 /** @} */

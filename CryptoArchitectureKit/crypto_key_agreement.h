@@ -76,6 +76,11 @@ OH_Crypto_ErrCode OH_CryptoKeyAgreement_Create(const char *algoName, OH_CryptoKe
 
 /**
  * @brief Generates a shared secret value.
+ * This API is not concurrency-safe for the same context. The caller must serialize calls on the same
+ * OH_CryptoKeyAgreement context. Call order: first call OH_CryptoKeyAgreement_Create to create a key agreement
+ * context, then call OH_CryptoKeyAgreement_GenerateSecret to generate a shared secret (0 or more times), and finally
+ * call OH_CryptoKeyAgreement_Destroy to destroy the key agreement context (once). Different OH_CryptoKeyAgreement
+ * contexts may be used concurrently, provided they do not share key objects.
  * @param ctx [in] A pointer to the key agreement context. The value cannot be NULL.
  * @param privkey [in] A private key. The value cannot be NULL.
  * @param pubkey [in] A public key. The value cannot be NULL.
@@ -91,6 +96,7 @@ OH_Crypto_ErrCode OH_CryptoKeyAgreement_Create(const char *algoName, OH_CryptoKe
  *     Possible causes: the public key and private key do not belong to the same curve or
  *     algorithm, or the public key data is invalid.</li>
  *     </ul>
+ * @concurrency unsafe
  * @release CryptoArchitectureKit/crypto_common.h/OH_Crypto_FreeDataBlob {secret}
  * @since 20
  */
@@ -99,7 +105,11 @@ OH_Crypto_ErrCode OH_CryptoKeyAgreement_GenerateSecret(OH_CryptoKeyAgreement *ct
 
 /**
  * @brief Destroys the key agreement context.
+ * This API is not concurrency-safe for the same context. Call this API to release the context when it is no
+ * longer needed. This API can be called only once. After this call, the context is destroyed and must not be used
+ * again.
  * @param ctx [in] Key agreement context.
+ * @concurrency unsafe
  * @since 20
  */
 void OH_CryptoKeyAgreement_Destroy(OH_CryptoKeyAgreement *ctx);
