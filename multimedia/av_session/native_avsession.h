@@ -626,7 +626,7 @@ AVSession_ErrCode OH_AVSession_UnregisterOutputDeviceChangeCallback(OH_AVSession
  *         {@link AV_SESSION_ERR_SUCCESS} If the execution is successful.
  *         {@link AV_SESSION_ERR_CODE_SESSION_NOT_EXIST} If session is not existed.
  *         {@link AV_SESSION_ERR_INVALID_PARAMETER}:
- *                                                 1. The param of sessionTag is invalid.
+ *                                                 1. The param of sessionTag is nullptr.
  *                                                 2. The param of bundleName is nullptr.
  *                                                 3. The param of abilityName is nullptr.
  *                                                 4. The param of avsession is nullptr.

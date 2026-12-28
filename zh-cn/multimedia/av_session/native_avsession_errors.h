@@ -100,7 +100,7 @@ typedef enum {
      */
     AV_SESSION_ERR_CODE_CAST_CONTROL_REMOTE_ERROR = 6611001,
 
-    /**加载位置超过投播视频的总进度。
+    /**播放位置可能会落后于直播时间范围。
      *
      * @since 23
      */
