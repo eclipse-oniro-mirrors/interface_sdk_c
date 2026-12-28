@@ -567,22 +567,21 @@ OH_AudioStream_Result OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallbac
     OH_AudioCapturer_OnNoiseReductionModeChangeCallback callback);
 
 /**
- * @brief Sets the noise reduction mode for the current audio capturer.
- * You can obtain the supported modes by calling {@link getSupportedNoiseReduceModes}.
- * The actual effect may vary depending on the audio device, and will be invalid when there are multiple direct
- * streams running simultaneously.
- * The mode can be changed only after the recording stream has been created or after recording stops.
+ * @brief Sets the noise reduction mode of the audio capturer. You are advised to call {@link OH_AudioCapturer_GetSupportedNoiseReductionModes} to obtain the noise reduction modes supported by the audio capturer before setting the mode using this API.
+ * <br>Currently, noise reduction mode can only be set for audio capturers created using {@link AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE}. For other audio capturers,
+ * {@link AUDIO_NOISE_REDUCTION_MODE_FIDELITY} is set by default. The noise reduction effect is affected by the device platform, audio device, and recording concurrency. When multiple audio capturers are running simultaneously, the set noise reduction mode may not take effect.
+ * <br>This API can only be called after the audio capturer is created but before recording starts, or after recording stops. If it is called when the audio capturer is in the running or released state, {@link AUDIOSTREAM_ERROR_ILLEGAL_STATE} will be returned.
+
  *
- * @param capturer [in] Pointer to an audio capturer created by calling {@link OH_AudioStreamBuilder_GenerateCapturer}.
+ * @param capturer [in] Pointer to an audio capturer instance created by calling {@link OH_AudioStreamBuilder_GenerateCapturer}.
  * @param noiseReductionMode [in] Noise reduction mode to set.
- * @return <ul>
- *     <li>{@link AUDIOSTREAM_SUCCESS} The function is executed successfully.</li>
- *     <li>{@link AUDIOSTREAM_ERROR_INVALID_PARAM} The **capturer** parameter is nullptr.
- *     The **noiseReductionMode** parameter is invalid. </li>
- *     <li>{@link AUDIOSTREAM_ERROR_ILLEGAL_STATE} The audio capturer is in the running state. </li>
- *     <li>{@link AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY} The mode is not supported. </li>
- *     <li>{@link AUDIOSTREAM_ERROR_SERVICE_DIED} The audio server process is dead. </li>
- *     </ul>
+
+ * @return **AUDIOSTREAM_SUCCESS**: The function is executed successfully.
+ *     <br>**AUDIOSTREAM_ERROR_INVALID_PARAM** if the **capturer** parameter is a null pointer, or the **noiseReductionMode** parameter is invalid.
+
+ *     <br>**AUDIOSTREAM_ERROR_ILLEGAL_STATE** if the audio capturer is in the running or released state.
+ *     <br>**AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY** if the specified noise reduction mode is not supported.
+ *     <br>**AUDIOSTREAM_ERROR_SERVICE_DIED** if the audio service process ends unexpectedly.
  * @since 26.0.0
  */
 OH_AudioStream_Result OH_AudioCapturer_SetNoiseReductionMode(OH_AudioCapturer* capturer,

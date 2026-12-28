@@ -110,9 +110,8 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
  * @return <ul>
  *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if any parameter is invalid. For example, **info**,
- *     **capabilities**
- *     **openInputStream**, or **outOwnedAccessory** is **NULL**; **info** or
- *     **capabilities** is not complete; or **outOwnedAccessory**
+ *     **capabilities**, **openInputStream** is null,
+ *     or **outOwnedAccessory** is null; **info** or **capabilities** is not complete; or **outOwnedAccessory**
  *     is created by calling {@link OH_AudioAccessoryManager_CreateInput}. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the **manager** parameter is not
  *     initialized using {@link OH_AudioManager_GetAccessoryManager}. </li>
