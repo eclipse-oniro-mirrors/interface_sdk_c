@@ -46,10 +46,11 @@ extern "C" {
  * @brief Opens the PIN authentication dialog box for the USB key. This MPI can be invoked only by applications driven
  * by the USB key. Customize dialog boxes in scenarios such as payment and certificate update. The USB key
  * authentication dialog box needs to be implemented by the USB key driver application. This interface is invoked
- * asynchronously and uses OH_CertManager_UkeyAuthDialogResultCallback to return the result.
+ * asynchronously and uses OH_CertManager_UkeyAuthDialogResultCallback() to return the result.
+ *
  * @permission ohos.permission.CRYPTO_EXTENSION_REGISTER
  * @param dialogInfo [in] USB key PIN authentication dialog box to be opened.
- * @param ukeyAuthRequest [in] USB key authentication request.
+ * @param ukeyAuthRequest [in] USB key PIN authentication request.
  * @param callback [in] Callback function, which returns the asynchronous invoking result.
  * @param callerContext [in] Context information of the caller, which is returned to the caller in the callback
  *     function.
@@ -58,15 +59,15 @@ extern "C" {
  *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_SUCCESS}: Operation succeeded. </li>
  *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_HAS_NO_PERMISSION}: Failed to verify the
  *     permission. </li>
- *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_CAPABILITY_NOT_SUPPORTED}: The device does not
- *     support this function. </li>
+ *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_CAPABILITY_NOT_SUPPORTED}: The system capability
+ *     does not support the current device. </li>
  *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_INNER_FAILURE}: Internal error. Please try
  *     again. Possible causes:
  *     <br>1. The IPC communication fails.
  *     <br>2. Memory operation error.
  *     <br>3. File operation error. </li>
  *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_OPERATION_CANCELED}: The user cancels the
- *     operation in the USB Key Authentication dialog box.
+ *     operation in the USB key authentication dialog box.
  *     </li>
  *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_OPERATION_FAILED}: USB key PIN authentication
  *     failed. Possible causes:
@@ -82,8 +83,8 @@ extern "C" {
  *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_OPERATION_TIMEOUT}: The user's operation in the
  *     USB key authentication dialog box times out.
  *     </li>
- *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_NOT_CONCURRENT_SUPPORT}: The API does not
- *     support concurrent invoking. </li>
+ *     <li>{@link OH_CertManager_Dialog_ErrorCode#OH_CERTMANAGER_DIALOG_NOT_CONCURRENT_SUPPORT}: APIs cannot be invoked
+ *     concurrently. </li>
  *     </ul>
  * @since 26.1.0
  */

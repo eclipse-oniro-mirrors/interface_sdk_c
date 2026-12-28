@@ -21,7 +21,6 @@
  *
  * @since 22
  */
-
 /**
  * @file cm_native_type.h
  *
@@ -49,16 +48,19 @@ extern "C" {
  * @since 22
  */
 #define OH_CM_MAX_LEN_CERTIFICATE_CHAIN   24588
+
 /**
  * @brief Maximum URI length, in bytes.
  * @since 22
  */
 #define OH_CM_MAX_LEN_URI              256
+
 /**
  * @brief Maximum length of a certificate alias, in bytes.
  * @since 22
  */
 #define OH_CM_MAX_LEN_CERT_ALIAS       129
+
 /**
  * @brief Maximum length of a certificate type, in bytes.
  * @since 22
@@ -118,7 +120,7 @@ typedef enum {
     /**
      * Parameter verification fails. For example, the parameter format or range is invalid.
      */
-    OH_CM_PARAMETER_VALIDATION_FAILED = 17500011,
+    OH_CM_PARAMETER_VALIDATION_FAILED = 17500011
 } OH_CM_ErrorCode;
 
 /**
@@ -142,7 +144,7 @@ typedef enum {
     /**
      * Encryption purpose.
      */
-    OH_CM_CERT_PURPOSE_ENCRYPT = 3,
+    OH_CM_CERT_PURPOSE_ENCRYPT = 3
 } OH_CM_CertificatePurpose;
 
 /**

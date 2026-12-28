@@ -134,11 +134,12 @@ typedef enum {
 
 /**
  * @brief Ability type.
+ *
  * @since 26.1.0
  */
 typedef enum {
-    /** 
-     * @brief The ability of the UkeyAuthExtensionAbility type.
+    /**
+     * @brief UkeyAuthExtensionAbility.
      * @since 26.1.0
      */
     OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY = 1
@@ -150,8 +151,8 @@ typedef enum {
  */
 typedef struct {
     /**
-     * @brief Ability name of the USB key authentication dialog box. The value contains a maximum of 256 bytes and
-     * cannot be empty.
+     * @brief Ability name of the USB key authentication dialog box. The value contains a maximum of 256 bytes and cannot be
+     * empty.
      * @since 26.1.0
      */
     OH_CM_Blob abilityName;
@@ -170,31 +171,31 @@ typedef struct {
  */
 typedef struct {
     /**
-     * @brief Indicates the unique identifier of the USB Key certificate credential. The length is greater than 0 and
-     * less than 256.
+     * @brief Unique identifier of the USB Key certificate credential. The length is greater than 0 and less than 256.
      * @since 26.1.0
      */
     OH_CM_Blob keyUri;
 
     /**
-     * @brief Timeout interval of the USB key authentication dialog box. Unit: s. The value must be an integer ranging
+     * @brief Timeout interval of the USB key PIN authentication dialog box. Unit: s. The value must be an integer ranging
      * from 180 to 600. If the value is not within the range, the default value 300 is used.
      * @since 26.1.0
      */
     uint32_t timeoutDuration;
 
     /**
-     * @brief User-defined data in the USB Key Authentication dialog box. The value contains a maximum of 2048 bytes.
+     * @brief User-defined data in the USB Key PIN authentication dialog box. The value contains a maximum of 2048 bytes.
      * @since 26.1.0
      */
     OH_CM_Blob customData;
 } OH_CertManager_UkeyAuthRequest;
 
 /**
- * @brief Defines the callback function for USB key PIN authentication. The resultCode parameter indicates the error
- * code of certificate management. For details, see the error code definition of the
- * {@link OH_CertManager_OpenAuthDialogForUkeyProvider} function. The callerContext parameter is the context information
- * of the caller, which is specified by the {@link OH_CertManager_OpenAuthDialogForUkeyProvider} function.
+ * @brief Defines the callback function for USB key PIN authentication.
+ * @param resultCode [in] Certificate management error codes. For details, see the error code definition of the
+ *     {@link OH_CertManager_OpenAuthDialogForUkeyProvider} function.
+ * @param callerContext [in] Context information of the caller, which is specified by the
+ *     {@link OH_CertManager_OpenAuthDialogForUkeyProvider} function.
  * @since 26.1.0
  */
 typedef void (*OH_CertManager_UkeyAuthDialogResultCallback)(int32_t resultCode, void *callerContext);
