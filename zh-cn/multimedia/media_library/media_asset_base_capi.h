@@ -54,13 +54,6 @@ extern "C" {
 #define UUID_STR_MAX_LENGTH 37
 
 /**
- * @brief Maximum length of a request ID.
- *
- * @since 12
- */
-static const int32_t UUID_STR_MAX_LENGTH = 37;
-
-/**
  * @brief 定义媒体资产管理器。<br>此结构提供了请求媒体库资源的能力。<br>如果创建失败，则返回空指针。
  *
  * @since 12
