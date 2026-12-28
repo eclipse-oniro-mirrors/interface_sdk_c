@@ -26,7 +26,6 @@
  * @file xcomponent.h
  *
  * @brief XComponent组件枚举类型定义，用于描述XComponent的渲染类型，支持EGL/OpenGLES绘制及媒体数据写入场景，可满足开发者定制内容单独或与组件合成展示的渲染需求。
- *
  * @sample [xcomponent_sample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Native/XComponent3D)
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full

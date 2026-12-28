@@ -25,9 +25,7 @@
 /**
  * @file native_gesture.h
  *
- * @brief 提供NativeGesture接口的类型定义，支持手势识别器、手势事件、手势打断、触摸识别器、手势收集干预以及手势参数查询与设置等能力，适用于应用通过Native接口处理手势识别、手势冲突和手势收集干预等场景。
- * 手势识别管线按优先级和竞争规则进行识别，可通过打断回调拦截手势；手势收集干预机制允许在手势收集阶段动态干预手势的收集流程。
- *
+ * @brief 提供NativeGesture接口的类型定义，支持手势识别器、手势事件、手势打断、触摸识别器、手势收集干预以及手势参数查询与设置等能力，适用于应用通过Native接口处理手势识别、手势冲突和手势收集干预等场景。手势识别管线按优先级和竞争规则进行识别，可通过打断回调拦截手势；手势收集干预机制允许在手势收集阶段动态干预手势的收集流程。
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
@@ -46,9 +44,7 @@ extern "C" {
 #endif
 
 /**
- * @brief 提供手势组件实例对象定义，用于在ArkUI手势识别接口中表示手势识别器对象。手势识别器绑定到UI组件后监听触摸事件，并在满足对应手势类型的识别条件时通过回调通知开发者；不同类型的识别器可用于敲击、长按、拖动、捏合、
- * 旋转和快滑等手势。详细机制和使用方式请参见{@link native_gesture.h}中的手势接口说明。
- *
+ * @brief 提供手势识别器实例对象定义，用于在ArkUI手势识别接口中表示手势识别器对象。手势识别器绑定到UI组件后监听触摸事件，并在满足对应手势类型的识别条件时通过回调通知开发者；不同类型的识别器可用于敲击、长按、拖动、捏合、旋转和快滑等手势。详细机制和使用方式请参见{@link native_gesture.h}中的手势接口说明。
  * @since 12
  */
 typedef struct ArkUI_GestureRecognizer ArkUI_GestureRecognizer;
@@ -396,9 +392,7 @@ typedef ArkUI_GestureRecognizer* ArkUI_GestureRecognizerHandle;
 typedef ArkUI_GestureRecognizerHandle* ArkUI_GestureRecognizerHandleArray;
 
 /**
- * @brief 定义手势事件目标信息类型，用于在手势处理过程中查询手势事件目标对象的滚动开始、滚动结束等状态，主要适用于滚动类容器组件。开发者可通过{@link OH_ArkUI_GetGestureEventTargetInfo}
- * 从手势识别器中获取该对象，并通过目标信息查询接口读取目标状态。
- *
+ * @brief 定义手势事件目标信息类型，用于在手势处理过程中查询手势事件目标对象的滚动开始、滚动结束等状态，主要适用于滚动类容器组件。开发者可通过{@link OH_ArkUI_GetGestureEventTargetInfo}从手势识别器中获取该目标信息，并通过目标信息查询接口读取目标状态。
  * @since 12
  */
 typedef struct ArkUI_GestureEventTargetInfo ArkUI_GestureEventTargetInfo;
@@ -412,9 +406,7 @@ typedef struct ArkUI_GestureEventTargetInfo ArkUI_GestureEventTargetInfo;
 typedef struct ArkUI_ParallelInnerGestureEvent ArkUI_ParallelInnerGestureEvent;
 
 /**
- * @brief 定义手势模块接口集合，包含{@link ArkUI_NativeGestureAPI_1}、{@link ArkUI_NativeGestureAPI_2}结构体中的手势接口及新增手势接口。<br>
- * 该接口集合支持为ArkUI节点设置并行手势事件回调。回调可从响应链中的冲突手势识别器中选择需要与当前手势并行识别的对象。相关事件数据请参见{@link ArkUI_ParallelGestureEvent}。
- *
+ * @brief 定义并行手势事件。该结构体作为{@link setGestureParallelTo}回调函数的参数传递，包含当前手势识别器、响应链中的冲突手势识别器和用户自定义数据，供回调选择需要与当前手势并行识别的对象。
  * @since 26.0.0
  */
 typedef struct ArkUI_ParallelGestureEvent ArkUI_ParallelGestureEvent;
@@ -1153,12 +1145,9 @@ bool OH_ArkUI_TouchRecognizer_IsHostBelongsTo(const ArkUI_TouchRecognizerHandle 
 bool OH_ArkUI_GestureRecognizer_IsHostBelongsTo(const ArkUI_GestureRecognizer* recognizer, int32_t uniqueId);
 
 /**
- * @brief 提供创建敲击、长按、滑动、捏合、旋转、快滑手势及手势组的接口，并支持绑定手势、移除手势、设置手势打断回调和并行内部手势回调，用于配置和管理组件的触控交互识别与事件处理。<br>使用该模块配置手势时，推荐按以下流程操作：
- * 调用{@link createTapGesture}等接口创建手势识别器，调用{@link setGestureEventTarget}注册手势事件回调，再调用{@link addGestureToNode}
- * 将手势识别器绑定至组件节点；不再使用该手势时，调用{@link dispose}释放手势资源，如需先解除节点绑定，可在调用dispose()前调用{@link removeGestureFromNode}。对于手势竞争场景，
- * 可通过手势优先级、屏蔽模式或{@link setGestureInterrupterToNode}配置响应策略；对于组件内部手势与外部自定义手势需要并行识别的场景，可调用
- * {@link setInnerGestureParallelTo}设置并行内部手势事件回调。
+ * @brief 提供创建敲击、长按、滑动、捏合、旋转、快滑手势及手势组的接口，并支持绑定手势、移除手势、设置手势打断回调和并行内部手势回调，用于配置和管理组件的触控交互识别与事件处理。
  *
+ * 使用该模块配置手势时，推荐按以下流程操作：调用[createTapGesture](#createtapgesture)等接口创建手势识别器，调用[setGestureEventTarget](#setgestureeventtarget)注册手势事件回调，再调用[addGestureToNode](#addgesturetonode)将手势识别器绑定至组件节点；不再使用该手势时，调用[dispose](#dispose)释放手势资源，如需先解除节点绑定，可在调用dispose()前调用[removeGestureFromNode](#removegesturefromnode)。对于手势竞争场景，可通过手势优先级、屏蔽模式或[setGestureInterrupterToNode](#setgestureinterruptertonode)配置响应策略；对于组件内部手势与外部自定义手势需要并行识别的场景，可调用[setInnerGestureParallelTo](#setinnergestureparallelto)设置并行内部手势事件回调。
  * @since 12
  */
 typedef struct {
@@ -1382,9 +1371,7 @@ typedef struct {
 } ArkUI_NativeGestureAPI_1;
 
 /**
- * @brief 定义手势模块接口集合，在{@link ArkUI_NativeGestureAPI_1}的基础上扩展提供设置手势打断事件回调函数的能力，用于在手势识别过程中根据回调结果继续或打断手势。开发者可以通过
- * {@link gestureApi1}访问基础手势接口，配合{@link setGestureInterrupterToNode}处理手势打断。
- *
+ * @brief 定义手势模块接口集合，在{@link ArkUI_NativeGestureAPI_1}的基础上扩展提供设置手势打断事件回调函数的能力，用于在手势识别过程中根据回调结果继续或打断手势。开发者可以通过[gestureApi1](#成员变量)访问基础手势接口，配合[setGestureInterrupterToNode](#setgestureinterruptertonode)处理手势打断。
  * @since 18
  */
 typedef struct {
@@ -1415,9 +1402,9 @@ typedef struct {
 } ArkUI_NativeGestureAPI_2;
 
 /**
- * @brief 定义手势模块接口集合，包含{@link ArkUI_NativeGestureAPI_1}、{@link ArkUI_NativeGestureAPI_2}结构体中的手势接口及新增手势接口。<br>
- * 该接口集合支持为ArkUI节点设置并行手势事件回调。回调可从响应链中的冲突手势识别器中选择需要与当前手势并行识别的对象。相关事件数据请参见{@link ArkUI_ParallelGestureEvent}。
+ * @brief 定义手势模块接口集合，包含{@link ArkUI_NativeGestureAPI_1}、{@link ArkUI_NativeGestureAPI_2}结构体中的手势接口及新增手势接口。
  *
+ * 该接口集合支持为ArkUI节点设置并行手势事件回调。回调可从响应链中的冲突手势识别器中选择需要与当前手势并行识别的对象。相关事件数据请参见{@link ArkUI_ParallelGestureEvent}。
  * @since 26.0.0
  */
 typedef struct {

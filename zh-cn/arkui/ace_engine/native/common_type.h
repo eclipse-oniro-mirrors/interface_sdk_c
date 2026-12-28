@@ -74,8 +74,7 @@ typedef struct ArkUI_LayoutConstraint ArkUI_LayoutConstraint;
 typedef struct ArkUI_DrawContext ArkUI_DrawContext;
 
 /**
- * @brief native UI的上下文实例对象。
- *
+ * @brief ArkUI native UI 的上下文实例对象，用于表示组件所在页面的 UIContext。其指针类型为 {@link ArkUI_ContextHandle}，开发者可通过 {@link OH_ArkUI_GetContextByNode} 获取对应上下文，并将其作为拖拽操作、动画、UI 任务调度等接口的上下文入参。
  * @since 12
  */
 typedef struct ArkUI_Context ArkUI_Context;

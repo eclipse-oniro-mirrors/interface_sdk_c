@@ -26,7 +26,6 @@
  * @file common_attributes.h
  *
  * @brief 提供NativeModule通用属性和事件的类型定义，用于支持组件通用属性配置和事件处理，便于Native开发者统一管理组件行为。
- *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
@@ -193,8 +192,9 @@ typedef enum {
 } ArkUI_RawInputEventType;
 
 /**
-* @brief 定义截图的可选项。
+* @brief 定义截图的配置选项结构体，用于在执行组件截图时配置截图行为，适用于需要按业务需求控制截图输出效果的场景。
 *
+* 使用本结构体时，应先调用{@link OH_ArkUI_CreateSnapshotOptions}创建截图选项对象，并通过{@link OH_ArkUI_SnapshotOptions_SetScale}、{@link OH_ArkUI_SnapshotOptions_SetColorMode}和{@link OH_ArkUI_SnapshotOptions_SetDynamicRangeMode}配置截图参数；再将该对象作为snapshotOptions参数传入{@link OH_ArkUI_GetNodeSnapshot}；不再使用时，必须调用{@link OH_ArkUI_DestroySnapshotOptions}释放资源。
 * @since 15
 */
 typedef struct ArkUI_SnapshotOptions ArkUI_SnapshotOptions;
@@ -202,7 +202,7 @@ typedef struct ArkUI_SnapshotOptions ArkUI_SnapshotOptions;
 /**
 * @brief 创建一个截图选项，当返回值不再使用时必须通过{@link OH_ArkUI_DestroySnapshotOptions()}释放。
 *
-* @return 返回指向创建的截图选项对象的指针。如果对象返回空指针，则表示创建失败，失败的原因可能是地址空间已满。
+* @return 返回指向创建的截图选项对象的指针。如果函数返回空指针，则表示创建失败，失败的原因可能是地址空间已满。
 * @since 15
 */
 ArkUI_SnapshotOptions* OH_ArkUI_CreateSnapshotOptions();
@@ -271,8 +271,25 @@ int32_t OH_ArkUI_SnapshotOptions_SetDynamicRangeMode(
     ArkUI_SnapshotOptions* snapshotOptions, int32_t dynamicRangeMode, bool isAuto);
 
 /**
-* @brief 可见区域变化监听的参数。
+* @brief ArkUI_VisibleAreaEventOptions用于配置可见区域变化监听的参数，包括阈值数组、预期更新间隔和可见区域计算模式。该类型可用于根据组件可见比例加载或释放资源，适用于需要监听组件可见区域变化并按指定阈值触发更新的场景。
 *
+* 开发者在使用该类型时，首先需要调用{@link OH_ArkUI_VisibleAreaEventOptions_Create}创建一个ArkUI_VisibleAreaEventOptions参数对象。创建成功后可通过如下接口配置监听行为：
+*
+* 使用{@link OH_ArkUI_VisibleAreaEventOptions_SetRatios}设置阈值数组，定义触发可见区域变化的阈值条件。
+*
+* 使用{@link OH_ArkUI_VisibleAreaEventOptions_SetExpectedUpdateInterval}设置预期更新间隔，定义两次可见区域变化通知之间的最小时间间隔。
+*
+* 使用{@link OH_ArkUI_VisibleAreaEventOptions_SetMeasureFromViewport}设置可见区域计算模式，定义是否从视口区域计算可见比例。
+*
+* 如需获取已设置的参数值，可使用：
+*
+* {@link OH_ArkUI_VisibleAreaEventOptions_GetRatios}获取阈值数组。
+*
+* {@link OH_ArkUI_VisibleAreaEventOptions_GetExpectedUpdateInterval}获取预期更新间隔。
+*
+* {@link OH_ArkUI_VisibleAreaEventOptions_GetMeasureFromViewport}获取可见区域计算模式。
+*
+* 当不再需要该ArkUI_VisibleAreaEventOptions对象时，应调用{@link OH_ArkUI_VisibleAreaEventOptions_Dispose}释放资源。
 * @since 17
 */
 typedef struct ArkUI_VisibleAreaEventOptions ArkUI_VisibleAreaEventOptions;
