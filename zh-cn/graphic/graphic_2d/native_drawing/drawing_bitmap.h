@@ -202,8 +202,8 @@ void OH_Drawing_BitmapGetImageInfo(OH_Drawing_Bitmap* bitmap, OH_Drawing_Image_I
  * 所需最小缓冲区大小为dstRowBytes × dstInfo中height的值。
  * @param dstRowBytes 目标像素数据每行的字节数，
  * 应大于或等于图片信息对象中的最小每行字节数（由目标区域的宽度和颜色类型决定）。
- * @param srcX 源位图中读取像素数据的起始x轴坐标，单位为物理像素px，取值范围<源位图宽度。
- * @param srcY 源位图中读取像素数据的起始y轴坐标，单位为物理像素px，取值范围为<源位图高度。
+ * @param srcX 源位图中读取像素数据的起始x轴坐标，单位为物理像素px，取值<源位图宽度。
+ * @param srcY 源位图中读取像素数据的起始y轴坐标，单位为物理像素px，取值<源位图高度。
  * @return 函数返回接口调用成功与否的结果。true表示读取成功，false表示读取失败。
  * @since 12
  * @version 1.0
