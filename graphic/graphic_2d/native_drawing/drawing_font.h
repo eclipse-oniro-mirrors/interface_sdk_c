@@ -311,7 +311,7 @@ uint32_t OH_Drawing_FontTextToGlyphs(const OH_Drawing_Font* font, const void* te
  *        is returned, font, text, typefaceFallbackInfo, and infosCount are empty, or byteLength is 0.
  *        OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE is returned, indicating that encoding is not in the enumerated range. If
  *        OH_DRAWING_ERROR_ALLOCATION_FAILED is returned, the array memory allocation fails.
- * @release native_drawing/drawing_font.h/OH_Drawing_FontTypefaceFallbackInfoDestroy {typefaceFallbackInfo}
+ * @release drawing_font/OH_Drawing_FontTypefaceFallbackInfoDestroy {typefaceFallbackInfo}
  * @since 26.0.1
  */
 OH_Drawing_ErrorCode OH_Drawing_FontTextToGlyphsWithFallback(const OH_Drawing_Font *font, const void *text,
