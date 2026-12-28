@@ -304,7 +304,7 @@ int32_t OH_Usb_SendPipeRequest(const struct UsbRequestPipe *pipe, UsbDeviceMemMa
  * interrupt transfer and bulk transfer.
  *
  * @permission ohos.permission.ACCESS_DDK_USB
- * @param pipe Pipe information of the activation to be transferred.
+ * @param pipe Pipe information of the data to be transferred.
  * @param ashmem Shared buffer, which can be obtained through {@link OH_DDK_CreateAshmem}.
  * @return {@link USB_DDK_SUCCESS}: The operation is successful.
  *     <br>{@link USB_DDK_NO_PERM}: The permission check fails. Check whether the app has obtained the
@@ -451,8 +451,8 @@ UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t **buffer);
  * transfers and bulk transfers.
  *
  * @permission ohos.permission.ACCESS_DDK_USB
- * @param pipe [in] Pipe used to transfer the activation.
- * @param buffer [in] Activation buffer, that is, the device memory-mapped buffer.
+ * @param pipe [in] Pipe used to transfer the data.
+ * @param buffer [in] Data buffer, that is, the device memory-mapped buffer.
  * @param bufferSize [in] Buffer size, in bytes.
  * @param offset [in] Start position of the data in the buffer, in bytes.
  * @param writeLength [in] Length of the buffer to be used, indicating the length of the data written from the
@@ -482,13 +482,13 @@ UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffe
  * transfer.
  *
  * @permission ohos.permission.ACCESS_DDK_USB
- * @param pipe [in] Pipe used to transfer the activation.
- * @param buffer [in] Activation buffer, that is, the device memory-mapped buffer.
+ * @param pipe [in] Pipe used to transfer the data.
+ * @param buffer [in] Data buffer, that is, the device memory-mapped buffer.
  * @param bufferSize [in] Buffer size, in bytes.
- * @param offset [in] Start position of the activation in the buffer, in bytes.
- * @param readLength [in] Length of the buffer to be used, indicating the length of the activation read from the
+ * @param offset [in] Start position of the data in the buffer, in bytes.
+ * @param readLength [in] Length of the buffer to be used, indicating the length of the data read from the
  *     **offset** position, in bytes.
- * @param transferredLength [out] Output parameter, indicating the length of the activation actually transferred, in
+ * @param transferredLength [out] Output parameter, indicating the length of the data actually transferred, in
  *     bytes. It is valid only when the function returns 0.
  * @return {@link USB_DDK_SUCCESS} The operation is successful.
  *     <br>{@link USB_DDK_NO_PERM} The permission check fails. Check whether the app has obtained the
@@ -499,7 +499,7 @@ UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffe
  *     causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer;<br>2. **offset** is greater than
  *     **bufferSize**, or the sum of **offset** and **readLength** is greater than **bufferSize**;
  *     3. The endpoint direction in **pipe** is incorrect.
- *     <br>{@link USB_DDK_MEMORY_ERROR} The buffer for copying the read activation to storage fails. Check the
+ *     <br>{@link USB_DDK_MEMORY_ERROR} The buffer for copying the read data to storage fails. Check the
  *     buffer size and validity.
  *     <br>{@link USB_DDK_IO_FAILED} Data I/O exception. Check the parameters and device specifications.
  *     <br>{@link USB_DDK_TIMEOUT} Operation timeout. Check the transfer parameters and device status.

@@ -1098,7 +1098,7 @@ typedef enum {
 
 /**
  * @brief Defines the maximum size of the report buffer.
- * 
+ *
  * @since 18
  */
 #define HID_MAX_REPORT_BUFFER_SIZE (16 * 1024 - 1)
