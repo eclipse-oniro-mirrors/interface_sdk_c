@@ -278,8 +278,8 @@ int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMa
 void OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap);
 
 /**
- * @brief 获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。获取到的USB设备ID，
- * 已通过驱动配置信息中的vid进行筛选过滤。在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。
+ * @brief 获取USB设备ID列表。请保证传入的指针参数是有效的，申请的设备ID数组的大小建议不超过128，以避免过度占用内存。在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。获取到的USB设备ID，
+ * 已通过驱动配置信息中的vid进行筛选过滤。
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param devices 已申请好的设备内存地址，用于存放获取到的设备ID列表及数量。在使用完毕后，需释放成员内存，否则会造成资源泄漏。
@@ -340,18 +340,19 @@ int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub);
  * @since 26.1.0
  */
 UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uint8_t **buffer);
- 
+
 /**
  * @brief 销毁通过{@link OH_Usb_CreateDeviceMemBuffer}创建的设备内存缓冲区。为防止资源泄漏，请在缓冲区使用完毕后及时销毁。
  *
  * @param buffer [in,out] 销毁通过{@link OH_Usb_CreateDeviceMemBuffer}创建的缓冲区。
  * @return {@link USB_DDK_SUCCESS} 调用接口成功。
- *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参**buffer**为空指针，或\***buffer**指向的缓冲区非{@link OH_Usb_CreateDeviceMemBuffer}创建，请检查参数有效性。
+ *     <br>{@link USB_DDK_INVALID_PARAMETER} 入参**buffer**为空指针，或***buffer**指向的
+ *     缓冲区非{@link OH_Usb_CreateDeviceMemBuffer}创建，请检查参数有效性。
  *     <br>{@link USB_DDK_MEMORY_ERROR} 解除内存映射失败，请检查缓冲区和设备状态。
  * @since 26.1.0
  */
 UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t **buffer);
- 
+
 /**
  * @brief 发送管道写请求。该接口为同步接口，适用于中断传输和批量传输。
  *
@@ -374,7 +375,7 @@ UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t **buffer);
  */
 UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffer, uint32_t bufferSize,
     uint32_t offset, uint32_t writeLength, uint32_t *transferredLength);
- 
+
 /**
  * @brief 发送管道读请求。该接口为同步接口，适用于中断传输和批量传输。
  *

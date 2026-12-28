@@ -639,7 +639,7 @@ typedef enum {
 
 /**
  * @brief 绝对坐标编码。
- * 
+ *
  * @since 11
  */
 typedef enum {

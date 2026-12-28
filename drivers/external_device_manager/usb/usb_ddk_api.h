@@ -420,15 +420,15 @@ int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub);
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param deviceId [in] ID of the peripheral device.
  * @param size [in] Buffer size, in bytes.
- * @param buffer [out] Data buffer, which is used to return the created buffer to the caller.
- * @return {@link USB_DDK_SUCCESS} The API is successfully called.
- *     <br>{@link USB_DDK_NO_PERM} Permission check failed. Check whether the app has obtained the
- *     ohos.permission.ACCESS_DDK_USB permission.
- *     <br>{@link USB_DDK_INVALID_OPERATION} Failed to connect to the USB DDK service or the device driver is invalid.
- *     Call {@link OH_Usb_Init} to complete initialization and check the device status corresponding to **deviceId**.
- *     <br>{@link USB_DDK_INVALID_PARAMETER}The input parameter **buffer** is a null pointer. Check the parameter
- *     validity.
- *     <br>{@link USB_DDK_MEMORY_ERROR} Memory allocation failed. Check the memory size and validity.
+ * @param buffer [out] Data buffer. The created buffer is returned to the caller through this parameter.
+ * @return {@link USB_DDK_SUCCESS} The operation is successful.
+ *     <br>{@link USB_DDK_NO_PERM} The permission check fails. Check whether the app has obtained the
+ *     **ohos.permission.ACCESS_DDK_USB** permission.
+ *     <br>{@link USB_DDK_INVALID_OPERATION} The USB DDK service connection fails, or the device driver is invalid.
+ *     Call {@link OH_Usb_Init} to complete initialization first, and check the device status
+ *     corresponding to **deviceId**.
+ *     <br>{@link USB_DDK_INVALID_PARAMETER} The input **buffer** is a null pointer. Check the parameter validity.
+ *     <br>{@link USB_DDK_MEMORY_ERROR} Buffer allocation fails. Check the buffer size and validity.
  * @release OH_Usb_DestroyDeviceMemBuffer {buffer}
  * @since 26.1.0
  */
@@ -447,8 +447,8 @@ UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uin
 UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t **buffer);
  
 /**
- * @brief Send a pipe write request. This interface operates in synchronous mode and is suitable for interrupt
- * transfers and bulk transfers.
+ * @brief Sends a pipe write request. This API works synchronously and is applicable to interrupt transfer and
+ * bulk transfer.
  *
  * @permission ohos.permission.ACCESS_DDK_USB
  * @param pipe [in] Pipe used to transfer the data.
@@ -456,22 +456,22 @@ UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t **buffer);
  * @param bufferSize [in] Buffer size, in bytes.
  * @param offset [in] Start position of the data in the buffer, in bytes.
  * @param writeLength [in] Length of the buffer to be used, indicating the length of the data written from the
- *     offset position, in bytes.
- * @param transferredLength [out] Output parameter, indicating the length of the actually transmitted data, in
- *     bytes. This parameter is valid only when the function returns 0.
- * @return {@link USB_DDK_SUCCESS} The API is successfully called.
- *     <br>{@link USB_DDK_NO_PERM} Permission check failed. Check whether the app has obtained the
- *     ohos.permission.ACCESS_DDK_USB permission.
- *     <br>{@link USB_DDK_INVALID_OPERATION} Failed to connect to the USB DDK service. Call {@link OH_Usb_Init} to
- *     complete initialization.
- *     <br>{@link USB_DDK_INVALID_PARAMETER} Parameter verification failed. Check the parameter validity. Possible
- *     causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer.
- *     <br>2. **offset** is greater than **bufferSize** or the sum of **offset** and **writeLength** is greater than
- *     **bufferSize**. 3. The direction of the endpoint in **pipe** is incorrect.
- *     <br>{@link USB_DDK_MEMORY_ERROR} Failed to copy the memory for storing write data. Check the memory size and
- *     validity.
- *     <br>{@link USB_DDK_IO_FAILED} Data I/O error. Check parameters and device specifications.
- *     <br>{@link USB_DDK_TIMEOUT} Operation timed out. Check the transmission parameters and device status.
+ *     **offset** position, in bytes.
+ * @param transferredLength [out] Output parameter, indicating the length of the data actually transferred, in
+ *     bytes. It is valid only when the function returns 0.
+ * @return {@link USB_DDK_SUCCESS} The operation is successful.
+ *     <br>{@link USB_DDK_NO_PERM} The permission check fails. Check whether the app has obtained the
+ *     **ohos.permission.ACCESS_DDK_USB** permission.
+ *     <br>{@link USB_DDK_INVALID_OPERATION} The USB DDK service connection fails. Call {@link OH_Usb_Init} to
+ *     complete initialization first.
+ *     <br>{@link USB_DDK_INVALID_PARAMETER} Parameter verification fails. Check the parameter validity. Possible
+ *     causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer; 2. **offset** is greater than
+ *     **bufferSize**, or the sum of **offset** and **writeLength** is greater than **bufferSize**;
+ *     3. The endpoint direction in **pipe** is incorrect.
+ *     <br>{@link USB_DDK_MEMORY_ERROR} The buffer for copying the written data to storage fails.
+ *     Check the buffer size and validity.
+ *     <br>{@link USB_DDK_IO_FAILED} Data I/O exception. Check the parameters and device specifications.
+ *     <br>{@link USB_DDK_TIMEOUT} Operation timeout. Check the transfer parameters and device status.
  * @since 26.1.0
  */
 UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffer, uint32_t bufferSize,

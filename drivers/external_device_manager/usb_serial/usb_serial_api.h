@@ -17,10 +17,10 @@
  * @addtogroup USBSerialDDK
  * @{
  *
- * @brief Provides USB Serial Driver Development Kit (USB Serial DDK) APIs, including the enum types and 
- * data structs used by USB Serial DDK APIs. Serial port communication is often used in industrial scenarios
- * and some legacy devices,such as card issuers and ID card readers. By using the USB Serial DDK, you can
- * develop USB serial port peripherals extension drivers.
+ * @brief Provides USB Serial Driver Development Kit (USB Serial DDK) APIs, including the enum types and data structs
+ * used by USB Serial DDK APIs. Serial port communication is often used in industrial scenarios and some legacy
+ * devices, such as card issuers and ID card readers. By using the USB Serial DDK, you can develop USB serial port
+ * peripherals extension drivers.
  *
  * @since 18
  */
@@ -82,7 +82,7 @@ int32_t OH_UsbSerial_Release(void);
 /**
  * @brief Opens a USB serial port device specified by **deviceId** and **interfaceIndex**. This API establishes a
  * connection with the specified USB serial port device and returns a device handle for subsequent operations.
- * After use or if the API call fails and **dev** output parameter has been assigned with a value, call
+ * After use or if the API call fails and the **dev** output parameter has been assigned with a value, call
  * {@link OH_UsbSerial_Close} to close the device. Otherwise, the device resources may not be released correctly.
  *
  * @permission ohos.permission.ACCESS_DDK_USB_SERIAL
