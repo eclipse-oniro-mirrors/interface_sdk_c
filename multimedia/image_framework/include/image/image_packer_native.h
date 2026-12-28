@@ -117,7 +117,6 @@ Image_ErrorCode OH_PackingOptions_Create(OH_PackingOptions **options);
 * interface. After the interface is used, the caller should use free() to release the format.data. The format.data
 * returned by this interface does not end with the character string terminator '\ 0'. To process the character string
 * as a C character string, you are advised to use {@link OH_PackingOptions_GetMimeTypeWithNull}.
-
 * @param options Pointer to OH_PackingOptions to be operated.
 * @param format Image format. The format does not need to be manually initialized. The system allocates memory, but
 *     the memory must be released after use. <br>The format.data obtained through this interface does not contain the
@@ -128,32 +127,43 @@ Image_ErrorCode OH_PackingOptions_Create(OH_PackingOptions **options);
 *     <li>{@link IMAGE_ALLOC_FAILED} Memory allocation failed. </li>
 *     <li>{@link IMAGE_COPY_FAILED} Memory copy failed. </li>
 *     </ul>
+* @concurrency unsafe
 * @since 12
 */
 Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions *options,
     Image_MimeType *format);
 
 /**
- * @brief Obtains the MIME type in the packing options. The output **format.data** ends with the string terminator **\0**.
- *
- * @param options Pointer to an OH_PackingOptions struct.
- * @param format Pointer to the MIME type.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_PACKER_INVALID_PARAMETER} if options or format is nullptr.
- * @since 19
- */
+* @brief Obtains the MIME type in the packing options. The output **format.data** ends with the string terminator **\0**.
+*
+* @param options Pointer to an OH_PackingOptions struct.
+* @param format Pointer to the MIME type.
+* @return {@link IMAGE_SUCCESS} if the execution is successful.
+*     <br>{@link IMAGE_PACKER_INVALID_PARAMETER} if options or format is nullptr.
+* @concurrency unsafe
+* @since 19
+*/
 Image_ErrorCode OH_PackingOptions_GetMimeTypeWithNull(OH_PackingOptions *options,
     Image_MimeType *format);
 
 /**
- * @brief Sets the MIME type.
- * 
- * @param options Pointer to an OH_PackingOptions struct.
- * @param format Pointer to a MIME type string in the form "type/subtype".
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or format is nullptr.
- *     <br>{@link IMAGE_ALLOC_FAILED} allocate memory failed.
- *     <br>{@link IMAGE_COPY_FAILED} copy memory failed.
+ * @brief Sets the MIME type. <br>Application scenario: This parameter is used to set the target encoding format of
+ * OH_PackingOptions. Before using OH_PackingOptions to encode ImageSource, PixelMap, or Picture, you must call this
+ * interface to set the MIME type. If the MIME type is not set, the encoding interface returns a parameter error.
+ * <br>The options, format, and format->data cannot be null pointers, and format->size must be greater than 0. The MIME
+ * type required for subsequent encoding should be set. For API 20 or later, you can query the image formats supported
+ * by encoding by calling {@link OH_ImagePackerNative_GetSupportedFormats}. <br>Resource management: The interface
+ * copies the input MIME data and does not hold the format->data pointer transferred by the invoker. After the interface
+ * is returned, the invoker still needs to manage the life cycle of the format.
+ * @param options Pointer to OH_PackingOptions to be operated.
+ * @param format
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ALLOC_FAILED} Memory allocation failed. </li>
+ *     <li>{@link IMAGE_COPY_FAILED} Memory copy failed. </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions *options,
@@ -166,6 +176,7 @@ Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions *options,
  * @param quality Pointer to the encoding quality.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or quality is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions *options,
@@ -178,6 +189,7 @@ Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions *options,
  * @param quality Encoding quality.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions *options,
@@ -191,6 +203,7 @@ Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions *options,
  * (yes) and **false** (no).
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or needsPackProperties is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions *options,
@@ -204,6 +217,7 @@ Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions *opti
  * (yes) and **false** (no).
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions *options,
@@ -219,6 +233,7 @@ Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions *opti
  *         <li>202 if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_PACKER_INVALID_PARAMETER} options or needsPackDfxData is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions *options,
@@ -234,49 +249,54 @@ Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions *options
  *         <li>202 if a non-system application calls this system API.</li>
  *         <li>{@link IMAGE_PACKER_INVALID_PARAMETER} options is nullptr.</li>
  *         </ul>
+ * @concurrency unsafe
  * @since 26.0.0
  */
 Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions *options,
     bool needsPackDfxData);
 
 /**
- * @brief Sets the C2PA data size in the OH_PackingOptions struct. The default value is 0, indicating no reserved space
- * is added.
+ * @brief Sets the C2PA data size in the OH_PackingOptions structure to reserve the C2PA data space in the encoded
+ * streams.
  * @systemapi
- * @param options [in] Pointer to an OH_PackingOptions struct. It must not be NULL.
- * @param c2paDataSize [in] Reserved space size for C2PA data, in bytes.
- * @return <ul> 
- *         <li>{@link IMAGE_SUCCESS} if the operation is successful.</li>
- *         <li>202 if a non-system application calls this system API.</li>
- *         <li>{@link IMAGE_PACKER_INVALID_PARAMETER} if options is NULL.</li>
- *         </ul>
- * @since 26.0.1
+ * @param options [in] Pointer to the OH_PackingOptions structure, which cannot be null.
+ * @param c2paDataSize [in] Size of the reserved space for C2PA data. The maximum value is 4, 194, and 304. The unit
+ *     is byte. The default value is 0, indicating that no C2PA data space is reserved.
+ * @return <ul>
+ * <li>{@linkImage_SUCCESS} is returned if the operation is successful. </li>
+ * <li>If a non-system application calls this system API, 202 is returned. </li>
+ * Returns <li>{@link IMAGE_PACKER_INVALID_PARAMETER} if options is NULL. </li>
+ * </ul>
+ * @concurrency unsafe
+ * @since 26.1.0
  */
 Image_ErrorCode OH_PackingOptions_SetC2paDataSize(OH_PackingOptions *options, uint32_t c2paDataSize);
 
 /**
- * @brief Obtains the C2PA data size in the OH_PackingOptions struct.
+ * @brief Obtains the C2PA data size in the OH_PackingOptions structure, in bytes.
  * @systemapi
- * @param options [in] Pointer to an OH_PackingOptions struct. It must not be NULL.
- * @param c2paDataSize [out] Pointer to the C2PA data size obtained, in bytes. It must not be NULL.
- *     If the function fails, the content of c2paDataSize is unchanged.
- * @return <ul> 
- *         <li>{@link IMAGE_SUCCESS} if the operation is successful.</li>
- *         <li>202 if a non-system application calls this system API.</li>
- *         <li>{@link IMAGE_PACKER_INVALID_PARAMETER} if options or c2paDataSize is NULL.</li>
- *         </ul>
- * @since 26.0.1
+ * @param options [in] Pointer to the OH_PackingOptions structure, which cannot be null.
+ * @param c2paDataSize [out] Pointer to the size of the obtained C2PA data. The value cannot be null.
+ * If the function fails, the value of c2paDataSize remains unchanged.
+ * @return <ul>
+ * <li>{@linkImage_SUCCESS} is returned if the operation is successful. </li>
+ * <li>If a non-system application calls this system API, 202 is returned. </li>
+ * Returns <li>{@link IMAGE_PACKER_INVALID_PARAMETER} if options or c2paDataSize is NULL. </li>
+ * </ul>
+ * @concurrency unsafe
+ * @since 26.1.0
  */
 Image_ErrorCode OH_PackingOptions_GetC2paDataSize(const OH_PackingOptions *options, uint32_t *c2paDataSize);
 
 /**
  * @brief Obtains the desired dynamic range during encoding.
- * 
+ *
  * @param options Pointer to an OH_PackingOptions struct.
  * @param desiredDynamicRange Desired dynamic range. For details about the available options, see {@link IMAGE_PACKER_DYNAMIC_RANGE}
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr, or desiredDynamicRange is nullptr.
  * @since 12
+ * @concurrency unsafe
  */
 Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions *options, int32_t* desiredDynamicRange);
 
@@ -288,6 +308,7 @@ Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions *opti
  * {@link IMAGE_PACKER_DYNAMIC_RANGE}.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr.
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_PackingOptions_SetDesiredDynamicRange(OH_PackingOptions *options, int32_t desiredDynamicRange);
@@ -319,6 +340,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_Create(OH_PackingOptionsForSequence
  * @param frameCount Number of frames.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_SetFrameCount(OH_PackingOptionsForSequence *options,
@@ -331,6 +353,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_SetFrameCount(OH_PackingOptionsForS
  * @param frameCount Pointer to the number of frames.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options or frameCount is nullptr.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_GetFrameCount(OH_PackingOptionsForSequence *options,
@@ -344,6 +367,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_GetFrameCount(OH_PackingOptionsForS
  * @param delayTimeListLength Length of the delay time array.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options or delayTimeList is nullptr.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_SetDelayTimeList(OH_PackingOptionsForSequence *options,
@@ -357,6 +381,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_SetDelayTimeList(OH_PackingOptionsF
  * @param delayTimeListLength Length of the delay time array.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options or delayTimeList is nullptr.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_GetDelayTimeList(OH_PackingOptionsForSequence *options,
@@ -375,6 +400,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_GetDelayTimeList(OH_PackingOptionsF
  * @param disposalTypesLength Length of the disposal type array.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options or disposalTypes is nullptr.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_SetDisposalTypes(OH_PackingOptionsForSequence *options,
@@ -388,6 +414,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_SetDisposalTypes(OH_PackingOptionsF
  * @param disposalTypesLength Length of the disposal type array.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options or disposalTypes is nullptr.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_GetDisposalTypes(OH_PackingOptionsForSequence *options,
@@ -401,6 +428,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_GetDisposalTypes(OH_PackingOptionsF
  * @param loopCount Number of loops.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options is nullptr.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_SetLoopCount(OH_PackingOptionsForSequence *options, uint32_t loopCount);
@@ -412,6 +440,7 @@ Image_ErrorCode OH_PackingOptionsForSequence_SetLoopCount(OH_PackingOptionsForSe
  * @param loopCount Pointer to the number of loops.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} options or loopCount is nullptr.
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_PackingOptionsForSequence_GetLoopCount(OH_PackingOptionsForSequence *options, uint32_t *loopCount);
@@ -440,68 +469,100 @@ Image_ErrorCode OH_PackingOptionsForSequence_Release(OH_PackingOptionsForSequenc
 Image_ErrorCode OH_ImagePackerNative_Create(OH_ImagePackerNative **imagePacker);
 
 /**
- * @brief Encodes an image source into data in a given format.
- * 
- * @param imagePacker Pointer to OH_ImagePackerNative.
- * @param options Pointer to an OH_PackingOptions struct.
- * @param imageSource Pointer to the image source to encode.
- * @param outData Pointer to the buffer used to store the output data.
- * @param size Pointer to the size of the buffer.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER}imagePacker is nullptr, or options is nullptr,
- *         or imageSource is nullptr, or outData is nullptr.
- *     <br>{@link IMAGE_ENCODE_FAILED} encode failed.
+ * @brief 
+ * @param imagePacker Pointer to OH_ImagePackerNative to be operated.
+ * @param imagePacker Pointer to OH_ImagePackerNative to be operated.
+ * @param options Encoding option parameter.
+ * @param imageSource Pointer to the ImageSource used for encoding.
+ * @param outData Buffer for storing the output data of packed images.
+ * @param size Size of the buffer for storing the output data of packed images.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ENCODE_FAILED} Encoding failed. </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToDataFromImageSource(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_ImageSourceNative *imageSource, uint8_t *outData, size_t *size);
 
 /**
- * @brief Encodes a PixelMap into data in a given format.
- * 
- * @param imagePacker Pointer to OH_ImagePackerNative.
- * @param options Pointer to an OH_PackingOptions struct.
- * @param pixelmap Pointer to the PixelMap to encode.
- * @param outData Pointer to the buffer used to store the output data.
- * @param size Pointer to the size of the buffer.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER}imagePacker is nullptr, or options is nullptr,
- *         or pixelmap is nullptr, or outData is nullptr.
- *     <br>{@link IMAGE_ENCODE_FAILED} encode failed.
+ * @brief Encodes the PixelMap to data in the specified format. <br>Application scenario: This method is applicable to
+ * encoding the decoded, edited, drawn, or algorithm-processed PixelMap into memory data in JPEG, PNG, or WebP format
+ * for uploading, caching, or writing files. <br>The imagePacker, options, pixelmap, outData, and size cannot be null
+ * pointers. Before invoking, *size must be set to the capacity of outData. When the interface returns a failure, the
+ * content in outData or the size output value should not be used. <br>Resource management: The outData is applied for
+ * and released by the invoking party. Before calling, *size should be set to the size of the outData writable buffer.
+ * After the interface is called successfully, *size is updated to the length of the actually written encoded data. The
+ * life cycles of imagePacker, options, and pixelmap are still managed by the caller. This API does not release these
+ * objects.
+ * @param imagePacker Pointer to OH_ImagePackerNative to be operated.
+ * @param options Encoding option parameter.
+ * @param pixelmap 
+ * @param outData Buffer for storing the output data of packed images.
+ * @param size Size of the buffer for storing the output data of packed images.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ENCODE_FAILED} Encoding failed. </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_PixelmapNative *pixelmap, uint8_t *outData, size_t *size);
 
 /**
- * @brief Encodes a picture into data in a given format.
- * 
- * @param imagePacker Pointer to OH_ImagePackerNative.
- * @param options Pointer to an OH_PackingOptions struct.
- * @param picture Pointer to the picture to encode.
- * @param outData Pointer to the buffer used to store the output data.
- * @param size Pointer to the size of the buffer.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER} imagePacker is nullptr, or picture is nullptr, or outData is nullptr,
- *         or size is invalid.
- *     <br>{@link IMAGE_ENCODE_FAILED} encode failed.
+ * @brief Encodes a picture into data in a specified format. <br>The imagePacker, options, picture, outData, and size
+ * cannot be null pointers. Before calling, *size should be set to the capacity of outData. When the interface returns a
+ * failure, the content in outData or the size output value should not be used. <br>Resource management: The outData is
+ * applied for and released by the invoking party. Before calling, *size should be set to the size of the outData
+ * writable buffer. After the interface is called successfully, *size is updated to the length of the actually written
+ * encoded data. The life cycles of imagePacker, options, and picture are still managed by the caller. This API does not
+ * release these objects.
+ *
+ * @param imagePacker Pointer to OH_ImagePackerNative to be operated.
+ * @param options Encoding option parameter.
+ * @param picture Pointer to the picture used for encoding.
+ * @param outData Buffer for storing the output data of packed images.
+ * @param size Size of the buffer for storing the output data of packed images.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ENCODE_FAILED} Encoding failed. </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 13
  */
 Image_ErrorCode OH_ImagePackerNative_PackToDataFromPicture(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_PictureNative *picture, uint8_t *outData, size_t *size);
 
 /**
- * @brief Encodes a PixelMap sequence into data.
- * 
- * @param imagePacker Pointer to OH_ImagePackerNative.
- * @param options Pointer to an {@link OH_PackingOptionsForSequence} struct.
- * @param pixelmapSequence Double pointer to the PixelMap sequence to encode.
- * @param sequenceLength Length of the PixelMap sequence.
- * @param outData Pointer to the buffer used to store the output data.
- * @param outDataSize Pointer to the size of the buffer.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER} one of the pointer type parameters is nullptr, or size/length is invalid
- *     <br>{@link IMAGE_ENCODE_FAILED} encode failed.
+ * @brief Encodes a PixelMap sequence into data. <br>Application scenario: This scenario is applicable to encoding
+ * multiple frames of PixelMap into GIF animation. Before encoding, you need to set parameters such as the number of
+ * frames, delay time, and number of cycles by calling {@link OH_PackingOptionsForSequence}. <br>Restriction: When an
+ * interface returns a failure, the content in outData or outDataSize should not be used. <br>Resource management: The
+ * outData is applied for and released by the invoking party. The life cycle of the PixelMap objects in imagePacker,
+ * options, and pixelmapSequence is still managed by the caller. This API does not release these objects.
+ * @param imagePacker Pointer to OH_ImagePackerNative to be operated. The value cannot be NULL.
+ * @param options Encoding option parameter, which cannot be null. The value of frameCount must be greater than 0.
+ *     You need to set a valid delayTimeList. The value of loopCount ranges from 0 to 65535. Each delay in delayTimeList
+ *     must be greater than 0 and less than or equal to 65535. The unit is 10 ms. Each value in disposalTypes must be
+ *     less than or equal to 3.
+ * @param pixelmapSequence Pointer to the PixelMap sequence used for encoding. The value cannot be NULL. The
+ *     PixelMap pointer in the array is not allowed to be NULL.
+ * @param sequenceLength Length of the PixelMap sequence used for encoding. The value must be greater than 0.
+ * @param outData Buffer for storing encoded output data. The value cannot be NULL.
+ * @param outDataSize Pointer to the size of the output buffer, in bytes. Before calling, *outDataSize should be set
+ *     to the size of the outData writeable buffer. After the interface is called successfully, *outDataSize is updated
+ *     to the length of the actually written encoded data.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ENCODE_FAILED} Encoding failed. </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmapSequence(OH_ImagePackerNative *imagePacker,
@@ -509,63 +570,81 @@ Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmapSequence(OH_ImagePack
     size_t sequenceLength, uint8_t *outData, size_t *outDataSize);
 
 /**
- * @brief Encodes an image source into a file.
- * 
- * @param imagePacker Pointer to OH_ImagePackerNative.
- * @param options Pointer to an OH_PackingOptions struct.
- * @param imageSource Pointer to the image source to encode.
- * @param fd File descriptor, which is writable.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER}imagePacker is nullptr, or options is nullptr,
- *         or imageSource is nullptr, or fd is invalid.
- *     <br>{@link IMAGE_ENCODE_FAILED} encode failed.
+ * @brief 
+ * @param imagePacker Pointer to OH_ImagePackerNative to be operated.
+ * @param options 
+ * @param imageSource Pointer to the ImageSource used for encoding.
+ * @param fd Writable file descriptor, opened and closed by the caller.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ENCODE_FAILED} Encoding failed. </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToFileFromImageSource(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_ImageSourceNative *imageSource, int32_t fd);
 
 /**
- * @brief Encodes a PixelMap into a file.
- * 
- * @param imagePacker Pointer to OH_ImagePackerNative.
- * @param options Pointer to an OH_PackingOptions struct.
- * @param pixelmap Pointer to the PixelMap to encode.
- * @param fd File descriptor, which is writable.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER}imagePacker is nullptr, or options is nullptr,
- *         or pixelmap is nullptr, or fd is invalid.
- *     <br>{@link IMAGE_ENCODE_FAILED} encode failed.
+ * @brief Encode a PixelMap into a file. <br>Application scenario: This scenario is applicable to saving the processed
+ * PixelMap as a file. Compared with {@link OH_ImagePackerNative_PackToDataFromPixelmap}, this interface does not
+ * require the caller to allocate the output data buffer in advance. <br>Restrictions: The imagePacker, options, and
+ * pixelmap cannot be null pointers. The fd must be a writable file descriptor. <br>Resource management: The fd must be
+ * a writable file descriptor. The caller is responsible for opening and closing the file descriptor. The interface does
+ * not release imagePacker, options, or pixelmap.
+ *
+ * @param imagePacker Pointer to OH_ImagePackerNative to be operated.
+ * @param options 
+ * @param pixelmap 
+ * @param fd Writable file descriptor.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ENCODE_FAILED} Encoding failed. </li>
+ *     </ul>
+  * @concurrency unsafe
   * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_PixelmapNative *pixelmap, int32_t fd);
 
 /**
- * @brief Encodes a picture into a file.
- * 
- * @param imagePacker Pointer to OH_ImagePackerNative.
- * @param options Pointer to an OH_PackingOptions struct.
- * @param picture Pointer to the picture to encode.
- * @param fd File descriptor, which is writable.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER} imagePacker is nullptr, or picture is nullptr, or fd is invalid.
- *     <br>{@link IMAGE_ENCODE_FAILED} encode failed.
+ * @brief 
+ * @param imagePacker Pointer to OH_ImagePackerNative to be operated.
+ * @param options 
+ * @param picture Pointer to the picture used for encoding.
+ * @param fd Writable file descriptor.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ENCODE_FAILED} Encoding failed. </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 13
  */
 Image_ErrorCode OH_ImagePackerNative_PackToFileFromPicture(OH_ImagePackerNative *imagePacker,
     OH_PackingOptions *options, OH_PictureNative *picture, int32_t fd);
 
 /**
- * @brief Encodes a PixelMap sequence into a file.
- * 
- * @param imagePacker Pointer to OH_ImagePackerNative.
- * @param options Pointer to an {@link OH_PackingOptionsForSequence} struct.
- * @param pixelmapSequence Double pointer to the PixelMap sequence to encode.
- * @param sequenceLength Length of the PixelMap sequence.
- * @param fd File descriptor, which is writable.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_PARAMETER} one of the pointer type parameters is nullptr, or length is invalid
- *     <br>{@link IMAGE_ENCODE_FAILED} encode failed.
+ * @brief Encodes a PixelMap sequence into a file. <br> usage restriction: When an interface returns a failure message,
+ * the content in the target file cannot be used. <br>Resource management: The caller is responsible for enabling and
+ * disabling the FD. The interface does not release the PixelMap object in imagePacker, options, or pixelmapSequence.
+ * @param imagePacker Pointer to OH_ImagePackerNative to be operated. The value cannot be NULL.
+ * @param options Encoding option parameter, which cannot be null. The value of frameCount must be greater than 0.
+ *     You need to set a valid delayTimeList. The value of loopCount ranges from 0 to 65535. Each delay time in the
+ *     delayTimeList must be greater than 0 and no more than 65535. Each value in disposalTypes must be less than or
+ *     equal to 3.
+ * @param pixelmapSequence 	Pointer to the Pixelmap sequence used for encoding. The value cannot be NULL. The
+ *     Pixelmap pointer used for encoding in an array is not allowed to be NULL.
+ * @param sequenceLength Length of the Pixelmap sequence used for encoding. The value must be greater than 0.
+ * @param fd Writable file descriptor.
+ * @return <ul>
+ *     <li>{@link IMAGE_SUCCESS} Execution succeeded. </li>
+ *     <li>{@link IMAGE_BAD_PARAMETER} The parameter is incorrect. </li>
+ *     <li>{@link IMAGE_ENCODE_FAILED} Encoding failed. </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 18
  */
 Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmapSequence(OH_ImagePackerNative *imagePacker,
@@ -588,6 +667,7 @@ Image_ErrorCode OH_ImagePackerNative_Release(OH_ImagePackerNative *imagePacker);
  * @param length Pointer to the size of the array.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_PACKER_INVALID_PARAMETER} if <b>supportedFormats</b> or <b>length</b> is empty.
+ * @concurrency unsafe
  * @since 20
  */
 Image_ErrorCode OH_ImagePackerNative_GetSupportedFormats(Image_MimeType** supportedFormats, size_t* length);

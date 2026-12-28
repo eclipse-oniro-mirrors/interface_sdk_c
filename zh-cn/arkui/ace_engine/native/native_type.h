@@ -69,7 +69,9 @@ extern "C" {
 #endif
 
 /**
- * @brief 提供ArkUI在Native侧的自定义弹窗控制器对象定义。
+ * @brief 提供ArkUI在Native侧的自定义弹窗控制器对象定义，用于在Native层创建和管理自定义弹窗，
+ * 支持弹窗的显示、关闭、属性配置等功能，适用于需要通过C/C++代码控制ArkUI弹窗生命周期的场景。
+ * 具体控制接口请参见{@link ArkUI_NativeDialogAPI_1}、{@link ArkUI_NativeDialogAPI_2}和{@link ArkUI_NativeDialogAPI_3}。
  *
  * @since 12
  */
@@ -166,16 +168,14 @@ typedef struct ArkUI_CrossLanguageOption ArkUI_CrossLanguageOption;
 typedef struct ArkUI_SelectedDragPreviewStyle ArkUI_SelectedDragPreviewStyle;
 
 /**
- * @brief Enumerates the types of the <b><XComponent></b> component.
+ * @brief 定义XComponent类型枚举值。
  *
  * @since 12
  */
 typedef enum {
-    /** The custom content of EGL/OpenGL ES and media data is displayed individually on the screen. */
+    /** 用于EGL/OpenGLES和媒体数据写入，开发者定制绘制内容单独显示在屏幕上。 */
     ARKUI_XCOMPONENT_TYPE_SURFACE = 0,
-    /** The custom content of EGL/OpenGL ES and media data is grouped and displayed together with content
-      * of the component.
-      */
+    /** 用于EGL/OpenGLES和媒体数据写入，开发者定制绘制内容和XComponent组件内容合成后显示在屏幕上。 */
     ARKUI_XCOMPONENT_TYPE_TEXTURE = 2,
 } ArkUI_XComponentType;
 
@@ -3640,7 +3640,7 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextShadows(OH_ArkUI_TextEditorT
  * @brief 设置文本样式的文本行高。
  *
  * @param style TextEditor组件文本样式。
- * @param lineHeight 文本行高。
+ * @param lineHeight 文本行高，单位为vp。
  * @return 返回结果码。
  *     <br>若操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     <br>若参数异常，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。
@@ -3652,7 +3652,7 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetLineHeight(OH_ArkUI_TextEditorTe
  * @brief 获取文本样式的文本行高。
  *
  * @param style TextEditor组件文本样式。
- * @param lineHeight 文本行高。
+ * @param lineHeight 文本行高，单位为vp。
  * @return 返回结果码。
  *     <br>若操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     <br>若参数异常，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。
@@ -3664,7 +3664,7 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetLineHeight(OH_ArkUI_TextEditorTe
  * @brief 设置文本样式的字符间距。
  *
  * @param style TextEditor组件文本样式。
- * @param letterSpacing 字符间距。
+ * @param letterSpacing 字符间距，单位为vp。
  * @return 返回结果码。
  *     <br>若操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     <br>若参数异常，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。
@@ -3677,7 +3677,7 @@ ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetLetterSpacing(OH_ArkUI_TextEdito
  * @brief 获取文本样式的字符间距。
  *
  * @param style TextEditor组件文本样式。
- * @param letterSpacing 字符间距。
+ * @param letterSpacing 字符间距，单位为vp。
  * @return 返回结果码。
  *     <br>若操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     <br>若参数异常，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。

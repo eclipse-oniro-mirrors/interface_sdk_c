@@ -267,19 +267,19 @@ struct OH_Cursor {
  * @param columnIndex Indicates the zero-based column index.
  * @param length Represents the size of float array. It is an output parameter.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_STEP_RESULT_CLOSED} the result set has been closed.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_STEP_RESULT_CLOSED the result set has been closed.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
  * @since 18
  */
 int OH_Cursor_GetFloatVectorCount(OH_Cursor *cursor, int32_t columnIndex, size_t *length);
@@ -294,19 +294,19 @@ int OH_Cursor_GetFloatVectorCount(OH_Cursor *cursor, int32_t columnIndex, size_t
  * @param inLen Represents the size of val. It can be obtained through the OH_Cursor_GetFloatVectorCount function.
  * @param outLen Represents the actual amount of data obtained. It is an output parameter.
  * @return Returns the status code of the execution.
- *         Returns {@link RDB_OK} if the execution is successful.
- *         Returns {@link RDB_E_ERROR} database common error.
- *         Returns {@link RDB_E_INVALID_ARGS} if invalid input parameter.
- *         Returns {@link RDB_E_SQLITE_CORRUPT} database corrupted.
- *         Returns {@link RDB_E_STEP_RESULT_CLOSED} the result set has been closed.
- *         Returns {@link RDB_E_ALREADY_CLOSED} database already closed.
- *         Returns {@link RDB_E_SQLITE_PERM} SQLite: Access permission denied.
- *         Returns {@link RDB_E_SQLITE_BUSY} SQLite: The database file is locked.
- *         Returns {@link RDB_E_SQLITE_LOCKED} SQLite: A table in the database is locked.
- *         Returns {@link RDB_E_SQLITE_NOMEM} SQLite: The database is out of memory.
- *         Returns {@link RDB_E_SQLITE_IOERR} SQLite: Some kind of disk I/O error occurred.
- *         Returns {@link RDB_E_SQLITE_TOO_BIG} SQLite: TEXT or BLOB exceeds size limit.
- *         Returns {@link RDB_E_SQLITE_MISMATCH} SQLite: Data type mismatch.
+ *     <br>Returns RDB_OK if the execution is successful.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
+ *     <br>Returns RDB_E_STEP_RESULT_CLOSED the result set has been closed.
+ *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
+ *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
+ *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
+ *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
+ *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
+ *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
+ *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
  * @see OH_Cursor_GetFloatVectorCount.
  * @since 18
  */

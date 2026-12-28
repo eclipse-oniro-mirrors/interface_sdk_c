@@ -34,7 +34,7 @@
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
- * @include <arkui/custom_span.h>
+ * @include <arkui/node_attributes/custom_span.h>
  * @since 12
  */
 

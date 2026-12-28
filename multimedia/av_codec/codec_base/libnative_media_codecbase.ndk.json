@@ -1,135 +1,168 @@
 [
     {
         "first_introduced": "9",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_AVC"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_AVC",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_AAC"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_AAC",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MPEG4"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MPEG4",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_HEVC"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_HEVC",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_MPEG"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_MPEG",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_AVCODEC_MIMETYPE_IMAGE_JPG"
+        "name": "OH_AVCODEC_MIMETYPE_IMAGE_JPG",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_AVCODEC_MIMETYPE_IMAGE_PNG"
+        "name": "OH_AVCODEC_MIMETYPE_IMAGE_PNG",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_AVCODEC_MIMETYPE_IMAGE_BMP"
+        "name": "OH_AVCODEC_MIMETYPE_IMAGE_BMP",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_FLAC"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_FLAC",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_VORBIS"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_VORBIS",
+        "type": "variable"
     },
     {
         "first_introduced": "11",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_VIVID"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_VIVID",
+        "type": "variable"
     },
     {
         "first_introduced": "11",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB",
+        "type": "variable"
     },
     {
         "first_introduced": "11",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB",
+        "type": "variable"
     },
     {
         "first_introduced": "11",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_OPUS"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_OPUS",
+        "type": "variable"
     },
     {
         "first_introduced": "11",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_G711MU"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_G711MU",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_APE"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_APE",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_VVC"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_VVC",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_AVCODEC_MIMETYPE_SUBTITLE_SRT"
+        "name": "OH_AVCODEC_MIMETYPE_SUBTITLE_SRT",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_AVCODEC_MIMETYPE_SUBTITLE_WEBVTT"
+        "name": "OH_AVCODEC_MIMETYPE_SUBTITLE_WEBVTT",
+        "type": "variable"
     },
     {
         "first_introduced": "18",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_RAW"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_RAW",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_G711A"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_G711A",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_ALAC"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_ALAC",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_AC3"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_AC3",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_EAC3"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_EAC3",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_WMAV1"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_WMAV1",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_WMAV2"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_WMAV2",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_WMAPRO"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_WMAPRO",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_MD_KEY_BLOCK_ALIGN"
+        "name": "OH_MD_KEY_BLOCK_ALIGN",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_GSM"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_GSM",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_GSM_MS"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_GSM_MS",
+        "type": "variable"
     },
     {
         "first_introduced": "23",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_TWINVQ"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_TWINVQ",
+        "type": "variable"
     },
     {
         "first_introduced": "23",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_ILBC"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_ILBC",
+        "type": "variable"
     },
     {
         "first_introduced": "23",
-        "name": "OH_AVCODEC_MIMETYPE_AUDIO_TRUEHD"
+        "name": "OH_AVCODEC_MIMETYPE_AUDIO_TRUEHD",
+        "type": "variable"
     },
     {
         "first_introduced": "23",
@@ -153,19 +186,23 @@
     },
     {
         "first_introduced": "17",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MPEG2"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MPEG2",
+        "type": "variable"
     },
     {
         "first_introduced": "17",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MPEG4_PART2"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MPEG4_PART2",
+        "type": "variable"
     },
     {
         "first_introduced": "17",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_H263"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_H263",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_VC1"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_VC1",
+        "type": "variable"
     },
     {
         "first_introduced": "23",
@@ -219,7 +256,8 @@
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MSVIDEO1"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MSVIDEO1",
+        "type": "variable"
     },
     {
         "first_introduced": "26.1.0",
@@ -228,59 +266,73 @@
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_WMV3"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_WMV3",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MJPEG"
+        "name": "OH_AVCODEC_MIMETYPE_VIDEO_MJPEG",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_ED_KEY_TIME_STAMP"
+        "name": "OH_ED_KEY_TIME_STAMP",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_ED_KEY_EOS"
+        "name": "OH_ED_KEY_EOS",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_TRACK_TYPE"
+        "name": "OH_MD_KEY_TRACK_TYPE",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_CODEC_MIME"
+        "name": "OH_MD_KEY_CODEC_MIME",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_DURATION"
+        "name": "OH_MD_KEY_DURATION",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_BITRATE"
+        "name": "OH_MD_KEY_BITRATE",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_MAX_INPUT_SIZE"
+        "name": "OH_MD_KEY_MAX_INPUT_SIZE",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_WIDTH"
+        "name": "OH_MD_KEY_WIDTH",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_HEIGHT"
+        "name": "OH_MD_KEY_HEIGHT",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_PIXEL_FORMAT"
+        "name": "OH_MD_KEY_PIXEL_FORMAT",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_RANGE_FLAG"
+        "name": "OH_MD_KEY_RANGE_FLAG",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_COLOR_PRIMARIES"
+        "name": "OH_MD_KEY_COLOR_PRIMARIES",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.1",
@@ -289,15 +341,18 @@
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_TRANSFER_CHARACTERISTICS"
+        "name": "OH_MD_KEY_TRANSFER_CHARACTERISTICS",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_MATRIX_COEFFICIENTS"
+        "name": "OH_MD_KEY_MATRIX_COEFFICIENTS",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_AUDIO_SAMPLE_FORMAT"
+        "name": "OH_MD_KEY_AUDIO_SAMPLE_FORMAT",
+        "type": "variable"
     },
     {
         "first_introduced": "26.1.0",
@@ -306,175 +361,218 @@
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_FRAME_RATE"
+        "name": "OH_MD_KEY_FRAME_RATE",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE"
+        "name": "OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_PROFILE"
+        "name": "OH_MD_KEY_PROFILE",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_AUD_CHANNEL_COUNT"
+        "name": "OH_MD_KEY_AUD_CHANNEL_COUNT",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_AUD_SAMPLE_RATE"
+        "name": "OH_MD_KEY_AUD_SAMPLE_RATE",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_I_FRAME_INTERVAL"
+        "name": "OH_MD_KEY_I_FRAME_INTERVAL",
+        "type": "variable"
     },
     {
         "first_introduced": "9",
-        "name": "OH_MD_KEY_ROTATION"
+        "name": "OH_MD_KEY_ROTATION",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_MD_KEY_VIDEO_TRANSFORM_TYPE"
+        "name": "OH_MD_KEY_VIDEO_TRANSFORM_TYPE",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_CODEC_CONFIG"
+        "name": "OH_MD_KEY_CODEC_CONFIG",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_REQUEST_I_FRAME"
+        "name": "OH_MD_KEY_REQUEST_I_FRAME",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_QUALITY"
+        "name": "OH_MD_KEY_QUALITY",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_CHANNEL_LAYOUT"
+        "name": "OH_MD_KEY_CHANNEL_LAYOUT",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_BITS_PER_CODED_SAMPLE"
+        "name": "OH_MD_KEY_BITS_PER_CODED_SAMPLE",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_AAC_IS_ADTS"
+        "name": "OH_MD_KEY_AAC_IS_ADTS",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_SBR"
+        "name": "OH_MD_KEY_SBR",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_COMPLIANCE_LEVEL"
+        "name": "OH_MD_KEY_COMPLIANCE_LEVEL",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_IDENTIFICATION_HEADER"
+        "name": "OH_MD_KEY_IDENTIFICATION_HEADER",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_SETUP_HEADER"
+        "name": "OH_MD_KEY_SETUP_HEADER",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_SCALING_MODE"
+        "name": "OH_MD_KEY_SCALING_MODE",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_MAX_INPUT_BUFFER_COUNT"
+        "name": "OH_MD_MAX_INPUT_BUFFER_COUNT",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_MAX_OUTPUT_BUFFER_COUNT"
+        "name": "OH_MD_MAX_OUTPUT_BUFFER_COUNT",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_TITLE"
+        "name": "OH_MD_KEY_TITLE",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_ARTIST"
+        "name": "OH_MD_KEY_ARTIST",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_ALBUM"
+        "name": "OH_MD_KEY_ALBUM",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_ALBUM_ARTIST"
+        "name": "OH_MD_KEY_ALBUM_ARTIST",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_DATE"
+        "name": "OH_MD_KEY_DATE",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_COMMENT"
+        "name": "OH_MD_KEY_COMMENT",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_GENRE"
+        "name": "OH_MD_KEY_GENRE",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_COPYRIGHT"
+        "name": "OH_MD_KEY_COPYRIGHT",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_LANGUAGE"
+        "name": "OH_MD_KEY_LANGUAGE",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_DESCRIPTION"
+        "name": "OH_MD_KEY_DESCRIPTION",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_LYRICS"
+        "name": "OH_MD_KEY_LYRICS",
+        "type": "variable"
     },
     {
         "first_introduced": "10",
-        "name": "OH_MD_KEY_TRACK_COUNT"
+        "name": "OH_MD_KEY_TRACK_COUNT",
+        "type": "variable"
     },
     {
         "first_introduced": "11",
-        "name": "OH_MD_KEY_AUDIO_COMPRESSION_LEVEL"
+        "name": "OH_MD_KEY_AUDIO_COMPRESSION_LEVEL",
+        "type": "variable"
     },
     {
         "first_introduced": "11",
-        "name": "OH_MD_KEY_VIDEO_IS_HDR_VIVID"
+        "name": "OH_MD_KEY_VIDEO_IS_HDR_VIVID",
+        "type": "variable"
     },
     {
         "first_introduced": "11",
-        "name": "OH_MD_KEY_AUDIO_OBJECT_NUMBER"
+        "name": "OH_MD_KEY_AUDIO_OBJECT_NUMBER",
+        "type": "variable"
     },
     {
         "first_introduced": "11",
-        "name": "OH_MD_KEY_AUDIO_VIVID_METADATA"
+        "name": "OH_MD_KEY_AUDIO_VIVID_METADATA",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT"
+        "name": "OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_SIZE"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_SIZE",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE",
+        "type": "variable"
     },
     {
-        "first_introduced": "26",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_LAYER_ID"
+        "first_introduced": "26.0.0",
+        "name": "OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_LAYER_ID",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT",
+        "type": "variable"
     },
     {
         "first_introduced": "26.1.0",
@@ -483,151 +581,188 @@
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_MARK_LTR"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_MARK_LTR",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_USE_LTR"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_USE_LTR",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_PER_FRAME_IS_LTR"
+        "name": "OH_MD_KEY_VIDEO_PER_FRAME_IS_LTR",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_PER_FRAME_POC"
+        "name": "OH_MD_KEY_VIDEO_PER_FRAME_POC",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_CROP_TOP"
+        "name": "OH_MD_KEY_VIDEO_CROP_TOP",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_CROP_BOTTOM"
+        "name": "OH_MD_KEY_VIDEO_CROP_BOTTOM",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_CROP_LEFT"
+        "name": "OH_MD_KEY_VIDEO_CROP_LEFT",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_CROP_RIGHT"
+        "name": "OH_MD_KEY_VIDEO_CROP_RIGHT",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_STRIDE"
+        "name": "OH_MD_KEY_VIDEO_STRIDE",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_SLICE_HEIGHT"
+        "name": "OH_MD_KEY_VIDEO_SLICE_HEIGHT",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_PIC_WIDTH"
+        "name": "OH_MD_KEY_VIDEO_PIC_WIDTH",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_PIC_HEIGHT"
+        "name": "OH_MD_KEY_VIDEO_PIC_HEIGHT",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENABLE_LOW_LATENCY"
+        "name": "OH_MD_KEY_VIDEO_ENABLE_LOW_LATENCY",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_QP_MAX"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_QP_MAX",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_QP_MIN"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_QP_MIN",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_QP_AVERAGE"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_QP_AVERAGE",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_MSE"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_MSE",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_DECODING_TIMESTAMP"
+        "name": "OH_MD_KEY_DECODING_TIMESTAMP",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_BUFFER_DURATION"
+        "name": "OH_MD_KEY_BUFFER_DURATION",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_SAR"
+        "name": "OH_MD_KEY_VIDEO_SAR",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_START_TIME"
+        "name": "OH_MD_KEY_START_TIME",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_TRACK_START_TIME"
+        "name": "OH_MD_KEY_TRACK_START_TIME",
+        "type": "variable"
     },
     {
         "first_introduced": "12",
-        "name": "OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE"
+        "name": "OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE",
+        "type": "variable"
     },
     {
         "first_introduced": "15",
-        "name": "OH_MD_KEY_VIDEO_DECODER_OUTPUT_ENABLE_VRR"
+        "name": "OH_MD_KEY_VIDEO_DECODER_OUTPUT_ENABLE_VRR",
+        "type": "variable"
     },
     {
         "first_introduced": "14",
-        "name": "OH_MD_KEY_CREATION_TIME"
+        "name": "OH_MD_KEY_CREATION_TIME",
+        "type": "variable"
     },
     {
         "first_introduced": "18",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER",
+        "type": "variable"
     },
     {
         "first_introduced": "18",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_ENABLE_MOOV_FRONT"
+        "name": "OH_MD_KEY_ENABLE_MOOV_FRONT",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_SQR_FACTOR"
+        "name": "OH_MD_KEY_SQR_FACTOR",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_REFERENCE_TRACK_IDS"
+        "name": "OH_MD_KEY_REFERENCE_TRACK_IDS",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_TRACK_REFERENCE_TYPE"
+        "name": "OH_MD_KEY_TRACK_REFERENCE_TYPE",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_TRACK_DESCRIPTION"
+        "name": "OH_MD_KEY_TRACK_DESCRIPTION",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_MAX_BITRATE"
+        "name": "OH_MD_KEY_MAX_BITRATE",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_ENABLE_PTS_BASED_RATECONTROL"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_ENABLE_PTS_BASED_RATECONTROL",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_ENABLE_SYNC_MODE"
+        "name": "OH_MD_KEY_ENABLE_SYNC_MODE",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME",
+        "type": "variable"
     },
     {
         "first_introduced": "26.1.0",
@@ -636,19 +771,23 @@
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_MAX_B_FRAMES"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_MAX_B_FRAMES",
+        "type": "variable"
     },
     {
         "first_introduced": "20",
-        "name": "OH_MD_KEY_VIDEO_DECODER_BLANK_FRAME_ON_SHUTDOWN"
+        "name": "OH_MD_KEY_VIDEO_DECODER_BLANK_FRAME_ON_SHUTDOWN",
+        "type": "variable"
     },
     {
         "first_introduced": "22",
-        "name": "OH_MD_KEY_VIDEO_NATIVE_BUFFER_FORMAT"
+        "name": "OH_MD_KEY_VIDEO_NATIVE_BUFFER_FORMAT",
+        "type": "variable"
     },
     {
         "first_introduced": "23",
-        "name": "OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO"
+        "name": "OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO",
+        "type": "variable"
     },
     {
         "first_introduced": "24",
@@ -743,6 +882,7 @@
         "name": "OH_AVCapability_GetEncoderComplexityRange"
     },
     {
+        "first_introduced": "10",
         "name": "OH_AVCapability_GetAudioSupportedSampleRates"
     },
     {
@@ -838,59 +978,73 @@
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE"
+        "name": "OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_RATIO"
+        "name": "OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_RATIO",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_DECODER_SPEED"
+        "name": "OH_MD_KEY_VIDEO_DECODER_SPEED",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_DOWNSAMPLING_WIDTH"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_DOWNSAMPLING_WIDTH",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_DOWNSAMPLING_HEIGHT"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_DOWNSAMPLING_HEIGHT",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_TOP"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_TOP",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_BOTTOM"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_BOTTOM",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_LEFT"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_LEFT",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_RIGHT"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_RIGHT",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_DROP_TO_FRAME_RATE"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_PREPROC_DROP_TO_FRAME_RATE",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_NUMBER_OF_PENDING_FRAMES"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_NUMBER_OF_PENDING_FRAMES",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER"
+        "name": "OH_MD_KEY_VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_MAX_FRAME_DELAY_COUNT"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_MAX_FRAME_DELAY_COUNT",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
-        "name": "OH_MD_KEY_VIDEO_ENCODER_REPEAT_HEADER_BEFORE_SYNC_FRAMES"
+        "name": "OH_MD_KEY_VIDEO_ENCODER_REPEAT_HEADER_BEFORE_SYNC_FRAMES",
+        "type": "variable"
     },
     {
         "first_introduced": "26.0.0",
@@ -942,6 +1096,6 @@
     {
         "first_introduced": "26.1.0",
         "name": "OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME",
-        "type": "variable"   
+        "type": "variable"
     }
 ]

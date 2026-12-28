@@ -241,7 +241,7 @@ typedef void (*OH_HiAppEvent_OnReceive)(
     const char *domain, const struct HiAppEvent_AppEventGroup *appEventGroups, uint32_t groupLen);
 
 /**
- * @brief 事件观察者收到事件后，若事件观察者中未设置OH_HiAppEvent_OnReceive回调，将保存该事件。
+ * @brief 事件观察者收到事件后，若事件观察者中未设置OH_HiAppEvent_OnReceive()回调，将保存该事件。
  * 当保存的事件满足通过{@link OH_HiAppEvent_SetTriggerCondition}设定的条件后，将触发该回调。回调结束后，当新保存的事件消息再次满足设定的条件后，将再次进行回调。
  *
  * @param row [in] 事件观察者新接收到的事件消息的数量。

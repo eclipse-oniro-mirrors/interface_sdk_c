@@ -26,8 +26,8 @@
 /**
  * @file oh_value_object.h
  *
- * @include database/rdb/oh_value_object.h
  * @brief 提供类型转换方法。
+ * @include database/rdb/oh_value_object.h
  *
  * @kit ArkData
  * @library libnative_rdb_ndk.z.so

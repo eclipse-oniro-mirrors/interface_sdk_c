@@ -1683,8 +1683,8 @@ typedef void (*OH_ArkUI_KeyboardShortcutCallback)(void *userData);
  *     </ul>
  * @since 26.1.0
  */
-ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Register(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey *key,
-    uint32_t modifierKeys, void *userData, OH_ArkUI_KeyboardShortcutCallback callback);
+ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Register(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key,
+    uint32_t modifierKeys, void* userData, OH_ArkUI_KeyboardShortcutCallback callback);
 
 /**
  * @brief Unregisters a keyboard shortcut from a component. If no matching shortcut is registered, the operation still
@@ -1704,7 +1704,7 @@ ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Register(ArkUI_NodeHandle node, co
  * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Unregister(
-    ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey *key, uint32_t modifierKeys);
+    ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys);
 
 #ifdef __cplusplus
 }

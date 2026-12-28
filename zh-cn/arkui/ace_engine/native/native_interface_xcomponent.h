@@ -803,7 +803,8 @@ int32_t OH_NativeXComponent_GetMouseEventModifierKeyStates(
  * @brief 为此{@link OH_NativeXComponent}实例注册获焦事件回调。
  *
  * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
- * @param window) 表示指向获焦事件回调的指针。- window：表示NativeWindow句柄。
+ * @param callback 表示指向获焦事件回调的指针。
+ *                 - window: 表示NativeWindow句柄。
  *
  * @return 返回执行的状态代码。
  *         OH_NATIVEXCOMPONENT_RESULT_SUCCESS - 执行成功。
@@ -820,7 +821,8 @@ int32_t OH_NativeXComponent_RegisterFocusEventCallback(
  * 该接口注册的回调无返回值，无法控制按键事件是否继续分发。如需拦截按键事件，请使用OH_NativeXComponent_RegisterKeyEventCallbackWithResult。
  *
  * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
- * @param window) 表示指向按键事件回调的指针。- window: 表示NativeWindow句柄。
+ * @param callback 表示指向按键事件回调的指针。
+ *                 - window: 表示NativeWindow句柄。
  *
  * @return 返回执行的状态代码。
  *         OH_NATIVEXCOMPONENT_RESULT_SUCCESS - 执行成功。
@@ -836,7 +838,8 @@ int32_t OH_NativeXComponent_RegisterKeyEventCallback(
  * @brief 为此{@link OH_NativeXComponent}实例注册失焦事件回调。
  *
  * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
- * @param window) 表示指向失焦事件回调的指针。- window: 表示NativeWindow句柄。
+ * @param callback 表示指向失焦事件回调的指针。
+ *                 - window: 表示NativeWindow句柄。
  *
  * @return 返回执行的状态代码。
  *         OH_NATIVEXCOMPONENT_RESULT_SUCCESS - 执行成功。
@@ -1022,7 +1025,9 @@ int32_t OH_NativeXComponent_SetExpectedFrameRateRange(
  * @brief 为此{@link OH_NativeXComponent}实例注册显示更新回调，并使能每帧回调此函数。
  *
  * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
- * @param targetTimestamp) 表示指向显示更新回调的指针。- timestamp: 当前帧到达的时间（单位：ns）。- targetTimestamp: 下一帧预期到达的时间（单位：ns）。
+ * @param callback 表示指向显示更新回调的指针。
+ *                 - timestamp: 当前帧到达的时间（单位：ns）。
+ *                 - targetTimestamp: 下一帧预期到达的时间（单位：ns）。
  *
  * @return 返回执行的状态代码。
  *         OH_NATIVEXCOMPONENT_RESULT_SUCCESS - 执行成功。
@@ -1088,7 +1093,8 @@ int32_t OH_NativeXComponent_DetachNativeRootNode(OH_NativeXComponent* component,
  * 当前仅支持轴事件。
  *
  * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
- * @param type) 表示指向UI输入事件回调的指针。- event: 表示指向UI输入事件的指针。
+ * @param callback 表示指向UI输入事件回调的指针。
+ *                 - event: 表示指向UI输入事件的指针。
  * @param type 表示需要注册回调的UI输入事件类型，当前仅支持轴事件类型。
  *
  * @return 返回执行的状态代码。
@@ -1108,7 +1114,8 @@ int32_t OH_NativeXComponent_RegisterUIInputEventCallback(
  * 通过该回调获取到的事件对象不支持UIInput相关信息操作接口，建议切换为通过注册native node上的NODE_ON_TOUCH_INTERCEPT通用事件来支持。
  *
  * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
- * @param event) 表示指向自定义事件拦截回调的指针。- event: 表示指向UI输入事件的指针。
+ * @param callback 表示指向自定义事件拦截回调的指针。
+ *                 - event: 表示指向UI输入事件的指针。
  *
  * @return 返回执行的状态代码。
  *         返回 ARKUI_ERROR_CODE_NO_ERROR - 成功。
@@ -1139,7 +1146,8 @@ int32_t OH_NativeXComponent_SetNeedSoftKeyboard(OH_NativeXComponent* component, 
  * 对于基于NativeNode（ArkUI_NodeHandle）创建的XComponent，建议使用OH_ArkUI_SurfaceCallback_SetSurfaceShowEvent。
  *
  * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
- * @param window) 表示指向Surface显示回调的指针。- window: 表示NativeWindow句柄。
+ * @param callback 表示指向Surface显示回调的指针。
+ *                 - window: 表示NativeWindow句柄。
  *
  * @return 返回执行的状态代码。
  *         OH_NATIVEXCOMPONENT_RESULT_SUCCESS - 执行成功。
@@ -1155,7 +1163,8 @@ int32_t OH_NativeXComponent_RegisterSurfaceShowCallback(
  * @brief 为此{@link OH_NativeXComponent}实例注册Surface隐藏回调，该回调在应用窗口已经从前台进入后台时触发。
  *
  * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
- * @param window) 表示指向Surface隐藏回调的指针。- window: 表示NativeWindow句柄。
+ * @param callback 表示指向Surface隐藏回调的指针。
+ *                 - window: 表示NativeWindow句柄。
  *
  * @return 返回执行的状态代码。
  *         OH_NATIVEXCOMPONENT_RESULT_SUCCESS - 执行成功。
@@ -1216,7 +1225,8 @@ int32_t OH_NativeXComponent_GetNativeAccessibilityProvider(
  * 通过此接口注册的按键事件回调都必须返回一个结果，即true或false。当返回值为true时，该事件将不会继续分发；当返回值为false时，该事件将按照事件处理流程继续分发。
  *
  * @param component 表示指向{@link OH_NativeXComponent}实例的指针。
- * @param window) 表示指向按键事件回调的指针。- window: 表示NativeWindow句柄。当回调返回值为true时，该事件将不会继续分发；当回调返回值为false时，该事件将按照事件处理流程继续分发。
+ * @param callback 表示指向按键事件回调的指针。
+ *                 - window: 表示NativeWindow句柄。
  *
  * @return 返回执行的状态代码。
  *         OH_NATIVEXCOMPONENT_RESULT_SUCCESS - 回调函数注册成功。
@@ -1237,7 +1247,8 @@ int32_t OH_NativeXComponent_RegisterKeyEventCallbackWithResult(
  *
  * @param node 表示指向XComponent组件实例的指针。
  * @param userData 表示开发者需要在回调函数执行时获取的数据的指针。
- * @param userData) 表示图像AI分析状态刷新时触发的回调函数。- statusCode: 回调函数的入参之一，表示当前的图像分析状态。
+ * @param callback 表示图像AI分析状态刷新时触发的回调函数。
+ *                 - statusCode: 回调函数的入参之一，表示当前的图像分析状态。
  *
  * @return 返回执行的状态代码。
  *         返回 ARKUI_ERROR_CODE_NO_ERROR - 执行成功。
@@ -1348,7 +1359,8 @@ void OH_ArkUI_SurfaceCallback_Dispose(OH_ArkUI_SurfaceCallback* callback);
  * @brief 设置Surface生命周期回调中的创建回调事件。
  *
  * @param callback 表示指向Surface生命周期回调的指针。
- * @param surfaceHolder) 表示声明Surface创建时会触发的回调事件。- surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
+ * @param onSurfaceCreated 表示声明Surface创建时会触发的回调事件。
+ *                         - surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
  *
  * @since 19
  */
@@ -1360,8 +1372,10 @@ void OH_ArkUI_SurfaceCallback_SetSurfaceCreatedEvent(
  * @brief 设置Surface生命周期回调中的大小改变回调事件。
  *
  * @param callback 表示指向Surface生命周期回调的指针。
- * @param height) 表示声明Surface大小改变时会触发的回调事件。- surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
- * - width: 表示Surface大小变化后的宽度。单位：px。- height: 表示Surface大小变化后的高度。单位：px。
+ * @param onSurfaceChanged 表示声明Surface大小改变时会触发的回调事件。
+ *                         - surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
+ *                         - width: 表示Surface大小变化后的宽度。单位：px。
+ *                         - height: 表示Surface大小变化后的高度。单位：px。
  *
  * @since 19
  */
@@ -1373,7 +1387,8 @@ void OH_ArkUI_SurfaceCallback_SetSurfaceChangedEvent(
  * @brief 设置Surface生命周期回调中的销毁回调事件。
  *
  * @param callback 表示指向Surface生命周期回调的指针。
- * @param surfaceHolder) 表示声明Surface销毁时会触发的回调事件。- surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
+ * @param onSurfaceDestroyed 表示声明Surface销毁时会触发的回调事件。
+ *                           - surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
  *
  * @since 19
  */
@@ -1522,8 +1537,9 @@ int32_t OH_ArkUI_XComponent_SetExpectedFrameRateRange(
  * @brief 为此XComponent组件实例注册帧回调函数，并使能每帧回调此函数。
  *
  * @param node 表示指向XComponent组件实例的指针。
- * @param targetTimestamp) 表示执行帧回调函数的指针。- timestamp: 当前帧到达的时间，表示系统启动运行至今的纳秒数（单位：纳秒）。
- * - targetTimestamp: 下一帧预期到达的时间，表示系统启动运行至下一帧预期时刻的纳秒数（单位：纳秒）。
+ * @param callback 表示执行帧回调函数的指针。
+ *                 - timestamp: 当前帧到达的时间，表示系统启动运行至今的纳秒数（单位：纳秒）。
+ *                 - targetTimestamp: 下一帧预期到达的时间，表示系统启动运行至下一帧预期时刻的纳秒数（单位：纳秒）。
  *
  * @return 返回执行的状态代码。
  *         返回 ARKUI_ERROR_CODE_NO_ERROR - 执行成功。
@@ -1587,7 +1603,8 @@ void OH_ArkUI_AccessibilityProvider_Dispose(ArkUI_AccessibilityProvider* provide
  * @brief 为此{@link OH_ArkUI_SurfaceCallback}实例设置Surface显示回调，该回调在应用窗口已经从后台回到前台时触发。
  *
  * @param callback 表示指向{@link OH_ArkUI_SurfaceCallback}实例的指针。
- * @param surfaceHolder) 表示Surface显示回调函数指针。- surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
+ * @param onSurfaceShow 表示Surface显示回调函数指针。
+ *                      - surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
  *
  * @since 20
  */
@@ -1599,7 +1616,8 @@ void OH_ArkUI_SurfaceCallback_SetSurfaceShowEvent(
  * @brief 为此{@link OH_ArkUI_SurfaceCallback}实例设置Surface隐藏回调，该回调在应用窗口已经从前台进入后台时触发。
  *
  * @param callback 表示指向{@link OH_ArkUI_SurfaceCallback}实例的指针。
- * @param surfaceHolder) 表示Surface隐藏回调函数指针。- surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
+ * @param onSurfaceHide 表示Surface隐藏回调函数指针。
+ *                      - surfaceHolder: 表示指向{@link OH_ArkUI_SurfaceHolder}实例的指针。
  *
  * @since 20
  */
