@@ -290,7 +290,7 @@ int32_t OH_Usb_SendControlWriteRequest(uint64_t interfaceHandle, const struct Us
  *     **ohos.permission.ACCESS_DDK_USB** permission.
  *     <br>{@link USB_DDK_INVALID_OPERATION}: The USB DDK service connection fails. Call {@link OH_Usb_Init} to
  *     complete initialization first.
- *     <br>{@link USB_DDK_INVALID_PARAMETER}: The input **pipe**is a null pointer, **devMmap** is a null pointer,
+ *     <br>{@link USB_DDK_INVALID_PARAMETER}: The input **pipe** is a null pointer, **devMmap** is a null pointer,
  *     or the address of **devMmap** is null. Check the parameter validity.
  *     <br>{@link USB_DDK_MEMORY_ERROR}: The memory copy fails. Check the memory size and validity.
  *     <br>{@link USB_DDK_IO_FAILED}: A data I/O exception occurs. Check the transfer parameters and device status.
@@ -496,7 +496,7 @@ UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffe
  *     <br>{@link USB_DDK_INVALID_OPERATION} The USB DDK service connection fails. Call {@link OH_Usb_Init} to
  *     complete initialization first.
  *     <br>{@link USB_DDK_INVALID_PARAMETER} Parameter verification fails. Check the parameter validity. Possible
- *     causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer;<br>2. **offset** is greater than
+ *     causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer; 2. **offset** is greater than
  *     **bufferSize**, or the sum of **offset** and **readLength** is greater than **bufferSize**;
  *     3. The endpoint direction in **pipe** is incorrect.
  *     <br>{@link USB_DDK_MEMORY_ERROR} The buffer for copying the read data to storage fails. Check the
