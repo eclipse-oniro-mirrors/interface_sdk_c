@@ -37,6 +37,21 @@ class SystemApiRemover:
     # VarDecl        — 全局变量声明
     SYSTEMAPI_NODE_KINDS = {'FunctionDecl', 'TypedefDecl', 'EnumDecl', 'RecordDecl', 'CXXRecordDecl', 'VarDecl'}
 
+    # C/C++ 关键字与基本类型统一名单（单一事实源）：
+    # - _extract_deleted_names_from_lines 的 func_match 候选过滤（防止把 int/void 等类型名当被删符号）
+    # - _check_public_references_across_files 的 skip_names 豁免（防止跨文件检查大面积误报）
+    # 两处共用一份名单，避免错位：func_match 可能产出的词，skip_names 必须能拦住
+    C_KEYWORD_NAMES = {
+        'if', 'while', 'for', 'switch', 'case', 'default', 'do', 'else',
+        'return', 'goto', 'break', 'continue', 'sizeof', 'typedef',
+        'struct', 'enum', 'union', 'class',
+        'void', 'int', 'char', 'float', 'double', 'long', 'short',
+        'unsigned', 'signed', 'bool', '_Bool', 'true', 'false', 'NULL',
+        'static', 'extern', 'inline', 'const', 'volatile', 'restrict',
+        'register', 'auto', 'defined', 'asm', '__asm__', '__attribute__',
+        '__inline__', '__extension__', 'alignof', 'alignas',
+    }
+
 
 
     def __init__(self, input_dir: str, output_dir: str, napi_dir: Optional[str] = None,
@@ -716,8 +731,8 @@ class SystemApiRemover:
     def _check_public_references_across_files(self) -> None:
         if not self.all_deleted_names:
             return
-        skip_names = {
-            'bool', '_Bool', 'true', 'false', 'NULL',
+        # 关键字/基本类型（C_KEYWORD_NAMES）+ 定宽整型与 size_t 家族
+        skip_names = self.C_KEYWORD_NAMES | {
             'size_t', 'ssize_t', 'ptrdiff_t', 'nullptr_t',
             'int8_t', 'int16_t', 'int32_t', 'int64_t',
             'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t',
@@ -1461,13 +1476,6 @@ class SystemApiRemover:
 
     def _extract_deleted_names_from_lines(self, lines: List[str], to_remove: List[bool]) -> List[str]:
         import re as _re
-        name_pattern = _re.compile(
-            r'\b(?:typedef\s+(?:struct|enum|union)\s+\w*\s+|'
-            r'typedef\s+\w+\s+|'
-            r'(?:struct|enum|union)\s+(\w+)|'
-            r'(?:void|int\d+_t|uint\d+_t|char|float|double|long|short|unsigned|signed|bool|size_t)\s*\*?\s*'
-            r'(\w+)\s*\()'
-        )
         names = []
         for idx in range(len(lines)):
             if not to_remove[idx]:
@@ -1485,6 +1493,12 @@ class SystemApiRemover:
             if not typedef_match:
                 typedef_match = _re.search(r'\b(?:struct|union)\s+(\w+)\s*\{', line)
             if not typedef_match:
+                # 多行 typedef struct/enum/union 的顶层收尾行（列 0 的 "} Name;"）：
+                # 提取 typedef 名。必须用原始行（未 strip）锚定列 0——
+                # 缩进的 "} name;" 是匿名聚合体的成员名（作用域内符号），
+                # 提取它会在跨文件检查里造成同名成员误报
+                typedef_match = _re.search(r'^\}\s*(\w+)\s*;', lines[idx])
+            if not typedef_match:
                 macro_match = _re.search(r'#\s*define\s+(\w+)', line)
                 if macro_match:
                     names.append(macro_match.group(1))
@@ -1500,11 +1514,24 @@ class SystemApiRemover:
                 if gvar_match:
                     names.append(gvar_match.group(1))
             if not typedef_match:
-                func_match = _re.search(r'\b(\w+)\s*\(', line)
-                if func_match:
-                    name = func_match.group(1)
-                    if name not in ('if', 'while', 'for', 'switch', 'return', 'sizeof', 'typedef', 'struct', 'enum', 'union', '__attribute__'):
-                        names.append(name)
+                # 1) 剥离 __attribute__((...))，避免内层词（如 visibility(）成为候选
+                cleaned = _re.sub(r'\b__attribute__\s*\(\(.*?\)\)\s*', '', line)
+                func_name = None
+                # 2) 逐个检查 \w+( 候选：关键词跳过后继续找下一个。
+                #    原实现命中关键词即整行放弃，会漏掉
+                #    __attribute__((...)) int Foo(void); 里真正的 Foo
+                for cand in _re.finditer(r'\b(\w+)\s*\(', cleaned):
+                    if cand.group(1) in self.C_KEYWORD_NAMES:
+                        continue
+                    func_name = cand.group(1)
+                    break
+                # 3) 函数指针声明器兜底：int (*cb)(void); 的符号名是 cb，不是行首的 int
+                if func_name is None:
+                    fptr_match = _re.search(r'\(\s*\*\s*(\w+)\s*\)', line)
+                    if fptr_match:
+                        func_name = fptr_match.group(1)
+                if func_name is not None:
+                    names.append(func_name)
             else:
                 names.append(typedef_match.group(1))
         return list(dict.fromkeys(names))
