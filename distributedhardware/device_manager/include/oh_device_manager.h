@@ -62,8 +62,8 @@ extern "C" {
   * reference to address(&len -> *len).
   * @param localDeviceName [out] indicates the address pointer of the display name string of the local device. Run
   *     delete[] to release memory(delete[] *localDeviceName;). If the application has the
-  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the device model
-  *     name is returned.
+  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the device
+  *     model name is returned.
   * @param len [out] indicates the length of the display name of the local device, in bytes.
   * @return Return the execution error code. For details about the definition of error codes, see
   *     {@link DeviceManager_ErrorCode}.<ul>
@@ -89,8 +89,8 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
   *
   * @param localDeviceName [out] indicates the address pointer of the display name string of the local device. Run
   *     delete[] to release memory(delete[] *localDeviceName;). If the application has the
-  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the device model
-  *     name is returned.
+  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the device
+  *     model name is returned.
   * @param len [out] Pointer to the address of the display name of the local device, in bytes.
   * @return Return the execution error code. For details about the definition of error codes, see
   *     {@link DeviceManager_ErrorCode}.<ul>
