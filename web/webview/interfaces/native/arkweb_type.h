@@ -446,6 +446,7 @@ typedef struct {
      * @param webTag Name of the **Web** component.
      * @param size Number of ports, which is an output parameter.
      * @return Pointer to the message port.
+     * @release destroyWebMessagePorts {return}
      */
     ArkWeb_WebMessagePortPtr* (*createWebMessagePorts)(const char* webTag, size_t* size);
 
@@ -692,6 +693,7 @@ typedef struct {
      * resource leak, affecting system memory management.
      *
      * @return Pointer to the message struct.
+     * @release destroyWebMessage {return}
      */
     ArkWeb_WebMessagePtr (*createWebMessage)();
     /**
