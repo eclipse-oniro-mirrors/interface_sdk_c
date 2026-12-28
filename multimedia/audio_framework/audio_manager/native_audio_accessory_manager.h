@@ -42,7 +42,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
 /**
  * @brief Callback for noise reduction mode change on an accessory.
  *
@@ -109,11 +108,13 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
  *     receive the created audio accessory instance.
  * @return <ul>
  *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if any parameter is invalid. For example, **info**,
- *     **capabilities**
- *     **openInputStream**, or **outOwnedAccessory** is **NULL**; **info** or
- *     **capabilities** is not complete; or **outOwnedAccessory**
- *     is created by calling {@link OH_AudioAccessoryManager_CreateInput}. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if an input parameter is incorrect. For example, **info**,
+ *     **capabilities**, or **openInputStream** is null;
+ *     **outOwnedAccessory** is null; **info** or **capabilities** is not complete; or **outOwnedAccessory**
+ *     is created using {@link OH_AudioAccessoryManager_CreateInput}; the value of the **structSize** field in **info**
+ *     is less than the actual size of the {@link OH_AudioAccessoryInfo} struct;
+ *     the value of the **structSize** field in **capabilities** is less than the actual size of the
+ *     {@link OH_AudioAccessoryCapabilities} struct. </li>
  *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the **manager** parameter is not
  *     initialized using {@link OH_AudioManager_GetAccessoryManager}. </li>
  *     </ul>
@@ -158,11 +159,18 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_CreateInput(
  * @param outOwnedAccessory [out] Pointer to the address of the **OH_AudioAccessory** pointer, which is used to
  *     receive the created audio accessory instance.
  * @return <ul>
- *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The function is executed successfully. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: The **manager** parameter is not
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if an input parameter is incorrect. For example, **info**,
+ *     **capabilities**, **openOutputStream**, or
+ *     **outOwnedAccessory** is null; **info** or **capabilities** is not complete; or **outOwnedAccessory**
+ *     is created using {@link OH_AudioAccessoryManager_CreateInput}; the value of the **structSize** field in **info**
+ *     is less than the actual size of the {@link OH_AudioAccessoryInfo} struct;
+ *     the value of the **structSize** field in **capabilities** is less than the actual size of the
+ *     {@link OH_AudioAccessoryCapabilities} struct. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} if the **manager** parameter is not
  *     initialized using {@link OH_AudioManager_GetAccessoryManager}. </li>
  *     </ul>
+ * @release OH_AudioAccessoryManager_Destroy {outOwnedAccessory}
  * @since 26.1.0
  */
 OH_AudioCommon_Result OH_AudioAccessoryManager_CreateOutput(
@@ -296,6 +304,43 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_SetNoiseReductionMode(
     OH_AudioAccessoryManager *manager,
     OH_AudioAccessory *accessory,
     OH_AudioNoiseReductionMode mode);
+
+/**
+ * @brief Asynchronously requests user authorization to connect the virtual speaker (output accessory).
+ *
+ * This function is non-blocking. After receiving the request, the system asynchronously processes the user
+ * authorization. The final authorization result is returned through
+ * {@link OH_AudioAccessory_OnOutputAuthorizationCallback}. Only when the callback reports
+ * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}, the caller can call
+ * {@link OH_AudioAccessoryManager_Connected} to connect the virtual speaker. If **Connected** is called for an
+ * unauthorized output accessory,
+ * {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
+ * This authorization is required only for output accessories created using
+ * {@link OH_AudioAccessoryManager_CreateOutput}, not input accessories.
+ * If this authorization is required for an input accessory, {@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} will be
+ * returned.
+ * @param manager [in] Pointer to the audio accessory manager instance obtained by calling
+ *     {@link OH_AudioManager_GetAccessoryManager}.
+ * @param accessory [in] Pointer to the output accessory instance created by calling
+ *     {@link OH_AudioAccessoryManager_CreateOutput}.
+ * @param callback [in] Callback invoked when the user authorization result is available. This parameter cannot be null.
+ * @param userData [in] Pointer to the app data passed to the callback. This parameter can be null.
+ * @return <ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The request is accepted. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null or the accessory is not an output
+ *     accessory. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: The accessory is not created or it has been connected or
+ *     authorized. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_SYSTEM}: The audio service process is dead. </li>
+ *     </ul>
+ * @since 26.1.0
+ */
+OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
+    OH_AudioAccessoryManager *manager,
+    OH_AudioAccessory *accessory,
+    OH_AudioAccessory_OnOutputAuthorizationCallback callback,
+    void *userData);
+
 /**
  * @brief Connects an audio accessory to the audio system.
  * Before calling this function, you must obtain the audio accessory manager instance by calling
@@ -370,41 +415,6 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Destroy(
     OH_AudioAccessoryManager *manager,
     OH_AudioAccessory *accessory);
 
-/**
- * @brief Asynchronously requests user authorization to connect the virtual speaker (output accessory).
- *
- * This function is non-blocking. After receiving the request, the system asynchronously processes the user
- * authorization. The final authorization result is returned through
- * {@link OH_AudioAccessory_OnOutputAuthorizationCallback}. Only when the callback reports
- * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}, the caller can call
- * {@link OH_AudioAccessoryManager_Connected} to connect the virtual speaker. If **Connected** is called for an
- * unauthorized output accessory,
- * {@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE} will be returned.
- * This authorization is required only for output accessories created using
- * {@link OH_AudioAccessoryManager_CreateOutput}, not input accessories.
- * If this authorization is required for an input accessory, {@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} will be
- * returned.
- * @param manager [in] Pointer to the audio accessory manager instance obtained by calling
- *     {@link OH_AudioManager_GetAccessoryManager}.
- * @param accessory [in] Pointer to the output accessory instance created by calling
- *     {@link OH_AudioAccessoryManager_CreateOutput}.
- * @param callback [in] Callback invoked when the user authorization result is available. This parameter cannot be null.
- * @param userData [in] Pointer to the app data passed to the callback. This parameter can be null.
- * @return <ul>
- *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS}: The request is accepted. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}: The parameter is null or the accessory is not an output
- *     accessory. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}: The accessory is not created or it has been connected or
- *     authorized. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_SYSTEM}: The audio service process is dead. </li>
- *     </ul>
- * @since 26.1.0
- */	
-OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
-    OH_AudioAccessoryManager *manager,
-    OH_AudioAccessory *accessory,
-    OH_AudioAccessory_OnOutputAuthorizationCallback callback,
-    void *userData);
 #ifdef __cplusplus
 }
 #endif
