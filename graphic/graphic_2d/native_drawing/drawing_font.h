@@ -831,7 +831,7 @@ float OH_Drawing_FontGetMetrics(OH_Drawing_Font* font, OH_Drawing_Font_Metrics* 
  * @param font Pointer to the {@link OH_Drawing_Font} object.
  * @param glyphs Pointer to a glyph array.
  * @param count Length of the glyph array.
- * @param bounds [out] Rectangle boundary array, which stores the obtained glyph rectangle boundary and is used as an
+ * @param bounds Rectangle boundary array, which stores the obtained glyph rectangle boundary and is used as an
  *     output parameter. The number of elements in the array must be greater than or equal to count. Otherwise,
  *     OH_DRAWING_ERROR_INVALID_PARAMETER is returned.
  * @return The function returns the execution error code. If OH_DRAWING_SUCCESS is returned, the execution is
