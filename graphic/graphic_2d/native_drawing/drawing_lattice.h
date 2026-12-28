@@ -100,7 +100,7 @@ OH_Drawing_ErrorCode OH_Drawing_LatticeDestroy(OH_Drawing_Lattice* lattice);
  * @param colorCount Size of the **colors** array. If **colors** is not a null pointer, the array size must be **(
  * xCount + 1)*(yCount + 1)**.
  * If **colors** is a null pointer, the array size must be **0**.
- * @param lattice [out] Level-2 pointer to the rectangular grid object {@link OH_Drawing_Lattice}, which is returned as an
+ * @param lattice Level-2 pointer to the rectangular grid object {@link OH_Drawing_Lattice}, which is returned as an
  *     output parameter to the caller. Use {@link OH_Drawing_LatticeDestroy} to release the object when it is no longer
  *     needed.
  * @return Execution result.
@@ -113,7 +113,7 @@ OH_Drawing_ErrorCode OH_Drawing_LatticeDestroy(OH_Drawing_Lattice* lattice);
  * - **colors** is a null pointer, and **colorCount** is not equal to **0**.
  * Returns **OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE**, indicating that the enumeration value in **rectTypes** exceeds
  * the valid enumeration range.
- * @release native_drawing/drawing_lattice.h/OH_Drawing_LatticeDestroy {lattice}
+ * @release drawing_lattice/OH_Drawing_LatticeDestroy {lattice}
  * @since 23
  */
 OH_Drawing_ErrorCode OH_Drawing_LatticeCreate(const int* xDivs, const int* yDivs, uint32_t xCount, uint32_t yCount,
