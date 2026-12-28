@@ -68,7 +68,7 @@ typedef enum {
     OH_CERTMANAGER_DIALOG_CAPABILITY_NOT_SUPPORTED = 801,
 
     /** 
-     * @brief 内部错误。可能原因：1.IPC通信失败；2.内存操作错误；3.文件操作错误。 
+     * @brief 内部错误。可能原因：1. IPC通信失败；2. 内存操作错误；3. 文件操作错误。
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_INNER_FAILURE = 29700001,
