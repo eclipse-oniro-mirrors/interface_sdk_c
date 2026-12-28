@@ -490,179 +490,175 @@ typedef enum OH_NativeBuffer_MetadataKey {
 } OH_NativeBuffer_MetadataKey;
 
 /**
- * @brief Enumeration in OH_NativeBuffer format. Starting from API version 22, this enumeration is moved from
- * native_buffer.h to this header file. Before API version 22, reference the native_buffer.h header file to use this
- * enumeration. Since API version 22, this enumeration can be used when native_buffer.h or buffer_common.h is
- * referenced.
+ * @brief Indicates the format of a native buffer.
  *
+ * @syscap SystemCapability.Graphic.Graphic2D.NativeBuffer
  * @since 10
+ * @version 1.0
  */
 typedef enum OH_NativeBuffer_Format {
     /**
-     * @brief CLUT8 format.
+     * CLUT8 format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_CLUT8 = 0,
     /**
-     * @brief CLUT1 format.
+     * CLUT1 format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_CLUT1,
     /**
-     * @brief CLUT4 format.
+     * CLUT4 format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_CLUT4,
-    /** @brief RGB565 format.*/
+    /** RGB565 format */
     NATIVEBUFFER_PIXEL_FMT_RGB_565 = 3,
-    /** @brief RGBA5658 format.*/
+    /** RGBA5658 format */
     NATIVEBUFFER_PIXEL_FMT_RGBA_5658,
-    /** @brief RGBX4444 format.*/
+    /** RGBX4444 format */
     NATIVEBUFFER_PIXEL_FMT_RGBX_4444,
-    /** @brief RGBA4444 format.*/
+    /** RGBA4444 format */
     NATIVEBUFFER_PIXEL_FMT_RGBA_4444,
-    /** @brief RGB444 format.*/
+    /** RGB444 format */
     NATIVEBUFFER_PIXEL_FMT_RGB_444,
-    /** @brief RGBX5551 format.*/
+    /** RGBX5551 format */
     NATIVEBUFFER_PIXEL_FMT_RGBX_5551,
-    /** @brief RGBA5551 format.*/
+    /** RGBA5551 format */
     NATIVEBUFFER_PIXEL_FMT_RGBA_5551,
-    /** @brief RGB555 format.*/
+    /** RGB555 format */
     NATIVEBUFFER_PIXEL_FMT_RGB_555,
-    /** @brief RGBX8888 format.*/
+    /** RGBX8888 format */
     NATIVEBUFFER_PIXEL_FMT_RGBX_8888,
-    /** @brief RGBA8888 format.*/
+    /** RGBA8888 format */
     NATIVEBUFFER_PIXEL_FMT_RGBA_8888,
-    /** @brief RGB888 format.*/
+    /** RGB888 format */
     NATIVEBUFFER_PIXEL_FMT_RGB_888,
-    /** @brief BGR565 format.*/
+    /** BGR565 format */
     NATIVEBUFFER_PIXEL_FMT_BGR_565,
-    /** @brief BGRX4444 format.*/
+    /** BGRX4444 format */
     NATIVEBUFFER_PIXEL_FMT_BGRX_4444,
-    /** @brief BGRA4444 format.*/
+    /** BGRA4444 format */
     NATIVEBUFFER_PIXEL_FMT_BGRA_4444,
-    /** @brief BGRX5551 format.*/
+    /** BGRX5551 format */
     NATIVEBUFFER_PIXEL_FMT_BGRX_5551,
-    /** @brief BGRA5551 format.*/
+    /** BGRA5551 format */
     NATIVEBUFFER_PIXEL_FMT_BGRA_5551,
-    /** @brief BGRX8888 format.*/
+    /** BGRX8888 format */
     NATIVEBUFFER_PIXEL_FMT_BGRX_8888,
-    /** @brief BGRA8888 format.*/
+    /** BGRA8888 format */
     NATIVEBUFFER_PIXEL_FMT_BGRA_8888,
     /**
-     * @brief YUV422 interleaved format.
+     * YUV422 interleaved format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YUV_422_I,
     /**
-     * @brief YCBCR422 semi-planar format.
+     * YCBCR422 semi-plannar format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCBCR_422_SP,
     /**
-     * @brief 
-YCRCB422 semi-planar format.
+     * YCRCB422 semi-plannar format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCRCB_422_SP,
     /**
-     * @brief 
-YCBCR420 semi-planar format.
+     * YCBCR420 semi-plannar format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP,
     /**
-     * @brief YCRCB420 semi-planar format.
+     * YCRCB420 semi-plannar format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP,
     /**
-     * @brief YCBCR422 planar format.
+     * YCBCR422 plannar format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCBCR_422_P,
     /**
-     * @brief YCRCB422 planar format.
+     * YCRCB422 plannar format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCRCB_422_P,
     /**
-     * @brief YCBCR420 planar format.
+     * YCBCR420 plannar format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCBCR_420_P,
     /**
-     * @brief YCRCB420 planar format.
+     * YCRCB420 plannar format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCRCB_420_P,
     /**
-     * @brief YUYV422 packed format.
+     * YUYV422 packed format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YUYV_422_PKG,
     /**
-     * @brief UYVY422 packed format.
+     * UYVY422 packed format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_UYVY_422_PKG,
     /**
-     * @brief YVYO422 packed format.
+     * YVYU422 packed format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YVYU_422_PKG,
     /**
-     * @brief Indicates the VYOY422 packed format.
+     * VYUY422 packed format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_VYUY_422_PKG,
     /**
-     * @brief RGBA_1010102 packed format.
+     * RGBA_1010102 packed format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_RGBA_1010102,
     /**
-     * @brief YCBCR420 semi-planar 10-bit packed format.
+     * YCBCR420 semi-planar 10bit packed format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCBCR_P010,
     /**
-     * @brief YCRCB420 semi-planar 10-bit packed format.
+     * YCRCB420 semi-planar 10bit packed format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_YCRCB_P010,
     /**
-     * @brief Raw 10-bit packed format.
+     * Raw 10bit packed format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_RAW10,
     /**
-     * @brief RGBA16 float format.
-     * @since 15
-     */
-    NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT,
-    /**
-     * @brief 
-BLOB format.
+     * BLOB format
      * @since 15
      */
     NATIVEBUFFER_PIXEL_FMT_BLOB,
     /**
-     * @brief Y8 format.
+     * RGBA16 float format
+     * @since 15
+     */
+    NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT,
+    /**
+     * Y8 format
      * @since 20
      */
     NATIVEBUFFER_PIXEL_FMT_Y8 = 40,
     /**
-     * @brief Y16 format.
+     * Y16 format
      * @since 20
      */
     NATIVEBUFFER_PIXEL_FMT_Y16 = 41,
     /**
-     * @brief vender mask format.
+     * vender mask format
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_VENDER_MASK = 0X7FFF0000,
-    /** @brief Invalid format.*/
+    /** Invalid pixel format */
     NATIVEBUFFER_PIXEL_FMT_BUTT = 0X7FFFFFFF
 } OH_NativeBuffer_Format;
 

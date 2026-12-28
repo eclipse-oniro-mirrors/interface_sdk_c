@@ -591,15 +591,15 @@ typedef enum OH_NativeBuffer_Format {
      */
     NATIVEBUFFER_PIXEL_FMT_RAW10,
     /**
-     * @brief RGBA16 float格式。
-     * @since 15
-     */
-    NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT,
-    /**
      * @brief BLOB格式。
      * @since 15
      */
     NATIVEBUFFER_PIXEL_FMT_BLOB,
+    /**
+     * @brief RGBA16 float格式。
+     * @since 15
+     */
+    NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT,
     /**
      * @brief Y8格式。
      * @since 20
