@@ -603,7 +603,6 @@ Camera_ErrorCode OH_PhotoOutput_CreatePhotoCaptureSettingExt(Camera_PhotoOutput*
  * @param compressionQuality 图片压缩质量，取值范围（1, 100），取值越大生成的图片质量越高，1 为最低质量，100 为最高质量。
  * @return CAMERA_OK：方法调用成功。
  *     <br>CAMERA_INVALID_ARGUMENT：参数丢失或参数类型不正确。
- *     <br>CAMERA_OPERATION_NOT_ALLOWED：操作不允许。
  * @since 26.0.0
  */
 Camera_ErrorCode OH_PhotoCaptureSettingExt_SetCompressionQuality(
@@ -616,7 +615,6 @@ Camera_ErrorCode OH_PhotoCaptureSettingExt_SetCompressionQuality(
  * @param rotation 图像旋转角度，定义在{@link Camera_ImageRotation}枚举中。
  * @return CAMERA_OK：方法调用成功。
  *     <br>CAMERA_INVALID_ARGUMENT：参数丢失或参数类型不正确。
- *     <br>CAMERA_OPERATION_NOT_ALLOWED：操作不允许。
  * @since 26.0.0
  */
 Camera_ErrorCode OH_PhotoCaptureSettingExt_SetImageRotation(OH_Camera_PhotoCaptureSettingExt* photoCaptureSettingExt,
@@ -629,7 +627,6 @@ Camera_ErrorCode OH_PhotoCaptureSettingExt_SetImageRotation(OH_Camera_PhotoCaptu
  * @param mirror 镜像效果开关。true表示启用，false表示禁用。
  * @return CAMERA_OK：方法调用成功。
  *     <br>CAMERA_INVALID_ARGUMENT：参数丢失或参数类型不正确。
- *     <br>CAMERA_OPERATION_NOT_ALLOWED：操作不允许。
  * @since 26.0.0
  */
 Camera_ErrorCode OH_PhotoCaptureSettingExt_SetMirror(OH_Camera_PhotoCaptureSettingExt* photoCaptureSettingExt,
@@ -652,7 +649,6 @@ Camera_ErrorCode OH_PhotoOutput_DestroyPhotoCaptureSettingExt(OH_Camera_PhotoCap
  * @param location 图片位置，定义在{@link Camera_Location}。
  * @return CAMERA_OK：方法调用成功。
  *     <br>CAMERA_INVALID_ARGUMENT：参数丢失或参数类型不正确。
- *     <br>CAMERA_OPERATION_NOT_ALLOWED：操作不允许。
  * @since 26.0.0
  */
 Camera_ErrorCode OH_PhotoCaptureSettingExt_SetLocation(OH_Camera_PhotoCaptureSettingExt* photoCaptureSettingExt,
