@@ -100,7 +100,7 @@ OH_Drawing_ErrorCode OH_Drawing_RecordCmdUtilsBeginRecording(OH_Drawing_RecordCm
  * **OH_DRAWING_SUCCESS** if the operation is successful.
  * **OH_DRAWING_ERROR_INVALID_PARAMETER** if either **recordCmdUtils** or **recordCmd** is NULL.
  * **OH_DRAWING_ERROR_ALLOCATION_FAILED** if the system memory is insufficient.
- * @release native_drawing/drawing_record_cmd.h/OH_Drawing_RecordCmdDestroy {recordCmd}
+ * @release drawing_record_cmd/OH_Drawing_RecordCmdDestroy {recordCmd}
  * @since 13
  * @version 1.0
  */
