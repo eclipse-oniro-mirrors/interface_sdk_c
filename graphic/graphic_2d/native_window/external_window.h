@@ -17,23 +17,23 @@
  * @addtogroup NativeWindow
  * @{
  *
- * @brief Provides the native window capability for connection to the EGL.
+ * @brief Defines functions for obtaining and using NativeWindow.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
  * @since 8
- * @version 1.0
  */
 
 /**
- * @file external_window.h
+ * @file external_window.h 
  *
- * @brief Defines the functions for obtaining and using a native window.
- *
+ * @brief Defines functions for obtaining and using NativeWindow. Based on the producer-consumer model, NativeWindow
+ * manages the application, writing, and consumption of graphics buffers through buffer queues. Developers apply for
+ * OHNativeWindowBuffer through OHNativeWindow, write content to the buffer, and send the content to the buffer queue
+ * for consumers to use. For details, see Native Window Development Guide(C/C++)](
+ * docroot://graphics/native-window-guidelines.md).
  * @kit ArkGraphics2D
  * @library libnative_window.so
  * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
  * @since 8
- * @version 1.0
  */
 
 #ifndef NDK_INCLUDE_EXTERNAL_NATIVE_WINDOW_H_
@@ -42,142 +42,102 @@
 #include <stdint.h>
 #include "buffer_handle.h"
 #include "../native_buffer/buffer_common.h"
+#include "IPCKit/ipc_cparcel.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-/**
- * @brief Provides native buffer capability.
- * @since 9
- */
-typedef struct OH_NativeBuffer OH_NativeBuffer;
 
 /**
- * @brief Defines the ipc parcel.
- *
- * @since 12
- * @version 1.0
- */
-typedef struct OHIPCParcel OHIPCParcel;
-
-/**
- * @brief native window.
- * @since 8
- */
-struct NativeWindow;
-
-/**
- * @brief native window buffer.
- * @since 8
- */
-struct NativeWindowBuffer;
-
-/**
- * @brief define the new type name OHNativeWindow for struct NativeWindow.
- * @since 8
- */
-typedef struct NativeWindow OHNativeWindow;
-
-/**
- * @brief define the new type name OHNativeWindowBuffer for struct NativeWindowBuffer.
- * @since 8
- */
-typedef struct NativeWindowBuffer OHNativeWindowBuffer;
-
-/**
- * @brief indicates a dirty region where content is updated.
+ * @brief Indicates the rectangular area(dirty area) where the contents of the local window OHNativeWindow need to be
+ * updated.
  * @since 8
  */
 typedef struct Region {
-    /** if rects is nullptr, fill the Buffer dirty size by default */
-    struct Rect {
+    /** @brief If rects is a null pointer nullptr, the default buffer size is dirty.*/
+    struct {
         int32_t x;
         int32_t y;
         uint32_t w;
         uint32_t h;
-    } *rects;
-    /** if rectNumber is 0, fill the Buffer dirty size by default */
+    } Rect *rects;
+    /** @brief If rectNumber is 0, the default buffer size is dirty.*/
     int32_t rectNumber;
 }Region;
 
 /**
- * @brief Describes a rectangle with int32_t coordinates and dimensions.
+ * @brief Rectangular area in the screen coordinate system, which is described by the coordinate of the upper left
+ * corner and the width and height. The unit is pixel(px).
  *
- * Used by {@link SET_SCREEN_INFO} and {@link GET_SCREEN_INFO} operation codes
- * of {@link OH_NativeWindow_NativeWindowHandleOpt} to carry per-frame offset/size
- * and original-in-screen offset/size.
- *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
  * @since 26.1.0
  */
 typedef struct OH_NativeWindow_ScreenInfoRect {
     /**
-     * x offset in pixels
+     * @brief X-axis coordinate of a matrix object. The coordinate origin is the upper left corner of the screen, and
+     * the X-axis right is positive.
      * @since 26.1.0
      */
     int32_t x;
     /**
-     * y offset in pixels
+     * @brief Indicates the Y-axis coordinate of a matrix object. The coordinate origin is the upper left corner of the
+     * screen, and the Y-axis downward is positive.
      * @since 26.1.0
      */
     int32_t y;
     /**
-     * width in pixels
+     * @brief The width of the rectangular object.
      * @since 26.1.0
      */
     int32_t w;
     /**
-     * height in pixels
+     * @brief The height of the rectangular object.
      * @since 26.1.0
      */
     int32_t h;
 } OH_NativeWindow_ScreenInfoRect;
 
 /**
- * @brief Indicates the operation code in the function OH_NativeWindow_NativeWindowHandleOpt.
+ * @brief 
+The opcode in the OH_NativeWindow_NativeWindowHandleOpt() function.
  * @since 8
  */
 typedef enum NativeWindowOperation {
     /**
-     * set native window buffer geometry,
-     * variable parameter in function is
-     * [in] int32_t width, [in] int32_t height
+     * @brief Sets the geometry of the local window buffer. The variable parameter in the function is
+     * [in] int32_t width, [out] int32_t height.
+     * Note: The sequence of the width and height is different from that of the obtained width and height.
      */
     SET_BUFFER_GEOMETRY,
     /**
-     * get native window buffer geometry,
-     * variable parameter in function is
-     * [out] int32_t *height, [out] int32_t *width
+     * @brief Obtains the geometry of the local window buffer. The variable parameter in the function is
+     * [in] int32_t *height, [out] int32_t *width.
+     * Note: The obtained width and height sequence is different from the configured width and height sequence.
      */
     GET_BUFFER_GEOMETRY,
     /**
-     * get native window buffer format,
-     * variable parameter in function is
-     * [out] int32_t *format, the enumeration value refers to {@link OH_NativeBuffer_Format}.
+     * @brief Obtains the local window buffer format. The variable parameter in the function is [out] int32_t *format.
+     * For details about the value, see {@link OH_NativeBuffer_Format} enumerated value.
      */
     GET_FORMAT,
     /**
-     * set native window buffer format,
-     * variable parameter in function is
-     * [in] int32_t format, the enumeration value refers to {@link OH_NativeBuffer_Format}.
+     * @brief Sets the local window buffer format. The variable parameter in the function is [in] int32_t format. For
+     * details about the value, see {@link OH_NativeBuffer_Format} enumerated value.
      */
     SET_FORMAT,
     /**
-     * get native window buffer usage,
-     * variable parameter in function is
-     * [out] uint64_t *usage, the enumeration value refers to {@link OH_NativeBuffer_Usage}.
+     * @brief Obtains the read/write mode of the local window. The variable parameter in the function is [out] uint64_t
+     * *usage. For details about the value, see {@link OH_NativeBuffer_Usage} enumerated value.
      */
     GET_USAGE,
     /**
-     * set native window buffer usage,
-     * variable parameter in function is
-     * [in] uint64_t usage, the enumeration value refers to {@link OH_NativeBuffer_Usage}.
+     * @brief 
+Sets the read/write mode of the local window buffer. The variable parameter in the function is [in] uint64_t
+     * usage. For details about the value, see {@link OH_NativeBuffer_Usage} enumerated value.
      */
     SET_USAGE,
     /**
-     * set native window buffer stride,
-     * variable parameter in function is
-     * [in] int32_t stride.
+     * @brief 
+Sets the stride of the local window buffer. The variable parameter in the function is [out] int32_t stride.
      * @deprecated since 16
      */
     SET_STRIDE,
@@ -191,510 +151,551 @@ typedef enum NativeWindowOperation {
      */
     GET_STRIDE,
     /**
-     * set native window buffer swap interval,
-     * variable parameter in function is
-     * [in] int32_t interval.
+     * @brief 
+Sets the buffer exchange interval of the local window. The variable parameter in the function is [in] int32_t interval.
      */
     SET_SWAP_INTERVAL,
     /**
-     * get native window buffer swap interval,
-     * variable parameter in function is
-     * [out] int32_t *interval.
+     * @brief Obtains the local window buffer exchange interval. The variable parameter in the function is [out] int32_t
+     * *interval.
      */
     GET_SWAP_INTERVAL,
     /**
-     * set the timeout in milliseconds when the native window requests a buffer,
-     * the default value is 3000 milliseconds when not set,
-     * variable parameter in function is
-     * [in] int32_t timeout, in milliseconds.
+     * @brief Sets the timeout duration of the local window request buffer. The default value is 3000 ms. The variable
+     * parameter in the function is [in] int32_t timeout, in milliseconds.
      */
     SET_TIMEOUT,
     /**
-     * get the timeout in milliseconds when the native window requests a buffer,
-     * the default value is 3000 milliseconds when not set,
-     * variable parameter in function is
-     * [out] int32_t *timeout, in milliseconds.
+     * @brief Timeout interval for obtaining the local window request buffer. The default value is 3000 ms. The variable
+     * parameter in the function is [out] int32_t *timeout, in milliseconds.
      */
     GET_TIMEOUT,
     /**
-     * set native window buffer colorGamut,
-     * variable parameter in function is
-     * [in] int32_t colorGamut, the enumeration value refers to {@link OH_NativeBuffer_ColorGamut}.
+     * @brief Sets the color space of the local window buffer. The variable parameter in the function is [in] int32_t
+     * colorGamut. For details about the value, see {@link OH_NativeBuffer_ColorGamut} enumerated value.
      */
     SET_COLOR_GAMUT,
     /**
-     * get native window buffer colorGamut,
-     * variable parameter in function is
-     * [out] int32_t *colorGamut, the enumeration value refers to {@link OH_NativeBuffer_ColorGamut}.
+     * @brief Obtains the color space of the local window buffer. The variable parameter in the function is [out]
+     * int32_t *colorGamut. For details about the value, see {@link OH_NativeBuffer_ColorGamut} enumerated value.
      */
     GET_COLOR_GAMUT,
     /**
-     * set native window buffer transform,
-     * variable parameter in function is
-     * [in] int32_t transform, the enumeration value refers to {@link OH_NativeBuffer_TransformType}.
+     * @brief 
+Sets the local window buffer transformation. The variable parameter in the function is [in] int32_t transform.
+     * For details about the value, see {@link OH_NativeBuffer_TransformType} enumerated value.
      */
     SET_TRANSFORM,
     /**
-     * get native window buffer transform,
-     * variable parameter in function is
-     * [out] int32_t *transform, the enumeration value refers to {@link OH_NativeBuffer_TransformType}.
+     * @brief Obtains the local window buffer transformation. The variable parameter in the function is [out] int32_t
+     * *transform. For details about the value, see {@link OH_NativeBuffer_TransformType} enumerated value.
      */
     GET_TRANSFORM,
     /**
-     * set native window buffer uiTimestamp,
-     * variable parameter in function is
-     * [in] uint64_t uiTimestamp.
+     * @brief Sets the UI timestamp of the local window buffer. The variable parameter in the function is [in] uint64_t
+     * uiTimestamp.
      */
     SET_UI_TIMESTAMP,
     /**
-     * get native window bufferqueue size,
-     * variable parameter in function is
-     * [out] int32_t *size.
+     * @brief 
+Obtains the buffer queue size. The variable parameter in the function is [out] int32_t *size.
      * @since 12
      */
     GET_BUFFERQUEUE_SIZE,
     /**
-     * set surface source type,
-     * variable parameter in function is
-     * [in] int32_t sourceType, the enumeration value refers to {@link OHSurfaceSource}.
+     * @brief Sets the local window content source. The variable parameter in the function is [in] int32_t sourceType.
+     * For details about the value, see {@link OHSurfaceSource} enumerated value.
      * @since 12
      */
     SET_SOURCE_TYPE,
     /**
-     * get surface source type,
-     * variable parameter in function is
-     * [out] int32_t *sourceType, the enumeration value refers to {@link OHSurfaceSource}.
+     * @brief Obtains the source of the local window content. The variable parameter in the function is [out] int32_t
+     * *sourceType. For details about the value, see {@link OHSurfaceSource} enumerated value.
      * @since 12
      */
     GET_SOURCE_TYPE,
     /**
-     * set app framework type,
-     * variable parameter in function is
-     * [in] char* frameworkType. maximum length is 64 bytes, otherwise the setting fails.
+     * @brief Specifies the name of the local window application framework. The variable parameter in the function is
+     * [in] char* frameworkType, which supports a maximum of 64 bytes.
      * @since 12
      */
     SET_APP_FRAMEWORK_TYPE,
     /**
-     * get app framework type,
-     * variable parameter in function is
+     * @brief Obtains the name of the local window application framework. The variable parameter in the function is
      * [out] char** frameworkType.
      * @since 12
      */
     GET_APP_FRAMEWORK_TYPE,
     /**
-     * set hdr white point brightness,
-     * variable parameter in function is
-     * [in] float brightness. the value range is 0.0f to 1.0f.
+     * @brief Sets the HDR white point luminance. The variable parameter in the function is [in] float brightness. The
+     * value range is [0.0f, 1.0f].
      * @since 12
      */
     SET_HDR_WHITE_POINT_BRIGHTNESS,
     /**
-     * set sdr white point brightness,
-     * variable parameter in function is
-     * [in] float brightness. the value range is 0.0f to 1.0f.
+     * @brief Sets the brightness of the SDR white point. The variable parameter in the function is [in] float
+     * brightness. The value range is [0.0f, 1.0f].
      * @since 12
      */
     SET_SDR_WHITE_POINT_BRIGHTNESS,
     /**
-     * Set native window buffer desiredPresentTimestamp, indicates the desired time to present the buffer.\n
-     * Which should be generated by std::chrono::steady_clock in nanoseconds.\n
-     * It is only effective when RenderService is the consumer.\n
-     * The buffer will wait until desiredPresentTimestamp is reached before being consumed and displayed.\n
-     * If multiple buffers reach desiredPresentTimestamp, the earlier buffer will be dropped.\n
-     * This Operation should be called before calling <b>OH_NativeWindow_NativeWindowFlushBuffer</b>.\n
-     * If desiredPresentTimestamp is greater than 1 second of the consumer-provided timestamp,
-     * the desiredPresentTimestamp will be ignored.\n
-     * Variable parameter in function is
-     * [in] int64_t desiredPresentTimestamp.
+     * @brief 
+Sets the timestamp of the expected display time in the local window buffer. The timestamp takes effect only when
+     * RenderService is the consumer of the local window. After this operation is performed, the timestamp takes effect
+     * only after <b>OH_NativeWindow_NativeWindowFlushBuffer()</b> is invoked. The producer saves the buffer to the
+     * queue next time. The buffer is consumed by the RenderService and displayed on the screen only after the expected
+     * display time reaches the specified value. If multiple producers put buffers in the buffer queue,
+     * desiredPresentTimestamp is set for all buffers and the expected display time reaches, the buffers that enter the
+     * queue earlier will be discarded by the consumer. If the expected display time is more than 1 second greater than
+     * the consumer-provided time, the expected display timestamp is ignored. The variable parameter in the function is
+     * [in] int64_t desiredPresentTimestamp. The value range is greater than 0. The value is generated by the
+     * std::chrono::steady_clock standard library clock and the unit is nanosecond.
      * @since 13
      */
     SET_DESIRED_PRESENT_TIMESTAMP = 24,
     /**
-     * Set dma buffer name,
-     * variable parameter in function is
-     * [in] const char* name. The dma buffer name string. The name must start with a letter,
-     * only contain letters or digits, and be no longer than 64 bytes.
+     * @brief Sets the DMA buffer name. After this operation code is used to set a name, the name of the buffer applied
+     * for by {@link OH_NativeWindow_NativeWindowRequestBuffer} is used. The name is recorded in the kernel DMA-BUF
+     * information to locate the source of the buffer during memory leakage check. The DMA buffer(Direct Memory Access
+     * Buffer, direct memory access buffer) is a memory that can be shared by multiple processes and hardware. The
+     * graphics buffer corresponding to the OHNativeWindowBuffer is allocated based on the kernel DMA-BUF mechanism. The
+     * variable parameter in the function is [in] const char* name, which must start with a letter and contain only
+     * letters and digits. The length cannot exceed 64 bytes. The <!--RP1--> development board <!--RP1End--> supports a
+     * maximum of 31 bytes.
      * @since 26.0.1
      */
     OH_NATIVEWINDOW_SET_DMABUFFER_NAME = 25,
     /**
-     * Set native window screen info, includes current-frame rect,
-     * original-in-screen rect and free-form rotation angle in degree.
-     * variable parameters in function are
-     * [in] const OH_NativeWindow_ScreenInfoRect *currentFrameRect,
-     * [in] const OH_NativeWindow_ScreenInfoRect *originalRect,
-     * [in] float angle (range 0.0f to 360.0f).
-     *
-     * Note: the variadic entrypoint always returns GSERROR_OK to the caller;
-     * IPC errors are written into the reply parcel by the consumer-side stub
-     * but are NOT propagated back through the variadic handler.
+     * @brief Sets the screen information of the local window. Use {@link OH_NativeWindow_ScreenInfoRect} to set the offset
+     * and size of the valid area of the current frame in the buffer and the offset and size of the valid area of the
+     * current frame in the buffer. In addition, you need to set a rotation angle(in degrees). <br/>This operation code must
+     * be used together with {@link OH_NativeBuffer_GetScreenInfo} or {@link OH_NativeImage_GetScreenInfo} to obtain the
+     * screen information. The variable parameters in the function are [in] const OH_NativeWindow_ScreenInfoRect
+     * *currentFrameRect, [in] const OH_NativeWindow_ScreenInfoRect *originalRect, and [in] float angle.
      * @since 26.1.0
      */
     OH_NATIVEWINDOW_SET_SCREEN_INFO = 26,
     /**
-     * Get native window screen info previously set via SET_SCREEN_INFO.
-     * variable parameters in function are
+     * @brief Obtains the local window screen information set by {@link OH_NATIVEWINDOW_SET_SCREEN_INFO}.
+     * The variable parameter in the function is
      * [out] OH_NativeWindow_ScreenInfoRect *currentFrameRect,
      * [out] OH_NativeWindow_ScreenInfoRect *originalRect,
      * [out] float *angle.
-     *
-     * Note: same variadic-return limitation as SET_SCREEN_INFO applies.
+     * Note: The variable parameters indicate the current frame offset and size, the original screen offset and size,
+     * and the rotation angle(in degrees).
      * @since 26.1.0
      */
-    OH_NATIVEWINDOW_GET_SCREEN_INFO = 27,
+    OH_NATIVEWINDOW_GET_SCREEN_INFO = 27
 } NativeWindowOperation;
 
 /**
- * @brief Indicates Scaling Mode.
+ * @brief 
+Zoom mode.
  * @since 9
  * @deprecated since 10
  * @useinstead OHScalingModeV2
  */
 typedef enum {
     /**
-     * the window content is not updated until a buffer of
-     * the window size is received
+     * @brief The window contents cannot be updated until a buffer of the window size is received.
      */
     OH_SCALING_MODE_FREEZE = 0,
     /**
-     * the buffer is scaled in two dimensions to match the window size
+     * @brief The buffer is scaled in 2D to match the window size.
      */
     OH_SCALING_MODE_SCALE_TO_WINDOW,
     /**
-     * the buffer is uniformly scaled so that the smaller size of
-     * the buffer matches the window size
+     * @brief Buffers are uniformly scaled so that the smaller size of the buffer matches the window size.
      */
     OH_SCALING_MODE_SCALE_CROP,
     /**
-     * the window is clipped to the size of the buffer's clipping rectangle
-     * pixels outside the clipping rectangle are considered fully transparent.
+     * @brief The window is cropped to the size of the buffer crop rectangle, and pixels outside the crop rectangle are
+     * treated as completely transparent.
      */
-    OH_SCALING_MODE_NO_SCALE_CROP,
+    OH_SCALING_MODE_NO_SCALE_CROP
 } OHScalingMode;
 
 /**
- * @brief Indicates Scaling Mode.
+ * @brief Enumeration of the rendering scaling mode. The display effect of each enumerated item in the following table
+ * is implemented based on the {@link ARKUI_RENDER_FIT_RESIZE_FILL} enumerated value of {@link ArkUI_RenderFit}. If this
+ * parameter is set to another enumerated value of ArkUI_RenderFit, the actual display effect of the buffer may be
+ * different from that described in the following table.
  * @since 12
  */
 typedef enum {
     /**
-     * the window content is not updated until a buffer of
-     * the window size is received
+     * @brief Freezes the window. The window content is not updated until a buffer equal to the window size is received.
      */
     OH_SCALING_MODE_FREEZE_V2 = 0,
     /**
-     * the buffer is scaled in two dimensions to match the window size
+     * @brief The buffer is pulled and scaled to match the window size.
      */
     OH_SCALING_MODE_SCALE_TO_WINDOW_V2,
     /**
-     * the buffer is uniformly scaled so that the smaller size of
-     * the buffer matches the window size
+     * @brief The buffer is scaled to the original scale so that the smaller side of the buffer matches the window, and
+     * the portion of the longer side beyond the window is considered transparent.
      */
     OH_SCALING_MODE_SCALE_CROP_V2,
     /**
-     * the window is clipped to the size of the buffer's clipping rectangle
-     * pixels outside the clipping rectangle are considered fully transparent.
+     * @brief Crops the buffer by window size, and pixels outside the crop rectangle are considered completely
+     * transparent.
      */
     OH_SCALING_MODE_NO_SCALE_CROP_V2,
     /**
-     * Adapt to the buffer and scale proportionally to the buffer size. Prioritize displaying all buffer content.
-     * If the size is not the same as the window size, fill the unfilled area of the window with a background color.
+     * @brief The buffer is scaled to the original scale. Preferentially display all buffer contents. If the scale is
+     * different from the window scale, fills the unfilled area of the window with the background color.
+     * <!--RP1-->Development board <!--RP1End--> does not support this mode.
      */
-    OH_SCALING_MODE_SCALE_FIT_V2,
+    OH_SCALING_MODE_SCALE_FIT_V2
 } OHScalingModeV2;
 
 /**
- * @brief Enumerates the HDR metadata keys.
+ * @brief Enumerates HDR metadata keywords.
  * @since 9
  * @deprecated since 10
  */
 typedef enum {
+    /** @brief X coordinate of the red primary color.*/
     OH_METAKEY_RED_PRIMARY_X = 0,
+    /** @brief Y coordinate of the red primary color.*/
     OH_METAKEY_RED_PRIMARY_Y = 1,
+    /** @brief 
+X coordinate of the green primary color.*/
     OH_METAKEY_GREEN_PRIMARY_X = 2,
+    /** @brief Indicates the Y coordinate of the green primary color.*/
     OH_METAKEY_GREEN_PRIMARY_Y = 3,
+    /** @brief Indicates the X coordinate of the blue base color.*/
     OH_METAKEY_BLUE_PRIMARY_X = 4,
+    /** @brief Indicates the Y coordinate of the blue base color.*/
     OH_METAKEY_BLUE_PRIMARY_Y = 5,
+    /** @brief Indicates the X coordinate of the white point.*/
     OH_METAKEY_WHITE_PRIMARY_X = 6,
+    /** @brief 
+Indicates the Y coordinate of a white point.*/
     OH_METAKEY_WHITE_PRIMARY_Y = 7,
+    /** @brief Maximum brightness.*/
     OH_METAKEY_MAX_LUMINANCE = 8,
+    /** @brief 
+Minimal brightness.*/
     OH_METAKEY_MIN_LUMINANCE = 9,
+    /** @brief 
+Maximum content brightness level.*/
     OH_METAKEY_MAX_CONTENT_LIGHT_LEVEL = 10,
+    /** @brief Maximum frame average luminance level.*/
     OH_METAKEY_MAX_FRAME_AVERAGE_LIGHT_LEVEL = 11,
+    /** @brief HDR10 Plus。*/
     OH_METAKEY_HDR10_PLUS = 12,
-    OH_METAKEY_HDR_VIVID = 13,
+    /** @brief Vivid。*/
+    OH_METAKEY_HDR_VIVID = 13
 } OHHDRMetadataKey;
 
 /**
- * @brief Defines the HDR metadata.
+ * @brief Definition of the HDR metadata structure.
  * @since 9
  * @deprecated since 10
  */
 typedef struct {
+    /** @brief HDR metadata keyword.*/
     OHHDRMetadataKey key;
+    /** @brief Value corresponding to the keyword.*/
     float value;
 } OHHDRMetaData;
 
 /**
- * @brief Defines the ExtData Handle
+ * @brief Defines the extended data handle structure.
  * @since 9
  * @deprecated since 10
  */
 typedef struct OHExtDataHandle {
-    /**< Handle fd, -1 if not supported */
+    /** @brief Handle Fd. - 1 indicates not supported.*/
     int32_t fd;
-    /**< the number of reserved integer value */
+    /** @brief Number of Reserve arrays.*/
     uint32_t reserveInts;
-    /**< the reserved data */
+    /** @brief Reserve array.*/
     int32_t reserve[0];
 } OHExtDataHandle;
 
 /**
- * @brief Indicates the source type of surface.
+ * @brief Local window content source type enumeration.
  * @since 12
  */
 typedef enum {
-    /*
-     * the default source type of surface.
+    /**
+     * @brief Default source of window content.
      */
     OH_SURFACE_SOURCE_DEFAULT = 0,
-    /*
-     * the surface is created by ui.
+    /**
+     * @brief The window content comes from the UI.
      */
     OH_SURFACE_SOURCE_UI,
-    /*
-     * the surface is created by game.
+    /**
+     * @brief The window content comes from the game.
      */
     OH_SURFACE_SOURCE_GAME,
-    /*
-     * the surface is created by camera.
+    /**
+     * @brief The window content comes from the camera.
      */
     OH_SURFACE_SOURCE_CAMERA,
-    /*
-     * the surface is created by video.
+    /**
+     * @brief 
+The window content is from the video.
      */
-    OH_SURFACE_SOURCE_VIDEO,
+    OH_SURFACE_SOURCE_VIDEO
 } OHSurfaceSource;
 
 /**
- * @brief Creates a <b>OHNativeWindow</b> instance. A new <b>OHNativeWindow</b> instance is created each time this function is called.
+ * @brief Creates an OHNativeWindow instance. Each call produces a new OHNativeWindow instance.
+ * Note: This interface is unavailable and can be created using {@link OH_NativeImage_AcquireNativeWindow} or
+ * XComponent.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param pSurface Indicates the pointer to a <b>ProduceSurface</b>. The type is a pointer to <b>sptr<OHOS::Surface></b>.
- * @return Returns the pointer to the <b>OHNativeWindow</b> instance created.
+ *
+ * @param pSurface [in] A pointer to ProducerSurface of the sptr<OHOS::Surface> type.
+ * @return Returns a pointer to a structure instance of {@link OHNativeWindow}.
  * @since 8
- * @version 1.0
  * @deprecated since 12
  */
 OHNativeWindow* OH_NativeWindow_CreateNativeWindow(void* pSurface);
 
 /**
- * @brief Decreases the reference count of a <b>OHNativeWindow</b> instance by 1,
- * and when the reference count reaches 0, destroys the instance.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief The value of reference counting of the OHNativeWindow object is decreased by 1. When the reference count is 0,
+ * the OHNativeWindow object is destructed. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
  * @since 8
- * @version 1.0
  */
 void OH_NativeWindow_DestroyNativeWindow(OHNativeWindow* window);
 
 /**
- * @brief Creates a <b>OHNativeWindowBuffer</b> instance. A new <b>OHNativeWindowBuffer</b> instance is created each time this function is called.
+ * @brief Creates an OHNativeWindowBuffer instance. Each call will generate a new OHNativeWindowBuffer instance.
+ * Note: This interface is unavailable and is replaced by
+ * {@link OH_NativeWindow_CreateNativeWindowBufferFromNativeBuffer}.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param pSurfaceBuffer Indicates the pointer to a produce buffer. The type is <b>sptr<OHOS::SurfaceBuffer></b>.
- * @return Returns the pointer to the <b>OHNativeWindowBuffer</b> instance created.
+ *
+ * @param pSurfaceBuffer [in] Pointer to the producer buffer. The type is sptr<OHOS::SurfaceBuffer>.
+ * @return Returns a pointer to a structure instance of {@link OHNativeWindowBuffer}.
  * @since 8
- * @version 1.0
  * @deprecated since 12
  * @useinstead OH_NativeWindow_CreateNativeWindowBufferFromNativeBuffer
  */
 OHNativeWindowBuffer* OH_NativeWindow_CreateNativeWindowBufferFromSurfaceBuffer(void* pSurfaceBuffer);
 
 /**
- * @brief Creates a <b>OHNativeWindowBuffer</b> instance.\n
- * A new <b>OHNativeWindowBuffer</b> instance is created each time this function is called.\n
- * This interface needs to be used in conjunction with <b>OH_NativeWindow_DestroyNativeWindowBuffer</b>,
- * otherwise memory leaks will occur.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Creates an OHNativeWindowBuffer instance. Each call will generate a new OHNativeWindowBuffer instance. This
+ * interface must be used together with the {@link OH_NativeWindow_DestroyNativeWindowBuffer} interface. Otherwise,
+ * memory leakage occurs. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param nativeBuffer Indicates the pointer to a native buffer. The type is <b>OH_NativeBuffer*</b>.
- * @return Returns the pointer to the <b>OHNativeWindowBuffer</b> instance created.
+ * @param nativeBuffer [in] A pointer to {@link OH_NativeBuffer}.
+ * @return Returns a pointer to a structure instance of {@link OHNativeWindowBuffer}.
  * @since 11
- * @version 1.0
  */
 OHNativeWindowBuffer* OH_NativeWindow_CreateNativeWindowBufferFromNativeBuffer(OH_NativeBuffer* nativeBuffer);
 
 /**
- * @brief Decreases the reference count of a <b>OHNativeWindowBuffer</b> instance by 1 and,
- * when the reference count reaches 0, destroys the instance.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief The value of reference counting of the OHNativeWindowBuffer object is decreased by 1. When the reference count
+ * is 0, the OHNativeWindowBuffer object is destructed. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param buffer Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance.
+ * @param buffer [in] Pointer to an OHNativeWindowBuffer structure instance.
  * @since 8
- * @version 1.0
  */
 void OH_NativeWindow_DestroyNativeWindowBuffer(OHNativeWindowBuffer* buffer);
 
 /**
- * @brief Requests a <b>OHNativeWindowBuffer</b> through a <b>OHNativeWindow</b> instance for content production.\n
- * Before calling this interface, you need to set the width and height of
- * <b>OHNativeWindow</b> through <b>SET_BUFFER_GEOMETRY</b>.\n
- * This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeWindowFlushBuffer</b>,
- * otherwise buffer will be exhausted.\n
- * When the fenceFd is used up, you need to close it.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Apply for an OHNativeWindowBuffer through the OHNativeWindow object for content production. Before calling
+ * this MPI, you need to set the width and height of OHNativeWindow by calling {@link SET_BUFFER_GEOMETRY}. If the width
+ * and height are not set, the default width and height set on the consumer end are used. This interface must be used
+ * together with the {@link OH_NativeWindow_NativeWindowFlushBuffer} interface. Otherwise, the memory will be used up.
+ * When fenceFd is used up, you need to close it. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param buffer Indicates the double pointer to a <b>OHNativeWindowBuffer</b> instance.
- * @param fenceFd Indicates the pointer to a file descriptor handle.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param buffer [out] A pointer to the {@link OHNativeWindowBuffer} pointer(secondary pointer). You can obtain the
+ *     BufferHandle structure by calling OH_NativeWindow_GetBufferHandleFromNative() to access the buffer memory.
+ * @param fenceFd [out] A file descriptor handle used for GPU/CPU synchronization. The values and meanings are as
+ *     follows: Return ≥ 0: The buffer is being used by the GPU. Wait until the file descriptor fenceFd is ready. Return
+ *     - 1: The buffer can be used directly.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li> When the window, buffer, or fenceFd is a null pointer or the window object is invalid,
+ *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>When no buffer is available in the buffer queue, {@link NATIVE_ERROR_NO_BUFFER} is returned. </li>
+ *     <li>If the consumer does not exist, {@link NATIVE_ERROR_NO_CONSUMER} is returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>If no listener is registered on the consumer, {@link NATIVE_ERROR_CONSUMER_NO_LISTENER_REGISTERED} is
+ *     returned. </li>
+ *     <li>If the consumer is connected, {@NATIVE_ERROR_CONSUMER_CONNECTED} is returned. </li>
+ *     <li>When the client is disconnected from the consumer, {@NATIVE_ERROR_CONSUMER_DISCONNECTED} is returned. </li>
+ *     <li>The surface of the window is a null pointer, or the buffer fails to be requested due to unknown reasons.
+ *     Returns {@link NATIVE_ERROR_UNKNOWN}. </li>
+ *     </ul>
  * @since 8
- * @version 1.0
  */
 int32_t OH_NativeWindow_NativeWindowRequestBuffer(OHNativeWindow *window,
     OHNativeWindowBuffer **buffer, int *fenceFd);
 
 /**
- * @brief Flushes the <b>OHNativeWindowBuffer</b> filled with the content to the buffer queue
- * through a <b>OHNativeWindow</b> instance for content consumption.\n
- * The fenceFd will be close by system.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Use the OHNativeWindow to place the OHNativeWindowBuffer of the produced content back to the buffer queue for
+ * content consumption. The system closes fenceFd. You do not need to close fenceFd. This interface is a non-thread-safe
+ * interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param buffer Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance.
- * @param fenceFd Indicates a file descriptor handle, which is used for timing synchronization.
- * @param region Indicates a dirty region where content is updated.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param buffer [in] Pointer to an OHNativeWindowBuffer structure instance.
+ * @param fenceFd [in] A file descriptor handle for synchronizing the timing. The values and meanings are as
+ *     follows: Return - 1: The CPU rendering is complete and the timing synchronization is not required. If the return
+ *     value is greater than or equal to 0, the object is synchronized from the GPU(for example,
+ *     eglDupNativeFenceFDANDROID of the EGL). The peer end needs to synchronize the timing through this fenceFd.
+ * @param region [in] A region structure, indicating a dirty region where content is updated. The maximum number of
+ *     Region.rectNumber is 1000. When rectNumber is less than or equal to 0 or greater than 1000, the entire buffer is
+ *     used as the dirty area. Region.rect uses the lower left corner of the buffer as the coordinate origin.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window or buffer is a null pointer, the window object is invalid, or the surface of the window is a
+ *     null pointer,
+ *     Returns {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li> When the buffer status is not REQUESTED or Attached, {@link NATIVE_ERROR_BUFFER_STATE_INVALID} is returned.
+ *     </li>
+ *     <li>When the buffer is not in the buffer of the queue, {@link NATIVE_ERROR_BUFFER_NOT_IN_CACHE} is returned.
+ *     </li>
+ *     <li> When the buffer or synchronization fence is invalid, {@link NATIVE_ERROR_INVALID_OPERATION} is returned.
+ *     </li>
+ *     <li>If no listener is registered on the consumer, {@link NATIVE_ERROR_CONSUMER_NO_LISTENER_REGISTERED} is
+ *     returned. </li>
+ *     <li>If the consumer does not exist, {@link NATIVE_ERROR_NO_CONSUMER} is returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When the device is disconnected from the consumer, {@link NATIVE_ERROR_CONSUMER_DISCONNECTED} is returned.
+ *     </li>
+ *     <li>When the underlying HDI interface fails to be invoked, {@link NATIVE_ERROR_HDI_ERROR} is returned. </li>
+ *     <li>When sending the display buffer fails, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 8
- * @version 1.0
  */
 int32_t OH_NativeWindow_NativeWindowFlushBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer,
     int fenceFd, Region region);
 
 /**
- * @brief Get the last flushed <b>OHNativeWindowBuffer</b> from a <b>OHNativeWindow</b> instance.
+ * @brief Obtains the OHNativeWindowBuffer that is sent back to the buffer queue last time from the OHNativeWindow.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param buffer Indicates the pointer to a <b>OHNativeWindowBuffer</b> pointer.
- * @param fenceFd Indicates the pointer to a file descriptor handle.
- * @param matrix Indicates the retrieved 4*4 transform matrix.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param buffer [out] Pointer to the OHNativeWindowBuffer structure.
+ * @param fenceFd [out] A pointer to a file descriptor.
+ * @param matrix [out] indicates the retrieved 4 * 4 transformation matrix.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li> When the window, buffer, or fenceFd is a null pointer or the window object is invalid,
+ *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>If there is no buffer for the last display, {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When reading the buffer or transformation matrix fails, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 11
- * @version 1.0
  * @deprecated since 12
  * @useinstead OH_NativeWindow_GetLastFlushedBufferV2
  */
 int32_t OH_NativeWindow_GetLastFlushedBuffer(OHNativeWindow *window, OHNativeWindowBuffer **buffer,
     int *fenceFd, float matrix[16]);
 
- /**
- * @brief Returns the <b>OHNativeWindowBuffer</b> to the buffer queue through a <b>OHNativeWindow</b> instance,
- * without filling in any content. The <b>OHNativeWindowBuffer</b> can be used for another request.\n
- * This interface is a non-thread-safe type interface.\n
+/**
+ * @brief The OHNativeWindow returns the previously applied OHNativeWindowBuffer to the buffer queue for next
+ * application. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param buffer Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param buffer [in] Pointer to an OHNativeWindowBuffer structure instance.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window or buffer is a null pointer, the window object is invalid, or the surface of the window is a
+ *     null pointer,
+ *     Returns {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     </ul>
  * @since 8
- * @version 1.0
  */
 int32_t OH_NativeWindow_NativeWindowAbortBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer);
-
 /**
- * @brief Sets or obtains the attributes of a native window, including the width, height, and content format.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Sets or obtains the attributes of the OHNativeWindow, including the width, height, and content format. This
+ * interface is a non-thread-safe interface. <p><strong>API Description</strong> <strong>Performance
+ * Description</strong> <p> By default, the window buffer in the current operating system is accessed through the CPU.
+ * If the application does not need to use the CPU to access the window buffer data, you can actively disable the CPU
+ * access to improve energy efficiency and reduce power consumption. </p><p>For details about how to optimize the power
+ * consumption of the read and write operations of the data buffer, see
+ * [How to Disable the CPU Access Window Buffer to Reduce Power Consumption](
+ * https://developer.huawei.com/consumer/cn/doc/doccenter-dev-faq/faqs-arkgraphics-2d-14). </p> </p>
  *
- * <p><strong>API Note</strong>
- *
- * <strong>Performance Note</strong>
- * <p>By default, the window buffer in the current operating system is accessed via the CPU. If an application
- * does not need to access the window buffer data using the CPU, it can proactively disable CPU access to
- * enhance energy efficiency and reduce power consumption.
- * </p>
- * <p>For details about how to optimize power consumption for data read/write operations in data buffers,
- * see [How do I proactively disable CPU access to window buffers to reduce power consumption?]{@link https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-arkgraphics-2d-14}.</p>
- * </p>
- *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param code Indicates the operation code, pointer to <b>NativeWindowOperation</b>.
- * @param ... variable parameter, must correspond to code one-to-one.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param code [in] indicates the operation code. For details, see {@link NativeWindowOperation}. Otherwise,
+ *     unexpected behavior may occur.
+ * @param... [in] Variable parameter, which must be the same as the data type corresponding to the operation code.
+ *     The number of input parameters must be transferred strictly according to the operation code prompt. Otherwise,
+ *     undefined behavior may occur.
+ * @return <ul>
+ *     <li>When the interface is successfully executed or the operation code is not in the enumerated range,
+ *     {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, or the surface of the window is null,
+ *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     </ul>
  * @since 8
- * @version 1.0
  */
 int32_t OH_NativeWindow_NativeWindowHandleOpt(OHNativeWindow *window, int code, ...);
 
 /**
- * @brief Obtains the pointer to a <b>BufferHandle</b> of a <b>OHNativeWindowBuffer</b> instance.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Obtain the BufferHandle pointer of the buffer through OHNativeWindowBuffer. This interface is a
+ * non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param buffer Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance.
- * @return Returns the pointer to the <b>BufferHandle</b> instance obtained.
+ * @param buffer [in] Pointer to an OHNativeWindowBuffer structure instance.
+ * @return Returns a pointer to a structure instance of {@link BufferHandle}.
  * @since 8
- * @version 1.0
  */
 BufferHandle *OH_NativeWindow_GetBufferHandleFromNative(OHNativeWindowBuffer *buffer);
 
 /**
- * @brief Adds the reference count of a native object.\n
- * This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeObjectUnreference</b>,
- * otherwise memory leaks will occur.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Add a NativeObject reference counting. This interface must be used together with the
+ * {@link OH_NativeWindow_NativeObjectUnreference} interface. Otherwise, memory leakage occurs. This interface is a
+ * non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param obj Indicates the pointer to a <b>OHNativeWindow</b> or <b>OHNativeWindowBuffer</b> instance.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param obj [in] Pointer to an OHNativeWindow or OHNativeWindowBuffer structure instance.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When obj is a null pointer or is not a valid NativeObject, {@link NATIVE_ERROR_INVALID_ARGUMENTS} is
+ *     returned. </li>
+ *     </ul>
  * @since 8
- * @version 1.0
  */
 int32_t OH_NativeWindow_NativeObjectReference(void *obj);
 
 /**
- * @brief Decreases the reference count of a native object and,
- * when the reference count reaches 0, destroys this object.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Reduce the reference counting of a native object. When the reference count is reduced to 0, the native object
+ * is destructed. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param obj Indicates the pointer to a <b>OHNativeWindow</b> or <b>OHNativeWindowBuffer</b> instance.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param obj [in] Pointer to an OHNativeWindow or OHNativeWindowBuffer structure instance.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When obj is a null pointer or obj is not a valid NativeObject, {@link NATIVE_ERROR_INVALID_ARGUMENTS} is
+ *     returned. </li>
+ *     </ul>
  * @since 8
- * @version 1.0
  */
 int32_t OH_NativeWindow_NativeObjectUnreference(void *obj);
 
 /**
- * @brief Obtains the magic ID of a native object.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Obtains the MagicId of the NativeObject. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param obj Indicates the pointer to a <b>OHNativeWindow</b> or <b>OHNativeWindowBuffer</b> instance.
- * @return Returns the magic ID, which is unique for each native object.
+ * @param obj [in] Pointer to an OHNativeWindow or OHNativeWindowBuffer structure instance.
+ * @return The return value of MagicId is a magic number, which is unique for each NativeObject.
  * @since 8
- * @version 1.0
  */
 int32_t OH_NativeWindow_GetNativeObjectMagic(void *obj);
 
 /**
- * @brief Sets scalingMode of a native window.
+ * @brief Sets the ScalingMode of the OHNativeWindow.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param sequence Indicates the sequence to a produce buffer.
- * @param scalingMode Indicates the enum value to <b>OHScalingMode</b>
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param sequence [in] Sequence of the production buffer.
+ * @param scalingMode [in] Enumerated value OHScalingMode.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, the surface of the window is null, or the scalingMode
+ *     exceeds the valid range,
+ *     Return {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When setting the zoom mode fails, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 9
- * @version 1.0
  * @deprecated since 10
  * @useinstead OH_NativeWindow_NativeWindowSetScalingModeV2
  */
@@ -702,350 +703,462 @@ int32_t OH_NativeWindow_NativeWindowSetScalingMode(OHNativeWindow *window, uint3
                                                    OHScalingMode scalingMode);
 
 /**
- * @brief Sets metaData of a native window.
+ * @brief Sets the OHNativeWindow metadata.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param sequence Indicates the sequence to a produce buffer.
- * @param size Indicates the size of a <b>OHHDRMetaData</b> vector.
- * @param metaData Indicates the pointer to a <b>OHHDRMetaData</b> vector.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param sequence [in] Sequence of the production buffer.
+ * @param size [in] Size of the OHHDRMetaData array. The maximum value is 3000. If the value exceeds 3000, the value
+ *     NATIVE_ERROR_INVALID_ARGUMENT is returned.
+ * @param metaData [in] Pointer to the OHHDRMetaData array.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, the surface of the window is null, the size is less
+ *     than or equal to 0 or greater than 3000, or the metaData is null,
+ *     Return {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When metadata fails to be set, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 9
- * @version 1.0
  * @deprecated since 10
+ * @useinstead OH_NativeBuffer_SetMetadataValue
  */
 int32_t OH_NativeWindow_NativeWindowSetMetaData(OHNativeWindow *window, uint32_t sequence, int32_t size,
                                                 const OHHDRMetaData *metaData);
 
 /**
- * @brief Sets metaDataSet of a native window.
+ * @brief Sets the metadata set of the OHNativeWindow.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param sequence Indicates the sequence to a produce buffer.
- * @param key Indicates the enum value to <b>OHHDRMetadataKey</b>
- * @param size Indicates the size of a uint8_t vector.
- * @param metaDate Indicates the pointer to a uint8_t vector.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param sequence [in] Sequence of the production buffer.
+ * @param key [in] Enumerated value OHHDRMetadataKey.
+ * @param size [in] uint8_t vector size. The maximum value is 3000. If the value exceeds 3000,
+ *     NATIVE_ERROR_INVALID_ARGUMENT is returned.
+ * @param metaDate [in] Pointer to the uint8_t vector.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>The window pointer is null, the window object is invalid, the surface of the window is null, the key is out
+ *     of the valid range, and the size is less than or equal to 0.
+ *     or greater than 3000, if metaData is a null pointer, {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When the metadata set fails to be set, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 9
- * @version 1.0
  * @deprecated since 10
+ * @useinstead OH_NativeBuffer_SetMetadataValue
  */
 int32_t OH_NativeWindow_NativeWindowSetMetaDataSet(OHNativeWindow *window, uint32_t sequence, OHHDRMetadataKey key,
                                                    int32_t size, const uint8_t *metaData);
 
 /**
- * @brief Sets tunnel handle of a native window.
+ * @brief Set TunnelHandle for OHNativeWindow.
+ * Note: API version 10 and later versions are discarded and no substitute API is provided.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param handle Indicates the pointer to a <b>OHExtDataHandle</b>.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ *
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param handle [in] Pointer to OHExtDataHandle.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, the surface of the window is null, or the handle is
+ *     null,
+ *     Returns {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When setting TunnelHandle fails, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 9
- * @version 1.0
  * @deprecated since 10
  */
 int32_t OH_NativeWindow_NativeWindowSetTunnelHandle(OHNativeWindow *window, const OHExtDataHandle *handle);
 
 /**
- * @brief Attach a buffer to an <b>OHNativeWindow</b> instance.\n
- * This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeWindowDetachBuffer</b>,
- * otherwise buffer management will be chaotic.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Add the OHNativeWindowBuffer to the OHNativeWindow. The number of buffers is limited by the configured buffer
+ * queue size. This interface must be used together with the {@link OH_NativeWindow_NativeWindowDetachBuffer} interface.
+ * Otherwise, memory management may be disordered. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to an <b>OHNativeWindow</b> instance.
- * @param buffer Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param buffer [in] Pointer to an OHNativeWindowBuffer structure instance.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window or buffer is a null pointer, the window object is invalid, or the surface of the window is a
+ *     null pointer,
+ *     Return {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>When the buffer is already in the buffer, {@link NATIVE_ERROR_BUFFER_IN_CACHE} is returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When the buffer fails to be attached, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     <li>When the buffer queue is full, {@link NATIVE_ERROR_BUFFER_QUEUE_FULL} is returned. </li>
+ *     <li>When the buffer handle is empty(local path mapping fails), or the buffer handle field transferred across
+ *     processes is tampered with,
+ *     Returns {@link NATIVE_ERROR_INVALID_OPERATION}. </li>
+ *     <li>When the buffer handle is not initialized, {@link NATIVE_ERROR_NOT_INIT} is returned. </li>
+ *     <li> When the buffer fails to map the underlying memory, {@link NATIVE_ERROR_HDI_ERROR}. </li>
+ *     <li>When the underlying interface fails to be invoked, {@link NATIVE_ERROR_API_FAILED}. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_NativeWindowAttachBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer);
 
 /**
- * @brief Detach a buffer from an <b>OHNativeWindow</b> instance.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Detach the OHNativeWindowBuffer from the OHNativeWindow. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to an <b>OHNativeWindow</b> instance.
- * @param buffer Indicates the pointer to a <b>OHNativeWindowBuffer</b> instance.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param buffer [in] Pointer to an OHNativeWindowBuffer structure instance.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window or buffer is a null pointer, the window object is invalid, or the surface of the window is a
+ *     null pointer,
+ *     Return {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>When the buffer status is abnormal, {@link NATIVE_ERROR_BUFFER_STATE_INVALID} is returned. </li>
+ *     <li>When the buffer is not in the buffer, {@link NATIVE_ERROR_BUFFER_NOT_IN_CACHE} is returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When the buffer fails to be detached, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     <li>When the buffer handle is not initialized, {@link NATIVE_ERROR_NOT_INIT} is returned. </li>
+ *     <li>When the underlying interface fails to be invoked, {@link NATIVE_ERROR_API_FAILED}. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_NativeWindowDetachBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer);
 
 /**
- * @brief Get surfaceId from native window.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Obtain the corresponding surfaceId through OHNativeWindow. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to an <b>OHNativeWindow</b> instance.
- * @param surfaceId Indicates the pointer to a surfaceId.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param surfaceId [out] Pointer to the ID of a surface.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, the surface of the window is null, or the surfaceId of
+ *     the window is null,
+ *     Return {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_GetSurfaceId(OHNativeWindow *window, uint64_t *surfaceId);
 
 /**
- * @brief Creates an <b>OHNativeWindow</b> instance.\n
- * This interface needs to be used in conjunction with <b>OH_NativeWindow_DestroyNativeWindow</b>,
- * otherwise memory leaks will occur.\n
- * If there is a concurrent destroy OHNativeWindow, you need to add once and decrement once to the
- * OHNativeWindow reference count through <b>OH_NativeWindow_NativeObjectReference</b> and
- * <b>OH_NativeWindow_NativeObjectUnreference</b>.\n
- * If the surface obtained through surfaceId is created in this process, the surface cannot be obtained
- * across processes.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Create an OHNativeWindow based on surfaceId. This interface must be used together with the
+ * {@link OH_NativeWindow_DestroyNativeWindow} interface. Otherwise, memory leakage occurs. If the OHNativeWindow is
+ * released concurrently, you need to use {@link OH_NativeWindow_NativeObjectReference} and
+ * OH_NativeWindow_NativeObjectUnreference() to increase and decrease reference counting by 1 for the OHNativeWindow.
+ * The surface obtained by using surfaceId must be created in the current process and cannot be obtained across
+ * processes. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param surfaceId Indicates the surfaceId to a surface.
- * @param window indicates the pointer to an <b>OHNativeWindow</b> instance.
- * @return Returns an error code, 0 is Success, otherwise, failed.
+ * @param surfaceId [in] ID of a surface.
+ * @param window [out] Level-2 pointer of an OHNativeWindow structure instance.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window pointer is null or the surface corresponding to surfaceId does not exist,
+ *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_CreateNativeWindowFromSurfaceId(uint64_t surfaceId, OHNativeWindow **window);
 
 /**
- * @brief Sets scalingMode of a native window.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Sets the rendering scaling mode of the OHNativeWindow. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window indicates the pointer to an <b>OHNativeWindow</b> instance.
- * @param scalingMode Indicates the enum value to <b>OHScalingModeV2</b>
- * @return Returns an error code, 0 is Success, otherwise, failed.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param scalingMode [in] An enumerated value of the OHScalingModeV2 type.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, the surface of the window is null, or the scalingMode
+ *     exceeds the valid range,
+ *     Returns {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_NativeWindowSetScalingModeV2(OHNativeWindow *window, OHScalingModeV2 scalingMode);
 
 /**
- * @brief Set native window buffer hold.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief The single-frame buffer mechanism is enabled. A frame is buffered in advance and the display is delayed to
+ * smooth the frame rate fluctuation. After this function is enabled, the system reserves a frame buffer as the buffer.
+ * The frame is displayed on the screen after a display period. When extra-long frames or uneven frames occur in
+ * subsequent rendering, the buffered frames can be used to fill in blanks to reduce frame freezing. It is recommended
+ * that this function be invoked before a rendering peak is expected to occur to establish buffer protection. The cache
+ * takes effect only once and automatically expires after being consumed. To continuously protect the cache, you need to
+ * invoke this interface again. Applies to scenarios that require high frame rate stability, such as games, animations,
+ * and complex UI rendering. However, one-frame display delay is introduced.(For example, when the refresh rate is 60hz,
+ * the display is delayed by 16.6ms.). It is not recommended that this function be used in high-interaction real-time
+ * scenarios. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to an <b>OHNativeWindow</b> instance.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
  * @since 12
- * @version 1.0
  */
 void OH_NativeWindow_SetBufferHold(OHNativeWindow *window);
 
 /**
- * @brief Write an OHNativeWindow to an OHIPCParcel.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Writes the window object to the IPC serialized object. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to an <b>OHNativeWindow</b> instance.
- * @param parcel Indicates the pointer to an <b>OHIPCParcel</b> instance.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - parcel is NULL or window is NULL.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @param parcel [out] A pointer to the structure instance of {@link OHIPCParcel}.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, the parcel is null or invalid, the surface of the
+ *     window is null, and the producer is null,
+ *     or if writing the serialized object fails, {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_WriteToParcel(OHNativeWindow *window, OHIPCParcel *parcel);
 
 /**
- * @brief Read an OHNativeWindow from an OHIPCParcel.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Reads the window object from the IPC serialized object. This interface creates an OHNativeWindow. When the
+ * window object is used up, developers need to use this interface together with the
+ * {@link OH_NativeWindow_DestroyNativeWindow} interface. Otherwise, memory leakage occurs. This interface is a
+ * non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param parcel Indicates the pointer to an <b>OHIPCParcel</b> instance.
- * @param window Indicates the pointer to an <b>OHNativeWindow</b> instance.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - parcel is NULL or parcel does not contain the window.
+ * @param parcel [in] A pointer to the {@link OHIPCParcel} structure instance.
+ * @param window [out] A second-level pointer to the structure instance of {@link OHNativeWindow}.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When parcel is null, invalid, or window is null, {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>When the remote object fails to be read or the surface fails to be created,
+ *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_ReadFromParcel(OHIPCParcel *parcel, OHNativeWindow **window);
 
 /**
- * @brief Get the last flushed <b>OHNativeWindowBuffer</b> from an <b>OHNativeWindow</b> instance.\n
- * When the fenceFd is used up, you need to close it.\n
- * This interface needs to be used in conjunction with <b>OH_NativeWindow_NativeObjectUnreference</b>,
- * otherwise memory leaks will occur.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Obtains the last OHNativeWindow buffer sent back to the buffer queue from the OHNativeWindow. The difference
+ * between this interface and OH_NativeWindow_GetLastFlushedBuffer() is that the matrix is different. This interface
+ * must be used together with the {@link OH_NativeWindow_NativeObjectUnreference} interface. Otherwise, memory leakage
+ * occurs. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to an <b>OHNativeWindow</b> instance.
- * @param buffer Indicates the pointer to an <b>OHNativeWindowBuffer</b> pointer.
- * @param fenceFd Indicates the pointer to a file descriptor handle.
- * @param matrix Indicates the retrieved 4*4 transform matrix.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window is NULL or buffer is NULL or fenceFd is NULL.
- *     {@link NATIVE_ERROR_BUFFER_STATE_INVALID} 41207000 - buffer state is wrong.
+ * @param window [in] Pointer to an OHNativeWindow structure instance.
+ * @param buffer [out] Pointer to the OHNativeWindowBuffer structure.
+ * @param fenceFd [out] A pointer to a file descriptor.
+ * @param matrix [out] indicates the retrieved 4 * 4 transformation matrix.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window, buffer, or fenceFd is null or the window object is invalid,
+ *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>If there is no buffer for the last display, {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When reading the buffer or transformation matrix fails, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     <li>If this interface is invoked again before the buffer obtained by using this interface is flushed,
+ *     {@link NATIVE_ERROR_BUFFER_STATE_INVALID} is returned. </li>
+ *     <li>When the buffer status sent last time is abnormal, {@link NATIVE_ERROR_UNSUPPORTED} is returned. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
-
 int32_t OH_NativeWindow_GetLastFlushedBufferV2(OHNativeWindow *window, OHNativeWindowBuffer **buffer,
     int *fenceFd, float matrix[16]);
+
 /**
- * @brief Set the color space of the native window.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Sets color space properties for OHNativeWindow. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param colorSpace Indicates the color space of native window, see <b>OH_NativeBuffer_ColorSpace</b>.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window is NULL.
- *     {@link NATIVE_ERROR_BUFFER_STATE_INVALID} 41207000 - Incorrect colorSpace state.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @param colorSpace [in] color space set for OHNativeWindow. The value is obtained from
+ *     {@link OH_NativeBuffer_ColorSpace}.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window pointer is null, the window object is invalid, or the colorSpace is not supported,
+ *     Return {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>When setting the color space fails, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_SetColorSpace(OHNativeWindow *window, OH_NativeBuffer_ColorSpace colorSpace);
 
 /**
- * @brief Get the color space of the native window.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Obtains the OHNativeWindow color space attribute. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param colorSpace Indicates the color space of native window, see <b>OH_NativeBuffer_ColorSpace</b>.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window is NULL.
- *     {@link NATIVE_ERROR_BUFFER_STATE_INVALID} 41207000 - Incorrect colorSpace state.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @param colorSpace [out] color space set for OHNativeWindow. The value is obtained from
+ *     {@link OH_NativeBuffer_ColorSpace}.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, or the colorSpace is null,
+ *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>When the color space is not set or cannot be identified, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_GetColorSpace(OHNativeWindow *window, OH_NativeBuffer_ColorSpace *colorSpace);
 
 /**
- * @brief Set the metadata type of the native window.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Sets the metadata property value for OHNativeWindow. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param metadataKey Indicates the metadata type of native window, see <b>OH_NativeBuffer_MetadataKey</b>.
- * @param size Indicates the size of a uint8_t vector.
- * @param metadata Indicates the pointer to a uint8_t vector.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window or metadata is NULL.
- *     {@link NATIVE_ERROR_BUFFER_STATE_INVALID} 41207000 - Incorrect metadata state.
- *     {@link NATIVE_ERROR_UNSUPPORTED} 50102000 - Unsupported metadata key.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @param metadataKey [in] OHNativeWindow metadata type. The value is obtained from {@link OH_NativeBuffer_MetadataKey}.
+ * @param size [in] uint8_t vector size. For the value range, see {@link OH_NativeBuffer_MetadataKey}.
+ * @param metadata [in] Pointer to the uint8_t vector.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window pointer is null, the window object is invalid, the surface of the window is null, the
+ *     metadata is null, or the size is less than or equal to 0 or greater than 3000,
+ *     Returns {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>If metadataKey is not supported, {@link NATIVE_ERROR_UNSUPPORTED} is returned. </li>
+ *     <li>When metadata fails to be set, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_SetMetadataValue(OHNativeWindow *window, OH_NativeBuffer_MetadataKey metadataKey,
     int32_t size, uint8_t *metadata);
 
 /**
- * @brief Set the metadata type of the native window.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Obtains the value of the OHNativeWindow metadata attribute. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param metadataKey Indicates the metadata type of native window, see <b>OH_NativeBuffer_MetadataKey</b>.
- * @param size Indicates the size of a uint8_t vector.
- * @param metadata Indicates the pointer to a uint8_t vector.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window, metadata, or size is NULL.
- *     {@link NATIVE_ERROR_BUFFER_STATE_INVALID} 41207000 - Incorrect metadata state.
- *     {@link NATIVE_ERROR_UNSUPPORTED} 50102000 - Unsupported metadata key.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @param metadataKey [in] Window metadata type. The value is obtained from {@link OH_NativeBuffer_MetadataKey}.
+ * @param size [out] size of the uint8_t vector. For the value range, see {@link OH_NativeBuffer_MetadataKey}.
+ * @param metadata [out] Level-2 pointer to the uint8_t vector. After the interface is successfully called, the
+ *     caller must release the pointer by using delete[].
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, the surface of the window is null, or the metadata or
+ *     size is null,
+ *     Return {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>If metadataKey is not supported, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     <li>If the metadata type is not supported, {@link NATIVE_ERROR_UNSUPPORTED} is returned. </li>
+ *     <li>When the metadata is empty or the memory copy fails, {@link NATIVE_ERROR_UNKNOWN} is returned. </li>
+ *     </ul>
  * @since 12
- * @version 1.0
  */
 int32_t OH_NativeWindow_GetMetadataValue(OHNativeWindow *window, OH_NativeBuffer_MetadataKey metadataKey,
     int32_t *size, uint8_t **metadata);
 
 /**
- * @brief Clean all <b>OHNativeWindowBuffer</b> caches of this <b>OHNativeWindow</b>
- * This interface is a non-thread-safe type interface.\n
+ * @brief Clears the OHNativeWindowBuffer cache in the OHNativeWindow. Before using this API to clear the cache, ensure
+ * that the OHNativeWindowBuffer has been successfully applied for by calling the
+ * {@link OH_NativeWindow_NativeWindowRequestBuffer} API. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window is NULL.
- *     {@link NATIVE_ERROR_CONSUMER_DISCONNECTED} 41211000 - the consumer is disconnected.
- *     {@link NATIVE_ERROR_BINDER_ERROR} 50401000 - ipc send failed.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, or the surface of the window is null,
+ *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When the consumer is connected, {@link NATIVE_ERROR_CONSUMER_CONNECTED} is returned. </li>
+ *     <li>If the consumer does not exist, {@link NATIVE_ERROR_CONSUMER_DISCONNECTED} is returned. </li>
+ *     </ul>
  * @since 19
- * @version 1.0
  */
 int32_t OH_NativeWindow_CleanCache(OHNativeWindow *window);
 
 /**
- * @brief PreAlloc <b>OHNativeWindowBuffer</b> of this <b>OHNativeWindow</b>
- * This interface is a non-thread-safe type interface.\n
+ * @brief Apply for multiple OHNativeWindowBuffer blocks in advance through the OHNativeWindow object for content
+ * production. Before calling this MPI, you need to set the width and height of OHNativeWindow by calling
+ * {@link OH_NativeWindow_NativeWindowHandleOpt}. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param allocBufferCnt Indicates the count of <b>OHNativeWindowBuffers</b>.
- * @return Returns an error code, 0 is success, otherwise, failed.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @param allocBufferCnt [in] Number of buffers applied in advance. When the value of allocBufferCnt is greater than
+ *     the value of bufferQueueSize, only buffers with the value of bufferQueueSize can be applied for in advance. The
+ *     value of bufferQueueSize can be obtained through {@link OH_NativeWindow_NativeWindowHandleOpt}.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window pointer is null, the window object is invalid, the surface of the window is null, or
+ *     allocBufferCnt is 0,
+ *     Return {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When the buffer queue is full, {@link NATIVE_ERROR_BUFFER_QUEUE_FULL} is returned. </li>
+ *     </ul>
  * @since 22
- * @version 1.0
  */
 int32_t OH_NativeWindow_PreAllocBuffers(OHNativeWindow *window, uint32_t allocBufferCnt);
 
 /**
- * @brief Requests an <b>OHNativeWindowBuffer</b> through an <b>OHNativeWindow</b> instance for content production,\n
- * and lock the <b>OHNativeWindowBuffer</b>, the interface needs to be paired with\n
- * <b>OH_NativeWindow_UnlockAndFlushBuffer</b> for use, after lock, it must be unlocked in order to relock,\n
- * repeatedly lock or unlock will return an illegal operation error code, the interface supports rendering images\n
- * directly through memory read and write on the CPU.
- * This interface is a non-thread-safe type interface.\n
+ * @brief Apply for an OHNativeWindowBuffer through the OHNativeWindow object for content production and lock the
+ * OHNativeWindowBuffer. This interface must be used together with the {@link OH_NativeWindow_UnlockAndFlushBuffer}
+ * interface. After this interface is invoked to lock the OHNativeWindowBuffer, you need to invoke the
+ * OH_NativeWindow_UnlockAndFlushBuffer() interface to unlock the OHNativeWindowBuffer. If this API is invoked to lock
+ * the OHNativeWindowBuffer repeatedly, an error code indicating that the operation is invalid is returned. This API
+ * supports direct rendering of images by reading and writing the memory on the CPU. This interface is a non-thread-safe
+ * interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param region Indicates the info of the dirty region.
- * @param buffer Indicates the pointer to an <b>OHNativeWindowBuffer</b> pointer.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window or buffer is NULL.
- *     {@link NATIVE_ERROR_UNKNOWN} 50002000 - surface of window is NULL.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @param region [in] A region structure, indicating a dirty region where content is updated. The maximum number of
+ *     Region.rectNumber is 1000. When rectNumber is less than or equal to 0 or greater than 1000, the entire buffer is
+ *     used as the dirty area. Region.rect uses the lower left corner of the buffer as the coordinate origin.
+ * @param buffer [out] A secondary pointer to {@link OHNativeWindowBuffer}.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window or buffer is a null pointer, or the window object is invalid,
+ *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>When the surface of the window is null or the buffer fails to be locked, {@link NATIVE_ERROR_UNKNOWN} is
+ *     returned. </li>
+ *     <li>When no buffer is available in the buffer queue, {@link NATIVE_ERROR_NO_BUFFER} is returned. </li>
+ *     <li>If the consumer does not exist, {@link NATIVE_ERROR_NO_CONSUMER} is returned. </li>
+ *     <li>When the device is disconnected from the consumer, {@link NATIVE_ERROR_CONSUMER_DISCONNECTED} is returned.
+ *     </li>
+ *     <li>When the consumer is connected, {@link NATIVE_ERROR_CONSUMER_CONNECTED} is returned. </li>
+ *     <li>If no listener is registered on the consumer, {@link NATIVE_ERROR_CONSUMER_NO_LISTENER_REGISTERED} is
+ *     returned. </li>
+ *     <li>When the buffer handle is abnormal, {@link NATIVE_ERROR_INVALID_OPERATION} is returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When the bottom-layer HDI interface fails to be invoked, {@link NATIVE_ERROR_HDI_ERROR} is returned. </li>
+ *     </ul>
  * @since 23
- * @version 1.0
  */
 int32_t OH_NativeWindow_LockBuffer(OHNativeWindow* window, Region region, OHNativeWindowBuffer** buffer);
 
 /**
- * @brief Flushes the <b>OHNativeWindowBuffer</b> filled with the content to the buffer queue through an \n
- * <b>OHNativeWindow</b> instance for content consumption, and unlock the <b>OHNativeWindowBuffer</b>.
- * This interface is a non-thread-safe type interface.\n
+ * @brief Use the OHNativeWindow to place the OHNativeWindowBuffer of the generated content back to the buffer queue for
+ * content consumption and unlock the OHNativeWindowBuffer. This interface must be used together with the
+ * {@link OH_NativeWindow_LockBuffer} interface. If this API is invoked to unlock the OHNativeWindowBuffer repeatedly,
+ * an error code indicating that the operation is invalid is returned. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window is NULL.
- *     {@link NATIVE_ERROR_UNKNOWN} 50002000 - surface of window is NULL.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window pointer is null or the window object is invalid, {@link NATIVE_ERROR_INVALID_ARGUMENTS} is
+ *     returned. </li>
+ *     <li>If the consumer does not exist, {@link NATIVE_ERROR_NO_CONSUMER} is returned. </li>
+ *     <li>When the buffer status does not allow flushing, {@link NATIVE_ERROR_BUFFER_STATE_INVALID} is returned. </li>
+ *     <li>When the buffer is not in the buffer queue buffer, {@link NATIVE_ERROR_BUFFER_NOT_IN_CACHE} is returned.
+ *     </li>
+ *     <li>If no listener is registered on the consumer, {@link NATIVE_ERROR_CONSUMER_NO_LISTENER_REGISTERED} is
+ *     returned. </li>
+ *     <li>When cross-process communication fails, {@link NATIVE_ERROR_BINDER_ERROR} is returned. </li>
+ *     <li>When the surface of the window is null or fails due to unknown reasons, {@link NATIVE_ERROR_UNKNOWN} is
+ *     returned. </li>
+ *     <li>When the buffer handle is abnormal, {@link NATIVE_ERROR_INVALID_OPERATION} is returned. </li>
+ *     <li>When the consumer is not connected, {@link NATIVE_ERROR_CONSUMER_DISCONNECTED} is returned. </li>
+ *     <li>When the bottom-layer HDI interface fails to be invoked, {@link NATIVE_ERROR_HDI_ERROR} is returned. </li>
+ *     </ul>
  * @since 23
- * @version 1.0
  */
 int32_t OH_NativeWindow_UnlockAndFlushBuffer(OHNativeWindow* window);
 
 /**
- * @brief Set the 3D metadata of the native window.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Sets the 3D metadata attribute value for OHNativeWindow. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param metadataKey Indicates the 3D metadata type of native window, see <b>OH_NativeBuffer_3D_MetadataKey</b>.
- * @param size Indicates the size of a uint8_t vector.
- * @param metadata Indicates the pointer to a uint8_t vector.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window or metadata is NULL.
- *     {@link NATIVE_ERROR_UNKNOWN} 50002000 - set 3D metadata failed.
- *     {@link NATIVE_ERROR_UNSUPPORTED} 50102000 - unsupported metadata key.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @param metadataKey [in] 3D metadata type of OHNativeWindow.
+ * @param size [in] uint8_t vector size.
+ * @param metadata [in] Pointer to the uint8_t vector.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window pointer is null, the window object is invalid, the surface of the window is null, the
+ *     metadata is null, or the size is less than or equal to 0 or greater than 3000,
+ *     Returns {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>When size does not match VideoDimType, {@link NATIVE_ERROR_INVALID_ARGUMENTS} is returned. </li>
+ *     <li>If metadataKey is not supported, {@link NATIVE_ERROR_UNSUPPORTED} is returned. </li>
+ *     <li>When the memory copy fails or the 3D metadata fails to be set, {@link NATIVE_ERROR_UNKNOWN} is returned.
+ *     </li>
+ *     </ul>
  * @since 26.0.0
- * @version 1.0
  */
 int32_t OH_NativeWindow_Set3DMetadataValue(OHNativeWindow *window, OH_NativeBuffer_3D_MetadataKey metadataKey,
     int32_t size, uint8_t *metadata);
 
 /**
- * @brief Get the 3D metadata of the native window.\n
- * This interface is a non-thread-safe type interface.\n
+ * @brief Obtains the 3D metadata attribute value of OHNativeWindow. This interface is a non-thread-safe interface.
  *
- * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param window Indicates the pointer to a <b>OHNativeWindow</b> instance.
- * @param metadataKey Indicates the 3D metadata type of native window, see <b>OH_NativeBuffer_3D_MetadataKey</b>.
- * @param size Indicates the size of a uint8_t vector.
- * @param metadata Indicates the pointer to a uint8_t vector.
- * @return {@link NATIVE_ERROR_OK} 0 - Success.
- *     {@link NATIVE_ERROR_INVALID_ARGUMENTS} 40001000 - window, metadata, or size is NULL.
- *     {@link NATIVE_ERROR_UNKNOWN} 50002000 - copy or allocate memory failed, otherwise get 3D metadata failed.
- *     {@link NATIVE_ERROR_UNSUPPORTED} 50102000 - unsupported metadata key.
+ * @param window [in] A pointer to the {@link OHNativeWindow} structure instance.
+ * @param metadataKey [in] 3D metadata type of OHNativeWindow.
+ * @param size [out] size of the uint8_t vector.
+ * @param metadata [out] Level-2 pointer to the uint8_t vector, which is used as an output parameter. After the
+ *     interface is successfully called, the caller must call delete[] to release the pointer.
+ * @return <ul>
+ *     <li>When the interface is successfully executed, {@link NATIVE_ERROR_OK} is returned. </li>
+ *     <li>When the window is null, the window object is invalid, the surface of the window is null, or the metadata or
+ *     size is null,
+ *     Return {@link NATIVE_ERROR_INVALID_ARGUMENTS}. </li>
+ *     <li>If metadataKey is not supported, {@link NATIVE_ERROR_UNSUPPORTED} is returned. </li>
+ *     <li>When the memory copy fails or the 3D metadata fails to be obtained, {@link NATIVE_ERROR_UNKNOWN} is returned.
+ *     </li>
+ *     </ul>
  * @since 26.0.0
- * @version 1.0
  */
 int32_t OH_NativeWindow_Get3DMetadataValue(OHNativeWindow *window, OH_NativeBuffer_3D_MetadataKey metadataKey,
     int32_t *size, uint8_t **metadata);

@@ -17,22 +17,19 @@
  * @addtogroup NativeWindow
  * @{
  *
- * @brief Provides the error codes for native window.
- *
+ * @brief Define error codes.
  * @since 12
- * @version 1.0
  */
 
 /**
- * @file graphic_error_code.h
+ * @file graphic_error_code.h 
  *
- * @brief Defines the error codes.
+ * @brief Define error codes.
  *
  * @kit ArkGraphics2D
  * @library libnative_window.so
  * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
  * @since 12
- * @version 1.0
  */
 
 #ifndef INCLUDE_GRAPHIC_ERROR_CODE_H
@@ -45,58 +42,66 @@ extern "C" {
 #endif
 
 /**
- * @brief native error code.
+ * @brief Interface error code description (for query only).
  * @since 12
  */
 typedef enum OHNativeErrorCode {
-    /** @error success */
+    /** @brief Succeeded.*/
     NATIVE_ERROR_OK = 0,
     /**
-     * @error memory operation error
+     * @brief Memory operation error.
      * @since 15
      */
     NATIVE_ERROR_MEM_OPERATION_ERROR = 30001000,
-    /** @error invalid input parameter */
+    /**
+     * @brief The input parameter is invalid.
+     */
     NATIVE_ERROR_INVALID_ARGUMENTS = 40001000,
-    /** @error unauthorized operation */
+    /** @brief You are not authorized to perform this operation.*/
     NATIVE_ERROR_NO_PERMISSION = 40301000,
-    /** @error no idle buffer is available */
+    /** @brief No available buffer is available.*/
     NATIVE_ERROR_NO_BUFFER = 40601000,
     /**
-     * @error invalid operation
+     * @brief 
+Invalid operation.
      * @since 26.0.0
      */
     NATIVE_ERROR_INVALID_OPERATION = 41201000,
-    /** @error the consumer side doesn't exist */
+    /** @brief The consumer does not exist.*/
     NATIVE_ERROR_NO_CONSUMER = 41202000,
-    /** @error uninitialized */
+    /** @brief Not initialized.*/
     NATIVE_ERROR_NOT_INIT = 41203000,
-    /** @error the consumer is connected */
+    /** @brief The consumer has been connected.*/
     NATIVE_ERROR_CONSUMER_CONNECTED = 41206000,
-    /** @error the buffer status did not meet expectations */
+    /** @brief The buffer status does not meet the expectation.*/
     NATIVE_ERROR_BUFFER_STATE_INVALID = 41207000,
-    /** @error buffer is already in the cache queue */
+    /** @brief The buffer is already in the cache queue.*/
     NATIVE_ERROR_BUFFER_IN_CACHE = 41208000,
-    /** @error the buffer queue is full */
+    /** @brief The queue is full.*/
     NATIVE_ERROR_BUFFER_QUEUE_FULL = 41209000,
-    /** @error buffer is not in the cache queue */
+    /** @brief The buffer is not in the cache queue.*/
     NATIVE_ERROR_BUFFER_NOT_IN_CACHE = 41210000,
-    /** @error the consumer is disconnected */
+    /** @brief The consumer has been disconnected.*/
     NATIVE_ERROR_CONSUMER_DISCONNECTED = 41211000,
-    /** @error no listener registered on consumer */
+    /** @brief The listener callback function is not registered on the consumer.*/
     NATIVE_ERROR_CONSUMER_NO_LISTENER_REGISTERED = 41212000,
-    /** @error the current device or platform does not support it */
+    /** @brief The current device or platform does not support this function.*/
     NATIVE_ERROR_UNSUPPORTED = 50102000,
-    /** @error unknown error, please check log */
+    /**
+     * @brief The underlying API fails to be invoked.
+     * @since 26.1.0
+     */
+    NATIVE_ERROR_API_FAILED = 50001000,
+    /** @brief Unknown error. Please check the log.*/
     NATIVE_ERROR_UNKNOWN = 50002000,
-    /** @error hdi interface error */
+    /** @brief Failed to invoke the HDI interface.*/
     NATIVE_ERROR_HDI_ERROR = 50007000,
-    /** @error ipc send failed */
+    /** @brief Cross-process communication failed.*/
     NATIVE_ERROR_BINDER_ERROR = 50401000,
-    /** @error the egl environment is abnormal */
+    /** @brief The EGL environment is abnormal.*/
     NATIVE_ERROR_EGL_STATE_UNKNOWN = 60001000,
-    /** @error egl interface invocation failed */
-    NATIVE_ERROR_EGL_API_FAILED = 60002000,
+    /** @brief Failed to invoke the EGL interface.*/
+    NATIVE_ERROR_EGL_API_FAILED = 60002000
 } OHNativeErrorCode;
 
 #ifdef __cplusplus
