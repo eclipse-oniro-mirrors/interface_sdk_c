@@ -55,12 +55,12 @@ extern "C" {
  */
 typedef struct Region {
     /** @brief If rects is a null pointer nullptr, the default buffer size is dirty.*/
-    struct {
+    struct Rect {
         int32_t x;
         int32_t y;
         uint32_t w;
         uint32_t h;
-    } Rect *rects;
+    } *rects;
     /** @brief If rectNumber is 0, the default buffer size is dirty.*/
     int32_t rectNumber;
 }Region;

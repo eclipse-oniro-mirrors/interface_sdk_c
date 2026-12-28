@@ -53,12 +53,12 @@ extern "C" {
  */
 typedef struct Region {
     /** @brief 如果rects是空指针nullptr，默认Buffer大小为脏区。*/
-    struct {
+    struct Rect {
         int32_t x;
         int32_t y;
         uint32_t w;
         uint32_t h;
-    } Rect *rects;
+    } *rects;
     /** @brief 如果rectNumber为0，默认Buffer大小为脏区。*/
     int32_t rectNumber;
 }Region;
