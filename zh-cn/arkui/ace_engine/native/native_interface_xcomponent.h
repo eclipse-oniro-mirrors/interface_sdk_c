@@ -501,7 +501,7 @@ typedef struct {
 /**
  * @brief 获取ArkUI XComponent的id。
  *
- * @param component 返回指向{@link OH_NativeXComponent}实例的指针，用于访问和管理XComponent的Native能力。
+ * @param component 指向{@link OH_NativeXComponent}实例的指针，用于访问和管理XComponent的Native能力。
  * @param id 表示用于保存此{@link OH_NativeXComponent}实例的ID的字符缓冲区。请注意，空终止符将附加到字符缓冲区，因此字符缓冲区的大小应至少比真实id长度大一个单位。
  * 建议字符缓冲区的大小为\[OH_XCOMPONENT_ID_LEN_MAX + 1]。
  * @param size 表示指向id长度的指针，用于接收id的长度信息。
