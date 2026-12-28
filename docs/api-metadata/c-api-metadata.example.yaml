@@ -1,5 +1,5 @@
 # Illustrative C metadata example based on the Sensor API shape. It is documentation-only and does not change the public header.
-schemaVersion: "1.0.0"
+schemaVersion: "2.0.0"
 language: c
 source:
   repository: interface_sdk_c
@@ -34,7 +34,6 @@ apis:
     filePath: sensors/sensor/oh_sensor.h
     startLine: 48
     endLine: 49
-    changeKind: added
     isExported: true
     accessLevel: public
     kit: SensorServiceKit
@@ -45,6 +44,14 @@ apis:
     description:
       en: Obtains information about all sensors on the device.
       zh: 获取设备上的全部传感器信息。
+    counterpart:
+      status: bound
+      targets:
+        - language: arkts
+          apiId: sensor.getInfos
+          differences:
+            - error-reporting
+            - type-mapping
     parameters:
       - name: infos
         cType:
@@ -154,11 +161,13 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 134
     endLine: 160
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
     syscap: SystemCapability.Sensors.Sensor
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Defines sensor result codes.
       zh: 定义传感器返回结果码。
@@ -179,7 +188,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 139
     endLine: 141
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -188,6 +196,9 @@ apis:
     initializer: "0"
     valueType: integer
     ownerEnum: sensor.result
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Operation succeeded.
       zh: 操作成功。
@@ -201,7 +212,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 149
     endLine: 151
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -210,6 +220,9 @@ apis:
     initializer: "401"
     valueType: integer
     ownerEnum: sensor.result
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Parameter verification failed.
       zh: 参数校验失败。
@@ -224,7 +237,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 144
     endLine: 146
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -233,6 +245,9 @@ apis:
     initializer: "201"
     valueType: integer
     ownerEnum: sensor.result
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Permission verification failed.
       zh: 权限校验失败。
@@ -246,7 +261,6 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 158
     endLine: 160
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
@@ -255,6 +269,9 @@ apis:
     initializer: "14500101"
     valueType: integer
     ownerEnum: sensor.result
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Sensor service exception.
       zh: 传感器服务异常。
@@ -267,11 +284,13 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 421
     endLine: 422
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
     syscap: SystemCapability.Sensors.Sensor
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Opaque type that identifies a sensor subscription.
       zh: 标识传感器订阅的不透明类型。
@@ -287,11 +306,13 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 425
     endLine: 442
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
     syscap: SystemCapability.Sensors.Sensor
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Defines a union that carries one sensor value payload.
       zh: 定义承载单个传感器负载数据的联合体。
@@ -314,11 +335,13 @@ apis:
     filePath: sensors/sensor/oh_sensor_type.h
     startLine: 544
     endLine: 545
-    changeKind: added
     isExported: true
     accessLevel: public
     since: "11"
     syscap: SystemCapability.Sensors.Sensor
+    counterpart:
+      status: none
+      targets: []
     description:
       en: Callback invoked when sensor data is reported.
       zh: 传感器数据上报时触发的回调。
