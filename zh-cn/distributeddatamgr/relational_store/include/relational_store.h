@@ -601,9 +601,11 @@ int OH_Rdb_InsertWithConflictResolution(OH_Rdb_Store *store, const char *table, 
  *
  * @param store 指向{@link OH_Rdb_Store}实例的指针。
  * @param table 表示要插入数据的目标表名。
- * @param rows 表示要插入到表中的一组数据。
+ * @param rows 表示要插入到表中的一组数据。本接口执行时才读取各行数据，各行须在本接口执行完成前保持有效；
+ *     若某行在本接口调用前被销毁，将导致悬垂指针被解引用，属于未定义行为（use-after-free），
+ *     可能崩溃或产生不可预期结果。
  * @param resolution 表示发生冲突时的解决策略。
- * @param changes 输出参数，表示插入成功的次数。
+ * @param changes 输出参数，表示插入成功的次数；执行失败时置为-1，调用者须检查该值是否小于0。
  * @return 返回执行结果。
  *     <br>返回RDB_OK表示执行成功，changes为实际插入的行数。
  *     <br>返回RDB_E_SQLITE_CONSTRAINT表示插入违反约束，changes为实际已插入的行数，可能为0或部分成功
