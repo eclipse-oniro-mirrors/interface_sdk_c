@@ -27,10 +27,10 @@
  *
  * @brief Provides methods for binding and unbinding input methods.
  *
+ * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @include <inputmethod/inputmethod_controller_capi.h>
  * @library libohinputmethod.so
  * @kit IMEKit
- * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @since 12
  * @version 1.0
  */
@@ -124,7 +124,6 @@ extern "C" {
  *     cannot be used. <br>**Restriction on related parameters: * * This pointer is valid only when
  *     OH_InputMethodController_Attach returns IME_ERR_OK. After OH_InputMethodController_Detach, this pointer becomes
  *     invalid immediately and cannot be used any more. Otherwise, undefined behavior or crash may occur.
- * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. In this case, *inputMethodProxy is valid and can be used for
@@ -142,6 +141,7 @@ extern "C" {
  *     It is recommended to try again later. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
+ * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @since 12
  */
 InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProxy *textEditorProxy,
@@ -200,7 +200,6 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
  *     pointer. The meaning/function, application scenario, dual pointer description, NULL pointer processing, memory
  *     management, and related parameter restrictions are the same as those of inputMethodProxy in
  *     OH_InputMethodController_Attach.
- * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. In this case, *inputMethodProxy is valid and can be used for
@@ -216,6 +215,7 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
  *     It is recommended to try again later. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
+ * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @since 23
  */
 InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_ContextHandle context,
@@ -225,16 +225,18 @@ InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_Context
 /**
  * @brief Unbinds an application from the input method service.
  *
- * @param inputMethodProxy Pointer to the {@link InputMethod_InputMethodProxy} instance obtained by calling
+ * @param inputMethodProxy [in] Pointer to the {@link InputMethod_InputMethodProxy} instance obtained by calling
  *     {@link OH_InputMethodController_Attach}.
  * @return An error code.
- *     <br>{@link IME_ERR_OK} - Success.
- *     <br>{@link IME_ERR_PARAMCHECK} - inputMethodProxy does not match the current proxy.
- *     <br>{@link IME_ERR_DETACHED} - No input method client is currently bound.
- *     <br>{@link IME_ERR_IMCLIENT} - Client error in input method.
- *     <br>{@link IME_ERR_IMMS} - Input method service error.
- *     <br>{@link IME_ERR_NULL_POINTER} - An unexpected null pointer.
- *     <br>For details about the error codes, see {@link InputMethod_ErrorCode}.
+ *     <ul>
+ *     <li>{@link IME_ERR_OK} - Success.</li>
+ *     <li>{@link IME_ERR_PARAMCHECK} - inputMethodProxy does not match the current proxy.</li>
+ *     <li>{@link IME_ERR_DETACHED} - No input method client is currently bound.</li>
+ *     <li>{@link IME_ERR_IMCLIENT} - Client error in input method.</li>
+ *     <li>{@link IME_ERR_IMMS} - Input method service error.</li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - An unexpected null pointer.</li>
+ *     <li>For details about the error codes, see {@link InputMethod_ErrorCode}.</li>
+ *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodProxy *inputMethodProxy);
@@ -244,13 +246,12 @@ InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodPro
  *
  * @param bundleName [out] This parameter is used as an output parameter and indicates the level-2 pointer that
  *     points to the obtained bundleName character string. The caller needs to use free() to release the call after
- *     using the caller,
- * Avoid memory leakage.
+ *     using the caller, avoiding memory leakage.
  * @param bundleNameLength [out] Pointer to the length of the obtained bundleName string. This parameter is used as
  *     an output parameter.
  * @param abilityName [out] This parameter is used as an output parameter and indicates the level-2 pointer to the
  *     obtained abilityName character string. The caller needs to use free() to release the call after using the caller,
- * Avoid memory leakage.
+ *     avoiding memory leakage.
  * @param abilityNameLength [out] Pointer to the length of the obtained abilityName character string. This parameter
  *     is used as an output parameter.
  * @return Returns a specific error code.
@@ -260,8 +261,8 @@ InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodPro
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer.</li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}.</li>
  *     </ul>
- * @release free {bundleName}
- * @release free {abilityName}
+ * @release stdlib.h/free {bundleName}
+ * @release stdlib.h/free {abilityName}
  * @since 26.1.0
  */
 InputMethod_ErrorCode OH_InputMethod_InputMethodController_GetCurrentInputMethod(

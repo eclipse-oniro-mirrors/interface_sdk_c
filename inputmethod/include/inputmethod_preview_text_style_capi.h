@@ -60,7 +60,7 @@ extern "C" {
  * <br>Use: Provide style description for the pre-screen text with style for the input method. Contains the following
  * attributes:
  * <br>-underlineStyle: enumerated value. The value is {@link OH_InputMethod_UnderlineStyle}. The default value is
- * {@link OH_INPUTMETHOD_DOWNLINE_SPECIAL_NONE}.
+ * {@link OH_INPUTMETHOD_UNDERLINE_STYLE_NONE}.
  * <br>- UnderlineColor: The format is 0xRRGGBB. This parameter is valid only when hasUnderlineColor is set to true.
  * Transparency channel(AA) is invalid and will be
  * Ignored by the editor.
@@ -86,7 +86,7 @@ typedef struct OH_InputMethod_PreviewTextStyle OH_InputMethod_PreviewTextStyle;
 
 /**
  * @brief Create a new {@link OH_InputMethod_PreviewTextStyle} instance. The default underline style is
- * {@link OH_INPUTMETHOD_DOWNLINE_SPECIAL_NONE}. The default underline color is 0, and hasUnderlineColor is false.
+ * {@link OH_INPUTMETHOD_UNDERLINE_STYLE_NONE}. The default underline color is 0, and hasUnderlineColor is false.
  * <br>
  * <br>Application scenario: This function is called when you need to construct a pre-screen text style object.
  * <br>

@@ -91,8 +91,8 @@ typedef struct InputMethod_InputMethodProxy InputMethod_InputMethodProxy;
  *     service is unavailable. </li>
  *     <li>{@link IME_ERR_DETACHED} - Unbound input method, indicating that Detach has been invoked and can be used only
  *     after re-attaching. </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
- *     valid. </li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
+ *     The binding relationship may still be valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. The inputMethodProxy is NULL. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -146,8 +146,8 @@ InputMethod_ErrorCode OH_InputMethodProxy_ShowTextInput(
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_DETACHED}: The input method is not bound. The detached input method needs to be re-attached.
  *     </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
- *     valid. </li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
+ *     The binding relationship may still be valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -184,8 +184,8 @@ InputMethod_ErrorCode OH_InputMethodProxy_HideKeyboard(InputMethod_InputMethodPr
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_DETACHED}: The input method is not bound. The detached input method needs to be re-attached.
  *     </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
- *     valid. </li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
+ *     The binding relationship may still be valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer, inputMethodProxy is NULL. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -218,8 +218,8 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifySelectionChange(
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_DETACHED}: The input method is not bound. The detached input method needs to be re-attached.
  *     </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
- *     valid. </li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
+ *     The binding relationship may still be valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -263,8 +263,8 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyConfigurationChange(InputMethod_
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_DETACHED}: The input method is not bound. The detached input method needs to be re-attached.
  *     </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
- *     valid. </li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
+ *     The binding relationship may still be valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. inputMethodProxy or cursorInfo is NULL. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -330,18 +330,19 @@ InputMethod_ErrorCode OH_InputMethodProxy_SendPrivateCommand(
  * @brief Request system input capability.
  *
  * @param inputMethodProxy [in] indicates the pointer to the {@link InputMethod_InputMethodProxy} instance.
- * The value of inputMethodProxy is obtained from {@link OH_InputMethodController_Attach}.
- * @param type [in] indicates the input capability type. {@link InputMethod_InputCapabilityType}.
- * The value range is IME_INPUT_CAPABILITY_TYPE_TRANSLATION(0). Other values return IME_ERR_PARAMCHECK.
+ *     The value of inputMethodProxy is obtained from {@link OH_InputMethodController_Attach}.
+ * @param type [in] indicates the input capability type. {@link OH_InputMethod_InputCapabilityType}.
+ *     The value range is OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_TRANSLATION(0). Other values return IME_ERR_PARAMCHECK.
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - Success.</li>
  *     <li>{@link IME_ERR_PARAMCHECK} - Parameter verification failed.</li>
  *     <li>{@link IME_ERR_IMMS} - Input method management service error.</li>
  *     <li>{@link IME_ERR_DETACHED} - The input method client is disconnected.</li>
- *     <li>{@link OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME} - The current input method is not the default input method configured
- *     in the system.</li>
- *     <li>{@link OH_INPUTMETHOD_ERR_INPUT_TYPE_NOT_SUPPORTED} - The input capability type is not supported.</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME} - The current input method is not the default input method
+ *     configured in the system.</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED} - The input capability type is not
+ *     supported.</li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer.</li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}.</li>
  *     </ul>

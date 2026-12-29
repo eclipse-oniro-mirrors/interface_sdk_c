@@ -27,10 +27,10 @@
  *
  * @brief Provides methods for creating, destroying, reading, and writing private data objects.
  *
+ * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @include <inputmethod/inputmethod_private_command_capi.h>
  * @library libohinputmethod.so
  * @kit IMEKit
- * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @since 12
  * @version 1.0
  */
