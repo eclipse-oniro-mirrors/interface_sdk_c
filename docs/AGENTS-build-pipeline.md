@@ -1,7 +1,8 @@
 # C API / NDK 构建流水线知识索引
 
-> 本文档供 AI 在修改 SDK 构建脚本、排查 Native SDK（NDK）打包产物时使用。
-> AI 通过读取 interface 仓库根目录的 AGENTS.md 发现并加载本文件。
+> 本文档承载 interface_sdk_c 仓的 C API / NDK 构建与打包知识，供 AI 在修改 SDK
+> 构建脚本、排查 Native SDK（NDK）打包产物时使用。AI 通过读取 interface 仓库
+> 根目录的 AGENTS.md 发现并加载本文件。
 
 本索引是 `docs/build-pipeline/` 下 C API / NDK 构建文档树的稳定入口：
 从 `interface/sdk_c` 源码头文件与 `.ndk.json` 开始，经目标注册、子系统

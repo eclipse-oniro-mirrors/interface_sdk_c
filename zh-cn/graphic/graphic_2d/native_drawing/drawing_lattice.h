@@ -107,7 +107,8 @@ OH_Drawing_ErrorCode OH_Drawing_LatticeDestroy(OH_Drawing_Lattice* lattice);
  *     当rectTypes不包含FIXED_COLOR且colors为空指针时，默认不使用自定义颜色填充网格。
  * @param colorCount colors数组的大小。如果colors不是空指针，数组大小必须等于`(xCount + 1)*(yCount + 1)`。
  *     <br>如果colors是空指针，数组大小必须等于0。
- * @param lattice 指向矩形网格对象{@link OH_Drawing_Lattice}的二级指针，作为出参，返回给调用者，且不能为空指针。
+ * @param lattice [out] 指向矩形网格对象{@link OH_Drawing_Lattice}的二级指针，作为出参，返回给调用者，且不能为空指针。
+ *     不再需要该对象时，请使用{@link OH_Drawing_LatticeDestroy}释放该对象。
  * @return 函数返回执行结果。
  *     <br>返回OH_DRAWING_SUCCESS，表示执行成功。
  *     <br>返回OH_DRAWING_ERROR_INCORRECT_PARAMETER，有以下可能原因：
@@ -118,6 +119,7 @@ OH_Drawing_ErrorCode OH_Drawing_LatticeDestroy(OH_Drawing_Lattice* lattice);
  *     <br>- colors是空指针，且colorCount不等于0。
  *     <br>- lattice是空指针。
  *     <br>返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE，表示rectTypes中的枚举值超过枚举范围。
+ * @release native_drawing/drawing_lattice.h/OH_Drawing_LatticeDestroy {lattice}
  * @since 23
  */
 OH_Drawing_ErrorCode OH_Drawing_LatticeCreate(const int* xDivs, const int* yDivs, uint32_t xCount, uint32_t yCount,

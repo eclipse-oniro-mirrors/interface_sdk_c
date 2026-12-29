@@ -4,7 +4,7 @@
 > [schema](./api-metadata/c-api-metadata.schema.json)、
 > [example](./api-metadata/c-api-metadata.example.yaml)。
 >
-> 该格式属于 interface_sdk_c 仓 API 知识库的一部分，用于描述 `.h` 声明、
+> 该格式属于 interface_sdk_c 仓 C API 知识库的一部分，用于描述 `.h` 声明、
 > Doxygen 注释、参数方向、内存所有权、错误码和设备能力，供 spec 生成、
 > 头文件生成和后续一致性校验复用。
 
@@ -26,19 +26,29 @@ C API 元数据按 C 语言实体建模，而不是把所有声明都塞进一�
 | `docs/api-metadata/c-api-metadata.schema.json` | JSON Schema 2020-12 格式定义 |
 | `docs/api-metadata/c-api-metadata.example.yaml` | 覆盖 C API 主要类型的样例 |
 | `docs/AGENTS-api-metadata.md` | 本说明文档 |
+| `docs/api-metadata/tests/api-metadata-contract.test.mjs` | 契约测试：schema 与示例同步、`counterpart` 正反用例、知识入口一致性 |
+| `docs/api-metadata/validate.sh`、`package.json`、`package-lock.json` | 测试入口与锁定依赖（在临时目录 `npm ci`，仓库根目录不放置 `node_modules`） |
 
 当前版本：
 
 ```text
-schemaVersion: 1.0.0
+schemaVersion: 2.0.0
 ```
 
-修改不兼容字段时必须递增主版本；新增可选字段可以递增次版本。
+修改不兼容字段时必须递增主版本；新增可选字段可以递增次版本。本版本将 `counterpart` 设为必填，属于不兼容变更，因此由 1.0.0 递增到 2.0.0。
+
+契约测试：
+
+```bash
+npm --prefix docs/api-metadata test
+```
+
+测试与依赖文件必须放在 `docs/` 下：门禁按文件归属组件，`docs/**` 之外的根目录新文件（如根目录 `package-lock.json`、`tests/`）会因无法归属而阻塞编译。
 
 ## 3. 顶层结构
 
 ```yaml
-schemaVersion: "1.0.0"
+schemaVersion: "2.0.0"
 language: c
 source:
   repository: interface_sdk_c
@@ -92,7 +102,6 @@ apis:
 | `declaration` | 是 | 原始声明文本 |
 | `filePath` | 是 | 头文件路径 |
 | `startLine` / `endLine` | 是 | 声明位置 |
-| `changeKind` | 否 | `added` / `modified` / `removed` / `deprecated` |
 | `isExported` | 否 | 是否进入公开头文件或 NDK 符号列表 |
 | `accessLevel` | 否 | `public` / `system` / `inner` |
 | `kit` | 否 | 所属 Kit |
@@ -104,12 +113,38 @@ apis:
 | `description` | 否 | 双语说明 |
 | `deviceSupport` | 否 | 支持设备列表 |
 | `deviceDifferences` | 否 | 设备行为差异 |
+| `counterpart` | 是 | 跨语言对应关系，使用 API common skill 的 `counterpart` 契约；必须显式声明 `bound` 或 `none`，缺失即不合法 |
 | `specRefs` | 否 | 关联 AC / BR / SC |
 | `confirmation` | 否 | 事实性字段确认记录 |
 | `attributionParts` | 否 | 归属部件 |
 
 C 的 `description` 采用双语自由文本。参数、返回值、错误码和内存所有权有独立
 结构化字段，不能只放在 `description` 里。
+
+### 跨语言对应关系表示
+
+`counterpart` 的状态、目标、差异类别和绑定规则由 API common skill 统一定义。
+本仓 schema 只提供 C provider 的表示：C 元数据中的 `targets[].language` 固定为
+`arkts`。该字段必填：关系必须显式声明为 `bound` 或 `none`，不得省略，也不能自行推断或渲染。
+
+示例：
+
+```yaml
+counterpart:
+  status: bound
+  targets:
+    - language: arkts
+      apiId: sensor.getInfos
+      differences:
+        - error-reporting
+        - type-mapping
+```
+
+```yaml
+counterpart:
+  status: none
+  targets: []
+```
 
 ## 5. API 类型
 
@@ -209,11 +244,13 @@ message:
 | `@permission` | `permissions` |
 | `@syscap` | `syscap` |
 | `@since` | `since` |
-| NDK 符号版本 | `since` / `changeKind` |
+| NDK 符号版本 | `since` |
 
 ## 8. 生成与校验边界
 
 - 生成 `.h` 时必须逐字段消费本元数据。
+- `changeKind` 不属于当前 API 规格：新增/修改/删除/废弃等变更类型由独立的
+  diff/变更清单表达，不得写入 API metadata。
 - C API 只建模 C 语言实体；不建模 C++ `class` 或 `namespace`。
 - `declaration` 只作为原始文本和兜底比对，不得替代参数、返回值、错误码结构。
 - `since`、权限、库、syscap、设备差异等事实性字段必须保留 `confirmation`。

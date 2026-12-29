@@ -25,8 +25,7 @@
 /**
  * @file native_key_event.h
  *
- * @brief 提供NativeKeyEvent相关接口定义。
- *
+ * @brief 提供NativeKeyEvent相关接口定义，用于获取按键事件的类型、键码、键值、输入设备类型、按键对应的意图和Unicode码值。支持控制按键事件冒泡或消费、分发按键事件，以及查询NumLock、CapsLock、ScrollLock状态，适用于原生侧需要精细化处理按键输入事件的场景，使开发者能够获取按键事件详细信息并灵活控制事件传播与消费行为。
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @kit ArkUI
@@ -1221,7 +1220,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent* event, boo
  * @brief 获取按键的类型。
  *
  * @param event ArkUI_UIInputEvent事件指针。
- * @return ArkUI_KeyEventType 按键的类型。
+ * @return 按键的类型。
  * @since 14
  */
 ArkUI_KeyEventType OH_ArkUI_KeyEvent_GetType(const ArkUI_UIInputEvent* event);

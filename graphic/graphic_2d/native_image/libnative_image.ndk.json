@@ -66,5 +66,10 @@
     {
         "first_introduced": "23",
         "name": "OH_NativeImage_Release"
+    },
+    {
+        "first_introduced": "26.1.0",
+        "name": "OH_NativeImage_GetScreenInfo"
     }
+
 ]

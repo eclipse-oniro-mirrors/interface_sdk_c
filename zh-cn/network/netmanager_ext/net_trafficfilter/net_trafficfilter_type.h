@@ -208,7 +208,15 @@ typedef enum OH_TrafficFilter_ErrCode {
      * @brief NFQueue错误（初始化失败或无可用队列）。
      * @since 26.0.0
      */
-    OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR = (OH_TRAFFICFILTER_E_BASE + 105)
+    OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR = (OH_TRAFFICFILTER_E_BASE + 105),
+
+    /**
+     * @brief TPROXY方式的UDP重定向失败。
+     * 包含透明Socket创建失败、TPROXY资源分配耗尽、策略路由或规则下发失败，
+     * 以及服务不可用或IPC调用失败等场景。
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_ERROR_TPROXY_ERROR = (OH_TRAFFICFILTER_E_BASE + 106)
 } OH_TrafficFilter_ErrCode;
 
 /**
@@ -641,6 +649,127 @@ typedef struct OH_TrafficFilter_ProcessInfo {
  * @since 26.0.0
  */
 typedef struct OH_TrafficFilter_Redirector OH_TrafficFilter_Redirector;
+
+/**
+ * @brief UDP TPROXY重定向规则。
+ * <br>初始化规则：调用{@link OH_TrafficFilter_AddUdpTproxyRule}传入本结构体之前，
+ * 调用者必须将该结构体清零（例如使用memset），
+ * 然后将{@link size}设置为调用者分配的结构体实际大小，
+ * 通常为sizeof(OH_TrafficFilter_UdpTproxyRule)。
+ * <br>二进制兼容规则（ABI，即应用程序二进制接口，
+ * 保证新旧版本编译的代码能互相识别结构体布局）：
+ * 系统通过{@link size}来确定哪些字段可以被安全读取。
+ * 如果{@link size}小于当前接口所需的最小大小，
+ * 接口将返回{@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}。
+ * 如果{@link size}大于系统已知的大小，多余的字段将被忽略。
+ * 后续版本新增的字段在不使用时应保持零初始化。
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_TrafficFilter_UdpTproxyRule {
+    /**
+     * @brief 调用者分配的结构体实际大小。
+     * @since 26.1.0
+     */
+    uint32_t size;
+
+    /**
+     * @brief 优先级（数值越小优先级越高）。
+     * 有效范围为[{@link OH_TRAFFICFILTER_MIN_PRIORITY},
+     * {@link OH_TRAFFICFILTER_MAX_PRIORITY}]，包含边界值。
+     * @since 26.1.0
+     */
+    uint32_t priority;
+
+    /**
+     * @brief 钩子点。仅支持{@link OH_TRAFFICFILTER_HOOK_PREROUTING}和{@link OH_TRAFFICFILTER_HOOK_OUTPUT}。
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_HookPoint hookPoint;
+
+    /**
+     * @brief 源IP匹配条件。
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_IPMatch srcIp;
+
+    /**
+     * @brief 源端口匹配条件。
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_PortMatch srcPort;
+
+    /**
+     * @brief 目的IP匹配条件。
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_IPMatch dstIp;
+
+    /**
+     * @brief 目的端口匹配条件。
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_PortMatch dstPort;
+
+    /**
+     * @brief 入接口匹配条件。
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_InterfaceMatch inInterface;
+
+    /**
+     * @brief 出接口匹配条件。仅当钩子点为{@link OH_TRAFFICFILTER_HOOK_OUTPUT}时有效。
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_InterfaceMatch outInterface;
+
+    /**
+     * @brief 应用UID范围起始值，有效范围：[0, UINT32_MAX]，其中UINT32_MAX表示任意UID。
+     * 仅当钩子点为{@link OH_TRAFFICFILTER_HOOK_OUTPUT}时支持UID匹配。
+     * @since 26.1.0
+     */
+    uint32_t uidStart;
+
+    /**
+     * @brief 应用UID范围结束值，有效范围：[0, UINT32_MAX]，其中UINT32_MAX表示任意UID。
+     * 一般应大于或等于uidStart。
+     * @since 26.1.0
+     */
+    uint32_t uidEnd;
+
+    /**
+     * @brief 源MAC地址匹配条件，仅当srcMacEnabled非0时生效。
+     * 仅当钩子点为{@link OH_TRAFFICFILTER_HOOK_PREROUTING}时支持。
+     * @since 26.1.0
+     */
+    uint8_t srcMac[6];
+
+    /**
+     * @brief 是否启用源MAC匹配，0表示不启用。
+     * @since 26.1.0
+     */
+    uint8_t srcMacEnabled;
+
+    /**
+     * @brief TPROXY监听端口，0表示由系统自动分配。
+     * @since 26.1.0
+     */
+    uint16_t tproxyLocalPort;
+
+    /**
+     * @brief TPROXY资源索引，0表示由系统自动分配，有效范围为1~255。
+     * 原始fwmark由系统内部推导。
+     * @since 26.1.0
+     */
+    uint32_t tproxyMark;
+
+    /**
+     * @brief TPROXY策略路由表索引，0表示由系统自动分配，有效范围为1~255。
+     * 原始表ID由系统内部推导。
+     * @since 26.1.0
+     */
+    uint32_t tproxyTableId;
+} OH_TrafficFilter_UdpTproxyRule;
 
 /**
  * @brief 流量重定向规则。定义TCP流量重定向规则，将匹配的流量重定向到指定的代理服务器。

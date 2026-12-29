@@ -17,10 +17,7 @@
  * @addtogroup OH_NativeXComponent Native XComponent
  * @{
  *
- * @brief OH_NativeXComponent提供ArkUI XComponent持有的Surface和触摸事件能力。
- * 支持将EGL/OpenGLES渲染输出、媒体数据等自绘内容上屏显示，并实现Native层与ArkUI之间的触摸等事件交互。
- * 适用于游戏/图形渲染、视频播放、相机预览等需要在Native侧进行高性能绘制并与ArkUI联动交互的场景，具体使用请参考Native XComponent。
- *
+ * @brief OH_NativeXComponent提供ArkUI XComponent持有的Surface和触摸事件能力。支持将EGL/OpenGLES渲染输出、媒体数据等自绘内容上屏显示，并实现Native层与ArkUI之间的触摸等事件交互。适用于游戏/图形渲染、视频播放、相机预览等需要在Native侧进行高性能绘制并与ArkUI联动交互的场景，具体使用请参考[Native XComponent](docroot://ui/napi-xcomponent-guidelines.md)。
  * @since 8
  * @version 1.0
  */
@@ -28,8 +25,7 @@
 /**
  * @file native_interface_xcomponent.h
  *
- * @brief 声明用于访问Native XComponent的API。
- * Native XComponent提供Surface生命周期管理、触摸事件、鼠标事件、按键事件、帧率控制、图像AI分析及无障碍接入等能力，适用于需要在ArkUI中嵌入自渲染内容（如游戏渲染、媒体播放等）的场景。
+ * @brief 声明用于访问Native XComponent的API。Native XComponent提供Surface生命周期管理、触摸事件、鼠标事件、按键事件、帧率控制、图像AI分析及无障碍接入等能力，适用于需要在ArkUI中嵌入自渲染内容（如游戏渲染、媒体播放等）的场景。
  * @sample [NativeXComponentSample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/NativeXComponentSample)
  * @kit ArkUI
  * @include <ace/xcomponent/native_interface_xcomponent.h>
@@ -393,9 +389,7 @@ typedef struct {
 typedef struct OH_NativeXComponent OH_NativeXComponent;
 
 /**
- * @brief OH_NativeXComponent_Callback用于注册XComponent的Surface生命周期（创建、改变、销毁）和触摸事件回调。
- * 适用于需要在Native侧感知Surface状态变化并处理用户触摸交互的场景。
- *
+ * @brief OH_NativeXComponent_Callback用于注册XComponent的Surface生命周期（创建、改变、销毁）和触摸事件回调。适用于需要在Native侧感知Surface状态变化并处理用户触摸交互的场景。
  * @since 8
  * @version 1.0
  */
@@ -450,9 +444,7 @@ typedef struct OH_NativeXComponent_Callback {
 } OH_NativeXComponent_Callback;
 
 /**
- * @brief 提供了鼠标事件和悬停事件的回调注册能力，开发者可通过该回调结构体监听NativeXComponent上的鼠标和手写笔交互行为，适用于需要在Native侧处理指针输入交互的场景。
- * 其中，DispatchMouseEvent侧重鼠标按键按下、释放、移动等组件内的操作行为，DispatchHoverEvent侧重鼠标或手写笔进入/离开组件的悬停状态变化，两者监听维度不同，可按需同时注册。
- *
+ * @brief 提供了鼠标事件和悬停事件的回调注册能力，开发者可通过该回调结构体监听NativeXComponent上的鼠标和手写笔交互行为，适用于需要在Native侧处理指针输入交互的场景。其中，DispatchMouseEvent侧重鼠标按键按下、释放、移动等组件内的操作行为，DispatchHoverEvent侧重鼠标或手写笔进入/离开组件的悬停状态变化，两者监听维度不同，可按需同时注册。
  * @since 9
  * @version 1.0
  */
@@ -509,7 +501,7 @@ typedef struct {
 /**
  * @brief 获取ArkUI XComponent的id。
  *
- * @param component 返回指向{@link OH_NativeXComponent}实例的指针，用于访问和管理XComponent的Native能力。
+ * @param component 指向{@link OH_NativeXComponent}实例的指针，用于访问和管理XComponent的Native能力。
  * @param id 表示用于保存此{@link OH_NativeXComponent}实例的ID的字符缓冲区。请注意，空终止符将附加到字符缓冲区，因此字符缓冲区的大小应至少比真实id长度大一个单位。
  * 建议字符缓冲区的大小为\[OH_XCOMPONENT_ID_LEN_MAX + 1]。
  * @param size 表示指向id长度的指针，用于接收id的长度信息。
@@ -1429,8 +1421,7 @@ int32_t OH_ArkUI_SurfaceHolder_RemoveSurfaceCallback(
     OH_ArkUI_SurfaceCallback* callback);
 
 /**
- * @brief 提供封装的NativeWindow实例。
- *
+ * @brief OHNativeWindow是对原生窗口的封装，用于在Native层提供可供图形渲染的表面，支持获取窗口能力、设置/获取窗口属性、刷新窗口缓冲区等操作，适用于在Native层进行图形渲染、图像显示输出等场景。
  * @since 19
  */
 typedef struct NativeWindow OHNativeWindow;

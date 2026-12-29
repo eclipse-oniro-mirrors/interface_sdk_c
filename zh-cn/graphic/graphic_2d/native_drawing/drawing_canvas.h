@@ -650,8 +650,6 @@ void OH_Drawing_CanvasDrawTextBlob(OH_Drawing_Canvas* canvas, const OH_Drawing_T
  *     <br>- glyphIdOffset或positionOffset小于0；
  *     <br>- glyphIdCount小于glyphIdOffset + glyphCount；
  *     <br>- positionCount小于positionOffset + glyphCount；
- *     <br>- glyphIdOffset小于0；
- *     <br>- positionOffset小于0；
  *     <br>- glyphCount小于或等于0。
  * @since 26.0.0
  */
@@ -869,7 +867,7 @@ typedef enum {
      */
     SHADOW_FLAGS_NONE,
     /**
-     * 遮挡物对象不透明标志。
+     * 遮挡物对象透明标志。
      */
     SHADOW_FLAGS_TRANSPARENT_OCCLUDER,
     /**

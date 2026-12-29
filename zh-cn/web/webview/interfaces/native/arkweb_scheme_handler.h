@@ -61,6 +61,7 @@ typedef enum ArkWeb_CustomSchemeOption {
 
     /**
      * 如果设置了ARKWEB_SCHEME_OPTION_STANDARD，那么该scheme将被视为标准scheme来处理。
+     * 标准scheme需要遵守RFC 1738第3.1节中定义的URL规范化和解析规则，具体可参见https://www.rfc-editor.org/rfc/rfc1738.txt。
      */
     ARKWEB_SCHEME_OPTION_STANDARD = 1 << 0,
 
@@ -179,7 +180,7 @@ typedef enum ArkWeb_ResourceType {
     XHR = 13,
 
     /**
-     * /sendBeacon的Ping请求。
+     * 由HTML <a>元素的ping属性触发或通过navigator.sendBeacon()方法发起的网络请求。
      */
     PING = 14,
 
@@ -369,6 +370,8 @@ int32_t OH_ArkWebRequestHeaderList_GetSize(const ArkWeb_RequestHeaderList* reque
  * @param index 请求头的索引。取值范围为[0, size-1]，其中size是请求头列表的大小。超出范围时行为未定义。
  * @param key 请求头的键（key）。调用者必须使用OH_ArkWeb_ReleaseString函数来释放这个字符串。
  * @param value 请求头的值（value）。调用者必须使用OH_ArkWeb_ReleaseString函数来释放这个字符串。
+ * @release OH_ArkWeb_ReleaseString {key}
+ * @release OH_ArkWeb_ReleaseString {value}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -404,6 +407,7 @@ void* OH_ArkWebResourceRequest_GetUserData(const ArkWeb_ResourceRequest* resourc
  *
  * @param resourceRequest ArkWeb_ResourceRequest。
  * @param method HTTP请求方法。此函数将为method字符串分配内存，调用者必须使用OH_ArkWeb_ReleaseString释放字符串。
+ * @release OH_ArkWeb_ReleaseString {method}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -414,6 +418,7 @@ void OH_ArkWebResourceRequest_GetMethod(const ArkWeb_ResourceRequest* resourceRe
  *
  * @param resourceRequest ArkWeb_ResourceRequest。
  * @param url 请求的URL。此函数将为URL字符串分配内存，调用者必须通过OH_ArkWeb_ReleaseString释放该字符串。
+ * @release OH_ArkWeb_ReleaseString {url}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -425,6 +430,7 @@ void OH_ArkWebResourceRequest_GetUrl(const ArkWeb_ResourceRequest* resourceReque
  * @param resourceRequest ArkWeb_ResourceRequest。
  * @param httpBodyStream 请求的上传数据。此函数将为httpBodyStream分配内存，
  *     调用者必须使用OH_ArkWebResourceRequest_DestroyHttpBodyStream释放httpBodyStream。
+ * @release OH_ArkWebResourceRequest_DestroyHttpBodyStream {httpBodyStream}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -455,6 +461,7 @@ int32_t OH_ArkWebResourceRequest_GetResourceType(const ArkWeb_ResourceRequest* r
  *
  * @param resourceRequest ArkWeb_ResourceRequest。
  * @param frameUrl 触发此请求的Frame的URL。此函数将为URL字符串分配内存，并且调用者必须通过OH_ArkWeb_ReleaseString来释放该字符串。
+ * @release OH_ArkWeb_ReleaseString {frameUrl}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -606,6 +613,7 @@ int32_t OH_ArkWebResourceRequest_Destroy(const ArkWeb_ResourceRequest* resourceR
  *
  * @param resourceRequest ArkWeb_ResourceRequest。
  * @param referrer 请求的Referrer。此函数将为referrer字符串分配内存，调用者必须使用OH_ArkWeb_ReleaseString释放该字符串。
+ * @release OH_ArkWeb_ReleaseString {referrer}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -617,6 +625,7 @@ void OH_ArkWebResourceRequest_GetReferrer(const ArkWeb_ResourceRequest* resource
  *
  * @param resourceRequest ArkWeb_ResourceRequest。
  * @param requestHeaderList 请求的请求头列表。
+ * @release OH_ArkWebRequestHeaderList_Destroy {requestHeaderList}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -719,6 +728,7 @@ int32_t OH_ArkWeb_ClearSchemeHandlers(const char* webTag);
  * @brief 创建一个ArkWeb_SchemeHandler对象。
  *
  * @param schemeHandler 返回创建的ArkWeb_SchemeHandler。在不需要时使用{@link OH_ArkWeb_DestroySchemeHandler}销毁它。
+ * @release OH_ArkWeb_DestroySchemeHandler {schemeHandler}
  * @since 12
  */
 void OH_ArkWeb_CreateSchemeHandler(ArkWeb_SchemeHandler** schemeHandler);
@@ -781,6 +791,7 @@ int32_t OH_ArkWebSchemeHandler_SetOnRequestStop(ArkWeb_SchemeHandler* schemeHand
  * @brief 为被拦截的请求创建一个ArkWeb_Response对象。
  *
  * @param response 返回创建的ArkWeb_Response。在不需要时使用OH_ArkWeb_DestroyResponse进行销毁。
+ * @release OH_ArkWeb_DestroyResponse {response}
  * @since 12
  */
 void OH_ArkWeb_CreateResponse(ArkWeb_Response** response);
@@ -810,6 +821,7 @@ int32_t OH_ArkWebResponse_SetUrl(ArkWeb_Response* response, const char* url);
  *
  * @param response ArkWeb_Response。
  * @param url 解析后的URL。此函数将为URL字符串分配内存，调用方必须通过OH_ArkWeb_ReleaseString释放该字符串。
+ * @release OH_ArkWeb_ReleaseString {url}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -874,6 +886,7 @@ int32_t OH_ArkWebResponse_SetStatusText(ArkWeb_Response* response, const char* s
  *
  * @param response ArkWeb_Response。
  * @param statusText 返回ArkWeb_Response的状态文本。此函数将为statusText字符串分配内存，调用方必须通过OH_ArkWeb_ReleaseString释放该字符串。
+ * @release OH_ArkWeb_ReleaseString {statusText}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -896,6 +909,7 @@ int32_t OH_ArkWebResponse_SetMimeType(ArkWeb_Response* response, const char* mim
  *
  * @param response ArkWeb_Response。
  * @param mimeType 返回ArkWeb_Response的媒体类型。此函数将为mimeType字符串分配内存，调用方必须通过OH_ArkWeb_ReleaseString释放该字符串。
+ * @release OH_ArkWeb_ReleaseString {mimeType}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -917,6 +931,7 @@ int32_t OH_ArkWebResponse_SetCharset(ArkWeb_Response* response, const char* char
  *
  * @param response ArkWeb_Response。
  * @param charset 返回ArkWeb_Response的字符集。此函数将为charset字符串分配内存，调用方必须通过OH_ArkWeb_ReleaseString释放字符串。
+ * @release OH_ArkWeb_ReleaseString {charset}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -944,6 +959,7 @@ int32_t OH_ArkWebResponse_SetHeaderByName(ArkWeb_Response* response,
  * @param response ArkWeb_Response。
  * @param name header的名称。
  * @param value 返回header的值。此函数将为value字符串分配内存，调用方必须通过OH_ArkWeb_ReleaseString释放该字符串。
+ * @release OH_ArkWeb_ReleaseString {value}
  * @syscap SystemCapability.Web.Webview.Core
  * @since 12
  */
@@ -1032,6 +1048,7 @@ int32_t OH_ArkWebResourceHandler_DidFailWithErrorV2(const ArkWeb_ResourceHandler
  * 如果创建成功，则*errorInfo指向新创建的对象。当不再需要时，必须使用OH_ArkWeb_DestroyErrorInfo进行销毁。
  * 如果创建失败，*errorInfo将被设置为NULL。
  * @param errorInfo 返回创建的ArkWeb_ErrorInfo。
+ * @release OH_ArkWeb_DestroyErrorInfo {errorInfo}
  * @since 26.0.1
  */
 void OH_ArkWeb_CreateErrorInfo(ArkWeb_ErrorInfo** errorInfo);

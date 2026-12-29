@@ -75,7 +75,8 @@ extern "C" {
  *     <br>5. The length of **hidKeys** exceeds 100 characters. 6. The length of **hidAbs** exceeds 26 characters. 7.
  *     The length of **hidRelBits** exceeds 13 characters.
  *     <br>8. The length of **hidMiscellaneous** exceeds 6 characters.
- *     <br>{@link HID_DDK_FAILURE}: The number of devices reaches the maximum value 200.
+ *     <br>{@link HID_DDK_FAILURE}: The number of devices reaches the maximum value 200. Possible causes: 1. The number
+ *     of virtual devices exceeds the upper limit. 2. The device ID fails to be generated.
  * @since 11
  */
 int32_t OH_Hid_CreateDevice(Hid_Device *hidDevice, Hid_EventProperties *hidEventProperties);
@@ -103,8 +104,9 @@ int32_t OH_Hid_CreateDevice(Hid_Device *hidDevice, Hid_EventProperties *hidEvent
  *     <br>{@link HID_DDK_INVALID_PARAMETER}: The parameter check fails. Possible causes: 1. The device ID is less than
  *     0. 2. The length of the input parameter **length** exceeds 7 characters. 3. The input parameter **items** is a
  *     null pointer. Check the parameter validity.
- *     <br>{@link HID_DDK_NULL_PTR}: The corresponding device does not exist. Ensure that a valid device ID returned by
- *     **OH_Hid_CreateDevice** is used and the device is not destroyed.
+ *     <br>{@link HID_DDK_NULL_PTR}: The corresponding device does not exist. Possible causes: 1. The device object is
+ *     empty. 2. The device does not exist. Ensure that a valid device ID returned by **OH_Hid_CreateDevice** is used
+ *     and the device is not destroyed.
  * @since 11
  */
 int32_t OH_Hid_EmitEvent(int32_t deviceId, const Hid_EmitItem items[], uint16_t length);
@@ -161,8 +163,9 @@ int32_t OH_Hid_Release(void);
 
 /**
  * @brief Opens the device specified by **deviceId** and **interfaceIndex**. This function applies to scenarios where
- * communication with a specific HID device is required. After using the device, call {@link OH_Hid_Close} to release
- * the device resources.
+ * communication with a specific HID device is required. After use or if the API call fails and the **dev** output
+ * parameter has been assigned with a value, call {@link OH_Hid_Close} to release device resources and avoid
+ * memory leaks.
  *
  * @permission ohos.permission.ACCESS_DDK_HID
  * @param deviceId ID of the device to be operated, which can be obtained by calling {@link OH_Usb_GetDevices}.

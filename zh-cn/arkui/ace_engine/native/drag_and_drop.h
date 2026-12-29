@@ -25,8 +25,7 @@
 /**
  * @file drag_and_drop.h
  *
- * @brief 提供NativeDrag相关接口定义。
- *
+ * @brief 提供NativeDrag相关接口定义，支持获取拖拽事件、设置和获取拖拽数据、配置拖拽预览、发起拖拽操作及监听拖拽状态，适用于应用实现原生拖拽交互、数据拖入拖出和自定义拖拽效果等场景。该模块支持跨设备拖拽交互、提供异步数据加载机制以提升大量数据的拖拽传输效率，并支持细粒度的拖拽行为控制与状态监听。
  * @library libace_ndk.z.so
  * @kit ArkUI
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -183,22 +182,31 @@ typedef enum {
 typedef struct ArkUI_DragEvent ArkUI_DragEvent;
 
 /**
- * @brief 定义拖拽跟手图的相关自定义参数。
- *
+ * @brief 设置拖拽跟手图的自定义参数（如投影、圆角效果等），用于在拖拽场景中自定义预览图显示效果，帮助应用提供更符合业务需求的拖拽交互体验。
  * @since 12
  */
 typedef struct ArkUI_DragPreviewOption ArkUI_DragPreviewOption;
 
 /**
- * @brief 拖拽行为，用于主动发起拖拽。
+ * @brief 拖拽行为句柄，用于主动发起拖拽操作，即由开发者主动调用接口启动拖拽，区别于被动响应拖拽事件。该句柄支持创建、配置、执行和销毁拖拽行为，可设置拖拽数据并主动启动拖拽。
  *
+ * ArkUI_DragAction的使用流程如下：
+ *
+ * 1. 通过{@link OH_ArkUI_CreateDragActionWithNode}或{@link OH_ArkUI_CreateDragActionWithContext}创建对象。
+ *
+ * 2. 调用OH_ArkUI_DragAction_SetData等接口配置拖拽参数。
+ *
+ * 3. 调用{@link OH_ArkUI_StartDrag}发起拖拽。
+ *
+ * 4. 不再使用时，调用{@link OH_ArkUI_DragAction_Dispose}销毁对象并释放资源。
+ *
+ * 关于创建、配置和执行机制的详细说明，请参见[绑定拖拽事件](docroot://ui/ndk-drag-event.md)。
  * @since 12
  */
 typedef struct ArkUI_DragAction ArkUI_DragAction;
 
 /**
- * @brief 主动发起拖拽后，通过拖拽状态监听返回的系统拖拽相关数据。
- *
+ * @brief 主动发起拖拽后，系统通过拖拽状态监听回调返回ArkUI_DragAndDropInfo。开发者可从该结构体获取拖拽开始或结束状态，以及拖拽结束时的拖拽事件数据，并根据状态进行后续处理。拖拽回调的注册方式请参见{@link drag_and_drop.h}。
  * @since 12
  */
 typedef struct ArkUI_DragAndDropInfo ArkUI_DragAndDropInfo;
@@ -472,7 +480,7 @@ float OH_ArkUI_DragEvent_GetVelocityX(ArkUI_DragEvent* event);
 float OH_ArkUI_DragEvent_GetVelocityY(ArkUI_DragEvent* event);
 
 /**
- * @brief 获取当前拖拽的主方向拖动速度。
+ * @brief 获取当前拖拽的主轴方向拖动速度。
  *
  * @param event ArkUI_DragEvent事件指针。
  * @return float 返回当前拖拽移动速度，单位为px/s，传入参数无效时返回默认值0。

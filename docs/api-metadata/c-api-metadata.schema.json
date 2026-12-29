@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openharmony.io/schemas/api-metadata/c-api-metadata-1.0.0.json",
+  "$id": "https://openharmony.io/schemas/api-metadata/c-api-metadata-2.0.0.json",
   "title": "OpenHarmony C API metadata",
   "description": "Structured metadata for C API declarations. The format supports .h generation, Doxygen comparison, error-code validation, and semantic checks.",
   "type": "object",
@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.0.0"
+      "const": "2.0.0"
     },
     "language": {
       "const": "c"
@@ -156,7 +156,8 @@
         "declaration",
         "filePath",
         "startLine",
-        "endLine"
+        "endLine",
+        "counterpart"
       ],
       "properties": {
         "kind": {
@@ -200,14 +201,6 @@
         },
         "language": {
           "const": "c"
-        },
-        "changeKind": {
-          "enum": [
-            "added",
-            "modified",
-            "removed",
-            "deprecated"
-          ]
         },
         "isExported": {
           "type": "boolean"
@@ -280,6 +273,9 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "counterpart": {
+          "$ref": "#/$defs/counterpart"
         }
       },
       "allOf": [
@@ -992,6 +988,109 @@
         "alignment": {
           "type": "integer",
           "minimum": 1
+        }
+      }
+    },
+    "counterpart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "bound",
+            "none"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/counterpartTarget"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "targets"
+            ],
+            "properties": {
+              "targets": {
+                "minItems": 1,
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targets": {
+                "maxItems": 0,
+                "type": "array"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "counterpartTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "apiId",
+        "differences"
+      ],
+      "properties": {
+        "language": {
+          "const": "arkts"
+        },
+        "apiId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "differences": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "error-reporting",
+              "asynchronous-result",
+              "event-registration",
+              "memory-management",
+              "threading",
+              "type-mapping",
+              "naming",
+              "platform-context",
+              "other"
+            ]
+          }
         }
       }
     }

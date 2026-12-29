@@ -1613,7 +1613,7 @@ ArkUI_ErrorCode OH_ArkUI_Matrix4_Translate(ArkUI_Matrix4* matrix, const ArkUI_Ma
  * @param scale 指向缩放对象的指针。
  * @return 错误码。
  *     <br>如果操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
- *     <br>如果options为空指针，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}，请确保传入有效的缩放参数对象指针。
+ *     <br>如果matrix或scale为空指针，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}，请确保传入有效的缩放参数对象指针。
  * @since 24
  */
 ArkUI_ErrorCode OH_ArkUI_Matrix4_Scale(ArkUI_Matrix4* matrix, const ArkUI_Matrix4ScaleOptions* scale);

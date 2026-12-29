@@ -375,6 +375,7 @@ typedef struct {
      * @param webTag Web组件名称。
      * @param size 出参，端口数量。
      * @return Post Message端口结构体指针。
+     * @release destroyWebMessagePorts {return}
      */
     ArkWeb_WebMessagePortPtr* (*createWebMessagePorts)(const char* webTag, size_t* size);
 
@@ -572,6 +573,7 @@ typedef struct {
      * 释放消息资源，未调用destroyWebMessage()会导致消息资源泄漏，影响系统内存管理。
      *
      * @return 创建的消息结构体指针。
+     * @release destroyWebMessage {return}
      */
     ArkWeb_WebMessagePtr (*createWebMessage)();
     /**
@@ -637,6 +639,7 @@ typedef struct {
      *     **说明：** 读取HTTP-Only cookie应确保符合安全合规要求。
      * @param cookieValue 输出参数，用于获取与URL对应的cookie值。内存由函数内部分配，调用方需在使用完毕后释放。返回值为字符串格式，包含所有匹配的cookie项，格式为name=value，
      *     其中name和value分别为cookie的名称和值。
+     * @release arkweb_scheme_handler/OH_ArkWeb_ReleaseString {cookieValue}
      * @return 返回值错误码。
      *     <br>{@link ARKWEB_SUCCESS}: 获取cookie成功。
      *     <br>{@link ARKWEB_INVALID_URL}: 无效的URL。可能原因：URL格式不正确、URL为空或不符合规范。

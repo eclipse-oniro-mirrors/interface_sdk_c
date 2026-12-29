@@ -18,7 +18,7 @@
  * @{
  *
  * @brief Provides USB DDK APIs to open and close USB interfaces, perform
- * non-isochronous and isochronous data transfer over USB pipes, and implement
+ * synchronous and asynchronous data transfer over USB pipes, and implement
  * control transfer and interrupt transfer. This module is applicable to scenarios
  * where underlying interaction and data communication with USB devices are required,
  * helping you efficiently develop USB device drivers.
