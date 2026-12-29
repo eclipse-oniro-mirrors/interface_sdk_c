@@ -231,6 +231,7 @@ Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmapWithOptions(OH_PictureNat
  * @param gainmapPixelmap Double pointer to the OH_PixelmapNative object of the gain map.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_PARAMETER} picture is nullptr, or gainmapPixelmap is nullptr.
+ *     <br>{@link IMAGE_ALLOC_FAILED} Memory allocation failed.
  * @since 13
  */
 Image_ErrorCode OH_PictureNative_GetGainmapPixelmap(OH_PictureNative *picture, OH_PixelmapNative **gainmapPixelmap);

@@ -1309,6 +1309,7 @@ typedef struct OH_ImageRawData OH_ImageRawData;
  * @param rawData Double pointer to the rawData object obtained after decoding.
  * @return {@link IMAGE_SUCCESS} if the execution is successful.
  *     <br>{@link IMAGE_BAD_SOURCE} Bad source.
+ *     <br>{@link IMAGE_SOURCE_ALLOC_FAILED} Memory allocation failed.
  *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if the rawData object is invalid.
  *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} Unsupported MIME type.
  * @since 24
