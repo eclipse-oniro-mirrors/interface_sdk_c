@@ -272,7 +272,7 @@ float OH_Drawing_FontGetTextSize(const OH_Drawing_Font* font);
  * @param text 文本存储首地址。
  * @param byteLength 文本长度，单位为字节。如果此字节长度大于text字符串的字节长度，会发生未定义行为。
  * @param encoding 文本编码类型OH_Drawing_TextEncoding。
- * @return 返回文本所表示的字符数量，整数。
+ * @return 返回文本所表示的字符数量，非负整数。
  * @since 12
  * @version 1.0
  */

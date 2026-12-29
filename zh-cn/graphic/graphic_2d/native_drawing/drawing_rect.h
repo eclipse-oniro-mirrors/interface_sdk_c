@@ -81,7 +81,7 @@ bool OH_Drawing_RectIntersect(OH_Drawing_Rect* rect, const OH_Drawing_Rect* othe
  * @param rect 指向矩形对象的指针。取并集后，此矩形会被设置为两矩形的并集。
  * @param other 指向另一个矩形对象的指针。
  * @return 返回操作执行结果。true表示成功，false表示失败，失败的原因可能是两个矩形至少有一个为NULL，
- * 或者other矩形的宽度或高度为0。
+ * 或者other矩形为空矩形。
  * @since 12
  * @version 1.0
  */
