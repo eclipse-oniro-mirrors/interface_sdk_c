@@ -37,10 +37,6 @@ class SystemApiRemover:
     # VarDecl        — 全局变量声明
     SYSTEMAPI_NODE_KINDS = {'FunctionDecl', 'TypedefDecl', 'EnumDecl', 'RecordDecl', 'CXXRecordDecl', 'VarDecl'}
 
-    # C/C++ 关键字与基本类型统一名单（单一事实源）：
-    # - _extract_deleted_names_from_lines 的 func_match 候选过滤（防止把 int/void 等类型名当被删符号）
-    # - _check_public_references_across_files 的 skip_names 豁免（防止跨文件检查大面积误报）
-    # 两处共用一份名单，避免错位：func_match 可能产出的词，skip_names 必须能拦住
     C_KEYWORD_NAMES = {
         'if', 'while', 'for', 'switch', 'case', 'default', 'do', 'else',
         'return', 'goto', 'break', 'continue', 'sizeof', 'typedef',
@@ -731,7 +727,6 @@ class SystemApiRemover:
     def _check_public_references_across_files(self) -> None:
         if not self.all_deleted_names:
             return
-        # 关键字/基本类型（C_KEYWORD_NAMES）+ 定宽整型与 size_t 家族
         skip_names = self.C_KEYWORD_NAMES | {
             'size_t', 'ssize_t', 'ptrdiff_t', 'nullptr_t',
             'int8_t', 'int16_t', 'int32_t', 'int64_t',
@@ -1493,10 +1488,6 @@ class SystemApiRemover:
             if not typedef_match:
                 typedef_match = _re.search(r'\b(?:struct|union)\s+(\w+)\s*\{', line)
             if not typedef_match:
-                # 多行 typedef struct/enum/union 的顶层收尾行（列 0 的 "} Name;"）：
-                # 提取 typedef 名。必须用原始行（未 strip）锚定列 0——
-                # 缩进的 "} name;" 是匿名聚合体的成员名（作用域内符号），
-                # 提取它会在跨文件检查里造成同名成员误报
                 typedef_match = _re.search(r'^\}\s*(\w+)\s*;', lines[idx])
             if not typedef_match:
                 macro_match = _re.search(r'#\s*define\s+(\w+)', line)
@@ -1514,31 +1505,14 @@ class SystemApiRemover:
                 if gvar_match:
                     names.append(gvar_match.group(1))
             if not typedef_match:
-                # 1) 剥离 __attribute__((...))，避免内层词（如 visibility(）成为候选
                 cleaned = _re.sub(r'\b__attribute__\s*\(\(.*?\)\)\s*', '', line)
                 func_name = None
-                # 2) 函数指针声明器（行首锚定 + 形态约束，优先于函数名匹配）：
-                #    形态 = [前缀词] TYPE ( * NAME ) ( 参数列表
-                #    RetType (*handler)(int); → handler，自定义类型返回时
-                #    不再误取类型名 RetType
-                #    三重约束：
-                #    a. 行首锚定（match 起点固定，声明器链遇 '(' 即断）：
-                #       不匹配 void Foo(int (*cb)(int)); —— 无法跨过 Foo(
-                #       进入参数区误取 cb
-                #    b. 声明器闭括号后必须紧跟 '('（参数列表开括号）：
-                #       不匹配 sizeof(*p) —— (*p) 后是 ')' 或 ';' 而非 '('
-                #    c. 行尾须为 ';' 或 '('：不匹配多行参数表中的
-                #       "int (*cb)(int code),"（以逗号结尾的参数行）
                 fptr_match = _re.match(
                     r'(?:[A-Za-z_]\w*[ \t\*]+)*[A-Za-z_]\w*[ \t\*]*'
                     r'\(\s*\*\s*(\w+)\s*\)\s*\(', cleaned)
                 if fptr_match and cleaned.rstrip()[-1:] in (';', '('):
                     func_name = fptr_match.group(1)
                 if func_name is None:
-                    # 3) 函数名：第一个 "词(" 位置的非关键词标识符，
-                    #    关键词跳过后继续找（原实现命中即整行放弃，
-                    #    会漏掉 __attribute__((...)) int Foo(void); 里
-                    #    真正的 Foo）
                     for cand in _re.finditer(r'\b(\w+)\s*\(', cleaned):
                         if cand.group(1) in self.C_KEYWORD_NAMES:
                             continue
@@ -1739,7 +1713,7 @@ class SystemApiRemover:
                 continue
             if not past_header:
                 if (s.startswith('/*') or s.startswith('/**') or s.startswith('/*!') or
-                    s.startswith('//') or s.startswith('*') or s == '*/' or s.endswith('*/')):
+                    s.startswith('//') or s.startswith('*') or s == '*/'):
                     continue
                 past_header = True
             if past_header:
