@@ -82,9 +82,10 @@ int32_t OH_ScsiPeripheral_Release(void);
 
 /**
  * @brief Opens the SCSI device specified by **deviceId** and **interfaceIndex**. The **deviceId** can be obtained by
- * shifting the bus number of the USB device left by 32 bits and then performing a bitwise OR operation with the device
- * address. **interfaceIndex** refers to the index of the USB interface to be opened. After using the device, you must
- * call **OH_ScsiPeripheral_Close** to close the device and release resources. Otherwise, resource leaks may occur.
+ * shifting the bus number of the USB device left by 32 bits and then performing a bitwise OR operation on its device
+ * address. **interfaceIndex** is the index of the USB interface to be opened. After the device is used, or if the API
+ * call fails and the output parameter **dev** has been assigned with a value, **OH_ScsiPeripheral_Close** must be
+ * called to close the device and release resources. Otherwise, memory leaks may occur.
  *
  * @permission ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
  * @param deviceId ID of the device to be operated, which can be obtained by calling {@link OH_Usb_GetDevices}.
@@ -182,7 +183,7 @@ int32_t OH_ScsiPeripheral_TestUnitReady(ScsiPeripheral_Device *dev, ScsiPeripher
  *     <br>{@link SCSIPERIPHERAL_DDK_INIT_ERROR}: The DDK is not initialized. Call **OH_ScsiPeripheral_Init** to
  *     complete the initialization first.
  *     <br>{@link SCSIPERIPHERAL_DDK_INVALID_PARAMETER}: The input **dev**, **request**, **inquiryInfo**,
- *     **inquiryInfo->data**,or **response** is null. Check whether the pointer parameter is correct.
+ *     **inquiryInfo->data**, or **response** is null. Check whether the pointer parameter is correct.
  *     <br>{@link SCSIPERIPHERAL_DDK_SERVICE_ERROR}: The communication with the DDK service fails. Check whether the
  *     DDK service is initialized and running properly.
  *     <br>{@link SCSIPERIPHERAL_DDK_MEMORY_ERROR}: The memory operation fails. Check the memory status and whether
