@@ -97,47 +97,50 @@ typedef struct OH_NativeWindow_ScreenInfoRect {
 } OH_NativeWindow_ScreenInfoRect;
 
 /**
- * @brief 
-The opcode in the OH_NativeWindow_NativeWindowHandleOpt() function.
+ * @brief Indicates the operation code in the function OH_NativeWindow_NativeWindowHandleOpt.
  * @since 8
  */
 typedef enum NativeWindowOperation {
     /**
-     * @brief Sets the geometry of the local window buffer. The variable parameter in the function is
-     * [in] int32_t width, [out] int32_t height.
-     * Note: The sequence of the width and height is different from that of the obtained width and height.
+     * set native window buffer geometry,
+     * variable parameter in function is
+     * [in] int32_t width, [in] int32_t height
      */
     SET_BUFFER_GEOMETRY,
     /**
-     * @brief Obtains the geometry of the local window buffer. The variable parameter in the function is
-     * [in] int32_t *height, [out] int32_t *width.
-     * Note: The obtained width and height sequence is different from the configured width and height sequence.
+     * get native window buffer geometry,
+     * variable parameter in function is
+     * [out] int32_t *height, [out] int32_t *width
      */
     GET_BUFFER_GEOMETRY,
     /**
-     * @brief Obtains the local window buffer format. The variable parameter in the function is [out] int32_t *format.
-     * For details about the value, see {@link OH_NativeBuffer_Format} enumerated value.
+     * get native window buffer format,
+     * variable parameter in function is
+     * [out] int32_t *format, the enumeration value refers to {@link OH_NativeBuffer_Format}.
      */
     GET_FORMAT,
     /**
-     * @brief Sets the local window buffer format. The variable parameter in the function is [in] int32_t format. For
-     * details about the value, see {@link OH_NativeBuffer_Format} enumerated value.
+     * set native window buffer format,
+     * variable parameter in function is
+     * [in] int32_t format, the enumeration value refers to {@link OH_NativeBuffer_Format}.
      */
     SET_FORMAT,
     /**
-     * @brief Obtains the read/write mode of the local window. The variable parameter in the function is [out] uint64_t
-     * *usage. For details about the value, see {@link OH_NativeBuffer_Usage} enumerated value.
+     * get native window buffer usage,
+     * variable parameter in function is
+     * [out] uint64_t *usage, the enumeration value refers to {@link OH_NativeBuffer_Usage}.
      */
     GET_USAGE,
     /**
-     * @brief 
-Sets the read/write mode of the local window buffer. The variable parameter in the function is [in] uint64_t
-     * usage. For details about the value, see {@link OH_NativeBuffer_Usage} enumerated value.
+     * set native window buffer usage,
+     * variable parameter in function is
+     * [in] uint64_t usage, the enumeration value refers to {@link OH_NativeBuffer_Usage}.
      */
     SET_USAGE,
     /**
-     * @brief 
-Sets the stride of the local window buffer. The variable parameter in the function is [out] int32_t stride.
+     * set native window buffer stride,
+     * variable parameter in function is
+     * [in] int32_t stride.
      * @deprecated since 16
      */
     SET_STRIDE,
@@ -151,141 +154,157 @@ Sets the stride of the local window buffer. The variable parameter in the functi
      */
     GET_STRIDE,
     /**
-     * @brief 
-Sets the buffer exchange interval of the local window. The variable parameter in the function is [in] int32_t interval.
+     * set native window buffer swap interval,
+     * variable parameter in function is
+     * [in] int32_t interval.
      */
     SET_SWAP_INTERVAL,
     /**
-     * @brief Obtains the local window buffer exchange interval. The variable parameter in the function is [out] int32_t
-     * *interval.
+     * get native window buffer swap interval,
+     * variable parameter in function is
+     * [out] int32_t *interval.
      */
     GET_SWAP_INTERVAL,
     /**
-     * @brief Sets the timeout duration of the local window request buffer. The default value is 3000 ms. The variable
-     * parameter in the function is [in] int32_t timeout, in milliseconds.
+     * set the timeout in milliseconds when the native window requests a buffer,
+     * the default value is 3000 milliseconds when not set,
+     * variable parameter in function is
+     * [in] int32_t timeout, in milliseconds.
      */
     SET_TIMEOUT,
     /**
-     * @brief Timeout interval for obtaining the local window request buffer. The default value is 3000 ms. The variable
-     * parameter in the function is [out] int32_t *timeout, in milliseconds.
+     * get the timeout in milliseconds when the native window requests a buffer,
+     * the default value is 3000 milliseconds when not set,
+     * variable parameter in function is
+     * [out] int32_t *timeout, in milliseconds.
      */
     GET_TIMEOUT,
     /**
-     * @brief Sets the color space of the local window buffer. The variable parameter in the function is [in] int32_t
-     * colorGamut. For details about the value, see {@link OH_NativeBuffer_ColorGamut} enumerated value.
+     * set native window buffer colorGamut,
+     * variable parameter in function is
+     * [in] int32_t colorGamut, the enumeration value refers to {@link OH_NativeBuffer_ColorGamut}.
      */
     SET_COLOR_GAMUT,
     /**
-     * @brief Obtains the color space of the local window buffer. The variable parameter in the function is [out]
-     * int32_t *colorGamut. For details about the value, see {@link OH_NativeBuffer_ColorGamut} enumerated value.
+     * get native window buffer colorGamut,
+     * variable parameter in function is
+     * [out] int32_t *colorGamut, the enumeration value refers to {@link OH_NativeBuffer_ColorGamut}.
      */
     GET_COLOR_GAMUT,
     /**
-     * @brief 
-Sets the local window buffer transformation. The variable parameter in the function is [in] int32_t transform.
-     * For details about the value, see {@link OH_NativeBuffer_TransformType} enumerated value.
+     * set native window buffer transform,
+     * variable parameter in function is
+     * [in] int32_t transform, the enumeration value refers to {@link OH_NativeBuffer_TransformType}.
      */
     SET_TRANSFORM,
     /**
-     * @brief Obtains the local window buffer transformation. The variable parameter in the function is [out] int32_t
-     * *transform. For details about the value, see {@link OH_NativeBuffer_TransformType} enumerated value.
+     * get native window buffer transform,
+     * variable parameter in function is
+     * [out] int32_t *transform, the enumeration value refers to {@link OH_NativeBuffer_TransformType}.
      */
     GET_TRANSFORM,
     /**
-     * @brief Sets the UI timestamp of the local window buffer. The variable parameter in the function is [in] uint64_t
-     * uiTimestamp.
+     * set native window buffer uiTimestamp,
+     * variable parameter in function is
+     * [in] uint64_t uiTimestamp.
      */
     SET_UI_TIMESTAMP,
     /**
-     * @brief 
-Obtains the buffer queue size. The variable parameter in the function is [out] int32_t *size.
+     * get native window bufferqueue size,
+     * variable parameter in function is
+     * [out] int32_t *size.
      * @since 12
      */
     GET_BUFFERQUEUE_SIZE,
     /**
-     * @brief Sets the local window content source. The variable parameter in the function is [in] int32_t sourceType.
-     * For details about the value, see {@link OHSurfaceSource} enumerated value.
+     * set surface source type,
+     * variable parameter in function is
+     * [in] int32_t sourceType, the enumeration value refers to {@link OHSurfaceSource}.
      * @since 12
      */
     SET_SOURCE_TYPE,
     /**
-     * @brief Obtains the source of the local window content. The variable parameter in the function is [out] int32_t
-     * *sourceType. For details about the value, see {@link OHSurfaceSource} enumerated value.
+     * get surface source type,
+     * variable parameter in function is
+     * [out] int32_t *sourceType, the enumeration value refers to {@link OHSurfaceSource}.
      * @since 12
      */
     GET_SOURCE_TYPE,
     /**
-     * @brief Specifies the name of the local window application framework. The variable parameter in the function is
-     * [in] char* frameworkType, which supports a maximum of 64 bytes.
+     * set app framework type,
+     * variable parameter in function is
+     * [in] char* frameworkType. maximum length is 64 bytes, otherwise the setting fails.
      * @since 12
      */
     SET_APP_FRAMEWORK_TYPE,
     /**
-     * @brief Obtains the name of the local window application framework. The variable parameter in the function is
+     * get app framework type,
+     * variable parameter in function is
      * [out] char** frameworkType.
      * @since 12
      */
     GET_APP_FRAMEWORK_TYPE,
     /**
-     * @brief Sets the HDR white point luminance. The variable parameter in the function is [in] float brightness. The
-     * value range is [0.0f, 1.0f].
+     * set hdr white point brightness,
+     * variable parameter in function is
+     * [in] float brightness. the value range is 0.0f to 1.0f.
      * @since 12
      */
     SET_HDR_WHITE_POINT_BRIGHTNESS,
     /**
-     * @brief Sets the brightness of the SDR white point. The variable parameter in the function is [in] float
-     * brightness. The value range is [0.0f, 1.0f].
+     * set sdr white point brightness,
+     * variable parameter in function is
+     * [in] float brightness. the value range is 0.0f to 1.0f.
      * @since 12
      */
     SET_SDR_WHITE_POINT_BRIGHTNESS,
     /**
-     * @brief 
-Sets the timestamp of the expected display time in the local window buffer. The timestamp takes effect only when
-     * RenderService is the consumer of the local window. After this operation is performed, the timestamp takes effect
-     * only after <b>OH_NativeWindow_NativeWindowFlushBuffer()</b> is invoked. The producer saves the buffer to the
-     * queue next time. The buffer is consumed by the RenderService and displayed on the screen only after the expected
-     * display time reaches the specified value. If multiple producers put buffers in the buffer queue,
-     * desiredPresentTimestamp is set for all buffers and the expected display time reaches, the buffers that enter the
-     * queue earlier will be discarded by the consumer. If the expected display time is more than 1 second greater than
-     * the consumer-provided time, the expected display timestamp is ignored. The variable parameter in the function is
-     * [in] int64_t desiredPresentTimestamp. The value range is greater than 0. The value is generated by the
-     * std::chrono::steady_clock standard library clock and the unit is nanosecond.
+     * Set native window buffer desiredPresentTimestamp, indicates the desired time to present the buffer.\n
+     * Which should be generated by std::chrono::steady_clock in nanoseconds.\n
+     * It is only effective when RenderService is the consumer.\n
+     * The buffer will wait until desiredPresentTimestamp is reached before being consumed and displayed.\n
+     * If multiple buffers reach desiredPresentTimestamp, the earlier buffer will be dropped.\n
+     * This Operation should be called before calling <b>OH_NativeWindow_NativeWindowFlushBuffer</b>.\n
+     * If desiredPresentTimestamp is greater than 1 second of the consumer-provided timestamp,
+     * the desiredPresentTimestamp will be ignored.\n
+     * Variable parameter in function is
+     * [in] int64_t desiredPresentTimestamp.
      * @since 13
      */
     SET_DESIRED_PRESENT_TIMESTAMP = 24,
     /**
-     * @brief Sets the DMA buffer name. After this operation code is used to set a name, the name of the buffer applied
-     * for by {@link OH_NativeWindow_NativeWindowRequestBuffer} is used. The name is recorded in the kernel DMA-BUF
-     * information to locate the source of the buffer during memory leakage check. The DMA buffer(Direct Memory Access
-     * Buffer, direct memory access buffer) is a memory that can be shared by multiple processes and hardware. The
-     * graphics buffer corresponding to the OHNativeWindowBuffer is allocated based on the kernel DMA-BUF mechanism. The
-     * variable parameter in the function is [in] const char* name, which must start with a letter and contain only
-     * letters and digits. The length cannot exceed 64 bytes. The <!--RP1--> development board <!--RP1End--> supports a
-     * maximum of 31 bytes.
+     * Set dma buffer name,
+     * variable parameter in function is
+     * [in] const char* name. The dma buffer name string. The name must start with a letter,
+     * only contain letters or digits, and be no longer than 64 bytes.
      * @since 26.0.1
      */
     OH_NATIVEWINDOW_SET_DMABUFFER_NAME = 25,
     /**
-     * @brief Sets the screen information of the local window. Use {@link OH_NativeWindow_ScreenInfoRect} to set the offset
-     * and size of the valid area of the current frame in the buffer and the offset and size of the valid area of the
-     * current frame in the buffer. In addition, you need to set a rotation angle(in degrees). <br/>This operation code must
-     * be used together with {@link OH_NativeBuffer_GetScreenInfo} or {@link OH_NativeImage_GetScreenInfo} to obtain the
-     * screen information. The variable parameters in the function are [in] const OH_NativeWindow_ScreenInfoRect
-     * *currentFrameRect, [in] const OH_NativeWindow_ScreenInfoRect *originalRect, and [in] float angle.
+     * Set native window screen info, includes current-frame rect,
+     * original-in-screen rect and free-form rotation angle in degree.
+     * variable parameters in function are
+     * [in] const OH_NativeWindow_ScreenInfoRect *currentFrameRect,
+     * [in] const OH_NativeWindow_ScreenInfoRect *originalRect,
+     * [in] float angle (range 0.0f to 360.0f).
+     *
+     * Note: the variadic entrypoint always returns GSERROR_OK to the caller;
+     * IPC errors are written into the reply parcel by the consumer-side stub
+     * but are NOT propagated back through the variadic handler.
      * @since 26.1.0
      */
     OH_NATIVEWINDOW_SET_SCREEN_INFO = 26,
     /**
-     * @brief Obtains the local window screen information set by {@link OH_NATIVEWINDOW_SET_SCREEN_INFO}.
-     * The variable parameter in the function is
+     * Get native window screen info previously set via SET_SCREEN_INFO.
+     * variable parameters in function are
      * [out] OH_NativeWindow_ScreenInfoRect *currentFrameRect,
      * [out] OH_NativeWindow_ScreenInfoRect *originalRect,
      * [out] float *angle.
-     * Note: The variable parameters indicate the current frame offset and size, the original screen offset and size,
-     * and the rotation angle(in degrees).
+     *
+     * Note: same variadic-return limitation as SET_SCREEN_INFO applies.
      * @since 26.1.0
      */
-    OH_NATIVEWINDOW_GET_SCREEN_INFO = 27
+    OH_NATIVEWINDOW_GET_SCREEN_INFO = 27,
 } NativeWindowOperation;
 
 /**

@@ -92,191 +92,182 @@ typedef struct OH_NativeWindow_ScreenInfoRect {
 } OH_NativeWindow_ScreenInfoRect;
 
 /**
- * @brief OH_NativeWindow_NativeWindowHandleOpt()函数中的操作码。
+ * @brief OH_NativeWindow_NativeWindowHandleOpt函数中的操作码。
  * @since 8
  */
 typedef enum NativeWindowOperation {
     /**
-     * @brief 设置本地窗口缓冲区几何图形，函数中的可变参数是
-     * [in] int32_t width，[out] int32_t height。
-     * 说明：设置与获取的宽高顺序不一致，请使用时注意。
+     * 设置本地窗口缓冲区几何图形，函数中的可变参数是
+     * [输入] int32_t width, [输入] int32_t height
      */
     SET_BUFFER_GEOMETRY,
     /**
-     * @brief 获取本地窗口缓冲区几何图形，函数中的可变参数是
-     * [in] int32_t *height，[out] int32_t *width。
-     * 说明：获取与设置的宽高顺序不一致，请使用时注意。
+     * 获取本地窗口缓冲区几何图形，函数中的可变参数是
+     * [输出] int32_t *height, [输出] int32_t *width
      */
     GET_BUFFER_GEOMETRY,
     /**
-     * @brief 获取本地窗口缓冲区格式，函数中的可变参数是
-     * [out] int32_t *format，取值具体可见{@link OH_NativeBuffer_Format}枚举值。
+     * 获取本地窗口缓冲区格式，函数中的可变参数是
+     * [输出] int32_t *format，取值具体可见OH_NativeBuffer_Format枚举值。
      */
     GET_FORMAT,
     /**
-     * @brief 设置本地窗口缓冲区格式，函数中的可变参数是
-     * [in] int32_t format，取值具体可见{@link OH_NativeBuffer_Format}枚举值。
+     * 设置本地窗口缓冲区格式，函数中的可变参数是
+     * [输入] int32_t format，取值具体可见OH_NativeBuffer_Format枚举值。
      */
     SET_FORMAT,
     /**
-     * @brief 获取本地窗口读写方式，函数中的可变参数是
-     * [out] uint64_t *usage，取值具体可见{@link OH_NativeBuffer_Usage}枚举值。
+     * 获取本地窗口缓冲区使用方式，函数中的可变参数是
+     * [输出] uint64_t *usage，取值具体可见OH_NativeBuffer_Usage枚举值。
      */
     GET_USAGE,
     /**
-     * @brief 设置本地窗口缓冲区读写方式，函数中的可变参数是
-     * [in] uint64_t usage，取值具体可见{@link OH_NativeBuffer_Usage}枚举值。
+     * 设置本地窗口缓冲区读写方式，函数中的可变参数是
+     * [输入] uint64_t usage，取值具体可见OH_NativeBuffer_Usage枚举值。
      */
     SET_USAGE,
     /**
-     * @brief 设置本地窗口缓冲区步幅，函数中的可变参数是
-     * [out] int32_t stride。
+     * 设置本地窗口缓冲区步幅，函数中的可变参数是
+     * [输入] int32_t stride。
      * @deprecated since 16
      */
     SET_STRIDE,
     /**
-     * get native window buffer stride,
-     * variable parameter in function is
-     * [out] int32_t *stride.
+     * 获取本地窗口缓冲区步幅，函数中的可变参数是
+     * [输出] int32_t *stride。
      * @deprecated since 16
-     * @useinstead Use {@link OH_NativeWindow_GetBufferHandleFromNative} to get a {@link BufferHandleand} from a buffer
-     * and then retrieve the stride from the {@link BufferHandle}.
+     * @useinstead 使用OH_NativeWindow_GetBufferHandleFromNative获取BufferHandle，从中获取stride值。
      */
     GET_STRIDE,
     /**
-     * @brief 设置本地窗口缓冲区交换间隔，函数中的可变参数是
-     * [in] int32_t interval。
+     * 设置本地窗口缓冲区交换间隔，函数中的可变参数是
+     * [输入] int32_t interval。
      */
     SET_SWAP_INTERVAL,
     /**
-     * @brief 获取本地窗口缓冲区交换间隔，函数中的可变参数是
-     * [out] int32_t *interval。
+     * 获取本地窗口缓冲区交换间隔，函数中的可变参数是
+     * [输出] int32_t *interval。
      */
     GET_SWAP_INTERVAL,
     /**
-     * @brief 设置本地窗口请求缓冲区的超时等待时间，未手动设置时默认值为3000毫秒，
+     * 设置请求本地窗口请求缓冲区的超时等待时间，未手动设置时默认值为3000毫秒，
      * 函数中的可变参数是
-     * [in] int32_t timeout，单位为毫秒。
+     * [输入] int32_t timeout, 单位为毫秒。
      */
     SET_TIMEOUT,
     /**
-     * @brief 获取本地窗口请求缓冲区的超时等待时间，未手动设置时默认值为3000毫秒，
+     * 获取请求本地窗口请求缓冲区的超时等待时间，未手动设置时默认值为3000毫秒，
      * 函数中的可变参数是
-     * [out] int32_t *timeout，单位为毫秒。
+     * [输出] int32_t *timeout, 单位为毫秒。
      */
     GET_TIMEOUT,
     /**
-     * @brief 设置本地窗口缓冲区色彩空间，函数中的可变参数是
-     * [in] int32_t colorGamut，取值具体可见{@link OH_NativeBuffer_ColorGamut}枚举值。
+     * 设置本地窗口缓冲区色彩空间，函数中的可变参数是
+     * [输入] int32_t colorGamut，取值具体可见OH_NativeBuffer_ColorGamut枚举值。
      */
     SET_COLOR_GAMUT,
     /**
-     * @brief 获取本地窗口缓冲区色彩空间，函数中的可变参数是
-     * [out] int32_t *colorGamut，取值具体可见{@link OH_NativeBuffer_ColorGamut}枚举值。
+     * 获取本地窗口缓冲区色彩空间，函数中的可变参数是
+     * [输出] int32_t *colorGamut，取值具体可见OH_NativeBuffer_ColorGamut枚举值。
      */
     GET_COLOR_GAMUT,
     /**
-     * @brief 设置本地窗口缓冲区变换，函数中的可变参数是
-     * [in] int32_t transform，取值具体可见{@link OH_NativeBuffer_TransformType}枚举值。
+     * 设置本地窗口缓冲区变换，函数中的可变参数是
+     * [输入] int32_t transform，取值具体可见OH_NativeBuffer_TransformType枚举值。
      */
     SET_TRANSFORM,
     /**
-     * @brief 获取本地窗口缓冲区变换，函数中的可变参数是
-     * [out] int32_t *transform，取值具体可见{@link OH_NativeBuffer_TransformType}枚举值。
+     * 获取本地窗口缓冲区变换，函数中的可变参数是
+     * [输出] int32_t *transform，取值具体可见OH_NativeBuffer_TransformType枚举值。
      */
     GET_TRANSFORM,
     /**
-     * @brief 设置本地窗口缓冲区UI时间戳，函数中的可变参数是
-     * [in] uint64_t uiTimestamp。
+     * 设置本地窗口缓冲区UI时间戳，函数中的可变参数是
+     * [输入] uint64_t uiTimestamp。
      */
     SET_UI_TIMESTAMP,
     /**
-     * @brief 获取缓冲区队列大小，函数中的可变参数是
-     * [out] int32_t *size。
+     * 获取内存队列大小，函数中的可变参数是
+     * [输出] int32_t *size。
      * @since 12
      */
     GET_BUFFERQUEUE_SIZE,
     /**
-     * @brief 设置本地窗口内容来源，函数中的可变参数是
-     * [in] int32_t sourceType，取值具体可见{@link OHSurfaceSource}枚举值。
+     * 设置本地窗口内容来源，函数中的可变参数是
+     * [输入] int32_t sourceType，取值具体可见OHSurfaceSource枚举值。
      * @since 12
      */
     SET_SOURCE_TYPE,
     /**
-     * @brief 获取本地窗口内容来源，函数中的可变参数是
-     * [out] int32_t *sourceType，取值具体可见{@link OHSurfaceSource}枚举值。
+     * 获取本地窗口内容来源，函数中的可变参数是
+     * [输出] int32_t *sourceType，取值具体可见OHSurfaceSource枚举值。
      * @since 12
      */
     GET_SOURCE_TYPE,
     /**
-     * @brief 设置本地窗口应用框架名称，函数中的可变参数是
-     * [in] char* frameworkType，最大支持64字节。
+     * 设置本地窗口应用框架名称，函数中的可变参数是
+     * [输入] char* frameworkType，最大支持64字节。
      * @since 12
      */
     SET_APP_FRAMEWORK_TYPE,
     /**
-     * @brief 获取本地窗口应用框架名称，函数中的可变参数是
-     * [out] char** frameworkType。
+     * 获取本地窗口应用框架名称，函数中的可变参数是
+     * [输出] char** frameworkType。
      * @since 12
      */
     GET_APP_FRAMEWORK_TYPE,
     /**
-     * @brief 设置HDR白点亮度，函数中的可变参数是
-     * [in] float brightness。取值范围为[0.0f, 1.0f]。
+     * 设置HDR白点亮度，函数中的可变参数是
+     * [输入] float brightness，取值范围为0.0f到1.0f。
      * @since 12
      */
     SET_HDR_WHITE_POINT_BRIGHTNESS,
     /**
-     * @brief 设置SDR白点亮度，函数中的可变参数是
-     * [in] float brightness。取值范围为[0.0f, 1.0f]。
+     * 设置SDR白点亮度，函数中的可变参数是
+     * [输入] float brightness，取值范围为0.0f到1.0f。
      * @since 12
      */
     SET_SDR_WHITE_POINT_BRIGHTNESS,
     /**
-     * @brief 设置本地窗口缓冲区期望上屏时间的时间戳。
-     * 当且仅当RenderService为本地窗口的消费者时，该时间戳生效
-     * 本操作执行后需要配合调用<b>OH_NativeWindow_NativeWindowFlushBuffer()</b>生效。
-     * 生产者下一次放入队列的buffer，达到该期望上屏时间后，才会被RenderService消费并上屏。
-     * 如果buffer队列中存在多个生产者放入的buffer，都设置了desiredPresentTimestamp并已达到期望上屏时间，
-     * 则较早入队的buffer将被消费者丢弃回队列。
-     * 如果期望上屏时间大于消费者提供的时间 1 秒以上，则该期望上屏时间戳将被忽略。
+     * 设置本地窗口缓冲区期望上屏时间的时间戳。\n
+     * 该时间戳应由std::chrono::steady_clock标准库时钟生成，单位为纳秒。\n
+     * 当且仅当RenderService为本地窗口的消费者时，该时间戳生效。\n
+     * 生产者下一次放入队列的buffer，达到该期望上屏时间后，才会被RenderService消费并上屏。\n
+     * 如果buffer队列中存在多个生产者放入的buffer都设置了desiredPresentTimestamp并已达到期望上屏时间，则较早入队的buffer将被消费者丢弃回队列。\n
+     * 如果期望上屏时间大于消费者提供的时间1秒以上，则该期望上屏时间戳将被忽略。\n
+     * 本操作执行后需要配合调用OH_NativeWindow_NativeWindowFlushBuffer生效。\n
      * 函数中的可变参数是
-     * [in] int64_t desiredPresentTimestamp，取值范围大于0，应由std::chrono::steady_clock标准库时钟生成，且单位为纳秒。
+     * [输入] int64_t desiredPresentTimestamp。
      * @since 13
      */
     SET_DESIRED_PRESENT_TIMESTAMP = 24,
     /**
-     * @brief 设置DMA buffer名称。通过该操作码设置名称后，后续通过
-     * {@link OH_NativeWindow_NativeWindowRequestBuffer}申请的buffer会使用该名称，
-     * 名称会记录在内核DMA-BUF信息中，用于在内存泄漏排查中定位buffer的来源。
-     * DMA buffer（Direct Memory Access buffer，直接内存访问缓冲区）是允许多进程、多硬件之间共享访问的内存，
-     * OHNativeWindowBuffer对应的图形缓冲区底层基于内核DMA-BUF机制分配。
-     * 函数中的可变参数是
-     * [in] const char* name，必须以字母开头，仅包含字母与数字，且长度不超过64字节，<!--RP1-->开发板<!--RP1End-->最大支持31字节。
+     * 设置DMA buffer名称，函数中的可变参数是
+     * [输入] const char* name，为DMA buffer名称字符串。名称必须以字母开头，
+     * 只能包含字母或数字，且长度不超过64字节。
      * @since 26.0.1
      */
     OH_NATIVEWINDOW_SET_DMABUFFER_NAME = 25,
     /**
-     * @brief 设置本地窗口的屏幕信息。通过{@link OH_NativeWindow_ScreenInfoRect}设置
-     * 当前帧有效区域在缓冲区中的偏移和大小、当前帧有效区域在缓冲区中的偏移和大小，并需要设置一个旋转角度（以度为单位）。<br/>
-     * 此操作码需要和{@link OH_NativeBuffer_GetScreenInfo}或{@link OH_NativeImage_GetScreenInfo}配合使用获取设置的屏幕信息。
-     * 函数中的可变参数是
-     * [in] const OH_NativeWindow_ScreenInfoRect *currentFrameRect，
-     * [in] const OH_NativeWindow_ScreenInfoRect *originalRect，
-     * [in] float angle
+     * 设置本地窗口屏幕信息，函数中的可变参数是
+     * [输入] const OH_NativeWindow_ScreenInfoRect *currentFrameRect, 为当前帧的位置和大小，
+     * [输入] const OH_NativeWindow_ScreenInfoRect *originalRect, 为原始屏幕的位置和大小，
+     * [输入] float angle。旋转角度，用度表示。
+     *
+     * 说明：该操作始终向调用方返回GSERROR_OK，IPC远端的错误信息在其回传消息体中。
      * @since 26.1.0
      */
     OH_NATIVEWINDOW_SET_SCREEN_INFO = 26,
     /**
-     * @brief 获取通过{@link OH_NATIVEWINDOW_SET_SCREEN_INFO}设置的本地窗口屏幕信息。
-     * 函数中的可变参数是
-     * [out] OH_NativeWindow_ScreenInfoRect *currentFrameRect，
-     * [out] OH_NativeWindow_ScreenInfoRect *originalRect，
-     * [out] float *angle。
-     * 说明：可变参数分别表示当前帧偏移和大小、原始屏幕偏移和大小以及旋转角度（以度为单位）。
+     * 获取本地窗口屏幕信息，函数中的可变参数是
+     * [输出] OH_NativeWindow_ScreenInfoRect *currentFrameRect, 为当前帧的位置和大小，
+     * [输出] OH_NativeWindow_ScreenInfoRect *originalRect, 为原始屏幕的位置和大小，
+     * [输出] float *angle。旋转角度，用度表示。
+     *
+     * 说明: 和OH_NATIVEWINDOW_SET_SCREEN_INFO有相同的返回值限制。
      * @since 26.1.0
      */
-    OH_NATIVEWINDOW_GET_SCREEN_INFO = 27
+    OH_NATIVEWINDOW_GET_SCREEN_INFO = 27,
 } NativeWindowOperation;
 
 /**
