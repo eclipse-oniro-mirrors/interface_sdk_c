@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 /**
  * @addtogroup ArkUI_NativeModule
  * @{
@@ -25,7 +24,7 @@
 /**
  * @file drawable_descriptor.h
  *
- * @brief 提供DrawableDescriptor接口的类型定义。
+ * @brief 提供NativeDrawableDescriptor接口的类型定义。
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -80,21 +79,25 @@ typedef struct OH_PixelmapNative* OH_PixelmapNativeHandle;
 typedef enum {
     /**
      * 动画初始状态。
+     *
      * @since 22
      */
     DRAWABLE_DESCRIPTOR_ANIMATION_STATUS_INITIAL = 0,
     /**
      * 动画处于播放状态。
+     *
      * @since 22
      */
     DRAWABLE_DESCRIPTOR_ANIMATION_STATUS_RUNNING = 1,
     /**
      * 动画处于暂停状态。
+     *
      * @since 22
      */
     DRAWABLE_DESCRIPTOR_ANIMATION_STATUS_PAUSED = 2,
     /**
      * 动画处于停止状态。
+     *
      * @since 22
      */
     DRAWABLE_DESCRIPTOR_ANIMATION_STATUS_STOPPED = 3
@@ -108,11 +111,13 @@ typedef enum {
 typedef enum {
     /**
      * 动图停止时回到首帧。
+     *
      * @since 24
      */
     DRAWABLE_DESCRIPTOR_ANIMATION_FIRST_FRAME = 0,
     /**
      * 动图停止时停留在最后一帧。
+     *
      * @since 24
      */
     DRAWABLE_DESCRIPTOR_ANIMATION_LAST_FRAME = 1
@@ -223,13 +228,14 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationIteration(ArkUI_DrawableDescript
 /**
  * @brief 设置动图中的单帧播放时间。
  *
- * @param drawableDescriptor DrawableDescriptor对象指针。
- * @param durations 动图中的单帧播放时间数组，单位ms。不设置则按照总时间播放。
- *                  设置的优先级高于{@link OH_ArkUI_DrawableDescriptor_SetAnimationDuration}，
- *                  即同时设置两者时{@link OH_ArkUI_DrawableDescriptor_SetAnimationDuration}不生效。
- *                  数组大小必须与PixelMap图片数组大小相同。
- *                  每帧播放时间取值范围：[0, +∞)。默认值：均匀分配总时长。
- * @param size 数组大小（元素个数），必须与PixelMap图片数组大小相同，否则返回错误码ARKUI_ERROR_CODE_PARAM_INVALID。
+ * @param drawableDescriptor [in] DrawableDescriptor对象指针。
+ * @param durations [in] 指向单帧播放时间数组的指针，时间单位为ms。
+ *     数组大小必须与PixelMap图片数组大小相同，否则返回错误码ARKUI_ERROR_CODE_PARAM_INVALID。
+ *     每帧播放时间取值范围：[0, +∞)。
+ *     未设置该数组时，按总时长均匀分配各帧播放时间。
+ *     该设置的优先级高于{@link OH_ArkUI_DrawableDescriptor_SetAnimationDuration}；
+ *     同时设置时，{@link OH_ArkUI_DrawableDescriptor_SetAnimationDuration}不生效。
+ * @param size [in] 数组元素个数，必须与PixelMap图片数组大小相同，否则返回错误码ARKUI_ERROR_CODE_PARAM_INVALID。
  * @return 错误码。
  *     <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
@@ -243,12 +249,16 @@ int32_t OH_ArkUI_DrawableDescriptor_SetAnimationFrameDurations(
 /**
  * @brief 获取动图中的单帧播放时间。
  *
- * @param drawableDescriptor DrawableDescriptor对象指针。
- * @param durations 动图中的单帧播放时间数组。
- * @param size 数组大小。
+ * @param drawableDescriptor [in] DrawableDescriptor对象指针。
+ * @param durations [out] 指向用于接收动图单帧播放时间数组的缓冲区，数组元素的单位为ms。
+ * @param size [in] 指向数组元素个数的变量。
+ *     调用前需将该变量设置为待获取的帧时长数组的元素个数，并为durations分配相应大小的缓冲区；
+ *     元素个数不匹配时返回ARKUI_ERROR_CODE_PARAM_INVALID。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 22
  */
 int32_t OH_ArkUI_DrawableDescriptor_GetAnimationFrameDurations(
@@ -258,12 +268,14 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationFrameDurations(
  * @brief 设置动图是否自动播放。
  *
  * @param drawableDescriptor DrawableDescriptor对象指针。
- * @param autoPlay 控制动图是否自动播放。
+ * @param autoPlay 是否自动播放。
  *     1表示自动播放，0表示不自动播放。
  *     默认值为1。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 22
  */
 int32_t OH_ArkUI_DrawableDescriptor_SetAnimationAutoPlay(
@@ -272,11 +284,14 @@ int32_t OH_ArkUI_DrawableDescriptor_SetAnimationAutoPlay(
 /**
  * @brief 获取动图是否自动播放。
  *
- * @param drawableDescriptor DrawableDescriptor对象指针。
- * @param autoPlay 是否自动播放。1表示自动播放，0表示不自动播放。
+ * @param drawableDescriptor [in] DrawableDescriptor对象指针。
+ * @param autoPlay [out] 指向自动播放状态的变量。
+ *     取值为1表示自动播放，0表示不自动播放。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 22
  */
 int32_t OH_ArkUI_DrawableDescriptor_GetAnimationAutoPlay(
@@ -285,13 +300,14 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationAutoPlay(
 /**
  * @brief 设置动图的停止模式。
  *
- * @param drawableDescriptor {@link ArkUI_DrawableDescriptor}对象指针。
- * @param mode 动图停止模式。
- *     取值为{@link DrawableDescriptor_AnimationStopMode}枚举值，
- *     默认值为{@link DRAWABLE_DESCRIPTOR_ANIMATION_FIRST_FRAME}。
+ * @param drawableDescriptor [in] {@link ArkUI_DrawableDescriptor}对象指针。
+ * @param mode [out] 指向动图停止模式的变量。
+ *     取值为{@link DrawableDescriptor_AnimationStopMode}枚举值，默认值为{@link DRAWABLE_DESCRIPTOR_ANIMATION_FIRST_FRAME}。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 24
  */
 int32_t OH_ArkUI_DrawableDescriptor_SetAnimationStopMode(
@@ -300,28 +316,31 @@ int32_t OH_ArkUI_DrawableDescriptor_SetAnimationStopMode(
 /**
  * @brief 获取动图的停止模式。
  *
- * @param drawableDescriptor {@link ArkUI_DrawableDescriptor}对象指针。
+ * @param drawableDescriptor {@link DrawableDescriptor}对象指针。
  * @param mode 动图停止模式。
  *     取值含义请参考{@link DrawableDescriptor_AnimationStopMode}。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 24
  */
 int32_t OH_ArkUI_DrawableDescriptor_GetAnimationStopMode(
     const ArkUI_DrawableDescriptor* drawableDescriptor, DrawableDescriptor_AnimationStopMode* mode);
-
 /**
- * @brief 创建动图控制器。当需要手动控制动图播放（如逐帧播放、暂停、跳转到指定帧、设置单帧时长）而非使用自动播放时，
- *     通过本接口获取控制器，再调用 StartAnimation/Pause 等控制接口。
+ * @brief 创建动图控制器。当需要手动控制动图播放而非使用自动播放时，通过本接口获取控制器，
+ * 再调用StartAnimation/Pause等控制接口。
  *
  * @param drawableDescriptor DrawableDescriptor对象指针。
- *     必须是通过{@link OH_ArkUI_DrawableDescriptor_CreateFromAnimatedPixelMap}创建的动图对象。
+ *                            必须是通过{@link OH_ArkUI_DrawableDescriptor_CreateFromAnimatedPixelMap}创建的动图对象。
  * @param node 组件节点指针。必须是有效的ArkUI组件节点。
  * @param controller DrawableDescriptor动图控制器对象指针。输出参数，调用成功时返回控制器指针。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 22
  */
 int32_t OH_ArkUI_DrawableDescriptor_CreateAnimationController(ArkUI_DrawableDescriptor *drawableDescriptor,
@@ -340,8 +359,10 @@ void OH_ArkUI_DrawableDescriptor_DisposeAnimationController(ArkUI_DrawableDescri
  *
  * @param controller DrawableDescriptor动图控制器对象指针。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 22
  */
 int32_t OH_ArkUI_DrawableDescriptor_StartAnimation(ArkUI_DrawableDescriptor_AnimationController* controller);
@@ -352,8 +373,10 @@ int32_t OH_ArkUI_DrawableDescriptor_StartAnimation(ArkUI_DrawableDescriptor_Anim
  *
  * @param controller DrawableDescriptor动图控制器对象指针。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 22
  */
 int32_t OH_ArkUI_DrawableDescriptor_StopAnimation(ArkUI_DrawableDescriptor_AnimationController* controller);
@@ -363,8 +386,10 @@ int32_t OH_ArkUI_DrawableDescriptor_StopAnimation(ArkUI_DrawableDescriptor_Anima
  *
  * @param controller DrawableDescriptor动图控制器对象指针。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 22
  */
 int32_t OH_ArkUI_DrawableDescriptor_ResumeAnimation(ArkUI_DrawableDescriptor_AnimationController* controller);
@@ -374,8 +399,10 @@ int32_t OH_ArkUI_DrawableDescriptor_ResumeAnimation(ArkUI_DrawableDescriptor_Ani
  *
  * @param controller DrawableDescriptor动图控制器对象指针。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 22
  */
 int32_t OH_ArkUI_DrawableDescriptor_PauseAnimation(ArkUI_DrawableDescriptor_AnimationController* controller);
@@ -383,11 +410,13 @@ int32_t OH_ArkUI_DrawableDescriptor_PauseAnimation(ArkUI_DrawableDescriptor_Anim
 /**
  * @brief 获取动图的播放状态。
  *
- * @param controller DrawableDescriptor动图控制器对象指针。
- * @param status DrawableDescriptor动图的播放状态。
+ * @param controller [in] DrawableDescriptor动图控制器对象指针。
+ * @param status [out] 指向DrawableDescriptor动图的播放状态变量。
  * @return 错误码。
- *     <br>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。
- *     <br>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。
+ *     <ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 成功。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 输入参数错误。</li>
+ *     </ul>
  * @since 22
  */
 int32_t OH_ArkUI_DrawableDescriptor_GetAnimationStatus(
