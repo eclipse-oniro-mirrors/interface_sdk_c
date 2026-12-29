@@ -305,49 +305,49 @@ Ability_NativeChildProcess_ErrCode OH_Ability_ChildProcessConfigs_SetProcessName
 typedef void (*OH_Ability_OnNativeChildProcessStarted)(int errCode, OHIPCRemoteProxy *remoteProxy);
 
 /**
- * @brief Creates a child process, loads the specified dynamic library file, and returns the startup result
- * asynchronously through a callback parameter. The callback notification is an independent thread. When implementing
- * the callback function, pay attention to thread synchronization and do not perform time-consuming operations to avoid
- * long-time blocking.
- * The dynamic library specified must implement and export the following functions:
- *   1. OHIPCRemoteStub* NativeChildProcess_OnConnect()
- *   2. void NativeChildProcess_MainProc()
+ * @brief Creates a child process and loads the dynamic link library file specified in the parameter. The caller is
+ * notified asynchronously of the startup result of the child process through the callback.
+ * This callback is executed in an independent thread. Ensure that threads are synchronized and time-consuming
+ * operations cannot be performed to avoid long-term blocking.
+ * The dynamic library specified by the <br> parameter must implement and export the following functions:
+ * <br>1. OHIPCRemoteStub* NativeChildProcess_OnConnect()
+ * <br>2. void NativeChildProcess_MainProc()
+ * <br>The processing logic sequence is shown in the following pseudocode:
+ * <br>Main process:
+ * <br>1. OH_Ability_CreateNativeChildProcess(libName, onProcessStartedCallback)
+ * <br>Subprocess:
+ * <br>2. dlopen(libName)
+ * <br>3. dlsym("NativeChildProcess_OnConnect")
+ * <br>4. dlsym("NativeChildProcess_MainProc")
+ * <br>5. ipcRemote = NativeChildProcess_OnConnect()
+ * <br>6. NativeChildProcess_MainProc()
+ * <br>Main process:
+ * <br>7. onProcessStartedCallback(ipcRemote, errCode)
+ * <br>Subprocess:
+ * <br>8. The child process exits after the NativeChildProcess_MainProc() function returns.
+ * <br>In API version 14 and earlier versions, a single process can start only one Native subprocess. In API version 15
+ * and later versions, a maximum of 50 processes can be started by using this API.
+ * Native subprocess. Since API version 20, a single process uses this interface and
+ * {@link OH_Ability_CreateNativeChildProcessWithConfigs}
+ * The interface supports a maximum of 50 native sub-processes. If the interface is invoked when the number of times
+ * exceeds the value of this parameter, the following information is returned:
+ * {@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED} Error code.
  *
- * The processing logic sequence is shown in the following pseudocode:
- *   Main process:
- *     1. OH_Ability_CreateNativeChildProcess(libName, onProcessStartedCallback)
- *   Child process:
- *     2. dlopen(libName)
- *     3. dlsym("NativeChildProcess_OnConnect")
- *     4. dlsym("NativeChildProcess_MainProc")
- *     5. ipcRemote = NativeChildProcess_OnConnect()
- *     6. NativeChildProcess_MainProc()
- * Main process:
- *     7. onProcessStartedCallback(ipcRemote, errCode)
- * Child process:
- *     8. The child process exits after the NativeChildProcess_MainProc() function is returned.
  *
- * Note: For API versions 14 and earlier, a process can start only 1 native child process. Starting from API version 15,
- * a process can start a maximum of 50 native child processes using this API. Starting from API version 20, a process
- * can start a maximum of 50 native child processes in total using this API and
- * {@link OH_Ability_CreateNativeChildProcessWithConfigs}. If the limit is exceeded, calling this API returns
- * {@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED}.
- *
- * @param libName Pointer to the name of the dynamic library file loaded in the child process. The value cannot be
- *      nullptr.
- * @param onProcessStarted Pointer to the callback function for notifying the child process startup result. The value
- *      cannot be nullptr. For details, see {@link OH_Ability_OnNativeChildProcessStarted}.
+ * @param libName [in] Name of the DLL file loaded in the subprocess. The value cannot be NULL.
+ * @param onProcessStarted [in] Pointer to the callback function for notifying the subprocess of the startup result.
+ *     The value cannot be NULL. See {@link OH_Ability_OnNativeChildProcessStarted} for details.
  * @return <ul>
- *      <li>{@link NCP_NO_ERROR} The call is successful, but the actual startup result is notified by the callback
- *      function.</li>
- *      <li>{@link NCP_ERR_INVALID_PARAM} The dynamic library name or callback function pointer is invalid.</li>
- *      <li>{@link NCP_ERR_NOT_SUPPORTED} The device does not support the creation of native child processes.</li>
- *      <li>{@link NCP_ERR_MULTI_PROCESS_DISABLED} Multi-process mode is disabled on the device.</li>
- *      <li>{@link NCP_ERR_ALREADY_IN_CHILD} A process cannot be created in a child process.</li>
- *      <li>{@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED} The number of native child processes reaches the maximum.</li>
- *      <li>{@link NCP_ERR_INTERNAL} If an internal error occurs, such as connect system service failed.</li>
- *      </ul>
- *      For details, see {@link Ability_NativeChildProcess_ErrCode}.
+ *     <li>{@link NCP_NO_ERROR} The call is successful, but the actual startup result is notified by the callback
+ *     function.</li>
+ *     <li>{@link NCP_ERR_INVALID_PARAM} The dynamic library name or callback function pointer is invalid.</li>
+ *     <li>{@link NCP_ERR_NOT_SUPPORTED} The device does not support the creation of native child processes.</li>
+ *     <li>{@link NCP_ERR_MULTI_PROCESS_DISABLED} Multi-process mode is disabled on the device.</li>
+ *     <li>{@link NCP_ERR_ALREADY_IN_CHILD} A process cannot be created in a child process.</li>
+ *     <li>{@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED} The number of native child processes reaches the maximum.</li>
+ *     <li>{@link NCP_ERR_INTERNAL} If an internal error occurs, such as connect system service failed.</li>
+ *     </ul>
+ *     For details, see {@link Ability_NativeChildProcess_ErrCode}.
  * @see OH_Ability_OnNativeChildProcessStarted
  * @since 12
  */
@@ -355,30 +355,48 @@ int OH_Ability_CreateNativeChildProcess(const char* libName,
                                         OH_Ability_OnNativeChildProcessStarted onProcessStarted);
 
 /**
- * @brief Creates a child process based on a child process configuration object and loads the specified dynamic library
- * file. The startup result is asynchronously communicated to the caller via a callback. The callback runs in a
- * separate thread. You must ensure thread synchronization and avoid time-consuming operations to prevent delays.
+ * @brief Creates a subprocess according to the subprocess configuration information and loads the dynamic link library
+ * file specified in the parameter. The caller is notified asynchronously of the startup result of the child process
+ * through the callback.
+ * This callback is executed in an independent thread. Ensure that threads are synchronized and time-consuming
+ * operations cannot be performed to avoid long-term blocking.
+ * The dynamic library specified by the <br> parameter must implement and export the following functions:
+ * <br>1. OHIPCRemoteStub* NativeChildProcess_OnConnect()
+ * <br>2. void NativeChildProcess_MainProc()
+ * <br>The processing logic sequence is shown in the following pseudocode:
+ * <br>Main process:
+ * <br>1. OH_Ability_CreateNativeChildProcessWithConfigs(libName, configs, onProcessStartedCallback)
+ * <br>Subprocess:
+ * <br>2. dlopen(libName)
+ * <br>3. dlsym("NativeChildProcess_OnConnect")
+ * <br>4. dlsym("NativeChildProcess_MainProc")
+ * <br>5. ipcRemote = NativeChildProcess_OnConnect()
+ * <br>6. NativeChildProcess_MainProc()
+ * <br>Main process:
+ * <br>7. onProcessStartedCallback(ipcRemote, errCode)
+ * <br>Subprocess:
+ * <br>8. The child process exits after the NativeChildProcess_MainProc() function returns.
+ * <br>A single process can start a maximum of 50 native sub-processes by using this interface and the
+ * {@link OH_Ability_CreateNativeChildProcess} interface,
+ * The {@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED} error code is returned if the interface is invoked after the value of
+ * this parameter is exceeded.
  *
- * Note: A process can start a maximum of 50 native child processes in total using this API and
- * {@link OH_Ability_CreateNativeChildProcess}. If the limit is exceeded, calling this API returns
- * {@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED}.
  *
- * @param libName Pointer to the name of the dynamic library file loaded in the child process. The value cannot be
- *      nullptr.
- * @param configs Pointer to a child process configuration object. The value cannot be nullptr.
- * @param onProcessStarted Pointer to the callback function for notifying the child process startup result. The value
- *      cannot be nullptr. For details, see **OH_Ability_OnNativeChildProcessStarted**.
+ * @param libName [in] Name of the DLL file loaded in the subprocess. The value cannot be NULL.
+ * @param configs [in] Configuration parameters of the subprocess, which cannot be null.
+ * @param onProcessStarted [in] Pointer to the callback function for notifying the subprocess of the startup result.
+ *     The value cannot be NULL. See {@link OH_Ability_OnNativeChildProcessStarted} for details.
  * @return <ul>
- *      <li>{@link NCP_NO_ERROR} if the call is successful.</li>
- *      <li>{@link NCP_ERR_INVALID_PARAM} if an input parameter is invalid.</li>
- *      <li>{@link NCP_ERR_NOT_SUPPORTED} if the device does not support the creation of native child processes.</li>
- *      <li>{@link NCP_ERR_MULTI_PROCESS_DISABLED} if multi-process mode is disabled on the device, and the child
- *      process cannot be started.</li>
- *      <li>{@link NCP_ERR_ALREADY_IN_CHILD} if a process cannot be created in a child process.</li>
- *      <li>{@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED} if the maximum number of native child processes has been
- *      reached.</li>
- *      <li>{@link NCP_ERR_INTERNAL} If an internal error occurs, such as connect system service failed.</li>
- *      </ul>
+ *     <li>{@link NCP_NO_ERROR} if the call is successful.</li>
+ *     <li>{@link NCP_ERR_INVALID_PARAM} if an input parameter is invalid.</li>
+ *     <li>{@link NCP_ERR_NOT_SUPPORTED} if the device does not support the creation of native child processes.</li>
+ *     <li>{@link NCP_ERR_MULTI_PROCESS_DISABLED} if multi-process mode is disabled on the device, and the child
+ *     process cannot be started.</li>
+ *     <li>{@link NCP_ERR_ALREADY_IN_CHILD} if a process cannot be created in a child process.</li>
+ *     <li>{@link NCP_ERR_MAX_CHILD_PROCESSES_REACHED} if the maximum number of native child processes has been
+ *     reached.</li>
+ *     <li>{@link NCP_ERR_INTERNAL} If an internal error occurs, such as connect system service failed.</li>
+ *     </ul>
  * @see OH_Ability_OnNativeChildProcessStarted
  * @since 20
  */
