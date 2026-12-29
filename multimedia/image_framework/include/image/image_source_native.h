@@ -1307,11 +1307,11 @@ typedef struct OH_ImageRawData OH_ImageRawData;
  *
  * @param source Pointer to the image source.
  * @param rawData Double pointer to the rawData object obtained after decoding.
- * @return {@link IMAGE_SUCCESS} if the execution is successful.
- *     <br>{@link IMAGE_BAD_SOURCE} Bad source.
- *     <br>{@link IMAGE_SOURCE_ALLOC_FAILED} Memory allocation failed.
- *     <br>{@link IMAGE_SOURCE_INVALID_PARAMETER} if the rawData object is invalid.
- *     <br>{@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} Unsupported MIME type.
+ * @return Returns one of the following result codes: {@link IMAGE_SUCCESS} if the execution is successful.
+ * {@link IMAGE_BAD_SOURCE} The source of the error.
+ * {@link IMAGE_SOURCE_ALLOC_FAILED} Memory allocation failed.
+ * {@link IMAGE_SOURCE_INVALID_PARAMETER} If the rawData object is invalid.
+ * {@link IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE} Unsupported MIME type.
  * @since 24
  */
 Image_ErrorCode OH_ImageSourceNative_CreateImageRawData(const OH_ImageSourceNative *source, OH_ImageRawData **rawData);
