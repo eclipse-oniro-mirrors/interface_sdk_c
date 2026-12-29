@@ -25,8 +25,9 @@
 /**
  * @file cm_native_api.h
  *
- * @brief Defines APIs for querying the list and details of different types of certificates and credentials and
+ * @brief Declares the APIs for querying the list and details of different types of certificates and credentials, and
  * importing USB key certificates.
+ * 
  * @include <device_certificate/certmanager/cm_native_api.h>
  * @library libohcert_manager.z.so
  * @kit DeviceCertificateKit
@@ -44,26 +45,26 @@ extern "C" {
 #endif
 
 /**
- * @brief This interface is used to obtain details about a specified USB key certificate based on keyUri.
+ * @brief Obtains details about a USB Key certificate credential based on the key URI.
  *
  * @permission ohos.permission.ACCESS_CERT_MANAGER
- * @param keyUri Unique identifier (in character string format) for storing the USB key certificate credential.
- * @param ukeyInfo Indicates the attribute information of the USB key certificate.
- * @param certificateList List of obtained USB key certificate credential details.
+ * @param keyUri Pointer to the URI that stores the USB key certificate credentials, in string format.
+ * @param ukeyInfo Pointer to the property information of the USB key certificate credential.
+ * @param certificateList Pointer to the USB key certificate credential detail list obtained.
  * @return <ul>
- *     <li>{@link OH_CM_ErrorCode} :</li>
- *     <li>OH_CM_SUCCESS = 0: The operation is successful. </li>
- *     <li>OH_CM_HAS_NO_PERMISSION = 201: The permission verification fails. </li>
- *     <li>OH_CM_CAPABLE_NOT_SUPPORTED = 801: The device does not support this function. </li>
- *     <li>OH_CM_PARAMETER_VALIDATION_FAILED = 17500011: Input parameter validation failed. Possible causes:
+ *     <li>{@link OH_CM_ErrorCode} : </li>
+ *     <li>**OH_CM_SUCCESS = 0** if the operation is successful. </li>
+ *     <li>**OH_CM_HAS_NO_PERMISSION = 201** if permission verification failed. </li>
+ *     <li>**OH_CM_CAPABILITY_NOT_SUPPORTED = 801** if the device is not supported. </li>
+ *     <li>**OH_CM_PARAMETER_VALIDATION_FAILED = 17500011** if input parameter verification failed. Possible causes:
  *     1. The parameter format is incorrect.
- *     2. Invalid parameter range. </li>
- *     <li>OH_CM_INNER_FAILURE = 17500001: Internal error. Possible causes:
- *     1. IPC communication fails.
- *     2. Memory operation error.
- *     3. File operation error. </li>
- *     <li>OH_CM_NOT_FOUND = 17500002: The certificate does not exist. </li>
- *     <li>OH_CM_ACCESS_UKEY_SERVICE_FAILED = 17500010: Failed to access the USB key certificate. </li>
+ *     2. The parameter value range is invalid. </li>
+ *     <li>**OH_CM_INNER_FAILURE = 17500001** if an internal error occurred. Possible causes:
+ *     1. IPC failed.
+ *     2. An error occurs during memory manipulation.
+ *     3. The file operation is incorrect. </li>
+ *     <li>**OH_CM_NOT_FOUND = 17500002** if the certificate does not exist. </li>
+ *     <li>**OH_CM_ACCESS_UKEY_SERVICE_FAILED = 17500010** if the USB certificate credential fails to be accessed. </li>
  *     </ul>
  * @release OH_CertManager_FreeUkeyCertificate {certificateList}
  * @since 22
@@ -73,23 +74,22 @@ int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob *keyUri,
 
 /**
  * @brief Obtains the details of a private certificate credential of a specific application.
- * After the call is complete, call OH_CertManager_FreeCredential to release the certificate memory.
- *
+ * 
  * @permission ohos.permission.ACCESS_CERT_MANAGER
  * @param keyUri Pointer to the URI that stores the application's private certificate credentials, in string format.
  * @param certificate Pointer to the details of the application's private credentials obtained.
  * @return <ul>
- *     <li>{@link OH_CM_ErrorCode}:</li>
- *     <li>OH_CM_SUCCESS = 0: The operation is successful. </li>
- *     <li>OH_CM_HAS_NO_PERMISSION = 201: The permission verification fails. </li>
- *     <li>OH_CM_PARAMETER_VALIDATION_FAILED = 17500011: Input parameter validation failed. Possible causes:
+ *     <li>{@link OH_CM_ErrorCode} : </li>
+ *     <li>**OH_CM_SUCCESS = 0** if the operation is successful. </li>
+ *     <li>**OH_CM_HAS_NO_PERMISSION = 201** if permission verification failed. </li>
+ *     <li>**OH_CM_PARAMETER_VALIDATION_FAILED = 17500011** if input parameter verification failed. Possible causes:
  *     1. The parameter format is incorrect.
- *     2. Invalid parameter range. </li>
- *     <li>OH_CM_INNER_FAILURE = 17500001: Internal error. Possible causes:
- *     1. The IPC communication fails.
- *     2. Memory operation error.
- *     3. File operation error. </li>
- *     <li>OH_CM_NOT_FOUND = 17500002: The certificate does not exist. </li>
+ *     2. The parameter value range is invalid. </li>
+ *     <li>**OH_CM_INNER_FAILURE = 17500001** if an internal error occurred. Possible causes:
+ *     1. IPC failed.
+ *     2. An error occurs during memory manipulation.
+ *     3. The file operation is incorrect. </li>
+ *     <li>**OH_CM_NOT_FOUND = 17500002** if the certificate does not exist. </li>
  *     </ul>
  * @release OH_CertManager_FreeCredential {certificate}
  * @since 22
@@ -97,24 +97,24 @@ int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob *keyUri,
 int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob *keyUri, OH_CM_Credential *certificate);
 
 /**
- * @brief Gets the public certificate credential details for a specific user.
+ * @brief Obtains the details of a public certificate credential of a specific user.
  *
  * @permission ohos.permission.ACCESS_CERT_MANAGER
  * @param keyUri Pointer to the URI that stores the user's public certificate credentials, in string format.
  * @param certificate Pointer to the details of the user's public certificate credential obtained.
  * @return <ul>
- *     <li>{@link OH_CM_ErrorCode}: </li>
- *     <li>OH_CM_SUCCESS = 0: The operation is successful. </li>
- *     <li>OH_CM_HAS_NO_PERMISSION = 201: The permission verification fails. </li>
- *     <li>OH_CM_PARAMETER_VALIDATION_FAILED = 17500011: Input parameter validation failed. Possible causes:
+ *     <li>{@link OH_CM_ErrorCode} : </li>
+ *     <li>**OH_CM_SUCCESS = 0** if the operation is successful. </li>
+ *     <li>**OH_CM_HAS_NO_PERMISSION = 201** if permission verification failed. </li>
+ *     <li>**OH_CM_PARAMETER_VALIDATION_FAILED = 17500011** if input parameter verification failed. Possible causes:
  *     1. The parameter format is incorrect.
- *     2. Invalid parameter range. </li>
- *     <li>OH_CM_INNER_FAILURE = 17500001: Internal error. Possible causes:
- *     1. The IPC communication fails.
- *     2. Memory operation error.
- *     3. File operation error. </li>
- *     <li>OH_CM_NOT_FOUND = 17500002: The certificate does not exist. </li>
- *     <li>OH_CM_NO_AUTHORIZATION = 17500005: The application is not authorized by the user. </li>
+ *     2. The parameter value range is invalid. </li>
+ *     <li>**OH_CM_INNER_FAILURE = 17500001** if an internal error occurred. Possible causes:
+ *     1. IPC failed.
+ *     2. An error occurs during memory manipulation.
+ *     3. The file operation is incorrect. </li>
+ *     <li>**OH_CM_NOT_FOUND = 17500002** if the certificate does not exist. </li>
+ *     <li>**OH_CM_NO_AUTHORIZATION = 17500005** if the application is not authorized. </li>
  *     </ul>
  * @release OH_CertManager_FreeCredential {certificate}
  * @since 22
@@ -122,39 +122,40 @@ int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob *keyUri, OH_CM_Cre
 int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob *keyUri, OH_CM_Credential *certificate);
 
 /**
- * @brief Destroy certificate credential details list.
+ * @brief Destroys the certificate credential detail list.
+ * 
  * @param certificateList Pointer to the certificate credential detail list to be destroyed.
  * @since 22
  */
 void OH_CertManager_FreeUkeyCertificate(OH_CM_CredentialDetailList *certificateList);
 
 /**
- * @brief Destroy certificate credential details.
+ * @brief Describes details about destroying a certificate credential.
+ * 
  * @param certificate Pointer to the certificate credential details to be destroyed.
  * @since 22
  */
 void OH_CertManager_FreeCredential(OH_CM_Credential *certificate);
 
 /**
- * @brief Queries the certificate credential list of the USB key based on ukeyProvider.
+ * @brief Obtains the USB key certificate credential list based on the USB key provider.
  *
  * @permission ohos.permission.ACCESS_CERT_MANAGER
- * @param ukeyProvider [in] USB key vendor name.
- * @param ukeyInfo [in] USB key certificate credential attribute information.
- * @param certificateList [out] Indicates the obtained USB key certificate credential list.
- * @return Certificate management error code. For details about the error code definition, see
- *     {@link OH_CM_ErrorCode}.<ul>
- *     <li>{@link OH_CM_SUCCESS}: Operation succeeded. </li>
- *     <li>{@link OH_CM_HAS_NO_PERMISSION}: Failed to verify the permission. </li>
- *     <li>{@link OH_CM_CAPABILITY_NOT_SUPPORTED}: The device does not support this function. </li>
- *     <li>{@link OH_CM_INNER_FAILURE}: Internal error. Possible causes:
- *     <br>1. The IPC communication fails.
- *     <br>2. Memory operation error.
- *     <br>3. File operation error. </li>
- *     <li>{@link OH_CM_ACCESS_UKEY_SERVICE_FAILED}: Failed to access the USB key certificate. </li>
- *     <li>{@link OH_CM_PARAMETER_VALIDATION_FAILED}: Input parameter validation failed. Possible causes:
+ * @param ukeyProvider [in] USB key provider name.
+ * @param ukeyInfo [in] Pointer to the property information of the USB key certificate credential.
+ * @param certificateList [out] Pointer to the USB key certificate credential detail list obtained.
+ * @return Certificate management error codes. For details about the error codes, see {@link OH_CM_ErrorCode}. <ul>
+ *     <li>{@link OH_CM_SUCCESS} if the operation is successful. </li>
+ *     <li>{@link OH_CM_HAS_NO_PERMISSION} if permission verification failed. </li>
+ *     <li>{@link OH_CM_CAPABILITY_NOT_SUPPORTED} if the device is not supported. </li>
+ *     <li>{@link OH_CM_INNER_FAILURE} if an internal error occurred. Possible causes:
+ *     <br>1. IPC failed.
+ *     <br>2. An error occurs during memory manipulation.
+ *     <br>3. The file operation is incorrect. </li>
+ *     <li>{@link OH_CM_ACCESS_UKEY_SERVICE_FAILED} if the USB certificate credential fails to be accessed. </li>
+ *     <li>{@link OH_CM_PARAMETER_VALIDATION_FAILED} if input parameter verification failed. Possible causes:
  *     <br>1. The parameter format is incorrect.
- *     <br>2. The parameter range is invalid. </li>
+ *     <br>2. The parameter value range is invalid. </li>
  *     </ul>
  * @release OH_CertManager_FreeUkeyCertificate {certificateList}
  * @since 26.1.0
@@ -163,26 +164,25 @@ int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob *ukeyProvider,
     const OH_CM_UkeyInfo *ukeyInfo, OH_CM_CredentialDetailList *certificateList);
 
 /**
- * @brief Import the certificate to the USB key device.
+ * @brief Imports a certificate to the USB key.
  *
  * @permission ohos.permission.ACCESS_CERT_MANAGER
- * @param keyUri [in] Unique identifier of the USB key certificate (character string format).
- * @param cert [in] Certificate file to be imported.
- * @param ukeyInfo [in] USB key certificate credential attribute information.
- * @return Certificate management error code. For details about the error code definition, see
- *     {@link OH_CM_ErrorCode}.<ul>
- *     <li>{@link OH_CM_SUCCESS}: Operation succeeded. </li>
- *     <li>{@link OH_CM_HAS_NO_PERMISSION}: Failed to verify the permission. </li>
- *     <li>{@link OH_CM_CAPABILITY_NOT_SUPPORTED}: The device does not support this function. </li>
- *     <li>{@link OH_CM_INNER_FAILURE}: Internal error. Possible causes:
- *     <br>1. The IPC communication fails.
- *     <br>2. Memory operation error.
- *     <br>3. File operation error. </li>
- *     <li>{@link OH_CM_NOT_FOUND}: The certificate credential specified by keyUri does not exist. </li>
- *     <li>{@link OH_CM_ACCESS_UKEY_SERVICE_FAILED}: Failed to access the USB key certificate. </li>
- *     <li>{@link OH_CM_PARAMETER_VALIDATION_FAILED}: Input parameter validation failed. Possible causes:
+ * @param keyUri [in] Pointer to the URI that stores the USB key certificate credentials, in string format.
+ * @param cert [in] Pointer to the certificate file to be imported.
+ * @param ukeyInfo [in] Pointer to the property information of the USB key certificate credential.
+ * @return Certificate management error codes. For details about the error codes, see {@link OH_CM_ErrorCode}. <ul>
+ *     <li>{@link OH_CM_SUCCESS} if the operation is successful. </li>
+ *     <li>{@link OH_CM_HAS_NO_PERMISSION} if permission verification failed. </li>
+ *     <li>{@link OH_CM_CAPABILITY_NOT_SUPPORTED} if the device is not supported. </li>
+ *     <li>{@link OH_CM_INNER_FAILURE} if an internal error occurred. Possible causes:
+ *     <br>1. IPC failed.
+ *     <br>2. An error occurs during memory manipulation.
+ *     <br>3. The file operation is incorrect. </li>
+ *     <li>{@link OH_CM_NOT_FOUND} if the certificate credential specified by **keyUri** does not exist. </li>
+ *     <li>{@link OH_CM_ACCESS_UKEY_SERVICE_FAILED} if the USB certificate credential fails to be accessed. </li>
+ *     <li>{@link OH_CM_PARAMETER_VALIDATION_FAILED} if input parameter verification failed. Possible causes:
  *     <br>1. The parameter format is incorrect.
- *     <br>2. The parameter range is invalid. </li>
+ *     <br>2. The parameter value range is invalid. </li>
  *     </ul>
  * @since 26.1.0
  */
