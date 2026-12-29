@@ -86,7 +86,7 @@ typedef struct OH_InputMethod_PreviewTextStyle OH_InputMethod_PreviewTextStyle;
 
 /**
  * @brief Create a new {@link OH_InputMethod_PreviewTextStyle} instance. The default underline style is
- * {@link OH_INPUTMETHOD_DOWNLINE_SHOP_NONE}. The default underline color is 0, and hasUnderlineColor is false.
+ * {@link OH_INPUTMETHOD_DOWNLINE_SPECIAL_NONE}. The default underline color is 0, and hasUnderlineColor is false.
  * <br>
  * <br>Application scenario: This function is called when you need to construct a pre-screen text style object.
  * <br>

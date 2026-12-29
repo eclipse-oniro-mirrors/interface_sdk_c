@@ -205,8 +205,6 @@ typedef void (*OH_TextEditorProxy_DeleteForwardFunc)(InputMethod_TextEditorProxy
 /**
  * @brief 输入法删除光标左侧文本时触发的回调函数。开发者需实现此函数，在函数中从光标位置向左删除指定数量的字符。
  *     <br>
- *     <br>输入法删除光标左侧文本时触发的回调函数。开发者需实现此函数，在函数中从光标位置向左删除指定数量的字符。
- *     <br>
  *     <br>使用场景：当输入法应用请求删除光标左侧文本时（如用户在输入法中执行退格删除操作），系统将自动调用此回调。
  *     <br>
  *     <br>使用后效果：回调执行后，编辑框应从光标位置向左删除指定数量的字符，并更新文本内容和光标位置。
@@ -471,12 +469,14 @@ InputMethod_TextEditorProxy *OH_TextEditorProxy_Create(void);
 /**
  * @brief 销毁一个{@link InputMethod_TextEditorProxy}实例。销毁后proxy指针不可再使用，建议将指针设置为NULL避免误用。
  *     <br>
- *     <br>使用场景：当应用需要创建文本编辑器代理对象以接收输入法请求和通知时调用此函数。
+ *     <br>使用场景：当应用不再需要文本编辑器代理对象时调用此函数释放资源，通常在OH_InputMethodController_Detach之后或应用退出时调用。
  *     <br>
- *     <br>使用后效果：创建成功后返回一个新的TextEditorProxy实例指针，后续可通过Set*Func接口注册回调函数。
+ *     <br>使用后效果：proxy对象将被释放，其内部资源被回收，此后不可再通过proxy指针调用任何函数。
  *     <br>
- *     <br>生命周期管理：返回的对象必须通过{@link OH_TextEditorProxy_Destroy}销毁，Create与Destroy必
- * 须配对使用。未销毁会导致内存泄漏。同一个实例只能被销毁一次。
+ *     <br>生命周期管理：与{@link OH_TextEditorProxy_Create}配对使用。同一个实例只能被销毁一次，不可重复销毁。若
+ * proxy为NULL，函数不做任何处理。
+ *     <br>仅可销毁独立创建的对象。框架回调提供的是借用对象，不可销毁。
+ *     对借用对象或未注册对象的销毁请求会被拒绝并记录日志。
  *
  * @param proxy 输入指针，表示指向即将被销毁的{@link InputMethod_TextEditorProxy}实例的指针。若传入NULL，函数不做任何处理，不
  * 会导致崩溃。销毁后该指针失效，建议设置为NULL。
@@ -732,8 +732,10 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetSetPreviewTextFunc(
     InputMethod_TextEditorProxy *proxy, OH_TextEditorProxy_SetPreviewTextFunc setPreviewTextFunc);
 /**
  * @brief 将函数{@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc}设置到
- * {@link InputMethod_TextEditorProxy}中。如果注册此函数，触发预上屏时与SetPreviewTextFunc都会回调，
- * 请注意不要重复处理预上屏内容。
+ * {@link InputMethod_TextEditorProxy}中。此注册须在**Attach**之前完成。
+ * 如果注册此函数，触发预上屏时与SetPreviewTextFunc都会回调，请注意不要重复处理预上屏内容。
+ * 已注册OH_TextEditorProxy_SetSetPreviewTextFunc是绑定必要条件，样式回调不能单独注册。
+ * 其余编辑回调要求见自绘编辑框开发指导。
  *
  * @param proxy [in] 输入指针，指向即将被设置的{@link InputMethod_TextEditorProxy}实例的指针。不可为NULL。
  * @param setPreviewTextWithStyleFunc [in] 输入参数，表示被设置到proxy的回调函数
@@ -978,7 +980,8 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetSetPreviewTextFunc(
     InputMethod_TextEditorProxy *proxy, OH_TextEditorProxy_SetPreviewTextFunc *setPreviewTextFunc);
 /**
  * @brief 从{@link InputMethod_TextEditorProxy}中获取
- * {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc}函数。
+ * {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc}函数。该接口仅查询函数指针，不触发预上屏请求。
+ * 成功时通过输出参数返回函数指针；未注册时返回NULL。
  *
  * @param proxy [in] 输入指针，指向被读取的{@link InputMethod_TextEditorProxy}实例的指针。不可为NULL。
  * @param setPreviewTextWithStyleFunc [out] 输出指针，表示从proxy获取到的函数指针

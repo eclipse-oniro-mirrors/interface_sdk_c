@@ -311,8 +311,6 @@ typedef enum InputMethod_CommandValueType {
  * (12802000-12802001). Common error codes are applicable to all interfaces.
  * Framework service error codes are related to system service status. Error codes dedicated to C APIs apply to null
  * pointers and query failure scenarios specific to C language interfaces. IME_ERR_OK(0) indicates the success flag.
- * Other values are as follows:
- * Error ID.
  *
  *
  * @since 12
@@ -461,7 +459,7 @@ typedef enum OH_InputMethod_UnderlineStyle {
      */
     OH_INPUTMETHOD_UNDERLINE_STYLE_WAVY = 2,
     /**
-     * @brief Dotted underline.
+     * @brief Dashed underline.
      * @since 26.1.0
      */
     OH_INPUTMETHOD_UNDERLINE_STYLE_DASHED = 3,

@@ -206,13 +206,11 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
  *     <li>{@link IME_ERR_OK} - indicates success. In this case, *inputMethodProxy is valid and can be used for
  *     subsequent interaction. </li>
  *     <li>{@link IME_ERR_PARAMCHECK} - Indicates that the parameter is incorrect. Check whether context,
- *     textEditorProxy, options, and inputMethodProxy are valid.
- *     needle.</li>
+ *     textEditorProxy, options, and inputMethodProxy are valid pointers. </li>
  *     <li>{@link IME_ERR_IMCLIENT} - Input method client error. </li>
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. This parameter is returned when context,
- *     textEditorProxy, options, or inputMethodProxy is null.
- *     Back.</li>
+ *     textEditorProxy, options, or inputMethodProxy is null. </li>
  *     <li>** Error handling suggestion: * * If the return value is not IME_ERR_OK, check the parameter validity and try
  *     again. If IME_ERR_IMCLIENT or IME_ERR_IMMS is returned, the service is abnormal,
  *     It is recommended to try again later. </li>
@@ -231,6 +229,8 @@ InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_Context
  *     {@link OH_InputMethodController_Attach}.
  * @return An error code.
  *     <br>{@link IME_ERR_OK} - Success.
+ *     <br>{@link IME_ERR_PARAMCHECK} - inputMethodProxy does not match the current proxy.
+ *     <br>{@link IME_ERR_DETACHED} - No input method client is currently bound.
  *     <br>{@link IME_ERR_IMCLIENT} - Client error in input method.
  *     <br>{@link IME_ERR_IMMS} - Input method service error.
  *     <br>{@link IME_ERR_NULL_POINTER} - An unexpected null pointer.

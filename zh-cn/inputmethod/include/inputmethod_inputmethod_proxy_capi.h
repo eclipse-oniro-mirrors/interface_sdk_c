@@ -159,7 +159,7 @@ typedef struct InputMethod_InputMethodProxy InputMethod_InputMethodProxy;
  *     <li>{@link IME_ERR_IMCLIENT} - 输入法客户端错误，可能是客户端内部异常。</li>
  *     <li>{@link IME_ERR_IMMS} - 输入法服务错误，可能是输入法管理服务不可用。</li>
  *     <li>{@link IME_ERR_DETACHED} - 未绑定输入法，表示已调用Detach，需重新Attach后再使用。</li>
- *     <li>{@link IME_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
  *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针，传入的inputMethodProxy为NULL。</li>
  *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
  *     </ul>
@@ -227,7 +227,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_ShowTextInput(
  *     <li>{@link IME_ERR_IMCLIENT} - 输入法客户端错误。</li>
  *     <li>{@link IME_ERR_IMMS} - 输入法服务错误。</li>
  *     <li>{@link IME_ERR_DETACHED} - 未绑定输入法，已Detach需重新Attach。</li>
- *     <li>{@link IME_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
  *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
  *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
  *     </ul>
@@ -272,7 +272,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_HideKeyboard(InputMethod_InputMethodPr
  *     <li>{@link IME_ERR_IMCLIENT} - 输入法客户端错误。</li>
  *     <li>{@link IME_ERR_IMMS} - 输入法服务错误。</li>
  *     <li>{@link IME_ERR_DETACHED} - 未绑定输入法，已Detach需重新Attach。</li>
- *     <li>{@link IME_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
  *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针，inputMethodProxy为NULL。</li>
  *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
  *     </ul>
@@ -311,7 +311,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifySelectionChange(
  *     <li>{@link IME_ERR_IMCLIENT} - 输入法客户端错误。</li>
  *     <li>{@link IME_ERR_IMMS} - 输入法服务错误。</li>
  *     <li>{@link IME_ERR_DETACHED} - 未绑定输入法，已Detach需重新Attach。</li>
- *     <li>{@link IME_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
  *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
  *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
  *     </ul>
@@ -351,7 +351,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyConfigurationChange(InputMethod_
  *     <li>{@link IME_ERR_IMCLIENT} - 输入法客户端错误。</li>
  *     <li>{@link IME_ERR_IMMS} - 输入法服务错误。</li>
  *     <li>{@link IME_ERR_DETACHED} - 未绑定输入法，已Detach需重新Attach。</li>
- *     <li>{@link IME_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE} - 输入框处于非编辑态；绑定关系可能仍然有效。</li>
  *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针，inputMethodProxy或cursorInfo为NULL。</li>
  *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
  *     </ul>

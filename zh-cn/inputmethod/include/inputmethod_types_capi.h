@@ -502,8 +502,9 @@ typedef enum InputMethod_ErrorCode {
     OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010,
     /**
      * @brief 输入框处于非编辑态。输入框可能仍已绑定，不能将此错误等同于已解绑。
+     * @since 26.1.0
      */
-    IME_ERR_EDITABLE = 12800016,
+    OH_INPUTMETHOD_ERR_EDITABLE = 12800016,
     /**
      * @brief 输入能力类型不支持。
      * @since 26.1.0
@@ -608,10 +609,10 @@ typedef enum OH_InputMethod_UnderlineStyle {
  */
 typedef enum OH_InputMethod_InputCapabilityType {
     /**
-     * @brief 系统输入能力。
+     * @brief 翻译输入能力。
      * @since 26.1.0
      */
-    OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_SYSTEM = 0,
+    OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_TRANSLATION = 0,
 } OH_InputMethod_InputCapabilityType;
 
 #ifdef __cplusplus

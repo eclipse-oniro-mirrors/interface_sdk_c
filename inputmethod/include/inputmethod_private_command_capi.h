@@ -62,7 +62,7 @@ extern "C" {
  *     edit box client through [OH_InputMethodProxy_SendPrivateCommand](capi-inputmethod-inputmethod-proxy-capi-h.
  *     md#oh_inputmethodproxy_sendprivatecommand). <br>- The edit box client receives private instructions: The edit box
  *     client receives the private command instance array in the [OH_TextEditorProxy_ReceivePrivateCommandFunc]
- *     (capi-inputmethod-text-editor-proxy-capi-h. md#oh_texteditorproxy_receiveprivatecommandfunc) callback, traverses
+ *     (capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_receiveprivatecommandfunc) callback, traverses
  *     the array, and parses the key and value of each instance. <br> <br> Related functions: <br> | Function |
  *     Description | | --- | --- | |
  *     [OH_PrivateCommand_Create](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_create) | Creates an
@@ -71,21 +71,21 @@ extern "C" {
  *     InputMethod_PrivateCommand instance. | |
  *     [OH_PrivateCommand_SetKey](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setkey) | Sets the key
  *     value. | |
- *     [OH_PrivateCommand_SetBoolValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_setboolvalue) |
+ *     [OH_PrivateCommand_SetBoolValue](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setboolvalue) |
  *     Sets the value of the Boolean type. | |
- *     [OH_PrivateCommand_SetIntValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_setintvalue) | Sets
+ *     [OH_PrivateCommand_SetIntValue](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setintvalue) | Sets
  *     the value of the integer type. | |
- *     [OH_PrivateCommand_SetStrValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_setstrvalue) | Sets
+ *     [OH_PrivateCommand_SetStrValue](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_setstrvalue) | Sets
  *     the value of the string type. | |
  *     [OH_PrivateCommand_GetKey](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getkey) | Obtains the key
  *     value. | |
- *     [OH_PrivateCommand_GetValueType](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getvaluetype) |
+ *     [OH_PrivateCommand_GetValueType](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getvaluetype) |
  *     Obtains the data type of the value. | |
- *     [OH_PrivateCommand_GetBoolValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getboolvalue) |
+ *     [OH_PrivateCommand_GetBoolValue](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getboolvalue) |
  *     Obtains the value of the Boolean type. | |
- *     [OH_PrivateCommand_GetIntValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getintvalue) |
+ *     [OH_PrivateCommand_GetIntValue](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getintvalue) |
  *     Obtains the value of the integer type. | |
- *     [OH_PrivateCommand_GetStrValue](capi-inputmethod-private-command-capi-h. md#oh_privatecommand_getstrvalue) |
+ *     [OH_PrivateCommand_GetStrValue](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getstrvalue) |
  *     Obtains the value of the character string type. | <br> <br> Related interfaces: <br> | Interface | Description
  *     The | | --- | --- | | [OH_InputMethodProxy_SendPrivateCommand](capi-inputmethod-inputmethod-proxy-capi-h.
  *     md#oh_inputmethodproxy_sendprivatecommand) | input method application sends a private instruction to the edit box
@@ -96,7 +96,7 @@ extern "C" {
  *     PrivateCommand instance array is transferred as a parameter. The instance memory is released after the callback
  *     is returned. | <br> <br> Related enumerations: <br> | Enumeration | Describes the enumeration of the data type
  *     (NONE, STRING, BOOL, and INT32) of the value in | | --- | --- | |
- *     [InputMethod_CommandValueType](capi-inputmethod-types-capi-h. md#inputmethod_commandvaluetype) | PrivateCommand.
+ *     [InputMethod_CommandValueType](capi-inputmethod-types-capi-h.md#inputmethod_commandvaluetype) | PrivateCommand.
  *     | <br> <br> Handle and Ownership: Only valid handles created by this API or borrowed handles provided by the
  *     framework can be used. Only independently created objects can be destroyed. The object provided by the callback
  *     and the child object view of TextConfig are borrowed objects. The provider returns IME_ERR_PARAMCHECK for an
@@ -185,7 +185,15 @@ InputMethod_ErrorCode OH_PrivateCommand_SetKey(InputMethod_PrivateCommand *comma
  */
 InputMethod_ErrorCode OH_PrivateCommand_SetBoolValue(InputMethod_PrivateCommand *command, bool value);
 /**
- * @brief
+ * @brief Sets the integer value of {@link InputMethod_PrivateCommand}. After this function is called, the value type of
+ * the PrivateCommand instance changes to IME_COMMAND_VALUE_TYPE_INT32, and the value type(bool or string) that has been
+ * set is overwritten. <br> <br>Application scenario: This function is invoked when the value of a private command needs
+ * to transfer integer data, such as configuration parameters and status codes. <br> <br> Prerequisites: The command
+ * parameter must be a non-null pointer returned by OH_PrivateCommand_Create successfully, or a valid non-null borrow
+ * object provided by the framework callback. <br> <br>Value type rule: A PrivateCommand instance can have only one
+ * type of value. After SetIntValue is called, the value type changes to IME_COMMAND_VALUE_TYPE_INT32. The value set by
+ * SetBoolValue or SetStrValue is overwritten. IME_ERR_QUERY_FAILED is returned when a value is obtained by using
+ * GetBoolValue or GetStrValue.
  * @param command Pointer to the {@link InputMethod_PrivateCommand} instance to be set.
  * @param value Value of the integer type.
  * @return Returns a specific error code.

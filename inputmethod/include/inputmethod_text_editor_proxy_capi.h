@@ -377,15 +377,16 @@ typedef int32_t (*OH_TextEditorProxy_SetPreviewTextFunc)(
  * the range from start to end and rendered according to the style specified by the style parameter,
  * The return value is also fed back to the input method.
  * <br>
- * <br>Prerequisite: The [OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc] must be passed.
- * (#oh_inputmethod_texteditorproxy_setsetpreviewtextwithstylefunc) Set this callback into TextEditorProxy and use the
- * [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach) completes
- * registration.
+ * <br>Prerequisite: The [OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc](#oh_inputmethod_texteditorproxy_setsetpreviewtextwithstylefunc) must be set into TextEditorProxy and registration must be completed through
+ * [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach).
  *
- * <br>**Note: * *
- * <br>When an input method application sets pre-screen text with a style, {@link OH_TextEditorProxy_SetPreviewTextFunc}
+ * <br>**Note:**
+ * <br>When an input method application sets preview text with a style, {@link OH_TextEditorProxy_SetPreviewTextFunc}
  * is also called back. Developers need to avoid repetition.
- * <br>Processes pre-screen text content.
+ * <br>After receiving the callback, perform parameter validation first and schedule UI updates to the UI thread.
+ * <br>Apply the text, maintain the preview text range, and draw the style.
+ * <br>The style callback is optional, while OH_TextEditorProxy_SetSetPreviewTextFunc is required.
+ * <br>The style callback cannot be registered separately.
  *
  * @param textEditorProxy [in] Input pointer to the {@link InputMethod_TextEditorProxy} instance that is called back.
  * @param text [in] Input pointer, which is used to request the text content in the pre-screen format. The UTF-16
@@ -677,15 +678,17 @@ InputMethod_ErrorCode OH_TextEditorProxy_SetReceivePrivateCommandFunc(
 InputMethod_ErrorCode OH_TextEditorProxy_SetSetPreviewTextFunc(
     InputMethod_TextEditorProxy *proxy, OH_TextEditorProxy_SetPreviewTextFunc setPreviewTextFunc);
 /**
- * @brief Set the function {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc} to
- * in {@link InputMethod_TextEditorProxy}. If this function is registered, both SetPreviewTextFunc and PreviewTextFunc
- * are called back when the pre-screen is triggered,
- * Please be careful not to process the pre-screen content repeatedly.
+ * @brief Sets the {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc} function into
+ * {@link InputMethod_TextEditorProxy}. This registration must be completed before **Attach**.
+ * If this function is registered, both SetPreviewTextFunc and SetPreviewTextWithStyleFunc are called back
+ * when preview text is triggered. Please be careful not to process the preview text content repeatedly.
+ * A registered SetSetPreviewTextFunc is a binding prerequisite. The style callback cannot be registered separately.
+ * For details, see [Using Input Methods in Custom Edit Boxes (C/C++)](../../../../../docs/en/application-dev/inputmethod/use-inputmethod-in-custom-edit-box-ndk.md).
  *
  * @param proxy [in] Input pointer to the {@link InputMethod_TextEditorProxy} instance to be set. Cannot be NULL.
  * @param setPreviewTextWithStyleFunc [in] Input parameter, indicating the callback function that is set to the proxy.
  * {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc}. Cannot be NULL.
- * @returnReturns a specific error code.
+ * @return Returns a specific error code.
  * <ul>
  * <li>{@link IME_ERR_OK} - indicates success. </li>
  * <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>
@@ -914,8 +917,9 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetReceivePrivateCommandFunc(
 InputMethod_ErrorCode OH_TextEditorProxy_GetSetPreviewTextFunc(
     InputMethod_TextEditorProxy *proxy, OH_TextEditorProxy_SetPreviewTextFunc *setPreviewTextFunc);
  /**
- * @brief Obtained from {@link InputMethod_TextEditorProxy}
- * {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc} function.
+ * @brief Obtains the {@link OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc} function from
+ * {@link InputMethod_TextEditorProxy}. This interface only queries the function pointer and does not trigger
+ * a preview text request. If the function has not been registered, NULL is returned through the output parameter.
  *
  * @param proxy [in] Input pointer to the {@link InputMethod_TextEditorProxy} instance to be read. Cannot be NULL.
  * @param setPreviewTextWithStyleFunc [out] Output pointer, indicating the function pointer obtained from the proxy.
@@ -925,7 +929,7 @@ InputMethod_ErrorCode OH_TextEditorProxy_GetSetPreviewTextFunc(
  *     <li>{@link IME_ERR_OK} - indicates success.</li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer.</li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}.</li>
- *     <ul>
+ *     </ul>
  * @since 26.1.0
  */
 InputMethod_ErrorCode OH_InputMethod_TextEditorProxy_GetSetPreviewTextWithStyleFunc(InputMethod_TextEditorProxy *proxy,
