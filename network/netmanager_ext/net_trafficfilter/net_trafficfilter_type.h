@@ -212,7 +212,15 @@ typedef enum OH_TrafficFilter_ErrCode {
      * @brief NFQueue error (initialization failed or no available queue).
      * @since 26.0.0
      */
-    OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR = (OH_TRAFFICFILTER_E_BASE + 105)
+    OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR = (OH_TRAFFICFILTER_E_BASE + 105),
+
+    /**
+     * @brief The UDP redirection in TPROXY mode fails. Scenarios include transparent socket creation failure, TPR proxy
+     * resource exhaustion, policy-based routing or rule delivery failure, service unavailability, or IPC invoking
+     * failure.
+     * @since 26.1.0
+     */
+    OH_TRAFFICFILTER_ERROR_TPROXY_ERROR = (OH_TRAFFICFILTER_E_BASE + 106)
 } OH_TrafficFilter_ErrCode;
 
 /**
@@ -663,6 +671,132 @@ typedef struct OH_TrafficFilter_ProcessInfo {
  * @since 26.0.0
  */
 typedef struct OH_TrafficFilter_Redirector OH_TrafficFilter_Redirector;
+
+/**
+ * @brief UDP TPROXY redirection rule.
+ * <br>Initialization rule: Before the {@link OH_TrafficFilter_AddUdpTproxyRule} structure is invoked,
+ * The caller must clear the structure (for example, memset).
+ * Set {@link size} to the actual size of the structure allocated by the caller,
+ * The value is usually sizeof(OH_TrafficFilter_UdpTproxyRule).
+ * <br>Binary compatibility rules (ABI, i.e. application binary interface,
+ *Ensure that the code compiled in the old and new versions can identify each other. Structure layout:
+ * The system uses {@link size} to determine which fields can be safely read.
+ * If {@link size} is less than the minimum size required by the current interface,
+ * The interface returns {@link OH_TRAFFICFILTER_ERROR_INVALID_PARAM}.
+ * If {@link size} is larger than the size known to the system, extra fields will be ignored.
+ * Fields added in later versions should be zero-initialized when not in use.
+ *
+ *
+ * @since 26.1.0
+ */
+typedef struct OH_TrafficFilter_UdpTproxyRule {
+    /**
+     * @brief The actual size of the structure allocated by the caller.
+     * @since 26.1.0
+     */
+    uint32_t size;
+
+    /**
+     * @brief Indicates the priority. A smaller value indicates a higher priority. The valid range is
+     * [{@link OH_TRAFFICFILTER_MIN_PRIORITY}, {@link OH_TRAFFICFILTER_MAX_PRIORITY}], including the boundary value.
+     * @since 26.1.0
+     */
+    uint32_t priority;
+
+    /**
+     * @brief Hook point. Only {@link OH_TRAFFICFILTER_HOOK_PREROUTING} and {@link OH_TRAFFICFILTER_HOOK_OUTPUT} are
+     * supported.
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_HookPoint hookPoint;
+
+    /**
+     * @brief Source IP match condition.
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_IPMatch srcIp;
+
+    /**
+     * @brief Source port match condition.
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_PortMatch srcPort;
+
+    /**
+     * @brief Destination IP match condition.
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_IPMatch dstIp;
+
+    /**
+     * @brief Destination port match condition.
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_PortMatch dstPort;
+
+    /**
+     * @brief Indicates the matching condition of the inbound interface.
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_InterfaceMatch inInterface;
+
+    /**
+     * @brief Indicates the matching condition of the outbound interface. This parameter is valid only when the hook
+     * point is {@link OH_TRAFFICFILTER_HOOK_OUTPUT}.
+     * @since 26.1.0
+     */
+    OH_TrafficFilter_InterfaceMatch outInterface;
+
+    /**
+     * @brief Start value of the application UID range. The value range is [0, UINT32_MAX]. UINT32_MAX indicates any
+     * UID. UID matching is supported only when the hook point is {@link OH_TRAFFICFILTER_HOOK_OUTPUT}.
+     * @since 26.1.0
+     */
+    uint32_t uidStart;
+
+    /**
+     * @brief End value of the application UID range. The value range is [0, UINT32_MAX]. UINT32_MAX indicates any UID.
+     * Generally, the value must be greater than or equal to the value of uidStart.
+     * @since 26.1.0
+     */
+    uint32_t uidEnd;
+
+    /**
+     * @brief Indicates the source MAC address matching condition. This parameter is valid only when srcMacEnabled is
+     * not 0. This parameter is supported only when the hook point is {@link OH_TRAFFICFILTER_HOOK_PREROUTING}.
+     * @since 26.1.0
+     */
+    uint8_t srcMac[6];
+
+    /**
+     * @brief Indicates whether to enable the source MAC address matching function. The value 0 indicates that the
+     * source MAC address matching function is disabled.
+     * @since 26.1.0
+     */
+    uint8_t srcMacEnabled;
+
+    /**
+     * @brief Listening port of the TPROXY. The value 0 indicates that the port is automatically allocated by the
+     * system.
+     * @since 26.1.0
+     */
+    uint16_t tproxyLocalPort;
+
+    /**
+     * @brief Indicates the index of the TPROXY resource. The value 0 indicates that the TPROXY resource is automatically
+     * allocated by the system. The value ranges from 1 to 255. The original fwmark is derived by the system.
+     * @since 26.1.0
+     */
+    uint32_t tproxyMark;
+
+    /**
+     * @brief Indicates the index of the TPROXY policy-based routing table. The value 0 indicates that the TPROXY
+     * policy-based routing table is automatically allocated by the system. The value ranges from 1 to 255. The original
+     * table ID is derived by the system.
+     * @since 26.1.0
+     */
+    uint32_t tproxyTableId;
+} OH_TrafficFilter_UdpTproxyRule;
 
 /**
  * @brief Defines the traffic redirection rule. Defines a TCP traffic redirection rule to redirect matching traffic to
