@@ -322,16 +322,20 @@ InputMethod_ErrorCode OH_TextConfig_GetEnterKeyType(
  */
 InputMethod_ErrorCode OH_TextConfig_IsPreviewTextSupported(InputMethod_TextConfig *config, bool *supported);
 /**
- * @brief Obtains the writable borrowing view of the cursor information in the text configuration information. No new
- * object is allocated and no ownership is transferred. <br> <br>Application scenario: This function is called when you
- * need to read the set cursor information. <br> <br> Effect: cursorInfo points to the cursor information embedded in
- * config. Modifying information in this view will update config synchronously. <br>Lifecycle: The view is valid only
- * during the config validity period. If the config is provided by a callback, the view is only valid for the duration
- * of the callback.
+ * @brief Obtains the cursor information in the text configuration information. This API uses a double pointer
+ * parameter and allocates memory inside the function to return the {@link InputMethod_CursorInfo} object.
+ * <br> <br>Application scenario: This function is called when you need to read the set cursor information.
+ * <br> <br> Effect: cursorInfo points to the {@link InputMethod_CursorInfo} object allocated inside the function,
+ * which contains information such as the cursor position and height.
+ * <br> <br>Memory management: cursorInfo is a double pointer (output pointer). The function allocates memory inside
+ * the function to create the {@link InputMethod_CursorInfo} object and returns it through this parameter. The
+ * returned {@link InputMethod_CursorInfo} object must be released by calling {@link OH_CursorInfo_Destroy} after use;
+ * otherwise, a memory leak will occur. It must not be directly released with free.
  * @param config [in] Input pointer to the TextConfig instance whose value is to be obtained. Cannot be NULL.
- * @param cursorInfo [out] Output dual pointer, which cannot be NULL. Returns a writeable borrowed view of
- *     {@link InputMethod_CursorInfo} embedded in config. You cannot call {@link OH_CursorInfo_Destroy} or free to
- *     release the view or continue to access the view after the config expires.
+ * @param cursorInfo [out] Output dual pointer, which cannot be NULL. Memory is allocated inside the function to create
+ *     a {@link InputMethod_CursorInfo} instance and returned through this dual pointer. The returned object must be
+ *     released by calling {@link OH_CursorInfo_Destroy} after use. It must not be released directly with free;
+ *     otherwise, a memory leak will occur.
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. </li>
@@ -344,20 +348,20 @@ InputMethod_ErrorCode OH_TextConfig_IsPreviewTextSupported(InputMethod_TextConfi
 InputMethod_ErrorCode OH_TextConfig_GetCursorInfo(InputMethod_TextConfig *config, InputMethod_CursorInfo **cursorInfo);
 
 /**
- * @brief Obtains the writable borrowing view of the avoidance information in the text configuration information. No new
- * object is allocated and no ownership is transferred. <br> <br> Usage scenario: This function is called when you need
- * to read the configured avoidance information. <br> <br> Effect: avoidInfo points to the avoidance information
- * embedded in config. Modifying information in this view will update config synchronously. <br> <br>Memory management:
- * avoidInfo returns the writable borrowing view of {@link InputMethod_TextAvoidInfo} embedded in config. No new object
- * is allocated and ownership is transferred. You cannot call {@link OH_TextAvoidInfo_Destroy} or free to release the
- * view. <br> <br>Lifecycle: The view is valid only during the config validity period. If config is provided by a
- * callback, the view is valid only for the duration of the callback. Do not call OH_TextAvoidInfo_Destroy or free to
- * release the view.
- 
+ * @brief Obtains the avoidance information in the text configuration information. This API uses a double pointer
+ * parameter and allocates memory inside the function to return the {@link InputMethod_TextAvoidInfo} object.
+ * <br> <br> Usage scenario: This function is called when you need to read the configured avoidance information.
+ * <br> <br> Effect: avoidInfo points to the {@link InputMethod_TextAvoidInfo} object allocated inside the function,
+ * which contains information such as the position and size of the avoidance area.
+ * <br> <br>Memory management: avoidInfo is a double pointer (output pointer). The function allocates memory inside
+ * the function to create the {@link InputMethod_TextAvoidInfo} object and returns it through this parameter. The
+ * returned {@link InputMethod_TextAvoidInfo} object must be released by calling {@link OH_TextAvoidInfo_Destroy}
+ * after use; otherwise, a memory leak will occur. It must not be directly released with free.
  * @param config [in] Input pointer, indicating text configuration information. Cannot be NULL.
- * @param avoidInfo [out] Output dual pointer, which cannot be NULL. Returns a writeable borrowed view of
- *     {@link InputMethod_TextAvoidInfo} embedded in config. You cannot call {@link OH_TextAvoidInfo_Destroy} or free to
- *     release the view or continue to access the view after the config expires.
+ * @param avoidInfo [out] Output dual pointer, which cannot be NULL. Memory is allocated inside the function to create
+ *     a {@link InputMethod_TextAvoidInfo} instance and returned through this dual pointer. The returned object must
+ *     be released by calling {@link OH_TextAvoidInfo_Destroy} after use. It must not be released directly with free;
+ *     otherwise, a memory leak will occur.
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. </li>
