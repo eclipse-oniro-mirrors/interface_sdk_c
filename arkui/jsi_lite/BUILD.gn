@@ -18,8 +18,18 @@ ohos_ndk_headers("jsi_lite_sysroot_header") {
   dest_dir = "$ndk_lite_headers_out_dir/jsi"
   sources = [
     "./jsi.h",
-    "./jsi_module.h",
     "./jsi_types.h",
-    "./memory_heap.h",
+  ]
+}
+
+ohos_ndk_lite_library("libjsi_ndk") {
+  ndk_description_file = "./libjsi.ndk.json"
+  output_name = "jsi"
+  output_extension = "so"
+  min_compact_version = "26.1.0"
+  system_capability = "SystemCapability.ArkUI.ArkUI.Jsi"
+  system_capability_headers = [
+    "jsi/jsi.h",
+    "jsi/jsi_types.h",
   ]
 }

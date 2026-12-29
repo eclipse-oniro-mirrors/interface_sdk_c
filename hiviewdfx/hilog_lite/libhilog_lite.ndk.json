@@ -1,0 +1,10 @@
+[
+  {
+    "name": "OH_LOG_Print",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "OH_LOG_SetMinLogLevel",
+    "first_introduced": "26.1.0"
+  }
+]
