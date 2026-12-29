@@ -1381,7 +1381,8 @@ int32_t OH_ArkUI_XComponent_EnableSurfaceVisibilityLifecycle(
  * @brief This interface is used to report the node path information of the XComponent component.
  *
  * @param component [in] indicates the pointer to the {@link OH_NativeXComponent} instance. The value cannot be NULL.
- * @param path [in] indicates the component node path, which cannot be null or empty.
+ * @param path [in] indicates the component node path string, which cannot be null or empty and contains a maximum
+ * of 1024 bytes.
  * @return The execution result is returned.
  *     <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} - Execution succeeded. </li>
