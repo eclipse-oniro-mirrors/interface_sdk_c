@@ -61,7 +61,7 @@ extern "C" {
   * projects, use {@link OH_DeviceManager_GetLocalDeviceNameC}. During migration, the len parameter is changed from
   * reference to address(&len -> *len).
   * @param localDeviceName [out] indicates the address pointer of the display name string of the local device. Run
-  *     delete[] to release memory(delete[] *localDeviceName;). If the application has the
+  *     delete[] to release the memory(delete[] *localDeviceName;). If the application has the
   *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the device
   *     model name is returned.
   * @param len [out] indicates the length of the display name of the local device, in bytes.
@@ -88,7 +88,7 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
   * must be provided to declare the usage of the device display name.
   *
   * @param localDeviceName [out] indicates the address pointer of the display name string of the local device. Run
-  *     delete[] to release memory(delete[] *localDeviceName;). If the application has the
+  *     delete[] to release the memory(delete[] *localDeviceName;). If the application has the
   *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the device
   *     model name is returned.
   * @param len [out] Pointer to the address of the display name of the local device, in bytes.
