@@ -21,14 +21,12 @@
  *
  * @since 9
  */
-
 /**
  * @file native_avcodec_videodecoder.h
  *
  * @brief 声明用于视频解码的Native API。
  *
  * @kit AVCodecKit
- * @include <multimedia/player_framework/native_avcodec_videodecoder.h>
  * @library libnative_media_vdec.so
  * @syscap SystemCapability.Multimedia.Media.VideoDecoder
  * @since 9
@@ -85,7 +83,6 @@ OH_AVCodec *OH_VideoDecoder_CreateByName(const char *name);
  *     <br>AV_ERR_OPERATE_NOT_PERMIT：操作不允许。
  * @since 9
  */
-
 OH_AVErrCode OH_VideoDecoder_Destroy(OH_AVCodec *codec);
 
 /**
@@ -100,7 +97,7 @@ OH_AVErrCode OH_VideoDecoder_Destroy(OH_AVCodec *codec);
  *     <br>AV_ERR_UNKNOWN：未知错误。
  *     <br>AV_ERR_OPERATE_NOT_PERMIT：操作不允许。
  *     <br>AV_ERR_RECLAIM：实例已被系统回收。适用版本：26.1.0+
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoDecoder_RegisterCallback
  * @since 9
  */
@@ -298,7 +295,7 @@ OH_AVErrCode OH_VideoDecoder_SetParameter(OH_AVCodec *codec, OH_AVFormat *format
  *     <br>AV_ERR_INVALID_STATE：当前解码器状态不支持调用本接口。
  *     <br>AV_ERR_OPERATE_NOT_PERMIT：操作不允许。
  *     <br>AV_ERR_RECLAIM：实例已被系统回收。适用版本：26.1.0+
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoDecoder_PushInputBuffer
  * @since 9
  */
@@ -320,7 +317,7 @@ OH_AVErrCode OH_VideoDecoder_PushInputData(OH_AVCodec *codec, uint32_t index, OH
  *     <br>AV_ERR_INVALID_STATE：当前解码器状态不支持调用本接口。
  *     <br>AV_ERR_OPERATE_NOT_PERMIT：操作不允许。
  *     <br>AV_ERR_RECLAIM：实例已被系统回收。适用版本：26.1.0+
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoDecoder_RenderOutputBuffer
  * @since 9
  */
@@ -340,7 +337,7 @@ OH_AVErrCode OH_VideoDecoder_RenderOutputData(OH_AVCodec *codec, uint32_t index)
  *     <br>AV_ERR_INVALID_STATE：当前解码器状态不支持调用本接口。
  *     <br>AV_ERR_OPERATE_NOT_PERMIT：操作不允许。
  *     <br>AV_ERR_RECLAIM：实例已被系统回收。适用版本：26.1.0+
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoDecoder_FreeOutputBuffer
  * @since 9
  */
@@ -444,7 +441,7 @@ OH_AVErrCode OH_VideoDecoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index)
  * @param codec 指向视频解码实例的指针。
  * @param isValid 输出参数，指向布尔类型的指针。只有当接口返回AV_ERR_OK时，该值表示解码器实例的有效性（true为有效，false为无效）。建议开发者将isValid初始化为false。
  * @return AV_ERR_OK：执行成功。
- *     <br>AV_ERR_INVALID_VAL：输入的codec指针为非解码器实例，或者为空指针。
+ *         <br>AV_ERR_INVALID_VAL：输入的codec指针为非解码器实例，或者为空指针。
  * @since 10
  */
 OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec *codec, bool *isValid);
@@ -540,30 +537,25 @@ OH_AVErrCode OH_VideoDecoder_QueryOutputBuffer(struct OH_AVCodec *codec, uint32_
 OH_AVBuffer *OH_VideoDecoder_GetOutputBuffer(struct OH_AVCodec *codec, uint32_t index);
 
 /**
- * @brief OH_AVCodec实例由于资源压力被系统回收，例如：
- * 硬件解码资源或内存占用率高。影响系统体验。
- * 该函数指针将被调用。
- * 调用该回调后，{@link OH_VideoDecoder_Destroy}可以正常调用。
- * 对编解码器的任何其他接口调用都返回{@link AV_ERR_RECLAIM}。
- * 用户收到回调后，需要及时释放业务对象。
- * 如果还需要解码，请重新创建解码器实例。
- * @param codec [in] OH_AV编解码器实例.
- * 该值不能为NULL，在函数执行期间保证codec有效
- * @param userData [in] 用户用于执行回调的数据，
- * 该值可以为NULL
+ * @brief OH_AVCodec实例因系统资源限制（如硬件解码资源不足、内存过高等）被系统回收时，将触发该回调函数。
+ * 调用该回调后，仅[OH_VideoDecoder_Destroy](#oh_videodecoder_destroy)可以正常调用，其余接口均返回AV_ERR_RECLAIM。
+ * 用户收到回调后，需要及时释放业务对象。如需继续解码，请重新创建解码实例。
+ *
+ * @param codec [in] OH_AVCodec编解码器实例。该值不能为NULL，在函数执行期间保证codec有效。
+ * @param userData [in] 用户用于执行回调的数据，该值可以为NULL。
  * @since 26.1.0
  */
 typedef void (*OH_AVCodecOnReclaim)(OH_AVCodec *codec, void *userData);
 
 /**
- * @brief 视频解码器注册回收回调函数，使应用能够在解码实例被系统回收时收到通知。
- * 该接口必须在{@link OH_VideoDecoder_Prepare}之前调用。注册成功后不允许重复注册，
- * 但在{@link OH_VideoDecoder_Reset}成功后允许重新注册。
- * 只有已注册回收回调的实例才会进入回收候选名单，并在实例被回收后回调通知。
+ * @brief 注册视频解码实例的资源回收回调，当实例被系统回收时向应用发送通知。
+ * 必须在{@link OH_VideoDecoder_Prepare}之前完成注册。注册成功后不允许重复注册，
+ * 但在调用{@link OH_VideoDecoder_Reset}成功后允许重新注册。
+ * 仅注册了回收回调的实例才会被纳入回收候选范围，并在被回收后通过回调通知应用。
  * @param codec [in] 指向OH_AVCodec实例的指针。不允许为NULL。codec在执行期间必须有效。
- * @param onReclaim [in] 回调函数[in]。详情请参见{@link OH_AVCodecReclaimCallback}。
+ * @param onReclaim [in] 回调函数。详情请参见{@link OH_AVCodecReclaimCallback}。
  *     该值不能为NULL。
- * @param userData [in] 用户执行回调时使用的数据[in]，
+ * @param userData [in] 用户执行回调时使用的数据，
  *     该值可以为NULL。
  * @return 接口执行成功返回{@link AV_ERR_OK}，
  *     否则返回错误码。详情请参见{@link OH_AVErrCode}。

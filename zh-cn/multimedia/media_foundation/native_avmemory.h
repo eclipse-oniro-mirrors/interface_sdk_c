@@ -21,15 +21,12 @@
  *
  * @since 9
  */
-
-
 /**
  * @file native_avmemory.h
  *
  * @brief 声明了媒体数据结构AVMemory的定义。
  *
  * @kit AVCodecKit
- * @include <multimedia/player_framework/native_avmemory.h>
  * @library libnative_media_core.so
  * @syscap SystemCapability.Multimedia.Media.Core
  * @since 9
@@ -61,12 +58,11 @@ typedef struct OH_AVMemory OH_AVMemory;
  *     <br>1. size <= 0。
  *     <br>2. 创建OH_AVMemory失败。
  *     <br>3.OH_AVMemory内存分配失败。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVBuffer_Create
  * @since 10
  */
 OH_AVMemory *OH_AVMemory_Create(int32_t size);
-
 /**
  * @brief 获取内存虚拟地址。
  *
@@ -76,12 +72,11 @@ OH_AVMemory *OH_AVMemory_Create(int32_t size);
  *     <br>1. 输入mem为空指针。
  *     <br>2. 输入mem参数结构校验失败。
  *     <br>3. 输入mem中内存为空指针。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVBuffer_GetAddr
  * @since 9
  */
 uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem);
-
 /**
  * @brief 获取内存长度。
  *
@@ -91,7 +86,7 @@ uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem);
  *     <br>1. 输入mem为空指针。
  *     <br>2. 输入mem参数结构校验失败。
  *     <br>3.输入mem中内存为空指针。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVBuffer_GetCapacity
  * @since 9
  */
@@ -106,7 +101,7 @@ int32_t OH_AVMemory_GetSize(struct OH_AVMemory *mem);
  *     <br>1. 输入mem为空指针。
  *     <br>2. 输入mem参数结构校验失败。
  *     <br>3. 输入mem不是开发者创建的。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVBuffer_Destroy
  * @since 10
  */

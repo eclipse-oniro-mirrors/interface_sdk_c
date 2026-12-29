@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 /**
  * @addtogroup CodecBase
  * @{
@@ -172,7 +173,6 @@ typedef enum OH_VideoMetadataRoiSemanticLabel {
      */
     OH_VIDEO_METADATA_ROI_SEM_LABEL_FACE = 1
 } OH_VideoMetadataRoiSemanticLabel;
-
 /**
  * @brief Formats the region of interest (ROI) configuration from an OH_AVFormat handle
  * into a string and appends it to the target string.
@@ -200,7 +200,6 @@ typedef enum OH_VideoMetadataRoiSemanticLabel {
  * @since 26.0.0
  */
 OH_AVErrCode OH_VideoMetadata_AppendRoiString(char **roiStrInOut, OH_AVFormat *format);
-
 /**
  * @brief Pre-parse the ROI string to retrieve the number of valid ROI regions it contains.
  *
@@ -214,7 +213,6 @@ OH_AVErrCode OH_VideoMetadata_AppendRoiString(char **roiStrInOut, OH_AVFormat *f
  * @since 26.0.0
  */
 OH_AVErrCode OH_VideoMetadata_GetRoiCount(const char *roiStr, uint32_t *outCount);
-
 /**
  * @brief Parses the ROI string and populates the caller-provided OH_AVFormat array.
  *

@@ -21,14 +21,12 @@
  *
  * @since 9
  */
-
 /**
  * @file native_avcodec_base.h
  *
  * @brief 声明用于音视频封装、解封装、编解码基础功能的Native API。
  *
  * @kit AVCodecKit
- * @include <multimedia/player_framework/native_avcodec_base.h>
  * @library libnative_media_codecbase.so
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 9
@@ -98,7 +96,7 @@ typedef void (*OH_AVCodecOnStreamChanged)(OH_AVCodec *codec, OH_AVFormat *format
  * @param index 与新可用的输入缓冲区相对应的索引。
  * @param data 新的可用输入缓冲区。
  * @param userData 开发者执行回调所依赖的数据。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVCodecOnNeedInputBuffer
  * @since 9
  */
@@ -113,7 +111,7 @@ typedef void (*OH_AVCodecOnNeedInputData)(OH_AVCodec *codec, uint32_t index, OH_
  * @param data 包含新输出数据的缓冲区。
  * @param attr 新输出缓冲区的说明。
  * @param userData 开发者执行回调所依赖的数据。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVCodecOnNewOutputBuffer
  * @since 9
  */
@@ -150,7 +148,7 @@ typedef void (*OH_AVCodecOnNewOutputBuffer)(OH_AVCodec *codec, uint32_t index, O
  * @param onStreamChanged 监控编解码器流变化，详情参考{@link OH_AVCodecOnStreamChanged}。
  * @param onNeedInputData 监控编解码器需要输入数据，详情参考{@link OH_AVCodecOnNeedInputData}。
  * @param onNeedOutputData 监控编解码器已生成输出数据，详情参考{@link OH_AVCodecOnNewOutputData}。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVCodecCallback
  * @since 9
  */
@@ -241,7 +239,191 @@ typedef struct OH_AVDataSourceExt {
     OH_AVDataSourceReadAtExt readAt;
 } OH_AVDataSourceExt;
 
-/* 枚举音频和视频编解码器的MIME类型。 */
+/**
+ * @brief AAC音频编解码器的MIME类型。
+ *
+ * @since 9
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AAC;
+
+/**
+ * @brief FLAC音频编解码器的MIME类型。
+ *
+ * @since 10
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_FLAC;
+
+/**
+ * @brief VORBIS音频解码器的MIME类型。
+ *
+ * @since 10
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VORBIS;
+
+/**
+ * @brief MP3音频编解码器的MIME类型。
+ *
+ * @since 10
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_MPEG;
+/**
+ * @brief Audio Vivid音频编解码器的MIME类型。
+ *
+ * @since 11
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VIVID;
+
+/**
+ * @brief AMR_NB音频编解码器的MIME类型。
+ *
+ * @since 11
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB;
+
+/**
+ * @brief AMR_WB音频<!--RP4--><!--RP4End-->解码器的MIME类型。
+ *
+ * @since 11
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB;
+
+/**
+ * @brief OPUS音频编解码器的MIME类型。
+ *
+ * @since 11
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_OPUS;
+
+/**
+ * @brief G711MU音频编解码器的MIME类型。
+ *
+ * @since 11
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_G711MU;
+
+/**
+ * @brief APE音频解码器的MIME类型。
+ *
+ * @since 12
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_APE;
+/**
+ * @brief RAW音频码流的MIME类型。
+ *
+ * @since 18
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_RAW;
+
+/**
+ * @brief G711A音频解码器的MIME类型。
+ *
+ * @since 20
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_G711A;
+
+/**
+ * @brief ALAC（Apple Lossless Audio Codec）音频解码器的MIME类型。
+ *
+ * @since 22
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_ALAC;
+
+/**
+ * @brief AC3（Dolby Audio Coding 3）音频解码器的MIME类型。
+ *
+ * @since 22
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AC3;
+
+/**
+ * @brief EAC3（Enhanced AC-3）音频解码器的MIME类型。
+ *
+ * @since 22
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_EAC3;
+
+/**
+ * @brief WMA（Windows Media Audio）V1音频解码器的MIME类型。
+ *
+ * @since 22
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_WMAV1;
+
+/**
+ * @brief WMA（Windows Media Audio）V2音频解码器的MIME类型。
+ *
+ * @since 22
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_WMAV2;
+
+/**
+ * @brief WMA（Windows Media Audio）Pro音频解码器的MIME类型。
+ *
+ * @since 22
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_WMAPRO;
+/**
+ * @brief GSM（Global System for Mobile Communications）音频解码器的MIME类型。
+ *
+ * @since 22
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_GSM;
+
+/**
+ * @brief GSM MS（Microsoft variant）音频解码器的MIME类型。
+ *
+ * @since 22
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_GSM_MS;
+
+/**
+ * @brief TWINVQ（Transform-domain Weighted Interleave Vector Quantization）音频解码器的MIME类型。
+ *
+ * @since 23
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_TWINVQ;
+
+/**
+ * @brief ILBC（Internet Low Bitrate Codec） 音频解码器的MIME类型。
+ *
+ * @since 23
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_ILBC;
+
+/**
+ * @brief TRUEHD（True High Definition）音频解码器的MIME类型。
+ *
+ * @since 23
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_TRUEHD;
+
+/**
+ * @brief DVAUDIO（Digital Video Audio）音频解码器的MIME类型。
+ *
+ * @since 23
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_DVAUDIO;
+
+/**
+ * @brief DTS（Digital Theater Systems）音频解码器的MIME类型。
+ *
+ * @since 23
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_DTS;
+
+/**
+ * @brief COOK（RealAudio Cook）音频解码器的MIME类型。
+ *
+ * @since 23
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_COOK;
+
+/**
+ * @brief DSD音频解码器的MIME类型。
+ *
+ * @since 26.1.0
+ */
+extern const char *OH_AVCODEC_MIMETYPE_AUDIO_DSD;
 
 /**
  * @brief AVC(H.264)视频编解码器的MIME类型。
@@ -250,56 +432,27 @@ typedef struct OH_AVDataSourceExt {
  */
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_AVC;
 /**
- * @brief AAC音频编解码器的MIME类型。
- *
- * @since 9
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AAC;
-
-/* 枚举音频和视频编解码器的MIME类型。 */
-
-/**
- * @brief FLAC音频编解码器的MIME类型。
- *
- * @since 10
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_FLAC;
-/**
- * @brief VORBIS音频解码器的MIME类型。
- *
- * @since 10
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VORBIS;
-/**
- * @brief MP3音频编解码器的MIME类型。
- *
- * @since 10
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_MPEG;
-/**
  * @brief HEVC(H.265)视频编解码器的MIME类型。
  *
  * @since 10
  */
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_HEVC;
 
-/* 枚举封装的视频类型。*/
-
 /**
  * @brief MPEG4视频编码的MIME类型，仅用于封装MPEG4视频码流使用。
  *
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVCODEC_MIMETYPE_VIDEO_MPEG4_PART2
  * @since 10
  */
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MPEG4;
 
 /**
- * @brief 视频MPEG4 Part2编解码器的MIME类型。
+ * @brief VVC(H.266)视频编解码器的MIME类型。
  *
- * @since 17
+ * @since 12
  */
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MPEG4_PART2;
+extern const char *OH_AVCODEC_MIMETYPE_VIDEO_VVC;
 
 /**
  * @brief 视频MPEG2编解码器的MIME类型。
@@ -307,6 +460,12 @@ extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MPEG4_PART2;
  * @since 17
  */
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MPEG2;
+/**
+ * @brief 视频MPEG4 Part2编解码器的MIME类型。
+ *
+ * @since 17
+ */
+extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MPEG4_PART2;
 
 /**
  * @brief H.263视频编解码器的MIME类型。
@@ -405,7 +564,6 @@ extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MSVIDEO1;
  * @since 26.1.0
  */
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_WMV1;
-
 /**
  * @brief WMV3视频编解码器的MIME类型。
  *
@@ -419,8 +577,6 @@ extern const char *OH_AVCODEC_MIMETYPE_VIDEO_WMV3;
  * @since 22
  */
 extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MJPEG;
-
-/* 枚举封装的图片类型。 */
 
 /**
  * @brief JPG图片编码的MIME类型，仅用于封装JPG封面时使用。
@@ -441,165 +597,13 @@ extern const char *OH_AVCODEC_MIMETYPE_IMAGE_PNG;
  */
 extern const char *OH_AVCODEC_MIMETYPE_IMAGE_BMP;
 
-/* 枚举音频编解码器的MIME类型。 */
-/**
- * @brief Audio Vivid音频编解码器的MIME类型。
- *
- * @since 11
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VIVID;
-/**
- * @brief AMR_NB音频编解码器的MIME类型。
- *
- * @since 11
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB;
-/**
- * @brief AMR_WB音频<!--RP4--><!--RP4End-->解码器的MIME类型。
- *
- * @since 11
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB;
-/**
- * @brief OPUS音频编解码器的MIME类型。
- *
- * @since 11
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_OPUS;
-/**
- * @brief G711MU音频编解码器的MIME类型。
- *
- * @since 11
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_G711MU;
-
-/**
- * @brief ALAC（Apple Lossless Audio Codec）音频解码器的MIME类型。
- *
- * @since 22
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_ALAC;
-/**
- * @brief AC3（Dolby Audio Coding 3）音频解码器的MIME类型。
- *
- * @since 22
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AC3;
-/**
- * @brief EAC3（Enhanced AC-3）音频解码器的MIME类型。
- *
- * @since 22
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_EAC3;
-/**
- * @brief WMA（Windows Media Audio）V1音频解码器的MIME类型。
- *
- * @since 22
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_WMAV1;
-/**
- * @brief WMA（Windows Media Audio）V2音频解码器的MIME类型。
- *
- * @since 22
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_WMAV2;
-/**
- * @brief WMA（Windows Media Audio）Pro音频解码器的MIME类型。
- *
- * @since 22
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_WMAPRO;
-/**
- * @brief 划分音频数据块大小的键，单位为字节，值类型为int32_t。
- *
- * 该键仅用于WMA（V1、V2、PRO）解码器。
- *
- * 允许的MIME类型包括{@link OH_AVCODEC_MIMETYPE_AUDIO_WMAV1}，{@link OH_AVCODEC_MIMETYPE_AUDIO_WMAV2}
- * 和{@link OH_AVCODEC_MIMETYPE_AUDIO_WMAPRO}。
- *
- * @since 22
- */
-extern const char *OH_MD_KEY_BLOCK_ALIGN;
-/**
- * @brief GSM（Global System for Mobile Communications）音频解码器的MIME类型。
- *
- * @since 22
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_GSM;
-/**
- * @brief GSM MS（Microsoft variant）音频解码器的MIME类型。
- *
- * @since 22
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_GSM_MS;
-
-/**
- * @brief TWINVQ（Transform-domain Weighted Interleave Vector Quantization）音频解码器的MIME类型。
- *
- * @since 23
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_TWINVQ;
-
-/**
- * @brief ILBC（Internet Low Bitrate Codec） 音频解码器的MIME类型。
- *
- * @since 23
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_ILBC;
-
-/**
- * @brief TRUEHD（True High Definition）音频解码器的MIME类型。
- *
- * @since 23
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_TRUEHD;
-
-/**
- * @brief DVAUDIO（Digital Video Audio）音频解码器的MIME类型。
- *
- * @since 23
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_DVAUDIO;
-
-/**
- * @brief DTS（Digital Theater Systems）音频解码器的MIME类型。
- *
- * @since 23
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_DTS;
-
-/**
- * @brief COOK（RealAudio Cook）音频解码器的MIME类型。
- *
- * @since 23
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_COOK;
-
-/**
- * @brief DSD音频解码器的MIME类型。
- *
- * @since 26.1.0
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_DSD;
-
-/**
- * @brief VVC(H.266)视频编解码器的MIME类型。
- *
- * @since 12
- */
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_VVC;
-/**
- * @brief APE音频解码器的MIME类型。
- *
- * @since 12
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_APE;
 /**
  * @brief SRT字幕解封装器的MIME类型。
  *
  * @since 12
  */
 extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_SRT;
+
 /**
  * @brief WEBVTT字幕解封装器的MIME类型。
  *
@@ -608,219 +612,17 @@ extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_SRT;
 extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_WEBVTT;
 
 /**
- * @brief RAW音频码流的MIME类型。
- *
- * @since 18
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_RAW;
-
-/**
- * @brief G711A音频解码器的MIME类型。
- *
- * @since 20
- */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_G711A;
-
-/**
- * @brief 表示surfacebuffer时间戳的键，值类型为int64_t。
- *
- * @deprecated 14
- * @since 9
- */
-extern const char *OH_ED_KEY_TIME_STAMP;
-/**
- * @brief 表示surfacebuffer流结束符的键，值类型为int32_t。
- *
- * @deprecated 14
- * @since 9
- */
-extern const char *OH_ED_KEY_EOS;
-
-/* 提供统一的键，用于存储媒体描述。 */
-/**
  * @brief 轨道媒体类型的键，值类型为int32_t，请参见{@link OH_MediaType}。
  *
  * @since 9
  */
 extern const char *OH_MD_KEY_TRACK_TYPE;
 /**
- * @brief 编解码器MIME类型的键，值类型为char *。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_CODEC_MIME;
-/**
  * @brief 媒体文件持续时间的键，单位为微秒，值类型为int64_t。
  *
  * @since 9
  */
 extern const char *OH_MD_KEY_DURATION;
-/**
- * @brief 比特率的键，单位为bps，值类型为int64_t。
- * 可以通过能力查询接口{@link OH_AVCapability_GetEncoderBitrateRange}接口来获取取值范围。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_BITRATE;
-/**
- * @brief 设置解码输入码流大小最大值的键，值类型为int32_t。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_MAX_INPUT_SIZE;
-/**
- * @brief 视频宽度的键，值类型为int32_t。
- *
- * 对于视频编码，该键用于设置目标编码分辨率。对于视频解码，该键是解码器预分配内部缓冲区的分辨率提示。实际解码输出尺寸由OH_MD_KEY_VIDEO_PIC_WIDTH提供。
- *
- * 虽然该键主要用于控制内存分配，但可参考{@link OH_AVCapability_GetVideoWidthRange}获取推荐值范围，该接口定义了编解码器支持的解码宽度范围。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_WIDTH;
-/**
- * @brief 视频高度键，值类型为int32_t。
- *
- * 对于视频编码，该键用于设置目标编码分辨率。对于视频解码，该键是解码器预分配内部缓冲区的分辨率提示。实际解码输出尺寸由OH_MD_KEY_VIDEO_PIC_HEIGHT提供。
- *
- * 虽然该键主要用于控制内存分配，但可参考{@link OH_AVCapability_GetVideoHeightRange}获取推荐值范围，该接口定义了编解码器支持的解码高度范围。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_HEIGHT;
-/**
- * @brief 视频像素格式的键，值类型为int32_t，请参见{@link OH_AVPixelFormat}。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_PIXEL_FORMAT;
-/**
- * @brief 音频原始格式的键，值类型为int32_t，请参见{@link OH_BitsPerSample}。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_AUDIO_SAMPLE_FORMAT;
-/**
- * @brief 视频帧率的键，值类型为double。该值必须大于 0。
- * 可以通过能力查询接口{@link OH_AVCapability_GetVideoFrameRateRange}来获取取值范围。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_FRAME_RATE;
-/**
- * @brief 视频编码码率模式，值类型为int32_t，请参见{@link OH_BitrateMode}。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE;
-/**
- * @brief 编码档次，值类型为int32_t，请参见{@link OH_AVCProfile}、{@link OH_HEVCProfile}、{@link OH_AACProfile}。
- * 可以通过能力查询接口{@link OH_AVCapability_GetSupportedProfiles}来获取支持的档次。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_PROFILE;
-/**
- * @brief 音频通道计数键，值类型为int32_t。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_AUD_CHANNEL_COUNT;
-/**
- * @brief 音频采样率键，值类型为int32_t。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_AUD_SAMPLE_RATE;
-/**
- * @brief 关键帧间隔的键，值类型为int32_t，单位为ms。该键是可选的且只用于视频编码。
- *
- * 负值表示只有第一帧是关键帧，0表示所有帧都是关键帧，正值表示每(frameRate * 设置值)/1000帧一个关键帧。默认值为1000。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_I_FRAME_INTERVAL;
-/**
- * @brief surface旋转角度的键，旋转方向为顺时针。值类型为int32_t，值为{0, 90, 180, 270}，默认值为0。
- *
- * 该键只在视频解码Surface模式下使用。
- *
- * 设置视频解码surface模式旋转时，推荐使用OH_MD_KEY_VIDEO_TRANSFORM_TYPE键。
- *
- * @since 9
- */
-extern const char *OH_MD_KEY_ROTATION;
-/**
- * @brief 视频翻转角度的键，值类型为int32_t，请参见{@link OH_NativeBuffer_TransformType}。
- *
- * 此键用于设置视频解码surface模式的翻转角度。若未指定，默认值为0 ({@link NATIVEBUFFER_ROTATE_NONE})。
- *
- * 此键与{@link OH_MD_KEY_ROTATION}互斥。若两者同时设置，以OH_MD_KEY_VIDEO_TRANSFORM_TYPE为准，推荐使用OH_MD_KEY_VIDEO_TRANSFORM_TYPE键。
- *
- * 注意：{@link OH_NativeBuffer_TransformType}中指定的角度表示逆时针旋转，这与{@link OH_MD_KEY_ROTATION}定义的旋转方向相反。
- *
- * 对应关系如下:
- *
- * - {@link NATIVEBUFFER_ROTATE_NONE}等同于OH_MD_KEY_ROTATION = 0。
- *
- * - {@link NATIVEBUFFER_ROTATE_90}等同于OH_MD_KEY_ROTATION = 270。
- *
- * - {@link NATIVEBUFFER_ROTATE_180}等同于OH_MD_KEY_ROTATION = 180。
- *
- * - {@link NATIVEBUFFER_ROTATE_270}等同于OH_MD_KEY_ROTATION = 90。
- *
- * @since 22
- */
-extern const char *OH_MD_KEY_VIDEO_TRANSFORM_TYPE;
-/* 提供统一的键，用于存储媒体描述。 */
-/**
- * @brief 视频YUV值域标志的键，值类型为int32_t，1表示full range，0表示limited range，默认值为0。配置非0值将按照配置1处理，表示full range。
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_RANGE_FLAG;
-/**
- * @brief 视频色域的键，值类型为int32_t，默认值为COLOR_PRIMARY_UNSPECIFIED。
- * 请参见{@link OH_ColorPrimary}，遵循H.273标准Table2。
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_COLOR_PRIMARIES;
-/**
- * @brief 视频传递函数的键，值类型为int32_t，默认值为TRANSFER_CHARACTERISTIC_UNSPECIFIED。
- * 请参见{@link OH_TransferCharacteristic}，遵循H.273标准Table3。
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_TRANSFER_CHARACTERISTICS;
-/**
- * @brief 视频矩阵系数的键，值类型为int32_t，默认值为MATRIX_COEFFICIENT_UNSPECIFIED。
- * 请参见{@link OH_MatrixCoefficient}，遵循H.273标准Table4。
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_MATRIX_COEFFICIENTS;
-/**
- * @brief 请求立即编码I帧的键。值类型为int32_t。在调用{@link OH_VideoEncoder_SetParameter}阶段使用，或随帧立即生效。
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_REQUEST_I_FRAME;
-/**
- * @brief 所需编码质量的键。
- *
- * 值类型为int32_t，默认值为50。在H.264、H.265编码场景值范围可以通过能力查询接口{@link OH_AVCapability_GetEncoderQualityRange}来获取取值范围，
- * 此键仅适用于配置在恒定质量模式下的编码器。
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_QUALITY;
-/**
- * @brief 编解码器特定数据的键，视频中表示传递SPS/PPS，音频中表示传递extraData，值类型为uint8_t\*。 <!--Del-->（视频编解码此功能暂未支持）<!--DelEnd-->
- *
- * @since 10
- */
-extern const char *OH_MD_KEY_CODEC_CONFIG;
 /**
  * @brief 媒体文件标题的键，值类型为char *。
  *
@@ -845,6 +647,7 @@ extern const char *OH_MD_KEY_ALBUM;
  * @since 10
  */
 extern const char *OH_MD_KEY_ALBUM_ARTIST;
+
 /**
  * @brief 媒体文件日期的键，值类型为char *，例如2024年。
  *
@@ -857,12 +660,6 @@ extern const char *OH_MD_KEY_DATE;
  * @since 10
  */
 extern const char *OH_MD_KEY_COMMENT;
-/**
- * @brief 媒体文件moov元数据是否前置标志，值类型为int32_t, 1表示前置， 0表示不前置, 默认为0。
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_ENABLE_MOOV_FRONT;
 /**
  * @brief 媒体文件流派的键，值类型为char *。
  *
@@ -899,6 +696,173 @@ extern const char *OH_MD_KEY_LYRICS;
  * @since 10
  */
 extern const char *OH_MD_KEY_TRACK_COUNT;
+/**
+ * @brief 媒体文件中第一帧起始位置开始时间的键，以微秒为单位，值类型为int64_t。
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_START_TIME;
+/**
+ * @brief 轨道开始时间的键，以微秒为单位，值类型为int64_t。
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_TRACK_START_TIME;
+/**
+ * @brief 媒体文件创建时间的元数据，值类型为char *。使用ISO 8601标准的时间格式且为UTC时间，时间格式参考："2024-12-28T00:00:00.000000Z"。
+ *
+ * @since 14
+ */
+extern const char *OH_MD_KEY_CREATION_TIME;
+/**
+ * @brief 媒体文件moov元数据是否前置标志，值类型为int32_t, 1表示前置， 0表示不前置, 默认为0。
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_ENABLE_MOOV_FRONT;
+/**
+ * @brief 媒体文件轨道间参考、被参考关系，值类型为int32_t*。
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_REFERENCE_TRACK_IDS;
+/**
+ * @brief 媒体文件辅助轨类型，值类型为char *。
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_TRACK_REFERENCE_TYPE;
+/**
+ * @brief 媒体文件辅助轨描述信息，值类型为char *。
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_TRACK_DESCRIPTION;
+
+/**
+ * @brief 纬度的键，值类型为float，范围为[-90.0, 90.0]。
+ * 表示地理位置信息中的纬度。
+ *
+ * @since 24
+ */
+extern const char *OH_MD_KEY_LATITUDE;
+
+/**
+ * @brief 经度的键，值类型为float，范围为[-180.0, 180.0]。
+ * 表示地理位置信息中的经度。
+ *
+ * @since 24
+ */
+extern const char *OH_MD_KEY_LONGITUDE;
+
+/**
+ * @brief 海拔的键，值类型为float，
+ * 该键是可选的。表示地理位置信息中的海拔。
+ *
+ * @since 24
+ */
+extern const char *OH_MD_KEY_ALTITUDE;
+
+/**
+ * @brief 编解码器MIME类型的键，值类型为char *。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_CODEC_MIME;
+
+/**
+ * @brief 比特率的键，单位为bps，值类型为int64_t。
+ * 可以通过能力查询接口{@link OH_AVCapability_GetEncoderBitrateRange}接口来获取取值范围。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_BITRATE;
+/**
+ * @brief 设置解码输入码流大小最大值的键，值类型为int32_t。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_MAX_INPUT_SIZE;
+/**
+ * @brief 编码档次，值类型为int32_t，请参见{@link OH_AVCProfile}、{@link OH_HEVCProfile}、{@link OH_AACProfile}。
+ * 可以通过能力查询接口{@link OH_AVCapability_GetSupportedProfiles}来获取支持的档次。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_PROFILE;
+/**
+ * @brief 编解码器特定数据的键，视频中表示传递SPS/PPS，音频中表示传递extraData，值类型为uint8_t\*。 <!--Del-->（视频编解码此功能暂未支持）<!--DelEnd-->
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_CODEC_CONFIG;
+/**
+ * @brief 最大输入缓冲区个数的键，值类型为int32_t。
+ *
+ * @since 10
+ */
+extern const char *OH_MD_MAX_INPUT_BUFFER_COUNT;
+/**
+ * @brief 最大输出缓冲区个数的键，值类型int32_t。
+ *
+ * @since 10
+ */
+extern const char *OH_MD_MAX_OUTPUT_BUFFER_COUNT;
+/**
+ * @brief AVBuffer中携带的音视频或字幕的sample对应的解码时间戳的键，以微秒为单位，值类型为int64_t。
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_DECODING_TIMESTAMP;
+/**
+ * @brief AVBuffer中携带的音视频或字幕的sample对应的持续时间的键，以微秒为单位，值类型为int64_t。
+ *
+ * @since 12
+ */
+extern const char *OH_MD_KEY_BUFFER_DURATION;
+/**
+ * @brief 使能音视频编解码同步模式的键，值类型为int32_t，1表示使能，0表示不使能，默认值为0。配置非0值将按照配置1处理，表示使能。该键是可选的。
+ *
+ * 如果使能，需要注意：
+ *
+ * 1. 编解码器不可设置回调函数。
+ *
+ * 2. 必须使用缓冲区查询接口替代回调。
+ *
+ * 3. 只能在Configure阶段使用。
+ *
+ * @since 20
+ */
+extern const char *OH_MD_KEY_ENABLE_SYNC_MODE;
+
+/**
+ * @brief 划分音频数据块大小的键，单位为字节，值类型为int32_t。该键仅用于WMA（V1、V2、PRO）解码器。
+ *
+ * 允许的MIME类型包括{@link OH_AVCODEC_MIMETYPE_AUDIO_WMAV1}，{@link OH_AVCODEC_MIMETYPE_AUDIO_WMAV2}
+ * 和{@link OH_AVCODEC_MIMETYPE_AUDIO_WMAPRO}。
+ *
+ * @since 22
+ */
+extern const char *OH_MD_KEY_BLOCK_ALIGN;
+
+/**
+ * @brief 音频原始格式的键，值类型为int32_t，请参见{@link OH_BitsPerSample}。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_AUDIO_SAMPLE_FORMAT;
+/**
+ * @brief 音频通道计数键，值类型为int32_t。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_AUD_CHANNEL_COUNT;
+/**
+ * @brief 音频采样率键，值类型为int32_t。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_AUD_SAMPLE_RATE;
 /**
  * @brief 所需编码通道布局的键。值类型为int64_t，此键仅适用于编码器。请参见{@link OH_AudioChannelLayout}。
  *
@@ -946,44 +910,13 @@ extern const char *OH_MD_KEY_IDENTIFICATION_HEADER;
  */
 extern const char *OH_MD_KEY_SETUP_HEADER;
 /**
- * @brief 视频缩放模式，值类型为int32_t，请参见{@link OH_ScalingMode}。
- *
- * 建议直接调用{@link OH_NativeWindow_NativeWindowSetScalingModeV2}接口进行设置。该键是可选的且只用于视频解码Surface模式。
- *
- * @since 10
- * @useinstead OH_NativeWindow_NativeWindowSetScalingModeV2
- * @deprecated 14
- */
-extern const char *OH_MD_KEY_SCALING_MODE;
-/**
- * @brief 最大输入缓冲区个数的键，值类型为int32_t。
- *
- * @since 10
- */
-extern const char *OH_MD_MAX_INPUT_BUFFER_COUNT;
-/**
- * @brief 最大输出缓冲区个数的键，值类型int32_t。
- *
- * @since 10
- */
-extern const char *OH_MD_MAX_OUTPUT_BUFFER_COUNT;
-
-/**
  * @brief 音频编解码压缩水平的键，只在音频编码使用，值类型为int32_t。
  *
  * @since 11
  */
 extern const char *OH_MD_KEY_AUDIO_COMPRESSION_LEVEL;
 /**
- * @brief 媒体文件中的视频轨是否为HDR Vivid的键，支持封装和解封装，值类型为int32_t。
- *
- * 1表示是HDR Vivid视频轨，0表示不是HDR Vivid视频轨。
- *
- * @since 11
- */
-extern const char *OH_MD_KEY_VIDEO_IS_HDR_VIVID;
-/**
- * @brief 音频对象数目的键. 值类型为int32_t，该键是可选的且仅用于Audio Vivid编解码器。
+ * @brief 音频对象数目的键。值类型为int32_t，该键是可选的且仅用于Audio Vivid编解码器。
  *
  * @since 11
  */
@@ -994,6 +927,269 @@ extern const char *OH_MD_KEY_AUDIO_OBJECT_NUMBER;
  * @since 11
  */
 extern const char *OH_MD_KEY_AUDIO_VIVID_METADATA;
+/**
+ * @brief 设置Audio Vivid输入信号格式的键，值类型为int32_t，该键仅用于Audio Vivid编码器。
+ *
+ * 具体取值请参见{@link OH_AudioVividSignalFormat}。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_VIVID_SIGNAL_FORMAT;
+/**
+ * @brief 设置或查询音频编码器最大输入缓冲区大小的键。单位为字节（Byte），值类型为int32_t。
+ *
+ * 该键用于配置或获取音频编码器输入缓冲区的最大值。
+ * 实际缓冲区大小受编码器实现限制，如果设置的值超出上限，会被设置为上限值（上限值为10MB）。
+ * 该配置为可选项，如果不设置，编码器将使用默认的缓冲区大小。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_MAX_INPUT_BUFFER_SIZE;
+/**
+ * @brief 配置音频编码器PTS（Presentation Time Stamp，显示时间戳）输出模式的键。
+ *
+ * 设置PTS输出行为模式，值类型为int32_t，请参见{@link OH_AudioEncoderPTSMode}。
+ * 该键为可选项，如果不设置，默认值为{@link OH_AUDIO_ENCODER_PTS_MODE_DEFAULT}。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_ENCODER_PTS_MODE;
+/**
+ * @brief 使能音频编码器采样格式转换的键。
+ * 值类型为int32_t，取值为0或1，1表示使能，0表示不使能，默认值为0。
+ *
+ * 音频编码器仅支持有限的采样格式。使能此配置后，如果使用了不支持的采样格式，音频编码器会将采样格式
+ * 转换为支持的格式后进行编码。转换前支持的采样格式如下：{@link SAMPLE_U8}、{@link SAMPLE_S16LE}、
+ * {@link SAMPLE_S24LE}、{@link SAMPLE_S32LE}、{@link SAMPLE_F32LE}。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_ENCODER_ENABLE_SAMPLE_FORMAT_CONVERT;
+
+/**
+ * @brief 设置音频声床的通道布局的键，值类型为int64_t，该键是可选的且仅用于Audio Vivid编码器。
+ *
+ * 具体取值请参见{@link OH_AudioChannelLayout}。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_SOUNDBED_LAYOUT;
+
+/**
+ * @brief 设置音频声床编码比特率的键，值类型为int64_t，该键是可选的且仅用于Audio Vivid编码器。
+ *
+ * 实际编码比特率可能会根据编码器的能力调整。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_SOUNDBED_BITRATE;
+
+/**
+ * @brief 设置音频对象编码比特率的键，值类型为int64_t，该键是可选的且仅用于Audio Vivid编码器。
+ *
+ * 实际编码比特率可能会根据编码器的能力调整。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_AUDIO_OBJECT_BITRATE;
+
+/**
+ * @brief OH_AVBuffer中携带的键，用于跳过音频解码输出的数据。以采样点为单位，值类型为uint8_t*，当使用mp3、vorbis、opus解码器解码时，可设置该键。
+ *
+ * 仅音频的起始、末尾帧携带该键，该键是可选的。使用方法一：解封装时获取该信息并设置到解码输入的OH_AVBuffer。
+ *
+ * 1. 从{@link OH_AVCodecCallback}的回调函数{@link OH_AVCodecOnNeedInputBuffer}里获取解码用的{@link OH_AVBuffer}。
+ *
+ * 2. 调用{@link OH_AVDemuxer_ReadSampleBuffer}接口读取音频数据，该接口会自行设置OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO。
+ *
+ * 3. 调用{@link OH_AudioCodec_PushInputBuffer}输入{@link OH_AVBuffer}进行解码。
+ *
+ * 使用方法二：构造该键需要的数据并设置到解码输入的OH_AVBuffer。
+ *
+ * 开发者需要先创建一个10字节uint8_t[]类型的数组，具体结构如下：
+ *
+ * 1. 数组0~3，这4个字节表示从当前帧第一个采样点开始往后跳过的采样点数，以小端序存储uint32_t值。
+ *
+ * 2. 数组4~7，这4个字节表示从当前帧最后一个采样点开始往前跳过的采样点数（不大于1帧采样点数），以小端序存储uint32_t值。
+ *
+ * 3. 数组8~9，这2个字节填0即可。
+ *
+ * @since 23
+ */
+extern const char *OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO;
+
+/**
+ * @brief 在音频解码器中使能OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO的键，值类型为int32_t。
+ * 1表示使能，0表示不使能，默认值为0。配置非1值将按照配置0处理，表示不使能。
+ *
+ * 该键是可选的。仅用于音频解码器。
+ *
+ * @since 24
+ */
+extern const char *OH_MD_KEY_ENABLE_BUFFER_SKIP_SAMPLES;
+
+/**
+ * @brief 表示surfacebuffer时间戳的键，值类型为int64_t。
+ *
+ * @deprecated since 14
+ * @since 9
+ */
+extern const char *OH_ED_KEY_TIME_STAMP;
+/**
+ * @brief 表示surfacebuffer流结束符的键，值类型为int32_t。
+ *
+ * @deprecated since 14
+ * @since 9
+ */
+extern const char *OH_ED_KEY_EOS;
+
+/**
+ * @brief 视频宽度的键，值类型为int32_t。
+ *
+ * 对于视频编码，该键用于设置目标编码分辨率。对于视频解码，该键是解码器预分配内部缓冲区的分辨率提示。实际解码输出尺寸由OH_MD_KEY_VIDEO_PIC_WIDTH提供。
+ *
+ * 虽然该键主要用于控制内存分配，但可参考{@link OH_AVCapability_GetVideoWidthRange}获取推荐值范围，该接口定义了编解码器支持的解码宽度范围。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_WIDTH;
+
+/**
+ * @brief 视频高度键，值类型为int32_t。
+ *
+ * 对于视频编码，该键用于设置目标编码分辨率。对于视频解码，该键是解码器预分配内部缓冲区的分辨率提示。实际解码输出尺寸由OH_MD_KEY_VIDEO_PIC_HEIGHT提供。
+ *
+ * 虽然该键主要用于控制内存分配，但可参考{@link OH_AVCapability_GetVideoHeightRange}获取推荐值范围，该接口定义了编解码器支持的解码高度范围。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_HEIGHT;
+
+/**
+ * @brief 视频像素格式的键，值类型为int32_t，请参见{@link OH_AVPixelFormat}。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_PIXEL_FORMAT;
+
+/**
+ * @brief 视频帧率的键，值类型为double。该值必须大于 0。
+ * 可以通过能力查询接口{@link OH_AVCapability_GetVideoFrameRateRange}来获取取值范围。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_FRAME_RATE;
+/**
+ * @brief 视频编码码率模式，值类型为int32_t，请参见{@link OH_BitrateMode}。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE;
+
+/**
+ * @brief 关键帧间隔的键，值类型为int32_t，单位为ms。该键是可选的且只用于视频编码。
+ *
+ * 负值表示只有第一帧是关键帧，0表示所有帧都是关键帧，正值表示每(frameRate * 设置值)/1000帧一个关键帧。默认值为1000。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_I_FRAME_INTERVAL;
+/**
+ * @brief surface旋转角度的键，旋转方向为顺时针。值类型为int32_t，值为{0, 90, 180, 270}，默认值为0。
+ *
+ * 该键只在视频解码Surface模式下使用。
+ *
+ * 设置视频解码surface模式旋转时，推荐使用OH_MD_KEY_VIDEO_TRANSFORM_TYPE键。
+ *
+ * @since 9
+ */
+extern const char *OH_MD_KEY_ROTATION;
+
+/**
+ * @brief 视频翻转角度的键，值类型为int32_t，请参见{@link OH_NativeBuffer_TransformType}。
+ *
+ * 此键用于设置视频解码surface模式的翻转角度。若未指定，默认值为0 ({@link NATIVEBUFFER_ROTATE_NONE})。
+ *
+ * 此键与{@link OH_MD_KEY_ROTATION}互斥。若两者同时设置，以OH_MD_KEY_VIDEO_TRANSFORM_TYPE为准，推荐使用OH_MD_KEY_VIDEO_TRANSFORM_TYPE键。
+ *
+ * 注意：{@link OH_NativeBuffer_TransformType}中指定的角度表示逆时针旋转，这与{@link OH_MD_KEY_ROTATION}定义的旋转方向相反。
+ *
+ * 对应关系如下:
+ *
+ * - {@link NATIVEBUFFER_ROTATE_NONE}等同于OH_MD_KEY_ROTATION = 0。
+ *
+ * - {@link NATIVEBUFFER_ROTATE_90}等同于OH_MD_KEY_ROTATION = 270。
+ *
+ * - {@link NATIVEBUFFER_ROTATE_180}等同于OH_MD_KEY_ROTATION = 180。
+ *
+ * - {@link NATIVEBUFFER_ROTATE_270}等同于OH_MD_KEY_ROTATION = 90。
+ *
+ * @since 22
+ */
+extern const char *OH_MD_KEY_VIDEO_TRANSFORM_TYPE;
+
+/**
+ * @brief 视频YUV值域标志的键，值类型为int32_t，1表示full range，0表示limited range，默认值为0。配置非0值将按照配置1处理，表示full range。
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_RANGE_FLAG;
+/**
+ * @brief 视频色域的键，值类型为int32_t，默认值为COLOR_PRIMARY_UNSPECIFIED。
+ * 请参见{@link OH_ColorPrimary}，遵循H.273标准Table2。
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_COLOR_PRIMARIES;
+/**
+ * @brief 视频传递函数的键，值类型为int32_t，默认值为TRANSFER_CHARACTERISTIC_UNSPECIFIED。
+ * 请参见{@link OH_TransferCharacteristic}，遵循H.273标准Table3。
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_TRANSFER_CHARACTERISTICS;
+/**
+ * @brief 视频矩阵系数的键，值类型为int32_t，默认值为MATRIX_COEFFICIENT_UNSPECIFIED。
+ * 请参见{@link OH_MatrixCoefficient}，遵循H.273标准Table4。
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_MATRIX_COEFFICIENTS;
+/**
+ * @brief 请求立即编码I帧的键。值类型为int32_t。在调用{@link OH_VideoEncoder_SetParameter}阶段使用，或随帧立即生效。
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_REQUEST_I_FRAME;
+/**
+ * @brief 所需编码质量的键。
+ *
+ * 值类型为int32_t，默认值为50。在H.264、H.265编码场景值范围可以通过能力查询接口{@link OH_AVCapability_GetEncoderQualityRange}来获取取值范围，
+ * 此键仅适用于配置在恒定质量模式下的编码器。
+ *
+ * @since 10
+ */
+extern const char *OH_MD_KEY_QUALITY;
+
+/**
+ * @brief 视频缩放模式，值类型为int32_t，请参见{@link OH_ScalingMode}。
+ *
+ * 建议直接调用{@link OH_NativeWindow_NativeWindowSetScalingModeV2}接口进行设置。该键是可选的且只用于视频解码Surface模式。
+ *
+ * @deprecated since 14
+ * @useinstead OH_NativeWindow_NativeWindowSetScalingModeV2
+ * @since 10
+ */
+extern const char *OH_MD_KEY_SCALING_MODE;
+
+/**
+ * @brief 媒体文件中的视频轨是否为HDR Vivid的键，支持封装和解封装，值类型为int32_t。
+ *
+ * 1表示是HDR Vivid视频轨，0表示不是HDR Vivid视频轨。
+ *
+ * @since 11
+ */
+extern const char *OH_MD_KEY_VIDEO_IS_HDR_VIVID;
 
 /**
  * @brief 在视频编码中获取长期参考帧（LTR）的最大个数的键，值类型为int32_t。
@@ -1063,21 +1259,6 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_LAYER_ID;
  * @since 12
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
-
-/**
- * @brief 用于查询视频编码器支持的最大ROI数量的键，值类型为int32_t。
- * 本键值仅支持查询，不支持设置；配置ROI区域请使用{@link OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS}。
- *
- * 获取本键值的步骤如下：
- * 1. 通过{@link OH_AVCapability_IsFeatureSupported}查询{@link VIDEO_ENCODER_ROI}：
- * 返回true表示支持ROI编码，继续步骤2；返回false表示不支持，查询结束。
- * 2. 以{@link VIDEO_ENCODER_ROI}为入参，通过{@link OH_AVCapability_GetFeatureProperties}获取{@link OH_AVFormat}。
- * 3. 通过{@link OH_AVFormat_GetIntValue}读取本键值：
- * 返回true表示获取成功，最大ROI数量写入出参；返回false表示获取失败，出参不被修改。建议将出参初始化为0。
- *
- * @since 26.1.0
- */
-extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_ROI_COUNT;
 
 /**
  * @brief 标记当前帧为长期参考帧（LTR）的键，值类型为int32_t，
@@ -1260,36 +1441,14 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_AVERAGE;
  * @since 12
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_MSE;
-/**
- * @brief AVBuffer中携带的音视频或字幕的sample对应的解码时间戳的键，以微秒为单位，值类型为int64_t。
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_DECODING_TIMESTAMP;
-/**
- * @brief AVBuffer中携带的音视频或字幕的sample对应的持续时间的键，以微秒为单位，值类型为int64_t。
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_BUFFER_DURATION;
+
 /**
  * @brief 样本长宽比的键，值类型为double。
  *
  * @since 12
  */
 extern const char *OH_MD_KEY_VIDEO_SAR;
-/**
- * @brief 媒体文件中第一帧起始位置开始时间的键，以微秒为单位，值类型为int64_t。
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_START_TIME;
-/**
- * @brief 轨道开始时间的键，以微秒为单位，值类型为int64_t。
- *
- * @since 12
- */
-extern const char *OH_MD_KEY_TRACK_START_TIME;
+
 /**
  * @brief 设置视频解码器输出色彩空间的键，值类型为int32_t。
  *
@@ -1317,12 +1476,6 @@ extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE;
  * @since 15
  */
 extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_ENABLE_VRR;
-/**
- * @brief 媒体文件创建时间的元数据，值类型为char *。使用ISO 8601标准的时间格式且为UTC时间，时间格式参考："2024-12-28T00:00:00.000000Z"。
- *
- * @since 14
- */
-extern const char *OH_MD_KEY_CREATION_TIME;
 /**
  * @brief 如果在上一帧提交给编码器之后没有新的帧可用，则会以毫秒为单位重复提交最后一帧，值类型为int32_t。
  *
@@ -1433,6 +1586,7 @@ extern const char *OH_MD_KEY_SQR_FACTOR;
  * @since 20
  */
 extern const char *OH_MD_KEY_MAX_BITRATE;
+
 /**
  * @brief 使能基于显示时间戳(PTS)的码控模式的键，值类型为int32_t，1表示使能，0表示不使能，默认值为0。配置非0值将按照配置1处理，表示使能。
  *
@@ -1447,38 +1601,7 @@ extern const char *OH_MD_KEY_MAX_BITRATE;
  * @since 20
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_PTS_BASED_RATECONTROL;
-/**
- * @brief 媒体文件轨道间参考、被参考关系，值类型为int32_t*。
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_REFERENCE_TRACK_IDS;
-/**
- * @brief 媒体文件辅助轨类型，值类型为char *。
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_TRACK_REFERENCE_TYPE;
-/**
- * @brief 媒体文件辅助轨描述信息，值类型为char *。
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_TRACK_DESCRIPTION;
-/**
- * @brief 使能音视频编解码同步模式的键，值类型为int32_t，1表示使能，0表示不使能，默认值为0。配置非0值将按照配置1处理，表示使能。该键是可选的。
- *
- * 如果使能，需要注意：
- *
- * 1. 编解码器不可设置回调函数。
- *
- * 2. 必须使用缓冲区查询接口替代回调。
- *
- * 3. 只能在Configure阶段使用。
- *
- * @since 20
- */
-extern const char *OH_MD_KEY_ENABLE_SYNC_MODE;
+
 /**
  * @brief 用于指定视频解码器关闭时是否输出空白帧的键，值类型为int32_t，1表示使能，0表示不使能，默认值为0。配置非0值将按照配置1处理，表示使能。
  * 该键是可选的且仅用于视频解码Surface模式。
@@ -1505,65 +1628,6 @@ extern const char *OH_MD_KEY_VIDEO_DECODER_BLANK_FRAME_ON_SHUTDOWN;
  * @since 22
  */
 extern const char *OH_MD_KEY_VIDEO_NATIVE_BUFFER_FORMAT;
-
-/**
- * @brief OH_AVBuffer中携带的键，用于跳过音频解码输出的数据。以采样点为单位，值类型为uint8_t*，当使用mp3、vorbis、opus解码器解码时，可设置该键。
- *
- * 仅音频的起始、末尾帧携带该键，该键是可选的。使用方法一：解封装时获取该信息并设置到解码输入的OH_AVBuffer。
- *
- * 1. 从{@link OH_AVCodecCallback}的回调函数{@link OH_AVCodecOnNeedInputBuffer}里获取解码用的{@link OH_AVBuffer}。
- *
- * 2. 调用{@link OH_AVDemuxer_ReadSampleBuffer}接口读取音频数据，该接口会自行设置OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO。
- *
- * 3. 调用{@link OH_AudioCodec_PushInputBuffer}输入{@link OH_AVBuffer}进行解码。
- *
- * 使用方法二：构造该键需要的数据并设置到解码输入的OH_AVBuffer。
- *
- * 开发者需要先创建一个10字节uint8_t[]类型的数组，具体结构如下：
- *
- * 1. 数组0~3，这4个字节表示从当前帧第一个采样点开始往后跳过的采样点数，以小端序存储uint32_t值。
- *
- * 2. 数组4~7，这4个字节表示从当前帧最后一个采样点开始往前跳过的采样点数（不大于1帧采样点数），以小端序存储uint32_t值。
- *
- * 3. 数组8~9，这2个字节填0即可。
- *
- * @since 23
- */
-extern const char *OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO;
-
-/**
- * @brief 在音频解码器中使能OH_MD_KEY_BUFFER_SKIP_SAMPLES_INFO的键，值类型为int32_t。
- * 1表示使能，0表示不使能，默认值为0。配置非1值将按照配置0处理，表示不使能。
- *
- * 该键是可选的。仅用于音频解码器。
- *
- * @since 24
- */
-extern const char *OH_MD_KEY_ENABLE_BUFFER_SKIP_SAMPLES;
-
-/**
- * @brief 纬度的键，值类型为float，范围为[-90.0, 90.0]。
- * 表示地理位置信息中的纬度。
- *
- * @since 24
- */
-extern const char *OH_MD_KEY_LATITUDE;
-
-/**
- * @brief 经度的键，值类型为float，范围为[-180.0, 180.0]。
- * 表示地理位置信息中的经度。
- *
- * @since 24
- */
-extern const char *OH_MD_KEY_LONGITUDE;
-
-/**
- * @brief 海拔的键，值类型为float，
- * 该键是可选的。表示地理位置信息中的海拔。
- *
- * @since 24
- */
-extern const char *OH_MD_KEY_ALTITUDE;
 
 /**
  * @brief 视频编码器待处理帧数量的键值，值类型为int32_t。
@@ -1609,75 +1673,6 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_MAX_FRAME_DELAY_COUNT;
  * @since 26.0.0
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_REPEAT_HEADER_BEFORE_SYNC_FRAMES;
-
-/**
- * @brief 设置Audio Vivid输入信号格式的键，值类型为int32_t，该键仅用于Audio Vivid编码器。
- *
- * 具体取值请参见{@link OH_AudioVividSignalFormat}。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_VIVID_SIGNAL_FORMAT;
-
-/**
- * @brief 设置音频声床的通道布局的键，值类型为int64_t，该键是可选的且仅用于Audio Vivid编码器。
- *
- * 具体取值请参见{@link OH_AudioChannelLayout}。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_SOUNDBED_LAYOUT;
-
-/**
- * @brief 设置音频声床编码比特率的键，值类型为int64_t，该键是可选的且仅用于Audio Vivid编码器。
- *
- * 实际编码比特率可能会根据编码器的能力调整。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_SOUNDBED_BITRATE;
-
-/**
- * @brief 设置音频对象编码比特率的键，值类型为int64_t，该键是可选的且仅用于Audio Vivid编码器。
- *
- * 实际编码比特率可能会根据编码器的能力调整。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_OBJECT_BITRATE;
-
-/**
- * @brief 设置或查询音频编码器最大输入缓冲区大小的键。单位为字节（Byte），值类型为int32_t。
- *
- * 该键用于配置或获取音频编码器输入缓冲区的最大值。
- * 实际缓冲区大小受编码器实现限制，设置超过编码器最大支持的值时不会生效。
- * 该配置为可选项，如果不设置，编码器将使用默认的缓冲区大小。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_MAX_INPUT_BUFFER_SIZE;
-
-/**
- * @brief 配置音频编码器PTS（Presentation Time Stamp，显示时间戳）输出模式的键。
- *
- * 设置PTS输出行为模式，值类型为int32_t，请参见{@link OH_AudioEncoderPTSMode}。
- * 该键为可选项，如果不设置，默认值为{@link OH_AUDIO_ENCODER_PTS_MODE_DEFAULT}。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_ENCODER_PTS_MODE;
-
-/**
- * @brief 使能音频编码器采样格式转换的键。
- * 值类型为int32_t，取值为0或1，1表示使能，0表示不使能，默认值为0。
- *
- * 音频编码器仅支持有限的采样格式。使能此配置后，如果使用了不支持的采样格式，音频编码器会将采样格式
- * 转换为支持的格式后进行编码。转换前支持的采样格式如下：{@link SAMPLE_U8}、{@link SAMPLE_S16LE}、
- * {@link SAMPLE_S24LE}、{@link SAMPLE_S32LE}、{@link SAMPLE_F32LE}。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_AUDIO_ENCODER_ENABLE_SAMPLE_FORMAT_CONVERT;
 
 /**
  * @brief 视频编码前处理降采样目标宽度的键，值类型为int32_t。
@@ -1765,6 +1760,54 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_PREPROC_CROP_BOTTOM;
  * @since 26.0.0
  */
 extern const char *OH_MD_KEY_VIDEO_ENCODER_PREPROC_DROP_TO_FRAME_RATE;
+/**
+ * @brief 设置视频解码帧保留模式的键。取值类型为int32_t。
+ *
+ * 该值表示在{@link OH_FrameRetentionMode}中定义的帧保留模式。
+ * 每种模式的详细说明及其行为请参考枚举定义OH_FrameRetentionMode。
+ *
+ * 可以通过{@link OH_VideoDecoder_Configure}和{@link OH_VideoDecoder_SetParameter}接口进行配置。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE;
+
+/**
+ * @brief 设置视频解码帧保留比例的键。取值类型为double。
+ *
+ * 当OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE设置为
+ * OH_FRAME_RETENTION_MODE_UNIFORM时，
+ * 或者未配置保留模式（隐式默认采用均匀逻辑）时，该参数生效。
+ *
+ * 仅当保留模式显式设置为OH_FRAME_RETENTION_MODE_ADAPTIVE
+ * 或OH_FRAME_RETENTION_MODE_FULL时，此配置才会被忽略。
+ *
+ * 有效范围是[0.01, 1.0]（其中1.0表示保留所有帧，0.01为最小限制），
+ * 任何超出此范围的值都将被视为无效并被忽略。
+ *
+ * 可以通过{@link OH_VideoDecoder_Configure}和{@link OH_VideoDecoder_SetParameter}接口进行配置。每种模式的详细说明及其行为请参考枚举定义
+ * {@link OH_FrameRetentionMode}。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_RATIO;
+
+/**
+ * @brief 配置视频解码器播放倍速的键。取值类型为double。
+ *
+ * 该键用于指定视频的目标播放倍速。主要推荐与
+ * OH_FRAME_RETENTION_MODE_ADAPTIVE模式结合使用，
+ * 以辅助感知自适应算法准确评估丢帧对视觉感知的影响。
+ *
+ * 取值必须严格大于0.0，推荐的标准值包括0.5、0.75、1.0（正常速度）、1.25、1.5、2.0 和 3.0，
+ * 任何小于或等于0.0的值都会被视为无效。
+ *
+ * 可以通过{@link OH_VideoDecoder_Configure}和{@link OH_VideoDecoder_SetParameter}接口进行配置。每种模式的详细说明及其行为请参考枚举定义
+ * {@link OH_FrameRetentionMode}。
+ *
+ * @since 26.0.0
+ */
+extern const char *OH_MD_KEY_VIDEO_DECODER_SPEED;
 
 /**
  * @brief 设置视频编解码器DMABUF名称后缀的键，值类型为字符串。
@@ -1784,6 +1827,20 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_PREPROC_DROP_TO_FRAME_RATE;
  */
 extern const char *OH_MD_KEY_VIDEO_SET_DMABUF_NAME_SUFFIX;
 
+/**
+ * @brief 用于查询视频编码器支持的最大ROI数量的键，值类型为int32_t。
+ * 本键值仅支持查询，不支持设置；配置ROI区域请使用{@link OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS}。
+ *
+ * 获取本键值的步骤如下：
+ * 1. 通过{@link OH_AVCapability_IsFeatureSupported}查询{@link VIDEO_ENCODER_ROI}：
+ * 返回true表示支持ROI编码，继续步骤2；返回false表示不支持，查询结束。
+ * 2. 以{@link VIDEO_ENCODER_ROI}为入参，通过{@link OH_AVCapability_GetFeatureProperties}获取{@link OH_AVFormat}。
+ * 3. 通过{@link OH_AVFormat_GetIntValue}读取本键值：
+ * 返回true表示获取成功，最大ROI数量写入出参；返回false表示获取失败，出参不被修改。建议将出参初始化为0。
+ *
+ * @since 26.1.0
+ */
+extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_ROI_COUNT;
 /**
  * @brief 媒体类型。
  *
@@ -1808,18 +1865,18 @@ typedef enum OH_MediaType {
      * @since 12
      */
     MEDIA_TYPE_SUBTITLE = 2,
-     /**
-      * @brief timed metadata轨。
+    /**
+     * @brief timed metadata轨。
       *
-      * @since 20
-      */
+     * @since 20
+     */
     MEDIA_TYPE_TIMED_METADATA = 5,
     /**
      * @brief 辅助轨。
      *
      * @since 20
      */
-    MEDIA_TYPE_AUXILIARY = 6,
+    MEDIA_TYPE_AUXILIARY = 6
 } OH_MediaType;
 
 /**
@@ -1845,7 +1902,7 @@ typedef enum OH_AACProfile {
      *
      * @since 14
      */
-    AAC_PROFILE_HE_V2 = 4,
+    AAC_PROFILE_HE_V2 = 4
 } OH_AACProfile;
 
 /**
@@ -1871,7 +1928,7 @@ typedef enum OH_AVCProfile {
      *
      * @since 9
      */
-    AVC_PROFILE_MAIN = 8,
+    AVC_PROFILE_MAIN = 8
 } OH_AVCProfile;
 
 /**
@@ -1901,7 +1958,7 @@ typedef enum OH_HEVCProfile {
     /**
      * @brief HEVC编码档次为HDR10主档次。
      *
-     * @deprecated 14
+     * @deprecated since 14
      *
      * @since 10
      */
@@ -1909,11 +1966,11 @@ typedef enum OH_HEVCProfile {
     /**
      * @brief HEVC编码档次为HDR10+主档次。
      *
-     * @deprecated 14
+     * @deprecated since 14
      *
      * @since 10
      */
-    HEVC_PROFILE_MAIN_10_HDR10_PLUS = 4,
+    HEVC_PROFILE_MAIN_10_HDR10_PLUS = 4
 } OH_HEVCProfile;
 
 /**
@@ -2011,7 +2068,7 @@ typedef enum OH_VVCProfile {
      *
      * @since 15
      */
-    VVC_PROFILE_MAIN_16_444_STILL = 100,
+    VVC_PROFILE_MAIN_16_444_STILL = 100
 } OH_VVCProfile;
 
 /**
@@ -2055,7 +2112,7 @@ typedef enum OH_MPEG2Profile {
      *
      * @since 17
      */
-    MPEG2_PROFILE_422 = 5,
+    MPEG2_PROFILE_422 = 5
 } OH_MPEG2Profile;
 
 /**
@@ -2153,7 +2210,7 @@ typedef enum OH_MPEG4Profile {
      *
      * @since 17
      */
-    MPEG4_PROFILE_ADVANCED_SIMPLE = 17,
+    MPEG4_PROFILE_ADVANCED_SIMPLE = 17
 } OH_MPEG4Profile;
 
 /**
@@ -2173,7 +2230,7 @@ typedef enum OH_H263Profile {
      *
      * @since 17
      */
-    H263_PROFILE_VERSION_1_BACKWARD_COMPATIBILITY = 2,
+    H263_PROFILE_VERSION_1_BACKWARD_COMPATIBILITY = 2
 } OH_H263Profile;
 
 /**
@@ -2199,7 +2256,7 @@ typedef enum OH_VC1Profile {
      *
      * @since 22
      */
-    VC1_PROFILE_ADVANCED = 2,
+    VC1_PROFILE_ADVANCED = 2
 } OH_VC1Profile;
 
 /**
@@ -2225,7 +2282,7 @@ typedef enum OH_AV1Profile {
      *
      * @since 23
      */
-    AV1_PROFILE_PROFESSIONAL = 2,
+    AV1_PROFILE_PROFESSIONAL = 2
 } OH_AV1Profile;
 
 /**
@@ -2257,7 +2314,7 @@ typedef enum OH_VP9Profile {
      *
      * @since 23
      */
-    VP9_PROFILE_3 = 3,
+    VP9_PROFILE_3 = 3
 } OH_VP9Profile;
 
 /**
@@ -2271,7 +2328,7 @@ typedef enum OH_WVC1Profile {
      *
      * @since 23
      */
-    WVC1_PROFILE_ADVANCED = 0,
+    WVC1_PROFILE_ADVANCED = 0
  } OH_WVC1Profile;
 
 /**
@@ -2291,7 +2348,7 @@ typedef enum OH_WMV3Profile {
      *
      * @since 22
      */
-    WMV3_PROFILE_MAIN = 1,
+    WMV3_PROFILE_MAIN = 1
 } OH_WMV3Profile;
 
 /**
@@ -2318,17 +2375,17 @@ typedef enum OH_AVOutputFormat {
      * @since 10
      */
     AV_OUTPUT_FORMAT_M4A = 6,
-	/**
-	 * @brief 输出文件格式为AMR格式。
-	 *
-	 * @since 12
-	 */
+    /**
+     * @brief 输出文件格式为AMR格式。
+     *
+     * @since 12
+     */
     AV_OUTPUT_FORMAT_AMR = 8,
-	/**
-	 * @brief 输出文件格式为MP3格式。
-	 *
-	 * @since 12
-	 */
+    /**
+     * @brief 输出文件格式为MP3格式。
+     *
+     * @since 12
+     */
     AV_OUTPUT_FORMAT_MP3 = 9,
     /**
      * @brief 输出文件格式为WAV格式。
@@ -2359,7 +2416,7 @@ typedef enum OH_AVOutputFormat {
      *
      * @since 26.0.0
      */
-    AV_OUTPUT_FORMAT_FLV = 14,
+    AV_OUTPUT_FORMAT_FLV = 14
 } OH_AVOutputFormat;
 
 /**
@@ -2385,13 +2442,13 @@ typedef enum OH_AVSeekMode {
      *
      * @since 10
      */
-    SEEK_MODE_CLOSEST_SYNC,
+    SEEK_MODE_CLOSEST_SYNC
 } OH_AVSeekMode;
 
 /**
  * @brief 缩放模式，只在Surface模式下使用。
  *
- * @deprecated 14
+ * @deprecated since 14
  * @useinstead OHScalingModeV2
  * @since 10
  */
@@ -2399,7 +2456,7 @@ typedef enum OH_ScalingMode {
     /**
      * @brief 根据窗口尺寸自适应调整图像大小。
      *
-     * @deprecated 14
+     * @deprecated since 14
      * @useinstead OH_SCALING_MODE_SCALE_TO_WINDOW_V2
      *
      * @since 10
@@ -2408,12 +2465,12 @@ typedef enum OH_ScalingMode {
     /**
      * @brief 根据窗口尺寸裁剪图像大小。
      *
-     * @deprecated 14
+     * @deprecated since 14
      * @useinstead OH_SCALING_MODE_SCALE_CROP_V2
      *
      * @since 10
      */
-    SCALING_MODE_SCALE_CROP = 2,
+    SCALING_MODE_SCALE_CROP = 2
 } OH_ScalingMode;
 
 /**
@@ -2561,7 +2618,7 @@ typedef enum OH_ColorPrimary {
      *
      * @since 10
      */
-    COLOR_PRIMARY_P3D65 = 12,
+    COLOR_PRIMARY_P3D65 = 12
 } OH_ColorPrimary;
 
 /**
@@ -2671,7 +2728,7 @@ typedef enum OH_TransferCharacteristic {
      *
      * @since 10
      */
-    TRANSFER_CHARACTERISTIC_HLG = 18,
+    TRANSFER_CHARACTERISTIC_HLG = 18
 } OH_TransferCharacteristic;
 
 /**
@@ -2763,7 +2820,7 @@ typedef enum OH_MatrixCoefficient {
      *
      * @since 10
      */
-    MATRIX_COEFFICIENT_ICTCP = 14,
+    MATRIX_COEFFICIENT_ICTCP = 14
 } OH_MatrixCoefficient;
 
 /**
@@ -2891,7 +2948,7 @@ typedef enum OH_AVCLevel {
      *
      * @since 12
      */
-    AVC_LEVEL_62 = 19,
+    AVC_LEVEL_62 = 19
 } OH_AVCLevel;
 
 /**
@@ -2977,7 +3034,7 @@ typedef enum OH_HEVCLevel {
      *
      * @since 12
      */
-    HEVC_LEVEL_62 = 12,
+    HEVC_LEVEL_62 = 12
 } OH_HEVCLevel;
 
 /**
@@ -3075,7 +3132,7 @@ typedef enum OH_VVCLevel {
      *
      * @since 15
      */
-    VVC_LEVEL_155 = 255,
+    VVC_LEVEL_155 = 255
 } OH_VVCLevel;
 
 /**
@@ -3107,7 +3164,7 @@ typedef enum OH_MPEG2Level {
      *
      * @since 17
      */
-    MPEG2_LEVEL_HIGH = 3,
+    MPEG2_LEVEL_HIGH = 3
 } OH_MPEG2Level;
 
 /**
@@ -3175,7 +3232,7 @@ typedef enum OH_MPEG4Level {
      *
      * @since 17
      */
-    MPEG4_LEVEL_6  = 9,
+    MPEG4_LEVEL_6  = 9
 }OH_MPEG4Level;
 
 /**
@@ -3231,7 +3288,7 @@ typedef enum OH_H263Level {
      *
      * @since 17
      */
-    H263_LEVEL_70 = 7,
+    H263_LEVEL_70 = 7
 } OH_H263Level;
 
 /**
@@ -3287,7 +3344,7 @@ typedef enum OH_VC1Level {
      *
      * @since 22
      */
-    VC1_LEVEL_HIGH = 7,
+    VC1_LEVEL_HIGH = 7
 } OH_VC1Level;
 
 /**
@@ -3439,7 +3496,7 @@ typedef enum OH_AV1Level {
      *
      * @since 23
      */
-    AV1_LEVEL_73 = 23,
+    AV1_LEVEL_73 = 23
 } OH_AV1Level;
 
 /**
@@ -3531,7 +3588,7 @@ typedef enum OH_VP9Level {
      *
      * @since 23
      */
-    VP9_LEVEL_62 = 13,
+    VP9_LEVEL_62 = 13
 } OH_VP9Level;
 
 /**
@@ -3569,7 +3626,7 @@ typedef enum OH_WVC1Level {
      *
      * @since 23
      */
-    WVC1_LEVEL_L4 = 4,
+    WVC1_LEVEL_L4 = 4
 } OH_WVC1Level;
 
 /**
@@ -3595,7 +3652,7 @@ typedef enum OH_WMV3Level {
      *
      * @since 22
      */
-    WMV3_LEVEL_HIGH = 2,
+    WMV3_LEVEL_HIGH = 2
 } OH_WMV3Level;
 
 /**
@@ -3621,7 +3678,7 @@ typedef enum OH_TemporalGopReferenceMode {
      *
      * @since 12
      */
-    UNIFORMLY_SCALED_REFERENCE = 2,
+    UNIFORMLY_SCALED_REFERENCE = 2
 } OH_TemporalGopReferenceMode;
 
 /**
@@ -3663,55 +3720,6 @@ typedef enum OH_BitrateMode {
 } OH_BitrateMode;
 
 /**
- * @brief 设置视频解码帧保留模式的键。取值类型为int32_t。
- *
- * 该值表示在{@link OH_FrameRetentionMode}中定义的帧保留模式。
- * 每种模式的详细说明及其行为请参考枚举定义OH_FrameRetentionMode。
- *
- * 可以通过{@link OH_VideoDecoder_Configure}和{@link OH_VideoDecoder_SetParameter}接口进行配置。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE;
-
-/**
- * @brief 设置视频解码帧保留比例的键。取值类型为double。
- *
- * 当OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_MODE设置为
- * OH_FRAME_RETENTION_MODE_UNIFORM时，
- * 或者未配置保留模式（隐式默认采用均匀逻辑）时，该参数生效。
- *
- * 仅当保留模式显式设置为OH_FRAME_RETENTION_MODE_ADAPTIVE
- * 或OH_FRAME_RETENTION_MODE_FULL时，此配置才会被忽略。
- *
- * 有效范围是[0.01, 1.0]（其中1.0表示保留所有帧，0.01为最小限制），
- * 任何超出此范围的值都将被视为无效并被忽略。
- *
- * 可以通过{@link OH_VideoDecoder_Configure}和{@link OH_VideoDecoder_SetParameter}接口进行配置。每种模式的详细说明及其行为请参考枚举定义
- * {@link OH_FrameRetentionMode}。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_RATIO;
-
-/**
- * @brief 配置视频解码器播放倍速的键。取值类型为double。
- *
- * 该键用于指定视频的目标播放倍速。主要推荐与
- * OH_FRAME_RETENTION_MODE_ADAPTIVE模式结合使用，
- * 以辅助感知自适应算法准确评估丢帧对视觉感知的影响。
- *
- * 取值必须严格大于0.0，推荐的标准值包括0.5、0.75、1.0（正常速度）、1.25、1.5、2.0 和 3.0，
- * 任何小于或等于0.0的值都会被视为无效。
- *
- * 可以通过{@link OH_VideoDecoder_Configure}和{@link OH_VideoDecoder_SetParameter}接口进行配置。每种模式的详细说明及其行为请参考枚举定义
- * {@link OH_FrameRetentionMode}。
- *
- * @since 26.0.0
- */
-extern const char *OH_MD_KEY_VIDEO_DECODER_SPEED;
-
-/**
  * @brief 视频解码帧保留模式。
  *
  * @since 26.0.0
@@ -3740,7 +3748,6 @@ typedef enum OH_FrameRetentionMode {
      */
     OH_FRAME_RETENTION_MODE_UNIFORM = 2
 } OH_FrameRetentionMode;
-
 /**
  * @brief 音频编码器PTS模式。
  *
@@ -3766,7 +3773,6 @@ typedef enum OH_AudioEncoderPTSMode {
      */
     OH_AUDIO_ENCODER_PTS_MODE_FIRST_INPUT_START = 2
 } OH_AudioEncoderPTSMode;
-
 #ifdef __cplusplus
 }
 #endif

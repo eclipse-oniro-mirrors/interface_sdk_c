@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 /**
  * @addtogroup CodecBase
  * @{
@@ -26,7 +27,6 @@
  * @brief 声明用于基础视频编解码功能以及视频特定配置和参数的Native API。
  *
  * @kit AVCodecKit
- * @include <multimedia/player_framework/native_avcodec_videobase.h>
  * @library libnative_media_codecbase.so
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 26.0.0
@@ -166,7 +166,6 @@ typedef enum OH_VideoMetadataRoiSemanticLabel {
      */
     OH_VIDEO_METADATA_ROI_SEM_LABEL_FACE = 1
 } OH_VideoMetadataRoiSemanticLabel;
-
 /**
  * @brief 将OH_AVFormat句柄中的感兴趣区域（ROI）配置转化为字符串，并将其追加到目标字符串中。
  *
@@ -180,16 +179,17 @@ typedef enum OH_VideoMetadataRoiSemanticLabel {
  *     并将指针设置为NULL以防止重复释放。
  *
  * @param roiStrInOut 指向目标字符串的双重指针。指针本身不能为NULL。如果*roiStrInOut为NULL，则分配一个新字符串。
+ *     追加后ROI字符串的总长度不得超过256字节，包括所有分号，不包括末尾的空字符。
+ *     如果追加字符串长度超出该上限，*roiStrInOut的值和未追加前的字符串的内容一致。
  * @param format 包含要追加的ROI参数的OH_AVFormat句柄，不能为NULL。
  * @return
  *     AV_ERR_OK：表示字符串成功格式化并追加。
  *     <br>AV_ERR_INVALID_VAL：表示roiStrInOut指针或format句柄为NULL，或者格式缺少必需的ROI键。
- *     <br>AV_ERR_NO_MEMORY：表示内部内存分配或重新分配失败。
+ *     <br>AV_ERR_NO_MEMORY：表示ROI字符串的总长度将超过256字节，或内部内存分配或重新分配失败。
  * @release free {roiStrInOut}
  * @since 26.0.0
  */
 OH_AVErrCode OH_VideoMetadata_AppendRoiString(char **roiStrInOut, OH_AVFormat *format);
-
 /**
  * @brief 预解析ROI字符串，以获取其中包含的有效ROI区域数量。
  *
@@ -203,7 +203,6 @@ OH_AVErrCode OH_VideoMetadata_AppendRoiString(char **roiStrInOut, OH_AVFormat *f
  * @since 26.0.0
  */
 OH_AVErrCode OH_VideoMetadata_GetRoiCount(const char *roiStr, uint32_t *outCount);
-
 /**
  * @brief 解析ROI字符串并填充调用者提供的OH_AVFormat数组。
  *

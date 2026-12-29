@@ -60,7 +60,7 @@
         "name": "OH_VideoEncoder_NotifyEndOfStream"
     },
     {
-        "first_introduced": "9",
+        "first_introduced": "10",
         "name": "OH_VideoEncoder_PushInputData"
     },
     {

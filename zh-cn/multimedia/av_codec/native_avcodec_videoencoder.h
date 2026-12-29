@@ -21,15 +21,12 @@
  *
  * @since 9
  */
-
-
 /**
  * @file native_avcodec_videoencoder.h
  *
  * @brief 声明用于视频编码的接口。
  *
  * @kit AVCodecKit
- * @include <multimedia/player_framework/native_avcodec_videoencoder.h>
  * @library libnative_media_venc.so
  * @syscap SystemCapability.Multimedia.Media.VideoEncoder
  * @since 9
@@ -55,7 +52,7 @@ extern "C" {
  *
  * @param codec 指向视频编码实例的指针。
  * @param index 对应编码帧的index。
- * @param parameter  编码参数。
+ * @param parameter 编码参数。
  * @param userData 开发者执行回调所依赖的数据。
  * @since 12
  */
@@ -165,7 +162,7 @@ OH_AVErrCode OH_VideoEncoder_Destroy(OH_AVCodec *codec);
  *     <br>AV_ERR_INVALID_VAL：输入的codec指针为非编码器实例，或者为空指针。
  *     <br>AV_ERR_UNKNOWN：未知错误。
  *     <br>AV_ERR_OPERATE_NOT_PERMIT：操作不允许。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoEncoder_RegisterCallback
  * @since 9
  */
@@ -377,7 +374,7 @@ OH_AVErrCode OH_VideoEncoder_GetSurface(OH_AVCodec *codec, OHNativeWindow **wind
  *     <br>AV_ERR_UNKNOWN：未知错误。
  *     <br>AV_ERR_OPERATE_NOT_PERMIT：操作不允许。
  *     <br>AV_ERR_INVALID_STATE：当前编码器状态不支持调用本接口。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoEncoder_FreeOutputBuffer
  * @since 9
  */
@@ -412,7 +409,7 @@ OH_AVErrCode OH_VideoEncoder_NotifyEndOfStream(OH_AVCodec *codec);
  *     <br>AV_ERR_UNKNOWN：未知错误。
  *     <br>AV_ERR_OPERATE_NOT_PERMIT：操作不允许。
  *     <br>AV_ERR_INVALID_STATE：当前编码器状态不支持调用本接口。
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoEncoder_PushInputBuffer
  * @since 10
  */
@@ -476,7 +473,7 @@ OH_AVErrCode OH_VideoEncoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index)
  *
  * @param codec 指向视频编码实例的指针。
  * @return 返回指向OH_AVFormat实例的指针。
- *     当codec指针非编码实例，或者为空指针，则返回NULL。
+ *     当codec指针为非编码实例或空指针，则返回NULL。
  * @since 10
  */
 OH_AVFormat *OH_VideoEncoder_GetInputDescription(OH_AVCodec *codec);
@@ -496,7 +493,7 @@ OH_AVErrCode OH_VideoEncoder_IsValid(OH_AVCodec *codec, bool *isValid);
 /**
  * @brief 视频编码器的码率控制模式。
  *
- * @deprecated 14
+ * @deprecated since 14
  * @useinstead OH_BitrateMode
  * @since 9
  */
@@ -504,7 +501,7 @@ typedef enum OH_VideoEncodeBitrateMode {
     /**
      * @brief 恒定码率模式。
      *
-     * @deprecated 14
+     * @deprecated since 14
      * @useinstead BITRATE_MODE_CBR
      *
      * @since 9
@@ -513,7 +510,7 @@ typedef enum OH_VideoEncodeBitrateMode {
     /**
      * @brief 可变码率模式。
      *
-     * @deprecated 14
+     * @deprecated since 14
      * @useinstead BITRATE_MODE_VBR
      *
      * @since 9
@@ -522,12 +519,12 @@ typedef enum OH_VideoEncodeBitrateMode {
     /**
      * @brief 恒定QP模式。
      *
-     * @deprecated 14
+     * @deprecated since 14
      * @useinstead BITRATE_MODE_CQ
      *
      * @since 9
      */
-    CQ = 2,
+    CQ = 2
 } OH_VideoEncodeBitrateMode;
 
 /**

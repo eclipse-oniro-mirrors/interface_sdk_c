@@ -21,14 +21,12 @@
  *
  * @since 10
  */
-
 /**
  * @file native_avcapability.h
  *
  * @brief 声明用于编解码能力查询的Native API。
  *
  * @kit AVCodecKit
- * @include <multimedia/player_framework/native_avcapability.h>
  * @library libnative_media_codecbase.so
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 10
@@ -41,7 +39,7 @@
 #include "native_averrors.h"
 #include "native_avformat.h"
 #include "native_avcodec_base.h"
-#include "native_buffer.h"
+#include "native_buffer/buffer_common.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -189,13 +187,12 @@ typedef enum OH_AVCapabilityFeature {
      * @brief 解码器支持只解码I帧，仅用于视频解码器。
      * @since 26.1.0
      */
-    VIDEO_DECODER_ONLY_I_FRAME = 12, 
-    /*
+    VIDEO_DECODER_ONLY_I_FRAME = 12,
+    /**
      * @brief 用于查询视频编码器是否支持ROI编码的特性。
-     *
      * @since 26.1.0
      */
-    VIDEO_ENCODER_ROI = 13,
+    VIDEO_ENCODER_ROI = 13
 } OH_AVCapabilityFeature;
 
 /**
@@ -224,11 +221,11 @@ OH_AVCapability *OH_AVCodec_GetCapabilityByCategory(const char *mime, bool isEnc
  * @brief 获取指定编解码器类型的能力列表。
  *
  * 此功能会根据提供的编解码器类型检索出系统支持的所有匹配的编解码器能力。
- * @note 编解码器能力列表的内存由系统底层全局维护，调用者无需管理其生命周期，不得手动分配或释放此内存。
  * @param codecType 指定要查询的编解码器类型。
  * @param count 输出参数。指向一个uint32_t变量的指针，用于存储匹配到的编解码器能力数量。
  * @return 如果找到匹配项，则返回指向OH_AVCapability实例数组的指针。
  *     <br>如果未找到匹配的编解码器或发生错误，则返回NULL。
+ * @note 编解码器能力列表的内存由系统底层全局维护，调用者无需管理其生命周期，不得手动分配或释放此内存。
  * @since 24
  */
 OH_AVCapability **OH_AVCodec_GetCapabilityList(OH_AVCodecType codecType, uint32_t *count);
@@ -591,3 +588,4 @@ OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRateRanges(OH_AVCapability *
 }
 #endif
 #endif // NATIVE_AVCAPABILITY_H
+/** @} */

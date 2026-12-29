@@ -91,7 +91,7 @@ typedef enum OH_AudioVividSignalFormat {
      *
      * @since 26.0.0
      */
-    OH_AUDIO_VIVID_SIGNAL_FORMAT_MIX = 4,
+    OH_AUDIO_VIVID_SIGNAL_FORMAT_MIX = 4
 } OH_AudioVividSignalFormat;
 
 /**
@@ -103,7 +103,7 @@ typedef enum OH_AudioVividSignalFormat {
  */
 typedef struct OH_CartesianPosition {
     /**
-	 * @brief 对象声源在笛卡尔坐标系中的归一化（Normalization，将数值按比例转换到指定范围内）X坐标，表示左/右维度。<br>
+     * @brief 对象声源在笛卡尔坐标系中的归一化（Normalization，将数值按比例转换到指定范围内）X坐标，表示左/右维度。<br>
      * 取值范围为[-1.0, 1.0]。
      *
      * @since 26.0.0
@@ -350,6 +350,7 @@ OH_AVErrCode OH_AudioVividMetaBuilder_AddObject(OH_AudioVividMetaBuilder *builde
  * @since 26.0.0
  */
 OH_AVErrCode OH_AudioVividMetaBuilder_RemoveObject(OH_AudioVividMetaBuilder *builder, int32_t objectIndex);
+
 #ifdef __cplusplus
 }
 #endif

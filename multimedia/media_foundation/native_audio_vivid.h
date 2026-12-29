@@ -95,7 +95,7 @@ typedef enum OH_AudioVividSignalFormat {
      *
      * @since 26.0.0
      */
-    OH_AUDIO_VIVID_SIGNAL_FORMAT_MIX = 4,
+    OH_AUDIO_VIVID_SIGNAL_FORMAT_MIX = 4
 } OH_AudioVividSignalFormat;
 
 /**

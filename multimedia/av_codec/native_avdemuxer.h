@@ -4,7 +4,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *     http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 /**
  * @addtogroup AVDemuxer
  * @{
@@ -61,7 +62,7 @@ typedef struct DRM_MediaKeySystemInfo DRM_MediaKeySystemInfo;
  *
  * You need to call {@link OH_AVDemuxer_SetMediaKeySystemInfoCallback} to set the callback function as a callback.
  *
- * @deprecated 14
+ * @deprecated since 14
  * @useinstead Demuxer_MediaKeySystemInfoCallback
  * @since 11
  */
@@ -167,7 +168,7 @@ OH_AVErrCode OH_AVDemuxer_UnselectTrackByID(OH_AVDemuxer *demuxer, uint32_t trac
  *     <br>2. The demuxer is not correctly initialized.
  *     <br>{@link AV_ERR_NO_MEMORY}: The sample capacity is insufficient to store all frame data.
  *     <br>{@link AV_ERR_UNKNOWN}: Failed to read or parse the frame from the file.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_AVDemuxer_ReadSampleBuffer
  * @since 10
  */
@@ -229,7 +230,7 @@ OH_AVErrCode OH_AVDemuxer_SeekToTime(OH_AVDemuxer *demuxer, int64_t millisecond,
  * @return {@link AV_ERR_OK}: The operation is successful.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The demuxer is not correctly initialized.
  *     <br>{@link AV_ERR_INVALID_VAL}: The value of **demuxer** is nullptr or does not point to a demuxer instance.
- * @deprecated 14
+ * @deprecated since 14
  * @useinstead OH_AVDemuxer_SetDemuxerMediaKeySystemInfoCallback
  * @since 11
  */
@@ -269,4 +270,5 @@ OH_AVErrCode OH_AVDemuxer_GetMediaKeySystemInfo(OH_AVDemuxer *demuxer, DRM_Media
 #endif
 
 #endif // NATIVE_AVDEMUXER_H
+
 /** @} */

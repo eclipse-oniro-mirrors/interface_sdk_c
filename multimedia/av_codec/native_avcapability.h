@@ -21,7 +21,6 @@
  *
  * @since 10
  */
-
 /**
  * @file native_avcapability.h
  *
@@ -126,8 +125,9 @@ typedef enum OH_AVCodecType {
 } OH_AVCodecType;
 
 /**
- * @brief The enum of optional features that can be used in specific codec seenarios.
+ * @brief Enumerates the optional features that can be used in specific codec scenarios.
  *
+ * You can use {@link OH_AVCapability_IsFeatureSupported} to check whether a feature is supported.
  * @since 12
  */
 typedef enum OH_AVCapabilityFeature {
@@ -188,15 +188,16 @@ typedef enum OH_AVCapabilityFeature {
     VIDEO_ENCODER_OPEN_GOP = 11,
     /**
      * @brief The decoder can decode only I frames  which is available only for video decoders.
-     * @since 26.1.0
-     */
-    VIDEO_DECODER_ONLY_I_FRAME = 12,
-    /*
-     * @brief Queries whether a video encoder supports ROI encoding.
      *
      * @since 26.1.0
      */
-    VIDEO_ENCODER_ROI = 13,
+    VIDEO_DECODER_ONLY_I_FRAME = 12,
+    /**
+     * @brief Feature for querying whether the video encoder supports ROI encoding.
+     *
+     * @since 26.1.0
+     */
+    VIDEO_ENCODER_ROI = 13
 } OH_AVCapabilityFeature;
 
 /**
@@ -362,22 +363,6 @@ OH_AVErrCode OH_AVCapability_GetEncoderComplexityRange(OH_AVCapability *capabili
  */
 OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRates(OH_AVCapability *capability, const int32_t **sampleRates,
                                                           uint32_t *sampleRateNum);
-
-/**
- * @brief Get the audio codec's supported sample rate ranges.
- *
- * @param capability Audio codec capability pointer. Do not give a video codec capability pointer
- * @param sampleRateRanges Output parameter. A pointer to the sample rate ranges array
- * @param rangesNum Output parameter. The element number of the sample rate ranges array
- * @return Returns AV_ERR_OK if the execution is successful,
- *     otherwise returns a specific error code, refer to {@link OH_AVErrCode}
- *     {@link AV_ERR_INVALID_VAL}, the capability is invalid, the sampleRateRanges is nullptr, or rangesNum is nullptr.
- *     {@link AV_ERR_UNKNOWN}, unknown error.
- *     {@link AV_ERR_NO_MEMORY}, internal use memory malloc failed.
- * @since 20
- */
-OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRateRanges(OH_AVCapability *capability,
-                                                               OH_AVRange **sampleRateRanges, uint32_t *rangesNum);
 
 /**
  * @brief Get the audio codec's supported audio channel count range.
@@ -639,6 +624,22 @@ bool OH_AVCapability_IsFeatureSupported(OH_AVCapability *capability, OH_AVCapabi
  * @since 12
  */
 OH_AVFormat *OH_AVCapability_GetFeatureProperties(OH_AVCapability *capability, OH_AVCapabilityFeature feature);
+
+/**
+ * @brief Get the audio codec's supported sample rate ranges.
+ *
+ * @param capability Audio codec capability pointer. Do not give a video codec capability pointer
+ * @param sampleRateRanges Output parameter. A pointer to the sample rate ranges array
+ * @param rangesNum Output parameter. The element number of the sample rate ranges array
+ * @return Returns AV_ERR_OK if the execution is successful,
+ *     otherwise returns a specific error code, refer to {@link OH_AVErrCode}
+ *     {@link AV_ERR_INVALID_VAL}, the capability is invalid, the sampleRateRanges is nullptr, or rangesNum is nullptr.
+ *     {@link AV_ERR_UNKNOWN}, unknown error.
+ *     {@link AV_ERR_NO_MEMORY}, internal use memory malloc failed.
+ * @since 20
+ */
+OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRateRanges(OH_AVCapability *capability,
+                                                               OH_AVRange **sampleRateRanges, uint32_t *rangesNum);
 
 #ifdef __cplusplus
 }

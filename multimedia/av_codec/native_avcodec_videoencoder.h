@@ -4,7 +4,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *     http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -21,7 +21,6 @@
  *
  * @since 9
  */
-
 /**
  * @file native_avcodec_videoencoder.h
  *
@@ -32,11 +31,14 @@
  * @syscap SystemCapability.Multimedia.Media.VideoEncoder
  * @since 9
  */
+
 #ifndef NATIVE_AVCODEC_VIDEOENCODER_H
 #define NATIVE_AVCODEC_VIDEOENCODER_H
+
 #include <stdint.h>
 #include <stdio.h>
 #include "native_avcodec_base.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -60,7 +62,6 @@ extern "C" {
  */
 typedef void (*OH_VideoEncoder_OnNeedInputParameter)(OH_AVCodec *codec, uint32_t index, OH_AVFormat *parameter,
                                                      void *userData);
-
 /**
  * @brief Creates a video encoder instance based on a MIME type. This function is recommended.
  *
@@ -180,7 +181,7 @@ OH_AVErrCode OH_VideoEncoder_Destroy(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to an encoder instance.
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoEncoder_RegisterCallback
  * @since 9
  */
@@ -426,7 +427,7 @@ OH_AVErrCode OH_VideoEncoder_GetSurface(OH_AVCodec *codec, OHNativeWindow **wind
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current encoder state.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoEncoder_FreeOutputBuffer
  * @since 9
  */
@@ -463,7 +464,7 @@ OH_AVErrCode OH_VideoEncoder_NotifyEndOfStream(OH_AVCodec *codec);
  *     <br>{@link AV_ERR_UNKNOWN}: An unknown error occurs.
  *     <br>{@link AV_ERR_OPERATE_NOT_PERMIT}: The operation is not allowed.
  *     <br>{@link AV_ERR_INVALID_STATE}: This API cannot be called in the current encoder state.
- * @deprecated 11
+ * @deprecated since 11
  * @useinstead OH_VideoEncoder_PushInputBuffer
  * @since 10
  */
@@ -524,6 +525,69 @@ OH_AVErrCode OH_VideoEncoder_PushInputParameter(OH_AVCodec *codec, uint32_t inde
  * @since 11
  */
 OH_AVErrCode OH_VideoEncoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index);
+
+/**
+ * @brief Obtains the description of the image received by a video encoder. This function must be called after
+ * {@link OH_VideoEncoder_Configure} is called.
+ *
+ * You must call {@link OH_AVFormat_Destroy} to release the OH_AVFormat instance in the return value.
+ *
+ * @param codec Pointer to a video encoder instance.
+ * @return Returns a pointer to an OH_AVFormat instance. If the codec pointer is a non-encoding instance or a null
+ *     pointer, NULL is returned.
+ * @since 10
+ */
+OH_AVFormat *OH_VideoEncoder_GetInputDescription(OH_AVCodec *codec);
+
+/**
+ * @brief Check whether the current codec instance is valid.
+ *
+ * @param codec Pointer to a video encoder instance.
+ * @param isValid Pointer of the Boolean type. The value indicates the validity of the encoder instance only when the
+ *     function returns {@link AV_ERR_OK}. The value **true** means that the encoder instance is valid,
+ *     and **false** means the opposite. It is recommended that you initialize **isValid** to **false**.
+ * @return {@link AV_ERR_OK}: The operation is successful.
+ *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to an encoder instance.
+ * @since 10
+ */
+OH_AVErrCode OH_VideoEncoder_IsValid(OH_AVCodec *codec, bool *isValid);
+
+/**
+ * @brief Enumerates the bit rate modes of a video encoder.
+ *
+ * @deprecated since 14
+ * @useinstead OH_BitrateMode
+ * @since 9
+ */
+typedef enum OH_VideoEncodeBitrateMode {
+    /**
+     * @brief constant bit rate mode.
+     *
+     * @deprecated since 14
+     * @useinstead BITRATE_MODE_CBR
+     *
+     * @since 9
+     */
+    CBR = 0,
+    /**
+     * @brief variable bit rate mode.
+     *
+     * @deprecated since 14
+     * @useinstead BITRATE_MODE_VBR
+     *
+     * @since 9
+     */
+    VBR = 1,
+    /**
+     * @brief constant quality mode.
+     *
+     * @deprecated since 14
+     * @useinstead BITRATE_MODE_CQ
+     *
+     * @since 9
+     */
+    CQ = 2
+} OH_VideoEncodeBitrateMode;
 
 /**
  * @brief Obtains the index of the next available input buffer.
@@ -596,73 +660,10 @@ OH_AVErrCode OH_VideoEncoder_QueryOutputBuffer(struct OH_AVCodec *codec, uint32_
  */
 OH_AVBuffer *OH_VideoEncoder_GetOutputBuffer(struct OH_AVCodec *codec, uint32_t index);
 
-/**
- * @brief Obtains the description of the image received by a video encoder. This function must be called after
- * {@link OH_VideoEncoder_Configure} is called.
- *
- * You must call {@link OH_AVFormat_Destroy} to release the OH_AVFormat instance in the return value.
- *
- * @param codec Pointer to a video encoder instance.
- * @return Pointer to an OH_AVFormat instance.
- *     <br>If the value of **codec** is nullptr or does not point to an encoder instance, NULL is returned.
- * @since 10
- */
-OH_AVFormat *OH_VideoEncoder_GetInputDescription(OH_AVCodec *codec);
-
-/**
- * @brief Check whether the current codec instance is valid.
- *
- * @param codec Pointer to a video encoder instance.
- * @param isValid Pointer of the Boolean type. The value indicates the validity of the encoder instance only when the
- *     function returns {@link AV_ERR_OK}. The value **true** means that the encoder instance is valid,
- *     and **false** means the opposite. It is recommended that you initialize **isValid** to **false**.
- * @return {@link AV_ERR_OK}: The operation is successful.
- *     <br>{@link AV_ERR_INVALID_VAL}: The value of **codec** is nullptr or does not point to an encoder instance.
- * @since 10
- */
-OH_AVErrCode OH_VideoEncoder_IsValid(OH_AVCodec *codec, bool *isValid);
-
-/**
- * @brief Enumerates the bit rate modes of a video encoder.
- *
- * @deprecated 14
- * @useinstead OH_BitrateMode
- * @since 9
- */
-typedef enum OH_VideoEncodeBitrateMode {
-    /**
-     * @brief constant bit rate mode.
-     *
-     * @deprecated 14
-     * @useinstead BITRATE_MODE_CBR
-     *
-     * @since 9
-     */
-    CBR = 0,
-
-    /**
-     * @brief variable bit rate mode.
-     *
-     * @deprecated 14
-     * @useinstead BITRATE_MODE_VBR
-     *
-     * @since 9
-     */
-    VBR = 1,
-
-    /**
-     * @brief constant quality mode.
-     *
-     * @deprecated 14
-     * @useinstead BITRATE_MODE_CQ
-     *
-     * @since 9
-     */
-    CQ = 2
-} OH_VideoEncodeBitrateMode;
 #ifdef __cplusplus
 }
 #endif
+
 #endif // NATIVE_AVCODEC_VIDEOENCODER_H
 
 /** @} */

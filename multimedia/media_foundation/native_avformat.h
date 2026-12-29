@@ -4,7 +4,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *     http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 /**
  * @addtogroup Core
  * @{
@@ -34,13 +35,14 @@
 
 #ifndef NATIVE_AVFORMAT_H
 #define NATIVE_AVFORMAT_H
+
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
 /**
  * @brief Describes a native object for the OH_AVFormat interface.
  *
@@ -86,7 +88,6 @@ typedef enum OH_AVPixelFormat {
      */
     AV_PIXEL_FORMAT_RGBA1010102 = 6
 } OH_AVPixelFormat;
-
 /**
  * @brief Create an OH_AVFormat handle pointer to read and write data
  *
@@ -95,7 +96,6 @@ typedef enum OH_AVPixelFormat {
  * @version 1.0
  */
 struct OH_AVFormat *OH_AVFormat_Create(void);
-
 /**
  * @brief Create an audio OH_AVFormat handle pointer to read and write data
  *
@@ -112,7 +112,6 @@ struct OH_AVFormat *OH_AVFormat_Create(void);
 struct OH_AVFormat *OH_AVFormat_CreateAudioFormat(const char *mimeType,
                                                   int32_t sampleRate,
                                                   int32_t channelCount);
-
 /**
  * @brief Create a video OH_AVFormat handle pointer to read and write data
  *
@@ -129,7 +128,6 @@ struct OH_AVFormat *OH_AVFormat_CreateAudioFormat(const char *mimeType,
 struct OH_AVFormat *OH_AVFormat_CreateVideoFormat(const char *mimeType,
                                                   int32_t width,
                                                   int32_t height);
-
 /**
  * @brief Destroys an OH_AVFormat instance. The instance cannot be destroyed repeatedly.
  *
@@ -148,8 +146,8 @@ void OH_AVFormat_Destroy(struct OH_AVFormat *format);
  *     <br>The possible causes of an operation failure are as follows:
  *     <br>1. The input parameter is nullptr.
  *     <br>2. The value of **OH_AVFormat** fails parameter structure verification.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_Copy(struct OH_AVFormat *to, struct OH_AVFormat *from);
 
@@ -166,8 +164,8 @@ bool OH_AVFormat_Copy(struct OH_AVFormat *to, struct OH_AVFormat *from);
  *     <br>2. The value of **format** fails parameter structure verification.
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value type corresponding to the key is incorrect.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_SetIntValue(struct OH_AVFormat *format, const char *key, int32_t value);
 
@@ -184,6 +182,7 @@ bool OH_AVFormat_SetIntValue(struct OH_AVFormat *format, const char *key, int32_
  *     <br>2. The value of **format** fails parameter structure verification.
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value type corresponding to the key is incorrect.
+ * @concurrent unsafe
  * @since 23
  */
 bool OH_AVFormat_SetUintValue(struct OH_AVFormat *format, const char *key, uint32_t value);
@@ -201,8 +200,8 @@ bool OH_AVFormat_SetUintValue(struct OH_AVFormat *format, const char *key, uint3
  *     <br>2. The value of **format** fails parameter structure verification.
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value type corresponding to the key is incorrect.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_SetLongValue(struct OH_AVFormat *format, const char *key, int64_t value);
 
@@ -219,8 +218,8 @@ bool OH_AVFormat_SetLongValue(struct OH_AVFormat *format, const char *key, int64
  *     <br>2. The value of **format** fails parameter structure verification.
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value type corresponding to the key is incorrect.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_SetFloatValue(struct OH_AVFormat *format, const char *key, float value);
 
@@ -237,8 +236,8 @@ bool OH_AVFormat_SetFloatValue(struct OH_AVFormat *format, const char *key, floa
  *     <br>2. The value of **format** fails parameter structure verification.
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value type corresponding to the key is incorrect.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat *format, const char *key, double value);
 
@@ -256,8 +255,8 @@ bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat *format, const char *key, dou
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The passed-in value of **value** is a null pointer.
  *     <br>5. The value type corresponding to the key is incorrect.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_SetStringValue(struct OH_AVFormat *format, const char *key, const char *value);
 
@@ -277,8 +276,8 @@ bool OH_AVFormat_SetStringValue(struct OH_AVFormat *format, const char *key, con
  *     <br>4. The value of **addr** is nullptr.
  *     <br>5. The size is 0 or exceeds the upper limit 1 MB.
  *     <br>6. The value type corresponding to the key is incorrect.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_SetBuffer(struct OH_AVFormat *format, const char *key, const uint8_t *addr, size_t size);
 
@@ -295,8 +294,8 @@ bool OH_AVFormat_SetBuffer(struct OH_AVFormat *format, const char *key, const ui
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value of **out** is nullptr.
  *     <br>5. The obtained key does not exist or is not set.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_GetIntValue(struct OH_AVFormat *format, const char *key, int32_t *out);
 
@@ -313,6 +312,7 @@ bool OH_AVFormat_GetIntValue(struct OH_AVFormat *format, const char *key, int32_
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value of **out** is nullptr.
  *     <br>5. The obtained key does not exist or is not set.
+ * @concurrent unsafe
  * @since 23
  */
 bool OH_AVFormat_GetUintValue(struct OH_AVFormat *format, const char *key, uint32_t *out);
@@ -330,8 +330,8 @@ bool OH_AVFormat_GetUintValue(struct OH_AVFormat *format, const char *key, uint3
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value of **out** is nullptr.
  *     <br>5. The obtained key does not exist or is not set.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_GetLongValue(struct OH_AVFormat *format, const char *key, int64_t *out);
 
@@ -348,8 +348,8 @@ bool OH_AVFormat_GetLongValue(struct OH_AVFormat *format, const char *key, int64
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value of **out** is nullptr.
  *     <br>5. The obtained key does not exist or is not set.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_GetFloatValue(struct OH_AVFormat *format, const char *key, float *out);
 
@@ -366,11 +366,10 @@ bool OH_AVFormat_GetFloatValue(struct OH_AVFormat *format, const char *key, floa
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value of **out** is nullptr.
  *     <br>5. The obtained key does not exist or is not set.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat *format, const char *key, double *out);
-
 /**
  * @brief Obtains the value of the string type of a {@link key} in an OH_AVFormat instance.
  *
@@ -409,11 +408,10 @@ bool OH_AVFormat_GetStringValue(struct OH_AVFormat *format, const char *key, con
  *     <br>4. The value of **addr** is nullptr.
  *     <br>5. The value of **size** is nullptr.
  *     <br>6. The obtained key does not exist or is not set.
+ * @concurrent unsafe
  * @since 9
- * @version 1.0
  */
 bool OH_AVFormat_GetBuffer(struct OH_AVFormat *format, const char *key, uint8_t **addr, size_t *size);
-
 /**
  * @brief Returns a string consisting of key-value pairs in an OH_AVFormat instance. A string of up to 1024 bytes can
  * be returned. The string pointer is released when the OH_AVFormat instance is destroyed.
@@ -447,6 +445,7 @@ const char *OH_AVFormat_DumpInfo(struct OH_AVFormat *format);
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value of **addr** is nullptr.
  *     <br>5. The value of **size** is nullptr.
+ * @concurrent unsafe
  * @since 20
  */
 bool OH_AVFormat_GetIntBuffer(struct OH_AVFormat *format, const char *key, int32_t **addr, size_t *size);
@@ -465,6 +464,7 @@ bool OH_AVFormat_GetIntBuffer(struct OH_AVFormat *format, const char *key, int32
  *     <br>3. The value of **key** is nullptr.
  *     <br>4. The value of **addr** is nullptr.
  *     <br>5. The value of **size** is **0**.
+ * @concurrent unsafe
  * @since 20
  */
 bool OH_AVFormat_SetIntBuffer(struct OH_AVFormat *format, const char *key, const int32_t *addr, size_t size);
@@ -474,6 +474,7 @@ bool OH_AVFormat_SetIntBuffer(struct OH_AVFormat *format, const char *key, const
  *
  * @param format Pointer to an OH_AVFormat instance.
  * @return Returns the number of keys on success; returns **0** otherwise.
+ * @concurrent unsafe
  * @since 23
  */
 uint32_t OH_AVFormat_GetKeyCount(OH_AVFormat *format);
@@ -486,11 +487,14 @@ uint32_t OH_AVFormat_GetKeyCount(OH_AVFormat *format);
  * @param key Output pointer for receiving the key name string. The lifecycle of the string is bound to the **format**
  *     object.
  * @return Returns **true** on success; returns **false** otherwise.
+ * @concurrent unsafe
  * @since 23
  */
 bool OH_AVFormat_GetKey(OH_AVFormat *format, uint32_t index, const char **key);
+
 #ifdef __cplusplus
 }
 #endif
+
 #endif // NATIVE_AVFORMAT_H
 /** @} */
