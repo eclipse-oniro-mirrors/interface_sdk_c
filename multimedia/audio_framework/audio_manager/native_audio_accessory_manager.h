@@ -43,18 +43,14 @@
 extern "C" {
 #endif
 /**
- * @brief Callback for noise reduction mode change on an accessory.
+ * @brief Called when the noise reduction mode of an audio accessory changes.
+ * Triggering condition: This callback is triggered when the noise reduction mode of the accessory changes. It can be
+ * triggered at any time after the accessory is connected.
  *
- * <b>When Called:</b> When the system requests a change to the noise
- * reduction mode on the accessory. This callback may be called at any time
- * after the accessory is connected.
- *
- * @param accessory [in] The audio accessory.
- * @param mode [in] The noise reduction mode to set on the accessory.
- * @return <ul>
- *         <li>`true` if the requested mode is handled successfully.</li>
- *         <li>`false` otherwise.</li>
- *         </ul>
+ * @param accessory [in] Pointer to the audio accessory instance created by calling
+ *     {@link OH_AudioAccessoryManager_CreateInput}.
+ * @param mode [in] Current noise reduction mode of the accessory.
+ * @return Whether the noise reduction mode change event is successfully processed. **true**: yes; **false**: no.
  * @since 26.0.0
  */
 typedef bool (*OH_AudioAccessory_SetNoiseReductionCallback)(
