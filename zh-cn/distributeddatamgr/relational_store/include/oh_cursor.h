@@ -151,8 +151,8 @@ struct OH_Cursor {
      *
      * 若指定列为整型、浮点型、NULL或BLOB类型，会将其隐式转换为文本形式。整型转换为十进制文本；浮点型
      * 转换为其文本表示；NULL和BLOB转换为空字符串。若指定列为TYPE_ASSET、TYPE_ASSETS、
-     * TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT类型，则会返回RDB_E_INVALID_OBJECT_TYPE。value须为非空指
-     * 针且length须为正数，否则返回RDB_E_INVALID_ARGS（转换结果为空字符串时也须传入正数长度）；当
+     * TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT类型，则会返回RDB_E_INVALID_OBJECT_TYPE。value需为非空指
+     * 针且length需为正数，否则返回RDB_E_INVALID_ARGS（转换结果为空字符串时也需传入正数长度）；当
      * length小于待写入数据的实际长度（含字符串结尾符）时，返回RDB_ERR。
      *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。
@@ -202,8 +202,8 @@ struct OH_Cursor {
      *
      * 若指定列为字符串、整型、浮点型、NULL或BLOB类型，会将其隐式转换为字节数组。字符串转换为其字节
      * 序列；整型、浮点型和NULL转换为空字节数组。若指定列为TYPE_ASSET、TYPE_ASSETS、
-     * TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT类型，则会返回RDB_E_INVALID_OBJECT_TYPE。value须为非空指
-     * 针且length须为正数，否则返回RDB_E_INVALID_ARGS。当length小于待写入数据的实际长度，或转换结果
+     * TYPE_FLOAT_VECTOR或TYPE_UNLIMITED_INT类型，则会返回RDB_E_INVALID_OBJECT_TYPE。value需为非空指
+     * 针且length需为正数，否则返回RDB_E_INVALID_ARGS。当length小于待写入数据的实际长度，或转换结果
      * 为空字节数组（如列值为NULL、空BLOB、整型或浮点型）时，返回RDB_ERR。
      *
      * @param cursor 表示指向{@link OH_Cursor}实例的指针。

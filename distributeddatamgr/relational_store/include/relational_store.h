@@ -622,22 +622,18 @@ int OH_Rdb_InsertWithConflictResolution(OH_Rdb_Store *store, const char *table, 
  * @param resolution Represents the resolution when conflict occurs.
  * @param changes Represents the number of successful insertions.
  * @return Returns the status code of the execution.
- *     <br>Returns RDB_OK if the execution is successful.
- *     <br>Returns RDB_E_ERROR database common error.
- *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful; changes is the number of rows actually inserted.
+ *     <br>Returns RDB_E_SQLITE_CONSTRAINT if the insertion violates a constraint; changes is the number of
+ *     rows actually inserted, which may be 0 or a partially successful count depending on the conflict
+ *     resolution (RDB_CONFLICT_IGNORE skips conflicting rows and returns RDB_OK).
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter (including exceeding the parameter count
+ *     limit of a single batch insert).
  *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
- *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
- *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
- *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
- *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_DATABASE_BUSY database busy.
  *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
  *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
- *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
- *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
- *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
- *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
- *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
- *     <br>Returns RDB_E_SQLITE_CONSTRAINT SQLite: Abort due to constraint violation.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>For error codes other than RDB_OK and RDB_E_SQLITE_CONSTRAINT, changes is -1.
  * @since 18
  */
 int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table,
