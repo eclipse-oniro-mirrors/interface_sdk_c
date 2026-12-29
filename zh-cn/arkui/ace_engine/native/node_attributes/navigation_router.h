@@ -17,7 +17,7 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Defines a set of navigation or router enum and interface.
+ * @brief 定义 Navigation 或 Router 组件的一组枚举和接口。
  *
  * @since 12
  */
@@ -25,7 +25,7 @@
 /**
  * @file navigation_router.h
  *
- * @brief 定义Navigation或Router组件的枚举和接口。
+ * @brief 定义 NavDestination 和 Router 组件的相关枚举。
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
