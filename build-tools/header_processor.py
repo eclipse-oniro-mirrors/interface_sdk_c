@@ -1517,19 +1517,33 @@ class SystemApiRemover:
                 # 1) 剥离 __attribute__((...))，避免内层词（如 visibility(）成为候选
                 cleaned = _re.sub(r'\b__attribute__\s*\(\(.*?\)\)\s*', '', line)
                 func_name = None
-                # 2) 逐个检查 \w+( 候选：关键词跳过后继续找下一个。
-                #    原实现命中关键词即整行放弃，会漏掉
-                #    __attribute__((...)) int Foo(void); 里真正的 Foo
-                for cand in _re.finditer(r'\b(\w+)\s*\(', cleaned):
-                    if cand.group(1) in self.C_KEYWORD_NAMES:
-                        continue
-                    func_name = cand.group(1)
-                    break
-                # 3) 函数指针声明器兜底：int (*cb)(void); 的符号名是 cb，不是行首的 int
+                # 2) 函数指针声明器（行首锚定 + 形态约束，优先于函数名匹配）：
+                #    形态 = [前缀词] TYPE ( * NAME ) ( 参数列表
+                #    RetType (*handler)(int); → handler，自定义类型返回时
+                #    不再误取类型名 RetType
+                #    三重约束：
+                #    a. 行首锚定（match 起点固定，声明器链遇 '(' 即断）：
+                #       不匹配 void Foo(int (*cb)(int)); —— 无法跨过 Foo(
+                #       进入参数区误取 cb
+                #    b. 声明器闭括号后必须紧跟 '('（参数列表开括号）：
+                #       不匹配 sizeof(*p) —— (*p) 后是 ')' 或 ';' 而非 '('
+                #    c. 行尾须为 ';' 或 '('：不匹配多行参数表中的
+                #       "int (*cb)(int code),"（以逗号结尾的参数行）
+                fptr_match = _re.match(
+                    r'(?:[A-Za-z_]\w*[ \t\*]+)*[A-Za-z_]\w*[ \t\*]*'
+                    r'\(\s*\*\s*(\w+)\s*\)\s*\(', cleaned)
+                if fptr_match and cleaned.rstrip()[-1:] in (';', '('):
+                    func_name = fptr_match.group(1)
                 if func_name is None:
-                    fptr_match = _re.search(r'\(\s*\*\s*(\w+)\s*\)', line)
-                    if fptr_match:
-                        func_name = fptr_match.group(1)
+                    # 3) 函数名：第一个 "词(" 位置的非关键词标识符，
+                    #    关键词跳过后继续找（原实现命中即整行放弃，
+                    #    会漏掉 __attribute__((...)) int Foo(void); 里
+                    #    真正的 Foo）
+                    for cand in _re.finditer(r'\b(\w+)\s*\(', cleaned):
+                        if cand.group(1) in self.C_KEYWORD_NAMES:
+                            continue
+                        func_name = cand.group(1)
+                        break
                 if func_name is not None:
                     names.append(func_name)
             else:
