@@ -43,20 +43,13 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
 /**
- * @brief 配件降噪模式切换回调。
+ * @brief 音频配件降噪模式变更回调函数。
+ * 触发时机：当配件的降噪模式发生变更时触发，此回调可以在配件连接后的任意时间触发。
  *
- * <b>When Called:</b>当系统请求更改噪音时
- * 附件上的还原模式。此回调可以在任何时候调用
- * 连接附件后。
- *
- * @param accessory 音频配件。
- * @param mode 要在附件上设置的降噪模式。
- * @return <ul>
- * <li>`true`如果请求的模式处理成功</li>
- * <li>`false`否则。</li>
- * </ul>
+ * @param accessory [in] 指向{@link OH_AudioAccessoryManager_CreateInput}创建的音频配件实例。
+ * @param mode [in] 配件当前的降噪模式。
+ * @return 返回降噪模式变更事件是否处理成功，true表示降噪模式变更事件处理成功，false表示降噪模式变更事件处理失败。
  * @since 26.0.0
  */
 typedef bool (*OH_AudioAccessory_SetNoiseReductionCallback)(
@@ -93,10 +86,10 @@ OH_AudioCommon_Result OH_AudioManager_GetAccessoryManager(
  * @param outOwnedAccessory [out] 指向OH_AudioAccessory指针的地址，用于接收创建好的音频配件实例。
  * @return <ul>
  *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：函数执行成功。</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数无效，包括info为NULL、capabilities为NULL、
- *             openInputStream为NULL、outOwnedAccessory为NULL、info信息未全部填写、
- *             capabilities信息未全部填写，或outOwnedAccessory已通过
- *             {@link OH_AudioAccessoryManager_CreateInput}创建。</li>
+ *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：入参错误，包括info、capabilities、openInputStream为NULL、
+ *             outOwnedAccessory为NULL；info、capabilities信息未全部填写；outOwnedAccessory已通过
+ *             {@link OH_AudioAccessoryManager_CreateInput}创建；info的structSize字段值小于{@link OH_AudioAccessoryInfo}
+ *             结构体实际大小；capabilities的structSize字段值小于{@link OH_AudioAccessoryCapabilities}结构体实际大小。</li>
  *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：参数manager未通过
  *             {@link OH_AudioManager_GetAccessoryManager}进行初始化。</li>
  *         </ul>
@@ -131,10 +124,14 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_CreateInput(
  * @param outOwnedAccessory [out] 指向OH_AudioAccessory指针的地址，用于接收创建好的音频配件实例。
  * @return <ul>
  *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：函数执行成功。</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数为空。</li>
+ *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：入参错误，包括info、capabilities、openOutputStream、
+ *             outOwnedAccessory为NULL；info或capabilities的信息未全部填写；outOwnedAccessory已通过
+ *             {@link OH_AudioAccessoryManager_CreateInput}创建； info的structSize字段值小于{@link OH_AudioAccessoryInfo}
+ *             结构体的实际大小；capabilities的structSize字段值小于{@link OH_AudioAccessoryCapabilities}结构体的实际大小。</li>
  *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：参数manager未通过
  *             {@link OH_AudioManager_GetAccessoryManager}进行初始化。</li>
  *         </ul>
+ * @release OH_AudioAccessoryManager_Destroy {outOwnedAccessory}
  * @since 26.1.0
  */
 OH_AudioCommon_Result OH_AudioAccessoryManager_CreateOutput(
@@ -234,6 +231,35 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_SetNoiseReductionMode(
     OH_AudioAccessoryManager *manager,
     OH_AudioAccessory *accessory,
     OH_AudioNoiseReductionMode mode);
+
+/**
+ * @brief 异步请求用户授权，以使虚拟扬声器（输出配件）上线。
+ *
+ * 本函数为非阻塞接口。系统收到请求后异步处理用户授权，最终授权结果通过
+ * {@link OH_AudioAccessory_OnOutputAuthorizationCallback}回调返回。仅当回调上报
+ * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}时，调用方才可调用
+ * {@link OH_AudioAccessoryManager_Connected}使虚拟扬声器上线。对未授权的输出配件调用Connected
+ * 将返回{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}。
+ * 仅通过{@link OH_AudioAccessoryManager_CreateOutput}创建的输出配件需要此授权，输入配件不需要。
+ * 对输入配件请求授权返回{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}。
+ * @param manager [in] 指向通过{@link OH_AudioManager_GetAccessoryManager}获取的音频配件管理器实例。
+ * @param accessory [in] 指向通过{@link OH_AudioAccessoryManager_CreateOutput}创建的输出配件实例。
+ * @param callback [in] 用户授权结果可用时调用的回调函数，不可为NULL。
+ * @param userData [in] 传递给回调的应用数据指针，可以为NULL。
+ * @return <ul>
+ *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：请求被接受。</li>
+ *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数为空或accessory不是输出配件。</li>
+ *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：accessory未创建、已连接或已授权。</li>
+ *         <li>{@link AUDIOCOMMON_RESULT_ERROR_SYSTEM}：音频服务进程死亡。</li>
+ *         </ul>
+ * @since 26.1.0
+ */
+OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
+    OH_AudioAccessoryManager *manager,
+    OH_AudioAccessory *accessory,
+    OH_AudioAccessory_OnOutputAuthorizationCallback callback,
+    void *userData);
+
 /**
  * @brief 将音频配件连接到音频系统。
  * 调用此函数前，必须通过{@link OH_AudioManager_GetAccessoryManager}获取的音频配件管理器实例，并通过{@link OH_AudioAccessoryManager_CreateInput}创建accessory实例。
@@ -291,33 +317,6 @@ OH_AudioCommon_Result OH_AudioAccessoryManager_Destroy(
     OH_AudioAccessoryManager *manager,
     OH_AudioAccessory *accessory);
 
-/**
- * @brief 异步请求用户授权，以使虚拟扬声器（输出配件）上线。
- *
- * 本函数为非阻塞接口。系统收到请求后异步处理用户授权，最终授权结果通过
- * {@link OH_AudioAccessory_OnOutputAuthorizationCallback}回调返回。仅当回调上报
- * {@link AUDIO_ACCESSORY_OUTPUT_AUTHORIZATION_STATE_AUTHORIZED}时，调用方才可调用
- * {@link OH_AudioAccessoryManager_Connected}使虚拟扬声器上线。对未授权的输出配件调用Connected
- * 将返回{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}。
- * 仅通过{@link OH_AudioAccessoryManager_CreateOutput}创建的输出配件需要此授权，输入配件不需要。
- * 对输入配件请求授权返回{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}。
- * @param manager [in] 指向通过{@link OH_AudioManager_GetAccessoryManager}获取的音频配件管理器实例。
- * @param accessory [in] 指向通过{@link OH_AudioAccessoryManager_CreateOutput}创建的输出配件实例。
- * @param callback [in] 用户授权结果可用时调用的回调函数，不可为NULL。
- * @param userData [in] 传递给回调的应用数据指针，可以为NULL。
- * @return <ul>
- *         <li>{@link AUDIOCOMMON_RESULT_SUCCESS}：请求被接受。</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}：参数为空或accessory不是输出配件。</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE}：accessory未创建、已连接或已授权。</li>
- *         <li>{@link AUDIOCOMMON_RESULT_ERROR_SYSTEM}：音频服务进程死亡。</li>
- *         </ul>
- * @since 26.1.0
- */	
-OH_AudioCommon_Result OH_AudioAccessoryManager_RequestOutputAuthorization(
-    OH_AudioAccessoryManager *manager,
-    OH_AudioAccessory *accessory,
-    OH_AudioAccessory_OnOutputAuthorizationCallback callback,
-    void *userData)
 #ifdef __cplusplus
 }
 #endif

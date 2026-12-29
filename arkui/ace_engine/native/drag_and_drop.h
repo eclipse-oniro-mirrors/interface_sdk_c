@@ -92,7 +92,7 @@ typedef enum {
 } ArkUI_DropOperation;
 
 /**
- * @brief Enumerates interaction states prior to a drop and drop operation.
+ * @brief Define the changed state during the long-press interaction phase before drag initiation.
  *
  * @since 12
  */

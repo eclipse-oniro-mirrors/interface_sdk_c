@@ -17,9 +17,9 @@
  * @addtogroup ScsiPeripheralDDK
  * @{
  *
- * @brief SCSI Peripheral DDK是为开发者提供专门用于开发SCSI设备驱动程序的套件，提供了初始化DDK、释放DDK、打开关闭设备、
- * 读写设备等接口，并声明了SCSI设备驱动的开发所需的宏、枚举变量和数据结构，使用场景包括存储设备驱动开发、磁盘阵列管理等。
- * 
+ * @brief SCSI Peripheral DDK是为开发者提供专门用于开发SCSI设备驱动程序的套件，提供了初始化DDK、释放DDK、打开关闭设备、读写设备等接口，并声明了SCSI设备驱动的开发所需的宏、枚举变量和数据结构，
+ * 使用场景包括存储设备驱动开发、磁盘阵列管理等。
+ *
  * @since 18
  */
 
@@ -71,8 +71,7 @@ int32_t OH_ScsiPeripheral_Release(void);
 
 /**
  * @brief 打开deviceId和interfaceIndex指定的SCSI设备。其中，deviceId可以通过USB设备的总线编号左移32位后，同其设备地址进行或运算得到，
- * interfaceIndex为需要打开的USB接口的索引值。在使用完设备后或接口调用失败且dev输出参数已被赋值时，须调用
- * OH_ScsiPeripheral_Close关闭设备并释放资源，否则会导致资源泄漏。
+ * interfaceIndex为需要打开的USB接口的索引值。在使用完设备后或接口调用失败且dev输出参数已被赋值时，须调用OH_ScsiPeripheral_Close关闭设备并释放资源，否则会导致资源泄漏。
  *
  * @permission ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
  * @param deviceId 设备ID，代表要操作的设备，可通过{@link OH_Usb_GetDevices}查询获取。
