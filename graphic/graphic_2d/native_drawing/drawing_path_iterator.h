@@ -86,6 +86,7 @@ typedef enum {
  * @return Execution result.
  * **OH_DRAWING_SUCCESS** if the operation is successful.
  * **OH_DRAWING_ERROR_INCORRECT_PARAMETER** if **path** or **pathIterator** is a null pointer.
+ * @release drawing_path_iterator/OH_Drawing_PathIteratorDestroy {pathIterator}
  * @since 23
  */
 OH_Drawing_ErrorCode OH_Drawing_PathIteratorCreate(const OH_Drawing_Path* path, OH_Drawing_PathIterator** pathIterator);
