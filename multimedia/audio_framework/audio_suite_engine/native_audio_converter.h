@@ -94,25 +94,31 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
      */
     int32_t samplingRate;
     /**
-     * @brief Audio channel layout. The options are as follows: 1 Channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_MONO
-     * 2 Channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO,
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO_DOWNMIX
-     * 3 Channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0,
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_SURROUND 4 Channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1,
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT0, {@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD_SIDE,
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD, {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT0POINT2 5 channels:
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0,
+     * @brief Audio channel layout.
+     *Value range:
+     * <br>1 channel: {@link OH_AudioChannelLayout}.CH_LAYOUT_MONO
+     * <br>2 channels: {@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO, {@link OH_AudioChannelLayout}.
+     * CH_LAYOUT_STEREO_DOWNMIX
+     * <br>3 channels: {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_SURROUND
+     * <br>4 channels: {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT0,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD_SIDE, {@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT0POINT2
+     * <br>5 channels: {@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0_BACK, {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1POINT2,
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0POINT2 6 channels: {@link OH_AudioChannelLayout}.
-     * CH_LAYOUT_5POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1_BACK, {@link OH_AudioChannelLayout}.
-     * CH_LAYOUT_6POINT0, {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1POINT2, {@link OH_AudioChannelLayout}.
-     * CH_LAYOUT_6POINT0_FRONT, {@link OH_AudioChannelLayout}.CH_LAYOUT_HEXAGONAL. 7 channels:
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_BACK,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0POINT2
+     * <br>6 channels: {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1, {@link OH_AudioChannelLayout}.
+     * CH_LAYOUT_5POINT1_BACK,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0, {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1POINT2,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0_FRONT, {@link OH_AudioChannelLayout}.CH_LAYOUT_HEXAGONAL
+     * <br>7 channels: {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1, {@link OH_AudioChannelLayout}.
+     * CH_LAYOUT_6POINT1_BACK,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_FRONT, {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0,
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0_FRONT 8 channels: {@link OH_AudioChannelLayout}.
-     * CH_LAYOUT_7POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL, {@link OH_AudioChannelLayout}.
-     * CH_LAYOUT_5POINT1POINT2, {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE, {@link OH_AudioChannelLayout}.
-     * CH_LAYOUT_7POINT1_WIDE_BACK
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0_FRONT
+     * <br>8 channels: {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1POINT2, {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK
+     *
      *
      * @since 26.1.0
      */
@@ -412,18 +418,18 @@ OH_AudioConverter_Result OH_AudioConverter_SetInputCallback(
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} PCM audio data format conversion succeeded, and subsequent processes can be
  *     performed normally. </li>
- *     The input parameter of the <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} function is invalid. Check whether the
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The input parameter of the function is invalid. Check whether the
  *     input audio format converter pointer is a null pointer. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_NOT_INITIALIZED}The audio format converter is not initialized. Check whether the
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_INITIALIZED} The audio format converter is not initialized. Check whether the
  *     current audio format converter is valid. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_CALLBACK_INVALID}The input callback function is invalid,
- *     Check whether the amount of data returned by the input callback function is within the allowed range. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_CALLBACK_NOT_SET}The callback function is not set,
- *     Check whether the callback function is successfully set and whether the function pointer is not empty. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL}Insufficient output buffer capacity,
- *     Check whether the capacity of the buffer for storing output data is sufficient for storing one frame of output
+ *     <li>{@link AUDIOCONVERTER_ERROR_CALLBACK_INVALID} The input callback function is invalid,
+ *     check whether the amount of data returned by the input callback function is within the allowed range. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_CALLBACK_NOT_SET} The callback function is not set,
+ *     check whether the callback function is successfully set and whether the function pointer is not empty. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL} Insufficient output buffer capacity,
+ *     check whether the capacity of the buffer for storing output data is sufficient for storing one frame of output
  *     data. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM}System error. Check whether the format conversion is performed using the
+ *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} System error. Check whether the format conversion is performed using the
  *     destroyed audio format converter. </li>
  *     </ul>
  * @since 26.0.0
@@ -457,15 +463,15 @@ void OH_AudioConverter_Destroy(OH_AudioConverter* converter);
  *     and does not need to be initialized in advance. When the call fails, nothing is written to the parameter.
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system application
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} Permission verification failed because a non-system application
  *     uses the system API. </li>
- *     The <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The parameter is invalid. The possible causes are as follows:
  *     <br>1. The value of inputFormat is NULL.
  *     <br>2. The value of outputFormat is NULL.
  *     <br>3. outOwnedConverter is NULL. </li>
- *     The audio format in <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} inputFormat/outputFormat is not
+ *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT} The audio format in inputFormat/outputFormat is not
  *     supported. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED}Memory allocation failed. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED} Memory allocation failed. </li>
  *     </ul>
  * @release OH_AudioConverter_Destroy {outOwnedConverter}
  * @since 26.1.0
@@ -491,9 +497,9 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(
  *     content is written when the call fails.
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system application
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} Permission verification failed because a non-system application
  *     uses the system API. </li>
- *     The <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The parameter is invalid. The possible causes are as follows:
  *     <br>1. The converter is NULL.
  *     <br>2. The value of inputMinSize is NULL.
  *     <br>3. The value of outputMinSize is NULL. </li>
@@ -518,34 +524,34 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(
  * @param inData [in] Pointer to the input audio data descriptor. The parameter cannot be null and must remain valid
  *     for the duration of this call. inData->size indicates the number of input bytes, which must be an integer
  *     multiple of the minimum number of input bytes returned by {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
- * @param outData [in,out]: Pointer to the output audio data descriptor. The parameter cannot be null and must
+ * @param outData [in,out] Pointer to the output audio data descriptor. The parameter cannot be null and must
  *     remain valid for the duration of this call.
  *     <br>The caller must allocate the output buffer and set outData->data and outData->size.
  *     If inData->size is k times the minimum number of input bytes, outData->size cannot be less than k times the
  *     minimum number of output bytes,
- *     The minimum number of input bytes and the minimum number of output bytes are obtained from
+ *     the minimum number of input bytes and the minimum number of output bytes are obtained from
  *     {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
  *     <br>The conversion result is written to outData->data. The number of written bytes is returned through
  *     outData->writeSize.
  *     <br>When the call fails, nothing is written to outData->data.
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system application
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} Permission verification failed because a non-system application
  *     uses the system API. </li>
- *     The <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The parameter is invalid. The possible causes are as follows:
  *     <br>1. The converter is NULL.
  *     <br>2. The value of inData is NULL.
- *     <br>3. InData->data is NULL.
+ *     <br>3. inData->data is NULL.
  *     <br>4. The value of inData->size is 0.
  *     <br>5. inData->size is not an integer multiple of the minimum number of input bytes returned by
  *     {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
  *     <br>6. The audio duration corresponding to inData->size exceeds 1000 ms.
  *     <br>7. The value of outData is NULL.
  *     <br>8. outData->data is NULL. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION} has set the callback through
+ *     <li>{@link AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION} The callback has been set through
  *     {@link OH_AudioConverter_SetInputCallback}. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL}Output buffer is insufficient. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM}An internal system error occurs. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL} Output buffer is insufficient. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_SYSTEM} An internal system error occurs. </li>
  *     </ul>
  * @since 26.1.0
  */
@@ -566,9 +572,9 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(
  *     bytes. The value cannot be NULL and does not need to be initialized. No content is written when the call fails.
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system application
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} Permission verification failed because a non-system application
  *     uses the system API. </li>
- *     The <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} parameter is invalid. The possible causes are as follows:
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The parameter is invalid. The possible causes are as follows:
  *     <br>1. The converter is NULL.
  *     <br>2. The value of delaySize is NULL. </li>
  *     </ul>
@@ -579,16 +585,16 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetDelaySize(OH_AudioConverter *
 /**
  * @brief Clears the internal buffer and processing status of the audio converter. When the audio data is discontinuous(
  * for example, fast-forward or rewind) or a new audio stream is restarted before an audio stream is processed, you need
- * to call this MPI to restore the converter to the initial state. The post-call converter can directly receive new
+ * to call this API to restore the converter to the initial state. The post-call converter can directly receive new
  * audio data for conversion without destroying and rebuilding.
  * @systemapi
  * @param converter [in] Converter instance created by {@link OH_AudioSuite_ConverterCreateEx} or
  *     {@link OH_AudioConverter_Create}. Cannot be NULL and must remain valid for the duration of the call.
  * @return <ul>
  *     <li>{@link AUDIOCONVERTER_SUCCESS} Execution succeeded. </li>
- *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP}Permission verification failed because a non-system application
+ *     <li>{@link AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP} Permission verification failed because a non-system application
  *     uses the system API. </li>
- *     The <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} parameter is invalid. The converter is NULL. </li>
+ *     <li>{@link AUDIOCONVERTER_ERROR_INVALID_PARAM} The parameter is invalid. The converter is NULL. </li>
  *     </ul>
  * @since 26.1.0
  */

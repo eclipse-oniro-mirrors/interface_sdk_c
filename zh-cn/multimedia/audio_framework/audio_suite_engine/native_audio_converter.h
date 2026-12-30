@@ -96,23 +96,23 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
     /**
      * @brief 音频声道布局。
      * 取值范围如下：
-     * 1声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_MONO
-     * 2声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO、{@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO_DOWNMIX
-     * 3声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0、
+     * <br>1声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_MONO
+     * <br>2声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO、{@link OH_AudioChannelLayout}.CH_LAYOUT_STEREO_DOWNMIX
+     * <br>3声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_SURROUND
-     * 4声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT0、
+     * <br>4声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT0、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD_SIDE、{@link OH_AudioChannelLayout}.CH_LAYOUT_QUAD、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT0POINT2
-     * 5声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0、
+     * <br>5声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_4POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT0_BACK、{@link OH_AudioChannelLayout}.CH_LAYOUT_2POINT1POINT2、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT0POINT2
-     * 6声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1_BACK、
+     * <br>6声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1_BACK、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0、{@link OH_AudioChannelLayout}.CH_LAYOUT_3POINT1POINT2、
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0_FRONT、{@link OH_AudioChannelLayout}.CH_LAYOUT_HEXAGONAL。
-     * 7声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_BACK、
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT0_FRONT、{@link OH_AudioChannelLayout}.CH_LAYOUT_HEXAGONAL
+     * <br>7声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_BACK、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_FRONT、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0_FRONT
-     * 8声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL、
+     * <br>8声道：{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1、{@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1POINT2、{@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE、
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK
      *
