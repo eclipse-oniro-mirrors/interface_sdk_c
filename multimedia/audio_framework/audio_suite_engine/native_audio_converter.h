@@ -147,8 +147,8 @@ typedef struct OH_AudioSuite_ConverterInputInfo {
      */
     const void *data;
     /**
-     * @brief Number of bytes of the input audio data, that is, the length of the valid input data. Must be greater than
-     * 0 and must be an integer multiple of the minimum number of input bytes returned by
+     * @brief Number of bytes of the input audio data, that is, the length of the valid input data.
+     * Must be greater than 0 and must be an integer multiple of the minimum number of input bytes returned by
      * {@link OH_AudioSuite_ConverterGetMinInOutSizes}.
      *
      * @since 26.1.0
@@ -406,7 +406,6 @@ OH_AudioConverter_Result OH_AudioConverter_SetInputCallback(
  * and the output buffer to which the final conversion result is written must be allocated and managed by the caller.
  * This function must be called repeatedly even if the callback returns AUDIOCONVERTER_INPUT_DATA_FINISHED,
  * until AUDIOCONVERTER_SUCCESS is returned and outputSize is 0 (indicating that all cached data has been processed).
- *
  *
  * @param converter Reference created by {@link OH_AudioConverter_Create}.
  * @param outputData Pointer to the output buffer allocated by the caller to receive converted audio data.
