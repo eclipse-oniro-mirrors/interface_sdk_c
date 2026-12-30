@@ -37,6 +37,17 @@ class SystemApiRemover:
     # VarDecl        — 全局变量声明
     SYSTEMAPI_NODE_KINDS = {'FunctionDecl', 'TypedefDecl', 'EnumDecl', 'RecordDecl', 'CXXRecordDecl', 'VarDecl'}
 
+    C_KEYWORD_NAMES = {
+        'if', 'while', 'for', 'switch', 'case', 'default', 'do', 'else',
+        'return', 'goto', 'break', 'continue', 'sizeof', 'typedef',
+        'struct', 'enum', 'union', 'class',
+        'void', 'int', 'char', 'float', 'double', 'long', 'short',
+        'unsigned', 'signed', 'bool', '_Bool', 'true', 'false', 'NULL',
+        'static', 'extern', 'inline', 'const', 'volatile', 'restrict',
+        'register', 'auto', 'defined', 'asm', '__asm__', '__attribute__',
+        '__inline__', '__extension__', 'alignof', 'alignas',
+    }
+
 
 
     def __init__(self, input_dir: str, output_dir: str, napi_dir: Optional[str] = None,
@@ -716,8 +727,7 @@ class SystemApiRemover:
     def _check_public_references_across_files(self) -> None:
         if not self.all_deleted_names:
             return
-        skip_names = {
-            'bool', '_Bool', 'true', 'false', 'NULL',
+        skip_names = self.C_KEYWORD_NAMES | {
             'size_t', 'ssize_t', 'ptrdiff_t', 'nullptr_t',
             'int8_t', 'int16_t', 'int32_t', 'int64_t',
             'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t',
@@ -1461,13 +1471,6 @@ class SystemApiRemover:
 
     def _extract_deleted_names_from_lines(self, lines: List[str], to_remove: List[bool]) -> List[str]:
         import re as _re
-        name_pattern = _re.compile(
-            r'\b(?:typedef\s+(?:struct|enum|union)\s+\w*\s+|'
-            r'typedef\s+\w+\s+|'
-            r'(?:struct|enum|union)\s+(\w+)|'
-            r'(?:void|int\d+_t|uint\d+_t|char|float|double|long|short|unsigned|signed|bool|size_t)\s*\*?\s*'
-            r'(\w+)\s*\()'
-        )
         names = []
         for idx in range(len(lines)):
             if not to_remove[idx]:
@@ -1485,6 +1488,8 @@ class SystemApiRemover:
             if not typedef_match:
                 typedef_match = _re.search(r'\b(?:struct|union)\s+(\w+)\s*\{', line)
             if not typedef_match:
+                typedef_match = _re.search(r'^\}\s*(\w+)\s*;', lines[idx])
+            if not typedef_match:
                 macro_match = _re.search(r'#\s*define\s+(\w+)', line)
                 if macro_match:
                     names.append(macro_match.group(1))
@@ -1500,11 +1505,21 @@ class SystemApiRemover:
                 if gvar_match:
                     names.append(gvar_match.group(1))
             if not typedef_match:
-                func_match = _re.search(r'\b(\w+)\s*\(', line)
-                if func_match:
-                    name = func_match.group(1)
-                    if name not in ('if', 'while', 'for', 'switch', 'return', 'sizeof', 'typedef', 'struct', 'enum', 'union', '__attribute__'):
-                        names.append(name)
+                cleaned = _re.sub(r'\b__attribute__\s*\(\(.*?\)\)\s*', '', line)
+                func_name = None
+                fptr_match = _re.match(
+                    r'(?:[A-Za-z_]\w*[ \t\*]+)*[A-Za-z_]\w*[ \t\*]*'
+                    r'\(\s*\*\s*(\w+)\s*\)\s*\(', cleaned)
+                if fptr_match and cleaned.rstrip()[-1:] in (';', '('):
+                    func_name = fptr_match.group(1)
+                if func_name is None:
+                    for cand in _re.finditer(r'\b(\w+)\s*\(', cleaned):
+                        if cand.group(1) in self.C_KEYWORD_NAMES:
+                            continue
+                        func_name = cand.group(1)
+                        break
+                if func_name is not None:
+                    names.append(func_name)
             else:
                 names.append(typedef_match.group(1))
         return list(dict.fromkeys(names))
@@ -1698,7 +1713,7 @@ class SystemApiRemover:
                 continue
             if not past_header:
                 if (s.startswith('/*') or s.startswith('/**') or s.startswith('/*!') or
-                    s.startswith('//') or s.startswith('*') or s == '*/' or s.endswith('*/')):
+                    s.startswith('//') or s.startswith('*') or s == '*/'):
                     continue
                 past_header = True
             if past_header:
