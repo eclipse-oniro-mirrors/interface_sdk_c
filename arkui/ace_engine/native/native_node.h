@@ -20662,6 +20662,18 @@ int32_t OH_ArkUI_NativeModule_AdoptChildWithPolicy(
  */
 int32_t OH_ArkUI_NativeModule_SetAdoptedChildOverlayPositionCompensation(ArkUI_NodeHandle adoptedChild,
     const ArkUI_PointF* compensationOffset, const ArkUI_Matrix4* compensationTransform);
+
+/**
+ * @brief Destroys the UI context object.
+ *
+ * @param context [in] Pointer to the UI context object to be destroyed.
+ * @return Return value.
+ *     <ul><li> If the operation is successful, {@link ARKUI_ERROR_CODE_NO_ERROR} is returned. </li>
+ *     <li>If context is a null pointer, {@link ARKUI_ERROR_CODE_PARAM_INVALID} is returned. </li></ul>
+ * @since 26.1.0
+ */
+int32_t OH_ArkUI_DisposeContext(ArkUI_ContextHandle context);
+
 #ifdef __cplusplus
 };
 #endif

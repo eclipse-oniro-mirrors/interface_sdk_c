@@ -17275,6 +17275,17 @@ int32_t OH_ArkUI_NativeModule_AdoptChildWithPolicy(
 int32_t OH_ArkUI_NativeModule_SetAdoptedChildOverlayPositionCompensation(ArkUI_NodeHandle adoptedChild,
     const ArkUI_PointF* compensationOffset, const ArkUI_Matrix4* compensationTransform);
 
+/**
+ * @brief 销毁UI上下文对象。
+ *
+ * @param context [in] 待销毁的UI上下文对象指针。
+ * @return 返回值。
+ *     <ul><li>如果操作成功，返回{@link ARKUI_ERROR_CODE_NO_ERROR}。</li>
+ *    <li>如果context是空指针，返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。</li></ul>
+ * @since 26.1.0
+ */
+int32_t OH_ArkUI_DisposeContext(ArkUI_ContextHandle context);
+
 #ifdef __cplusplus
 };
 #endif
