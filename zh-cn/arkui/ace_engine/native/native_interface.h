@@ -192,9 +192,9 @@ const char* OH_ArkUI_NativeModule_GetErrorMessage();
  * debug应用构建默认为{@link ARKUI_RUNTIME_CHECK_MODE_CRASH}，
  * release应用构建默认为{@link ARKUI_RUNTIME_CHECK_MODE_DISABLED}。
  *
- * @param checkType [入参] 指定要配置的运行时检查类型，
+ * @param checkType [in] 指定要配置的运行时检查类型，
  *     取值为{@link OH_ArkUI_NativeModule_RuntimeCheckType}中的枚举值。
- * @param mode [入参] 指定运行时检查模式，取值为{@link OH_ArkUI_NativeModule_RuntimeCheckMode}中的枚举值。
+ * @param mode [in] 指定运行时检查模式，取值为{@link OH_ArkUI_NativeModule_RuntimeCheckMode}中的枚举值。
  * @return 返回值：
  *     <ul><li>设置更新成功返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     </li><li>checkType或mode无效时返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。</li></ul>

@@ -20523,8 +20523,9 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_GetChildMountPolicy(ArkUI_NodeHandle node,
  * ends, to ensure smoother animation effects while preventing frequent Vsync requests from affecting other
  * functionalities. Calling this function on a non-UI thread will cause the application to exit.
  *
- * @param context [in] Pointer to an ArkUI_ContextHandle.
- * @param enable [in] Whether to enable Dvsync. The value true enables Dvsync, and false disables Dvsync.
+ * @param context [in] Pointer to ArkUI_ContextHandle.
+ * @param enable [in] Whether to enable Dvsync. The value true indicates that Dvsync is enabled, and the value false
+ *     indicates that Dvsync is disabled.
  * @return Returns the result.
  *     <ul><li>{@link ARKUI_ERROR_CODE_NO_ERROR} The operation is successful.
  *     </li><li>{@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} Failed to initialize the CAPI.

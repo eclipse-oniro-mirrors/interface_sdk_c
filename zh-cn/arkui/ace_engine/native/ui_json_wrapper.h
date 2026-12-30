@@ -58,10 +58,7 @@ extern "C" {
 /**
  * @brief 定义内部结构不对外公开的不可变JSON数据对象。
  *
- * 该对象保存一个JSON字符串，既用于承载框架传递的数据（UI感知），也用于承载应用注入的命令（UI控制）。
- * JSON对象顶层必须包含schemaVersion字段，用于版本控制和后续兼容性维护。
- * 应用传入的JSON，以及框架通过接口返回或回调传递的JSON，均必须满足此要求；
- * 即使没有采集内容，返回的JSON也必须携带该字段。
+ * 该对象保存一个JSON字符串，既用于承载框架传递的UI感知数据，也用于承载应用注入的UI控制命令。
  *
  * 该对象不使用引用计数。复制对象指针仅产生借用别名，不会创建独立对象或增加所有权。
  * 对象的所有者必须且只能销毁该对象一次。销毁后，所有别名及数据指针均失效，不得再次使用或销毁。
@@ -78,19 +75,16 @@ typedef struct OH_ArkUI_NativeModule_UIJsonWrapper OH_ArkUI_NativeModule_UIJsonW
  * 复制返回的指针不会延长对象生命周期，也不会产生新的所有者。
  * 对象销毁后，该指针及其所有别名均失效，不得再次使用或销毁。
  *
- * 传入的字符串必须表示有效的JSON对象，且对象顶层必须包含schemaVersion字段。
- * 如果缺少该字段，或其值超出支持的版本范围，本函数返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}，
- * 不使用默认版本。示例如下：
- * { "schemaVersion": 1, ... }
+ * 传入的字符串必须表示有效的JSON对象， * 传入的字符串必须表示有效的JSON对象。本函数仅复制传入的字符串，不解析也不校验JSON内容，
+ * 副本按原样保存。
  *
- * 注意：传入的data字符串仍归调用方所有。销毁本接口返回的JSON数据对象，
+ * 注意：传入的data字符串仍归调用方所有。销毁本接口返回的JSON封装对象，
  * 不会代替调用方释放data所指向的内存。
  * 参数错误需要修正输入后再重试。大小溢出或内存分配失败时，应减小输入或释放资源后再重试，避免忙循环。
  * 失败时不会转移任何对象的所有权，有效的输出参数所指向的对象指针为NULL。
  *
  * @param data [in] 指向UTF-8编码JSON字符串的指针。不能为NULL，且必须在整个调用期间保持有效。
- *     被调用方不会保留该指针。字符串必须包含有效的JSON对象，且schemaVersion必须为受支持的版本。
- *     空字符串无效。
+ *     被调用方不会保留该指针，也不解析或校验字符串内容，按原样复制。空字符串无效。
  *     至少size个字节必须可读。输入无需以空字符结尾，创建的对象会追加自己的结束空字符。
  *     JSON文本中不得包含嵌入的空字节，U+0000应使用JSON转义表示。
  * @param size [in] 从data复制的字节数，不包括结尾的空字符。
@@ -101,8 +95,7 @@ typedef struct OH_ArkUI_NativeModule_UIJsonWrapper OH_ArkUI_NativeModule_UIJsonW
  *     outOwned不能为NULL，其指向的对象指针无需初始化；创建失败时，该对象指针被设置为NULL。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
- *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} data或outOwned为NULL、size为0、data不表示有效的JSON对象，
- *         或schemaVersion字段缺失、版本不受支持。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} data或outOwned为NULL，或size为0。</li>
  *     <li>{@link ARKUI_ERROR_CODE_INTERNAL_ERROR} 包含结束空字符的缓冲区大小在当前架构上无法表示，
  *         或内存分配、数据复制失败。</li>
  *     </ul>
@@ -116,7 +109,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIJsonWrapperCreate(const char *data, uint
  * @brief 获取对象保存的JSON字符串。
  *
  * 返回的字符串为只读字符串，以空字符结尾。字符串所在的内存归JSON对象所有，在该对象销毁前一直有效。
- * 调用方不得修改或释放返回的字符串。JSON对象顶层包含schemaVersion字段。
+ * 调用方不得修改或释放返回的字符串。
  *
  * @param json [in] JSON数据对象，不能为NULL。
  *     该对象为借用对象，必须在整个调用期间保持有效，被调用方不会保留该对象。
@@ -131,7 +124,7 @@ const char *OH_ArkUI_NativeModule_UIJsonWrapperGetData(const OH_ArkUI_NativeModu
 /**
  * @brief 获取JSON字符串的字节长度。
  *
- * 返回的长度不包含末尾的空字符，包含JSON字符串中schemaVersion字段所占的字节。
+ * 返回的长度不包含末尾的空字符。
  *
  * 传入NULL时未获取到对象的长度。重试前应提供有效且尚未销毁的对象，使用相同NULL参数重试无法成功。
  * 本查询不分配或释放资源。

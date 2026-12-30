@@ -17212,8 +17212,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_GetChildMountPolicy(ArkUI_NodeHandle node,
 /**
  * @brief 设置UI Dvsync开关。开启后系统会更及时地响应Vsync请求，更频繁执行渲染任务。通常在自渲染框架中动效开始时使能，结束后关闭，以确保动画效果更加流畅，同时避免频繁的Vsync影响其他业务。在非UI线程上调用此函数将导致应用退出。
  *
- * @param context [入参] ArkUI_ContextHandle指针。
- * @param enable [入参] 是否启用Dvsync，取值为true时开启Dvsync，取值为false时关闭Dvsync。
+ * @param context [in] ArkUI_ContextHandle指针。
+ * @param enable [in] 是否启用Dvsync，取值为true时开启Dvsync，取值为false时关闭Dvsync。
  * @return 返回结果。
  * <ul><li>{@link ARKUI_ERROR_CODE_NO_ERROR}成功。
  * </li><li>{@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR}如果CAPI初始化错误。

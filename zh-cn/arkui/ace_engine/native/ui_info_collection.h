@@ -133,7 +133,7 @@ typedef enum {
  * 不取得该对象的所有权。对象仅在本次回调执行期间有效，回调不得保留或销毁该对象。
  * 事件数据中的所有位置坐标均相对于屏幕（显示器），单位为物理像素（px）。
  * 事件数据顶层始终包含schemaVersion字段。
- * 顶层结构为{ "schemaVersion": 1, "type": "<event type>", ... }。
+ * 顶层结构为{ "schemaVersion": "<协议版本号>", "type": "<事件类型>", ... }。
  *
  * 各事件类型对应的字段见下方列表。
  * - 点击手势或点击事件：id、point、count、fingers。
@@ -149,8 +149,8 @@ typedef enum {
  *   "end"时包含point、dropResult（"success" | "fail"）、id（目标节点ID，仅在成功时包含）、hostName。
  * - 触摸事件：action（"down" | "up"）、fingerId、point；"down"时还包含id（命中节点ID）。
  *
- * @param json [入参] 借用的JSON对象，仅在本次回调执行期间有效。
- * @param userData [入参] 注册时传入的自定义用户数据，可以为NULL。框架不取得其所有权，
+ * @param json [in] 借用的JSON对象，仅在本次回调执行期间有效。
+ * @param userData [in] 注册时传入的自定义用户数据，可以为NULL。框架不取得其所有权，
  *     也不会解引用或释放该指针。
  * @since 26.1.0
  */
@@ -167,16 +167,16 @@ typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(
  * 不再使用观察者时，必须调用{@link OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver}
  * 注销回调。
  *
- * @param uiContext [入参] 指向UI实例的指针，不能为NULL。
- * @param eventMask [入参] 要监听的事件类型位掩码，由
+ * @param uiContext [in] 指向UI实例的指针，不能为NULL。
+ * @param eventMask [in] 要监听的事件类型位掩码，由
  *     {@link OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType}的枚举值按位或组合而成。
  *     支持的标志位范围为OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TAP至
  *     OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TOUCH，范围外的位会被忽略。
  *     如果未设置任何受支持的标志位，则返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。
- * @param registerID [出参] 用于接收观察者注册ID的指针，不能为NULL。
+ * @param registerID [out] 用于接收观察者注册ID的指针，不能为NULL。
  *     其指向的值无需初始化；注册成功时写入注册ID，失败时设置为0。
- * @param callback [入参] 匹配事件发生时调用的回调函数，不能为NULL。
- * @param userData [入参] 传给回调的自定义用户数据，可以为NULL。框架不取得其所有权；
+ * @param callback [in] 匹配事件发生时调用的回调函数，不能为NULL。
+ * @param userData [in] 传给回调的自定义用户数据，可以为NULL。框架不取得其所有权；
  *     调用方必须保证该数据在观察者注销前一直有效。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
@@ -200,7 +200,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserve
  *
  * 该函数不是线程安全的，不能在非UI线程中调用。
  *
- * @param registerID [入参] 注册成功时返回的注册ID。
+ * @param registerID [in] 注册成功时返回的注册ID。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 注册ID无效。</li>
@@ -244,16 +244,15 @@ typedef enum {
  * 仅当errorCode为ARKUI_ERROR_CODE_NO_ERROR时，回调才会接收非NULL的JSON对象并取得其所有权。
  * 调用方必须调用OH_ArkUI_NativeModule_UIJsonWrapperDestroy释放该对象。
  *
- * @param context [入参] 发起请求时使用的UI上下文。
- * @param requestId [入参] 分配给已接受请求的标识符。
- * @param errorCode [入参] 请求的处理结果。
- * @param json [入参] 不可变的JSON结果。请求失败时为NULL，成功时包含以JSON结构表示的控件树。
+ * @param context [in] 发起请求时使用的UI上下文。
+ * @param requestId [in] 分配给已接受请求的标识符。
+ * @param errorCode [in] 请求的处理结果。
+ * @param json [in] 不可变的JSON结果。请求失败时为NULL，成功时包含以JSON结构表示的控件树。
  *     JSON对象顶层包含schemaVersion字段。开发者必须在使用完毕后释放该对象。
- * @param userData [入参] 调用方传给OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync的数据。
+ * @param userData [in] 调用方传给OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync的数据。
  *     可以为NULL，表示未提供自定义上下文。
  *     该指针被原样传回，框架不会解引用或释放其指向的数据。
  *     数据的所有权仍归调用方，调用方必须保证数据在本次回调返回前一直有效。
- * @release ui_json_wrapper/OH_ArkUI_NativeModule_UIJsonWrapperDestroy {json}.
  * @since 26.1.0
  */
 typedef void (*OH_ArkUI_NativeModule_UIAgentJsonCallback)(ArkUI_ContextHandle context, uint64_t requestId, 
@@ -261,8 +260,8 @@ typedef void (*OH_ArkUI_NativeModule_UIAgentJsonCallback)(ArkUI_ContextHandle co
 
 /**
  * @brief 创建UI树采集请求。
- * @param treeType [入参] UI树类型，必须为OH_ArkUI_NativeModule_UIAgentTreeType中的枚举值。
- * @param request [出参] 用于接收创建的请求对象的指针的地址，不能为NULL。创建成功时，request解引用为非NULL指针，并指向一个有效的
+ * @param treeType [in] UI树类型，必须为OH_ArkUI_NativeModule_UIAgentTreeType中的枚举值。
+ * @param request [out] 用于接收创建的请求对象的指针的地址，不能为NULL。创建成功时，request解引用为非NULL指针，并指向一个有效的
  *     {@link OH_ArkUI_NativeModule_UIAgentTreeRequest} 对象，调用方拥有该对象的所有权，使用完成后必须调用
  *     {@link OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy}释放该对象。
  *     创建失败时，request解引用为NULL，调用方无需释放。
@@ -282,7 +281,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestCreate(OH_ArkUI_NativeMo
  * @brief 销毁UI树采集请求对象。
  *
  * 传入NULL时不执行任何操作。
- * @param request [入参] 要销毁的请求对象。
+ * @param request [in] 要销毁的请求对象。
  * @since 26.1.0
  */
 void OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy(OH_ArkUI_NativeModule_UIAgentTreeRequest *request);
@@ -293,8 +292,8 @@ void OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy(OH_ArkUI_NativeModule_UIAge
  * 默认不启用过滤。启用后，被过滤节点下仍需保留的后代节点会挂载到最近的、仍被保留的祖先节点，
  * 并保持原有的相对顺序。
  *
- * @param request [入参] 要配置的请求对象。
- * @param enabled [入参] 是否过滤纯布局节点。
+ * @param request [in] 要配置的请求对象。
+ * @param enabled [in] 是否过滤纯布局节点。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 选项设置成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} request为NULL。</li>
@@ -314,8 +313,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterPureLayoutNodes
  * {@link OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold}单独配置。
  * 修改此选项不会改变该阈值。
  *
- * @param request [入参] 要配置的请求对象，不能为NULL。
- * @param enabled [入参] true表示启用遮挡过滤，false表示关闭遮挡过滤。
+ * @param request [in] 要配置的请求对象，不能为NULL。
+ * @param enabled [in] true表示启用遮挡过滤，false表示关闭遮挡过滤。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 选项设置成功。对完整树采集请求设置false也会成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} request为NULL。</li>
@@ -336,8 +335,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes(
  * 如果未通过{@link OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes}启用遮挡过滤，
  * 此阈值不会生效。
  *
- * @param request [入参] UI树采集请求。
- * @param threshold [入参] 不透明度阈值，取值范围为[0.0, 1.0]。
+ * @param request [in] UI树采集请求。
+ * @param threshold [in] 不透明度阈值，取值范围为[0.0, 1.0]。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 阈值设置成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} request为NULL。</li>
@@ -358,8 +357,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThres
  * 关闭此选项不会移除默认精简结果中已有的字段。
  * 高级属性采集不会隐式启用此选项，也不会采集此选项专属的字段。
  *
- * @param request [入参] 要配置的请求对象，不能为NULL。
- * @param enabled [入参] true表示采集交互信息，false表示不采集。
+ * @param request [in] 要配置的请求对象，不能为NULL。
+ * @param enabled [in] true表示采集交互信息，false表示不采集。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 选项设置成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} request为NULL。</li>
@@ -378,8 +377,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo(
  * 关闭此选项不会移除默认精简结果中已有的字段。
  * 高级属性采集不会隐式启用此选项，也不会采集此选项专属的字段。
  *
- * @param request [入参] 要配置的请求对象，不能为NULL。
- * @param enabled [入参] true表示采集无障碍信息，false表示不采集。
+ * @param request [in] 要配置的请求对象，不能为NULL。
+ * @param enabled [in] true表示采集无障碍信息，false表示不采集。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 选项设置成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} request为NULL。</li>
@@ -400,8 +399,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo(
  *
  * 此选项独立于高级功能属性采集选项，不会改变UI树中保留的节点。
  *
- * @param request [入参] 要配置的请求对象，不能为NULL。
- * @param enabled [入参] true表示采集高级视觉属性，false表示不采集。
+ * @param request [in] 要配置的请求对象，不能为NULL。
+ * @param enabled [in] true表示采集高级视觉属性，false表示不采集。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 选项设置成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} request为NULL。</li>
@@ -421,8 +420,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperti
  *
  * 此选项独立于高级视觉属性采集选项，不会改变UI树中保留的节点。
  *
- * @param request [入参] 要配置的请求对象，不能为NULL。
- * @param enabled [入参] true表示采集高级功能属性，false表示不采集。
+ * @param request [in] 要配置的请求对象，不能为NULL。
+ * @param enabled [in] true表示采集高级功能属性，false表示不采集。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 选项设置成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} request为NULL。</li>
@@ -439,10 +438,10 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProp
  * 大小限制以规范的紧凑格式JSON为准；如果带缩进和换行的格式化输出本身超过5 MiB，请求同样失败。
  * 不会返回部分JSON数据。
  *
- * @param context [入参] 待采集UI树所属的UI上下文。
- * @param request [入参] 采集请求。
- * @param format [入参] JSON输出格式。
- * @param json [出参] 用于接收不可变JSON结果对象的输出参数，不能为NULL，
+ * @param context [in] 待采集UI树所属的UI上下文。
+ * @param request [in] 采集请求。
+ * @param format [in] JSON输出格式。
+ * @param json [out] 用于接收不可变JSON结果对象的输出参数，不能为NULL，
  *     且必须指向在整个调用期间有效的可写存储空间。调用方无需预先初始化*json。
  *     成功时，*json为非NULL，结果对象顶层包含schemaVersion字段。调用方拥有结果对象的所有权，
  *     必须调用{@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy}释放该对象。
@@ -471,16 +470,16 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJson(ArkUI_ContextHandle con
  * 因此调用方可以在调用返回后立即销毁或复用请求对象。
  * 每个被接受的请求都在UI线程上完成，且仅完成一次。
  *
- * @param context [入参] 待采集UI树所属的UI上下文。
- * @param request [入参] 采集请求。
- * @param format [入参] JSON输出格式。
- * @param callback [入参] 请求完成时调用的回调函数。请求成功时，回调取得JSON对象的所有权，
+ * @param context [in] 待采集UI树所属的UI上下文。
+ * @param request [in] 采集请求。
+ * @param format [in] JSON输出格式。
+ * @param callback [in] 请求完成时调用的回调函数。请求成功时，回调取得其json参数中的JSON对象的所有权，
  *     必须调用OH_ArkUI_NativeModule_UIJsonWrapperDestroy释放该对象。
  *     JSON对象顶层包含schemaVersion字段。
- * @param userData [入参] 调用方提供的、传给回调的数据，可以为NULL，表示未提供自定义上下文。
+ * @param userData [in] 调用方提供的、传给回调的数据，可以为NULL，表示未提供自定义上下文。
  *     框架仅保存指针值直至请求完成，并将其原样传回，不会复制、解引用或释放指针指向的数据。
  *     数据归调用方所有，调用方必须保证数据在完成回调返回前一直有效；请求被同步拒绝时不保留该指针。
- * @param requestId [出参] 用于接收已接受请求的标识符的输出参数。
+ * @param requestId [out] 用于接收已接受请求的标识符的输出参数。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 请求已被接受。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 参数或输出格式无效。</li>
@@ -488,6 +487,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJson(ArkUI_ContextHandle con
  *     <li>{@link ARKUI_ERROR_CODE_NODE_ON_INVALID_THREAD} 在非UI线程上调用。</li>
  *     <li>{@link ARKUI_ERROR_CODE_COMMAND_UNFINISHED} 上一次请求尚未完成。</li>
  *     </ul>
+ * @release arkui/ui_json_wrapper.h/OH_ArkUI_NativeModule_UIJsonWrapperDestroy {json}
  * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync(ArkUI_ContextHandle context,
@@ -503,8 +503,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync(ArkUI_ContextHandl
  * 使用完毕后，必须调用OH_ArkUI_NativeModule_UIJsonWrapperDestroy释放结果所占用的内存。
  * 本函数必须在UI线程上调用。
  *
- * @param uiContext [入参] 要采集文本的目标UI实例的上下文。
- * @param pageText [出参] 用于接收结果对象的输出指针地址，不能为NULL，调用方应将其指向的指针初始化为NULL。
+ * @param uiContext [in] 要采集文本的目标UI实例的上下文。
+ * @param pageText [out] 用于接收结果对象的输出指针地址，不能为NULL，调用方应将其指向的指针初始化为NULL。
  *     调用成功时，输出指针指向的地址为一个{@link OH_ArkUI_NativeModule_UIJsonWrapper}有效对象，JSON对象顶层包含
  *     schemaVersion字段可用于做兼容性判断。调用方在使用完成后必须调用{@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy}释放
  *     该对象。调用失败时，则其指向的对象指针为NULL。
@@ -671,8 +671,8 @@ typedef enum OH_ArkUI_NativeModule_UIContentChangeEventType {
  * 事件快照不可修改，且仅在本次回调返回前有效。
  * ArkUI仅借用userData，不取得其所有权，也不会访问或释放其指向的数据。
  *
- * @param event [入参] 指向不可变事件快照的指针。
- * @param userData [入参] 注册回调时传入的指针，可以为NULL。
+ * @param event [in] 指向不可变事件快照的指针。
+ * @param userData [in] 注册回调时传入的指针，可以为NULL。
  * @since 26.1.0
  */
 typedef void (*OH_ArkUI_NativeModule_UIContentChangeEventCallback)(
@@ -686,20 +686,20 @@ typedef void (*OH_ArkUI_NativeModule_UIContentChangeEventCallback)(
  * ArkUI仅借用uiContext和userData，不会释放两者。操作失败时，不修改subscriptionId指向的值。
  * 本函数必须在UI线程上调用；从非UI线程调用会导致进程终止。
  *
- * @param uiContext [入参] 要监听的UI上下文。该句柄必须在订阅存续期间保持有效。
- * @param withStart [入参] 是否上报开始事件。true表示上报开始事件，例如页面切换开始、滚动开始；
+ * @param uiContext [in] 要监听的UI上下文。该句柄必须在订阅存续期间保持有效。
+ * @param withStart [in] 是否上报开始事件。true表示上报开始事件，例如页面切换开始、滚动开始；
  *     false表示仅上报结束事件。
- * @param eventMask [入参] 要订阅的事件类别，由
+ * @param eventMask [in] 要订阅的事件类别，由
  *     {@link OH_ArkUI_NativeModule_UIContentChangeEventCategory}的枚举值按位或组合而成，不能为0。
  *     {@link OH_ARKUI_NATIVEMODULE_EVENT_CATEGORY_SCROLL}类别不区分滚动子类型。
  *     如需忽略特定滚动事件，请在ignoreMask中设置
  *     {@link OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLTO}或
  *     {@link OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLBY}对应的标志位。
- * @param ignoreMask [入参] 要忽略的事件类型，由
+ * @param ignoreMask [in] 要忽略的事件类型，由
  *     {@link OH_ArkUI_NativeModule_UIContentChangeIgnoreType}的枚举值按位或组合而成。
- * @param userData [入参] 传给回调的用户自定义数据。该指针可以为NULL，数据的所有权归调用方。
- * @param callback [入参] 匹配事件发生时调用的回调函数，不能为NULL。
- * @param subscriptionId [出参] 用于接收订阅ID的指针。操作成功时写入非零订阅ID。
+ * @param userData [in] 传给回调的用户自定义数据。该指针可以为NULL，数据的所有权归调用方。
+ * @param callback [in] 匹配事件发生时调用的回调函数，不能为NULL。
+ * @param subscriptionId [out] 用于接收订阅ID的指针。操作成功时写入非零订阅ID。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} uiContext为NULL或不再处于活跃状态。</li>
@@ -721,8 +721,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_RegisterUIContentChangeEvent(
  * 在回调中取消订阅，不会改变当前正在分发的这一批回调。
  * 本函数必须在UI线程上调用；从非UI线程调用会导致进程终止。
  *
- * @param uiContext [入参] 订阅所属的UI上下文。
- * @param subscriptionId [入参] 属于uiContext且仍然有效的订阅ID，必须为非零值。
+ * @param uiContext [in] 订阅所属的UI上下文。
+ * @param subscriptionId [in] 属于uiContext且仍然有效的订阅ID，必须为非零值。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} uiContext为NULL或不再处于活跃状态。</li>
@@ -737,8 +737,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UnRegisterUIContentChangeEvent(
 /**
  * @brief 从ArkUI状态变化事件快照中获取事件类型。
  *
- * @param event [入参] 指向事件快照的指针，仅在回调执行期间有效。
- * @param type [出参] 用于接收事件类型的指针，操作成功时写入。
+ * @param event [in] 指向事件快照的指针，仅在回调执行期间有效。
+ * @param type [out] 用于接收事件类型的指针，操作成功时写入。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} event或type为NULL。</li>
@@ -753,8 +753,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetType(
  *
  * 该时间戳在事件完成时记录，单位为纳秒，使用单调时钟，不表示日历时间。
  *
- * @param event [入参] 指向事件快照的指针，仅在回调执行期间有效。
- * @param nanoTimestamp [出参] 用于接收单调时间戳的指针，操作成功时写入，单位为纳秒。
+ * @param event [in] 指向事件快照的指针，仅在回调执行期间有效。
+ * @param nanoTimestamp [out] 用于接收单调时间戳的指针，操作成功时写入，单位为纳秒。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} event或nanoTimestamp为NULL。</li>
@@ -769,8 +769,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp(
  *
  * 返回的句柄为借用句柄，调用方不拥有其所有权，不得释放该句柄，也不得在回调返回后使用该句柄。
  *
- * @param event [入参] 指向事件快照的指针，仅在回调执行期间有效。
- * @param uiContext [出参] 用于接收借用的UI上下文句柄的指针，操作成功时写入。
+ * @param event [in] 指向事件快照的指针，仅在回调执行期间有效。
+ * @param uiContext [out] 用于接收借用的UI上下文句柄的指针，操作成功时写入。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} event或uiContext为NULL。</li>
@@ -781,7 +781,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContext(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, ArkUI_ContextHandle* uiContext);
 
 /**
- * @brief 从ArkUI状态变化事件快照中获取内容变化事件详情，并以JSON数据对象返回。
+ * @brief 从ArkUI状态变化事件快照中获取内容变化事件详情，并以JSON封装对象返回。
  *
  * JSON输出的顶层包含schemaVersion字段，并包含内容变化类型、触发节点、目标节点、浮层类型，
  * 以及根据事件类别决定是否包含的子树转储信息。
@@ -790,10 +790,10 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContext(
  * 触发节点是引起内容变化的节点，在浮层事件和一般的开始、结束场景中可用。
  * 对于页面事件和滚动事件，如果无法提供触发节点，则该节点为NULL。
  * 如果无法提供目标节点，操作仍然成功，返回的JSON中仍包含schemaVersion字段。
- * JSON数据对象中引用的句柄均为借用句柄，不得释放，也不得在回调返回后使用。
+ * JSON封装对象中引用的句柄均为借用句柄，不得释放，也不得在回调返回后使用。
  *
- * @param event [入参] 指向事件快照的指针，仅在回调执行期间有效。
- * @param json [出参] 用于接收包含内容变化事件详情的{@link OH_ArkUI_NativeModule_UIJsonWrapper}对象的输出参数，生命周期由框架
+ * @param event [in] 指向事件快照的指针，仅在回调执行期间有效。
+ * @param json [out] 用于接收包含内容变化事件详情的{@link OH_ArkUI_NativeModule_UIJsonWrapper}对象的输出参数，生命周期由框架
  *     管理，调用方不得释放该对象，也不得在回调函数退出后继续使用该对象。失败时其指向的指针为NULL。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
@@ -820,17 +820,16 @@ typedef struct OH_ArkUI_NativeModule_ImageCollection OH_ArkUI_NativeModule_Image
  * 框架将<b>userData</b>原样传回，不会解引用该指针，也不会复制或释放其指向的对象。
  * 调用方必须保证该对象在回调结束使用前一直有效。
  *
- * @param errorCode [入参] 请求的整体处理结果。
+ * @param errorCode [in] 请求的整体处理结果。
  *     <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 表示所有结果项均成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_COLLECTION_PARTIAL_FAILED} 表示部分结果项采集失败。</li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} 表示请求被接受后，关联的UI上下文失效。</li>
  *     <li>{@link ARKUI_ERROR_CODE_RESOURCE_EXHAUSTED} 表示集合分配失败。</li>
  *     </ul>
- * @param collection [入参] 结果集合。所有结果项均成功或部分结果项失败时为非<b>NULL</b>值；
+ * @param collection [in] 结果集合。所有结果项均成功或部分结果项失败时为非<b>NULL</b>值；
  *     UI上下文失效或集合分配失败时为<b>NULL</b>。
- * @param userData [入参] 调用方自定义的上下文指针，可以为<b>NULL</b>。
- * @release OH_ArkUI_NativeModule_ImageCollectionDestroy {collection}
+ * @param userData [in] 调用方自定义的上下文指针，可以为<b>NULL</b>。
  * @since 26.1.0
  */
 typedef void (*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode errorCode,
@@ -860,12 +859,14 @@ typedef void (*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode er
  * 如果上一次请求尚未完成，本函数返回{@link ARKUI_ERROR_CODE_COMMAND_UNFINISHED}。
  * 调用方必须等待该请求完成后再提交下一次请求。
  *
- * @param context [入参] 用于处理请求的UI上下文，不能为<b>NULL</b>。
- * @param nodeIds [入参] 指向节点ID数组首元素的指针。数组包含<b>count</b>个互不重复的ArkUI节点ID，
+ * @param context [in] 用于处理请求的ArkUI上下文，不能为<b>NULL</b>。
+ * @param nodeIds [in] 指向节点ID数组首元素的指针。数组包含<b>count</b>个互不重复的ArkUI节点ID，
  *     指针不能为NULL。
- * @param count [入参] 节点ID的数量，有效范围为(0, 20]。
- * @param callback [入参] 用于接收结果的回调函数，不能为<b>NULL</b>。
- * @param userData [入参] 调用方自定义的上下文指针，会原样传给回调，可以为<b>NULL</b>。
+ * @param count [in] 节点ID的数量，有效范围为(0, 20]。
+ * @param callback [in] 用于接收结果的回调函数，不能为<b>NULL</b>。
+ *     回调通过其collection参数接收结果集合；调用方拥有每个非空集合的所有权，必须调用
+ *     OH_ArkUI_NativeModule_ImageCollectionDestroy释放。
+ * @param userData [in] 调用方自定义的上下文指针，会原样传给回调，可以为<b>NULL</b>。
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 框架已接受请求。</li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} context为NULL或无效。</li>
@@ -875,6 +876,7 @@ typedef void (*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode er
  *     <li>{@link ARKUI_ERROR_CODE_DUPLICATE_NODE_ID} 节点ID重复。</li>
  *     <li>{@link ARKUI_ERROR_CODE_COMMAND_UNFINISHED} 上一次请求尚未完成。</li>
  *     </ul>
+ * @release OH_ArkUI_NativeModule_ImageCollectionDestroy {collection}
  * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_GetImagesByNodeIdAsync(ArkUI_ContextHandle context, const int32_t* nodeIds,
@@ -893,11 +895,11 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_GetImagesByNodeIdAsync(ArkUI_ContextHandle
  *
  * 调用方不得针对同一个集合，将本函数与其他集合操作接口并发调用。
  *
- * @param collection [入参] 要从中取出结果项的图像集合，不能为NULL。
- * @param nodeId [入参] 要取出的结果项对应的ArkUI节点ID。
- * @param outPixelmap [出参] 用于接收所有权已转移的PixelMap的输出参数，不能为NULL。
+ * @param collection [in] 要从中取出结果项的图像集合，不能为NULL。
+ * @param nodeId [in] 要取出的结果项对应的ArkUI节点ID。
+ * @param outPixelmap [out] 用于接收所有权已转移的PixelMap的输出参数，不能为NULL。
  *     对于失败的结果项，其指向的PixelMap指针会被设置为NULL。
- * @param outItemError [出参] 用于接收该结果项错误码的输出参数，不能为NULL。
+ * @param outItemError [out] 用于接收该结果项错误码的输出参数，不能为NULL。
  *     <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 表示结果项采集成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_NODE_NOT_FOUND} 表示采集图像时未找到请求的节点ID对应的ArkUI节点。</li>
@@ -926,7 +928,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_ImageCollectionTakeItemByNodeId(
  *
  * 调用方不得针对同一个集合，将本函数与其他集合操作接口并发调用。
  *
- * @param collection [入参] 要销毁的图像集合，可以为<b>NULL</b>。
+ * @param collection [in] 要销毁的图像集合，可以为<b>NULL</b>。
  *     如果<b>collection</b>为<b>NULL</b>，则不执行任何操作。
  * @since 26.1.0
  */

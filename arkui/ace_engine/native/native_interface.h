@@ -199,10 +199,10 @@ const char* OH_ArkUI_NativeModule_GetErrorMessage();
  * debug application builds default to {@link OH_ARKUI_NATIVEMODULE_CHECK_MODE_CRASH},
  * and release application builds default to {@link OH_ARKUI_NATIVEMODULE_CHECK_MODE_DISABLED}.
  *
- * @param checkType [in] Specifies the runtime check type to configure.
- *     The value is an enum value from {@link OH_ArkUI_NativeModule_RuntimeCheckType}.
- * @param mode [in] Specifies the runtime check mode.
- *     The value is an enum value from {@link OH_ArkUI_NativeModule_RuntimeCheckMode}.
+ * @param checkType [in] Runtime check type to be configured. The value is an enumerated value in
+ *     {@link OH_ArkUI_NativeModule_RuntimeCheckType}.
+ * @param mode [in] Runtime check mode. The value is an enumerated value in
+ *     {@link OH_ArkUI_NativeModule_RuntimeCheckMode}.
  * @return Return value:
  *     <ul><li>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the setting is updated successfully.
  *     </li><li>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if checkType or mode is invalid.</li></ul>
