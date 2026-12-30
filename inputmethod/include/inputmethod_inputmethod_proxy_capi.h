@@ -342,7 +342,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_SendPrivateCommand(
  *     <li>{@link IME_ERR_DETACHED} - The input method client is disconnected.</li>
  *     <li>{@link OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME} - The current input method is not the default input method
  *     configured in the system.</li>
- *     <li>{@link OH_INPUTMETHOD_ERR_INPUT_CAPABLE_TYPE_NOT_SUPPORTED} - The input capability type is not supported.</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED} - The input capability type is not supported.</li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer.</li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}.</li>
  *     </ul>
