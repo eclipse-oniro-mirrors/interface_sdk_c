@@ -1,20 +1,8 @@
 [
-  { "name": "OH_Ability_InitUIAbility" },
-  { "name": "OH_Ability_Register" },
-  { "name": "OH_Ability_Start" },
-  { "name": "OH_Ability_Terminate" },
-  { "name": "OH_Ability_GetBundleName" },
-  { "name": "OH_Ability_GetSourcePath" },
-  { "name": "OH_Ability_GetDataPath" },
-  { "name": "OH_Ability_Stop", "api_type": "system" },
-  { "name": "OH_Ability_Connect", "api_type": "system" },
-  { "name": "OH_Ability_Disconnect", "api_type": "system" },
-  { "name": "OH_Want_New" },
-  { "name": "OH_Want_Delete" },
-  { "name": "OH_Want_SetElement" },
-  { "name": "OH_Want_SetParam" },
-  { "name": "OH_Want_Clear" },
-  { "name": "OH_Want_ToUri" },
-  { "name": "OH_Want_FreeUri" },
-  { "name": "OH_Want_ParseUri" }
+  { "name": "OH_Ability_InitUIAbility", "first_introduced": "26.1.0" },
+  { "name": "OH_AbilityRuntime_StartSelfUIAbility", "first_introduced": "26.1.0" },
+  { "name": "OH_AbilityBase_CreateWant", "first_introduced": "26.1.0" },
+  { "name": "OH_AbilityBase_DestroyWant", "first_introduced": "26.1.0" },
+  { "name": "OH_AbilityBase_SetWantElement", "first_introduced": "26.1.0" },
+  { "name": "OH_AbilityBase_SetWantCharParam", "first_introduced": "26.1.0" }
 ]
