@@ -401,7 +401,7 @@ typedef int32_t (*OH_TextEditorProxy_SetPreviewTextFunc)(
  *     to the beginning of the text).
  * @param style [in] Input pointer, indicating the style of the pre-screen text. For details, see
  *     {@link OH_InputMethod_PreviewTextStyle}.
- * @returnReturn the processing result. The value 0 indicates success, and other values indicate failure.
+ * @return Return the processing result. The value 0 indicates success, and other values indicate failure.
  * @since 26.1.0
  */
 typedef int32_t (*OH_InputMethod_TextEditorProxy_SetPreviewTextWithStyleFunc)(
