@@ -40,6 +40,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stddef.h>
+#include <uchar.h>
 
 #include "inputmethod_cursor_info_capi.h"
 #include "inputmethod_text_avoid_info_capi.h"

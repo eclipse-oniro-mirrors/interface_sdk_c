@@ -36,6 +36,7 @@
  */
 #ifndef OHOS_INPUTMETHOD_TYPES_CAPI_H
 #define OHOS_INPUTMETHOD_TYPES_CAPI_H
+
 #ifdef __cplusplus
 extern "C"{
 #endif /* __cplusplus */

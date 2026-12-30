@@ -38,6 +38,7 @@
 #ifndef OHOS_INPUTMETHOD_INPUTMETHOD_PROXY_CAPI_H
 #define OHOS_INPUTMETHOD_INPUTMETHOD_PROXY_CAPI_H
 #include <stddef.h>
+#include <uchar.h>
 
 #include "inputmethod_types_capi.h"
 #include "inputmethod_attach_options_capi.h"
@@ -63,13 +64,13 @@ typedef struct InputMethod_InputMethodProxy InputMethod_InputMethodProxy;
  * after the edit box is focused. <br> <br> Effect after use: After the interface is successfully invoked, the soft
  * keyboard interface is displayed. If the interface fails to be invoked, an error code is returned. You need to rectify
  * the fault based on the error code. <br> <br>Prerequisites: You must invoke
- * [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach) to obtain
+ * [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h. md#oh_inputmethodcontroller_attach) to obtain
  * the inputMethodProxy instance and the instance is in the Attached state. <br> <br>Life cycle management: The
  * inputMethodProxy is created by the
- * [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach) and cannot
+ * [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h. md#oh_inputmethodcontroller_attach) and cannot
  * be manually destroyed. After [OH_InputMethodController_Detach](capi-inputmethod-controller-capi-h.
  * md#oh_inputmethodcontroller_detach) is called to unbind the inputMethodProxy, the inputMethodProxy becomes invalid.
- * If this function is called again, the error code IME_ERR_DETACHED is returned. <br><br>Invoking sequence:
+ * If this function is called again, the error code IME_ERR_DETAACHE is returned. <br><br>Invoking sequence:
  * OH_InputMethodController_Attach → OH_InputMethodProxy_ShowKeyboard → OH_InputMethodProxy_HideKeyboard →
  * OH_InputMethodController_Detach <br> <br> Thread security: This function is not thread-safe. You are not advised to
  * operate the same inputMethodProxy object at the same time in a multi-thread environment. If multiple threads are
@@ -91,8 +92,8 @@ typedef struct InputMethod_InputMethodProxy InputMethod_InputMethodProxy;
  *     service is unavailable. </li>
  *     <li>{@link IME_ERR_DETACHED} - Unbound input method, indicating that Detach has been invoked and can be used only
  *     after re-attaching. </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
- *     The binding relationship may still be valid. </li>
+ *     <li>{@link IME_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
+ *     valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. The inputMethodProxy is NULL. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -146,8 +147,8 @@ InputMethod_ErrorCode OH_InputMethodProxy_ShowTextInput(
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_DETACHED}: The input method is not bound. The detached input method needs to be re-attached.
  *     </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
- *     The binding relationship may still be valid. </li>
+ *     <li>{@link IME_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
+ *     valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -184,8 +185,8 @@ InputMethod_ErrorCode OH_InputMethodProxy_HideKeyboard(InputMethod_InputMethodPr
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_DETACHED}: The input method is not bound. The detached input method needs to be re-attached.
  *     </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
- *     The binding relationship may still be valid. </li>
+ *     <li>{@link IME_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
+ *     valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer, inputMethodProxy is NULL. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -218,8 +219,8 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifySelectionChange(
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_DETACHED}: The input method is not bound. The detached input method needs to be re-attached.
  *     </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
- *     The binding relationship may still be valid. </li>
+ *     <li>{@link IME_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
+ *     valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -236,7 +237,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyConfigurationChange(InputMethod_
  * or the code actively moves the cursor. <br> <br> Effect after use: After the call is successful, the input method
  * application receives the new cursor information and adjusts the positioning of the candidate word window accordingly.
  * If the interface fails to be invoked, the corresponding error code is returned. <br> <br>Prerequisites: You must
- * invoke [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach) to
+ * invoke [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h. md#oh_inputmethodcontroller_attach) to
  * obtain the inputMethodProxy instance. The cursorInfo must be a valid CursorInfo handle created with
  * {@link OH_CursorInfo_Create}, or a still valid child object borrow view returned by TextConfig, and the relevant
  * properties have been set. <br> <br>Life cycle management: The inputMethodProxy is created and output by the attach
@@ -263,8 +264,8 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyConfigurationChange(InputMethod_
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_DETACHED}: The input method is not bound. The detached input method needs to be re-attached.
  *     </li>
- *     <li>{@link OH_INPUTMETHOD_ERR_EDITABLE}: The text box is in the non-editing state.
- *     The binding relationship may still be valid. </li>
+ *     <li>{@link IME_ERR_EDITABLE}: The text box is in the non-editing state. The binding relationship may still be
+ *     valid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. inputMethodProxy or cursorInfo is NULL. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
@@ -283,7 +284,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyCursorUpdate(
  * command data through the [OH_TextEditorProxy_ReceivePrivateCommandFunc](capi-inputmethod-text-editor-proxy-capi-h.
  *     md#oh_texteditorproxy_receiveprivatecommandfunc)
  * callback. If the interface fails to be invoked, the corresponding error code is returned. <br> <br>Prerequisites: You
- * must invoke [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)
+ * must invoke [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h. md#oh_inputmethodcontroller_attach)
  * to obtain the inputMethodProxy instance and the instance is in the Attached state. <br> <br>Life cycle management:
  * The inputMethodProxy is created and output by the attach process and cannot be manually destroyed. The
  * inputMethodProxy becomes invalid after the detach process. Self-owned objects in the privateCommand array are managed
@@ -306,12 +307,13 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifyCursorUpdate(
  *     a single command object is 32 KB(including the total size of the key and value). If the size exceeds 32 KB, the
  *     transmission may fail. The maximum length of the array is 5(that is, the maximum length of the size parameter is
  *     5).
- * @param size [in] Input parameter, indicating the number of elements in the private command array. Value range: 0
- *     to 5. If the value exceeds 5, the IME_ERR_PARAMCHECK error code is returned.
+ * @param size [in] Input parameter, indicating the number of elements in the private command array. Value range:
+ *     greater than 0 and not exceeding 5. If the value is 0 or exceeds 5, the IME_ERR_PARAMCHECK error code is
+ *     returned.
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success and the private command has been sent. </li>
- *     <li>{@link IME_ERR_PARAMCHECK} - Parameter error. The possible causes are as follows: size exceeds 5,
+ *     <li>{@link IME_ERR_PARAMCHECK} - Parameter error. The possible causes are as follows: size is 0 or exceeds 5,
  *     privateCommand is NULL, or a single command exceeds 32 KB,
  *     or the object handle in the array is not registered or invalid. Check the parameter value. </li>
  *     <li>{@link IME_ERR_IMCLIENT} - Input method client error. </li>
@@ -331,8 +333,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_SendPrivateCommand(
  *
  * @param inputMethodProxy [in] indicates the pointer to the {@link InputMethod_InputMethodProxy} instance.
  *     The value of inputMethodProxy is obtained from {@link OH_InputMethodController_Attach}.
- * @param type [in] indicates the input capability type. {@link OH_InputMethod_InputCapabilityType}.
- *     The value range is OH_INPUTMETHOD_INPUT_CAPABILITY_TYPE_TRANSLATION(0). Other values return IME_ERR_PARAMCHECK.
+ * @param type [in] indicates the input capability type. {@link OH_InputMethod_InputCapabilityType}
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - Success.</li>
@@ -341,8 +342,7 @@ InputMethod_ErrorCode OH_InputMethodProxy_SendPrivateCommand(
  *     <li>{@link IME_ERR_DETACHED} - The input method client is disconnected.</li>
  *     <li>{@link OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME} - The current input method is not the default input method
  *     configured in the system.</li>
- *     <li>{@link OH_INPUTMETHOD_ERR_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED} - The input capability type is not
- *     supported.</li>
+ *     <li>{@link OH_INPUTMETHOD_ERR_INPUT_CAPABLE_TYPE_NOT_SUPPORTED} - The input capability type is not supported.</li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer.</li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}.</li>
  *     </ul>

@@ -27,10 +27,10 @@
  *
  * @brief Provides methods for binding and unbinding input methods.
  *
- * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @include <inputmethod/inputmethod_controller_capi.h>
  * @library libohinputmethod.so
  * @kit IMEKit
+ * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @since 12
  * @version 1.0
  */
@@ -42,7 +42,7 @@
 #include "inputmethod_text_editor_proxy_capi.h"
 #include "inputmethod_inputmethod_proxy_capi.h"
 #include "inputmethod_attach_options_capi.h"
-#include "../arkui/drag_and_drop.h"
+#include "../arkui/common_type.h"
 #ifdef __cplusplus
 extern "C" {
 #endif /* __cplusplus */
@@ -141,7 +141,6 @@ extern "C" {
  *     It is recommended to try again later. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
- * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @since 12
  */
 InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProxy *textEditorProxy,
@@ -205,17 +204,18 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
  *     <li>{@link IME_ERR_OK} - indicates success. In this case, *inputMethodProxy is valid and can be used for
  *     subsequent interaction. </li>
  *     <li>{@link IME_ERR_PARAMCHECK} - Indicates that the parameter is incorrect. Check whether context,
- *     textEditorProxy, options, and inputMethodProxy are valid pointers. </li>
+ *     textEditorProxy, options, and inputMethodProxy are valid.
+ *     needle.</li>
  *     <li>{@link IME_ERR_IMCLIENT} - Input method client error. </li>
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. This parameter is returned when context,
- *     textEditorProxy, options, or inputMethodProxy is null. </li>
+ *     textEditorProxy, options, or inputMethodProxy is null.
+ *     Back.</li>
  *     <li>** Error handling suggestion: * * If the return value is not IME_ERR_OK, check the parameter validity and try
  *     again. If IME_ERR_IMCLIENT or IME_ERR_IMMS is returned, the service is abnormal,
  *     It is recommended to try again later. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
- * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @since 23
  */
 InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_ContextHandle context,
@@ -223,19 +223,60 @@ InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_Context
     InputMethod_InputMethodProxy **inputMethodProxy);
 
 /**
- * @brief Unbinds an application from the input method service.
- *
- * @param inputMethodProxy [in] Pointer to the {@link InputMethod_InputMethodProxy} instance obtained by calling
- *     {@link OH_InputMethodController_Attach}.
- * @return An error code.
+ * @brief This API is used to unbind the application from the input method service and disable the interaction channel.
+ * After OH_InputMethodController_Detach, inputMethodProxy is no longer valid and any functions invoked by
+ * inputMethodProxy(such as ShowKeyboard, HideKeyboard, and NotifyCursorUpdate) cannot be used. Failure to do so results
+ * in undefined behavior or crashes. <br> <br>Prerequisites: <br>-The input method must be bound by calling
+ * OH_InputMethodController_Attach or OH_InputMethodController_AttachWithUIContext, and a valid inputMethodProxy must be
+ * obtained. <br> <br>Invoking sequence: <br>-The OH_InputMethodController_Attach or
+ * OH_InputMethodController_AttachWithUIContext must be invoked first to bind the input method. <br>- After
+ * OH_InputMethodController_Detach is invoked to use the input method, inputMethodProxy cannot be used. Once the
+ * OH_InputMethodController_Detach is complete, the TextEditorProxy can be safely destroyed(via
+ * OH_TextEditorProxy_Destroy). <br> <br>Error handling: <br>- When inputMethodProxy is NULL, IME_ERR_NULL_POINTER is
+ * returned. If no client is bound, IME_ERR_DETACHED is returned. If the inputMethodProxy does not match the current
+ * proxy, IME_ERR_PARAMCHECK is returned. IME_ERR_IMCLIENT is returned when an internal error occurs on the client.
+ * <br>- Invoking OH_InputMethodController_Detach repeatedly using the same inputMethodProxy may cause undefined
+ * behavior and should be avoided. The inputMethodProxy should not continue to be used after an
+ * OH_InputMethodController_Detach failure. <br> <br>Life cycle management: After OH_InputMethodController_Detach,
+ * the memory pointed to by inputMethodProxy is released by the framework, and the caller cannot use this pointer.
+ * After OH_InputMethodController_Detach, the application can safely destroy the TextEditorProxy because the input
+ * method no longer accesses the TextEditorProxy through callback. <br>- It is recommended that
+ * OH_TextEditorProxy_Destroy and OH_AttachOptions_Destroy be invoked immediately after OH_InputMethodController_Detach
+ * is successfully executed to release all created objects. <br> <br> Thread-safe: It is not thread-safe. It is
+ * recommended that this interface be invoked in the main thread. <br>When a native session task fails to be admitted or
+ * the waiting times out, IME_ERR_IMCLIENT is returned and the task is not executed.
+ * @param inputMethodProxy [in] Input pointer to the InputMethod_InputMethodProxy instance. Meaning/Function:
+ *     Specifies the input method proxy instance to be unbound. OH_InputMethodController_Detach closes the interaction
+ *     channel corresponding to this proxy and releases related resources. Application scenario: This interface is
+ *     invoked when an application no longer requires input method interaction, for example, when the application exits
+ *     or the text box loses focus. Effect: After OH_InputMethodController_Detach succeeds, inputMethodProxy becomes
+ *     invalid immediately and cannot be used. The input method no longer sends callback notifications to the
+ *     application. <br>**Prerequisites: * * This pointer must be successfully returned by
+ *     OH_InputMethodController_Attach or OH_InputMethodController_AttachWithUIContext. <br>**NULL pointer processing: *
+ *     * cannot be NULL. If NULL is input, IME_ERR_NULL_POINTER is returned. <br>**Life cycle management: * * This
+ *     pointer is allocated by the OH_InputMethodController_Attach/AttachWithUIContext function. After
+ *     OH_InputMethodController_Detach is successful, it is released by the framework and cannot be released by the
+ *     caller. It cannot be used after OH_InputMethodController_Detach. <br>**Note: ** This pointer becomes invalid
+ *     immediately after Detach. Passing this pointer to any InputMethodProxy-related function will result in undefined
+ *     behavior. The same inputMethodProxy cannot invoke OH_InputMethodController_Detach repeatedly.
+ * @return Returns a specific error code.
  *     <ul>
- *     <li>{@link IME_ERR_OK} - Success.</li>
- *     <li>{@link IME_ERR_PARAMCHECK} - inputMethodProxy does not match the current proxy.</li>
- *     <li>{@link IME_ERR_DETACHED} - No input method client is currently bound.</li>
- *     <li>{@link IME_ERR_IMCLIENT} - Client error in input method.</li>
- *     <li>{@link IME_ERR_IMMS} - Input method service error.</li>
- *     <li>{@link IME_ERR_NULL_POINTER} - An unexpected null pointer.</li>
- *     <li>For details about the error codes, see {@link InputMethod_ErrorCode}.</li>
+ *     <li>{@link IME_ERR_OK} - indicates success. The unbinding is complete, and the inputMethodProxy is no longer
+ *     valid. </li>
+ *     <li>{@link IME_ERR_PARAMCHECK} - inputMethodProxy does not match the current proxy. </li>
+ *     <li>{@link IME_ERR_DETACHED} - No input method client is bound. </li>
+ *     <li>{@link IME_ERR_IMCLIENT} - Indicates an error on the input method client. The client connection may be
+ *     abnormal or disconnected. </li>
+ *     <li>{@link IME_ERR_IMMS} - Indicates that the input method service is incorrect. The server may be abnormal.
+ *     </li>
+ *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. This parameter is returned when inputMethodProxy is
+ *     null. </li>
+ *     <li>** Error handling suggestion: * * If IME_ERR_OK is returned, the unbinding is successful. All created
+ *     objects can be safely destroyed later. If IME_ERR_IMCLIENT is returned, the client status is displayed.
+ *     Exception. You are advised to record logs and destroy related objects. If IME_ERR_NULL_POINTER is returned, the
+ *     input pointer is invalid. In this case, check whether OH_InputMethodController_Detach or the pointer is
+ *     invalid. </li>
+ *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
  * @since 12
  */
@@ -246,12 +287,13 @@ InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodPro
  *
  * @param bundleName [out] This parameter is used as an output parameter and indicates the level-2 pointer that
  *     points to the obtained bundleName character string. The caller needs to use free() to release the call after
- *     using the caller, avoiding memory leakage.
+ *     using the caller,
+ *     Avoid memory leakage.
  * @param bundleNameLength [out] Pointer to the length of the obtained bundleName string. This parameter is used as
  *     an output parameter.
  * @param abilityName [out] This parameter is used as an output parameter and indicates the level-2 pointer to the
  *     obtained abilityName character string. The caller needs to use free() to release the call after using the caller,
- *     avoiding memory leakage.
+ *     Avoid memory leakage.
  * @param abilityNameLength [out] Pointer to the length of the obtained abilityName character string. This parameter
  *     is used as an output parameter.
  * @return Returns a specific error code.
@@ -261,8 +303,6 @@ InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodPro
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer.</li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}.</li>
  *     </ul>
- * @release stdlib.h/free {bundleName}
- * @release stdlib.h/free {abilityName}
  * @since 26.1.0
  */
 InputMethod_ErrorCode OH_InputMethod_InputMethodController_GetCurrentInputMethod(

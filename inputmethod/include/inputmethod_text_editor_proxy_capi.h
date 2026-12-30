@@ -39,6 +39,7 @@
 #ifndef OHOS_INPUTMETHOD_TEXT_EDITOR_PROXY_CAPI_H
 #define OHOS_INPUTMETHOD_TEXT_EDITOR_PROXY_CAPI_H
 #include <stddef.h>
+#include <uchar.h>
 
 #include "inputmethod_preview_text_style_capi.h"
 #include "inputmethod_private_command_capi.h"
