@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 /**
  * @addtogroup ArkUI_NativeModule
  * @{
@@ -22,7 +21,6 @@
  *
  * @since 12
  */
-
 /**
  * @file native_interface.h
  *
@@ -106,7 +104,7 @@ typedef enum {
      *
      * @since 26.1.0
      */
-    OH_ARKUI_NATIVEMODULE_CHECK_TYPE_MULTI_THREAD = 3,
+    OH_ARKUI_NATIVEMODULE_CHECK_TYPE_MULTI_THREAD = 3
 } OH_ArkUI_NativeModule_RuntimeCheckType;
 
 /**
@@ -143,6 +141,7 @@ typedef enum {
      */
     OH_ARKUI_NATIVEMODULE_CHECK_MODE_CRASH = 2
 } OH_ArkUI_NativeModule_RuntimeCheckMode;
+
 /**
  * @brief Initializes the C API environment and obtains the native module API collection of the specified type.
  *
@@ -199,10 +198,10 @@ const char* OH_ArkUI_NativeModule_GetErrorMessage();
  * debug application builds default to {@link OH_ARKUI_NATIVEMODULE_CHECK_MODE_CRASH},
  * and release application builds default to {@link OH_ARKUI_NATIVEMODULE_CHECK_MODE_DISABLED}.
  *
- * @param checkType [in] Specifies the runtime check type to configure.
- *     The value is an enum value from {@link OH_ArkUI_NativeModule_RuntimeCheckType}.
- * @param mode [in] Specifies the runtime check mode.
- *     The value is an enum value from {@link OH_ArkUI_NativeModule_RuntimeCheckMode}.
+ * @param checkType [in] Runtime check type to be configured. The value is an enumerated value in
+ *     {@link OH_ArkUI_NativeModule_RuntimeCheckType}.
+ * @param mode [in] Runtime check mode. The value is an enumerated value in
+ *     {@link OH_ArkUI_NativeModule_RuntimeCheckMode}.
  * @return Return value:
  *     <ul><li>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the setting is updated successfully.
  *     </li><li>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if checkType or mode is invalid.</li></ul>

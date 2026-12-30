@@ -129,36 +129,11 @@ typedef enum {
 } OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType;
 
 /**
- * @brief Defines the callback type for receiving perceived interaction events.
+ * @brief Defines the callback type for receiving perceived interaction events. The callback receives the event data through the borrowed {@link OH_ArkUI_NativeModule_UIJsonWrapper} object and does not take ownership of the object. The object is valid only during the current callback. The callback cannot retain or destroy the object. All position coordinates in the event data are relative to the screen (display) in physical pixels (px). The top level of the event data always contains the schemaVersion field. The top-level structure is {"schemaVersion": "<ProtocolVersion>", "type": "<EventType>", ...}. The following table lists the fields corresponding to each event type. - Tap gestures or tap events: id, point, count, fingers. - Touch and hold gesture: id, point, actualDuration(ms), action ("end"). - Drag gesture: id, point, direction, action ("start" | "end" | "cancel"). - Pinch gesture: id, point (array consisting of [x, y]), fingers, action ("start" | "end" | "cancel"); The scale field is contained only when the value is end. - Rotation gesture: id, point (array consisting of [x, y]), fingers, action ("start" | "end" | "cancel"); The angle field is contained only when the value is end. The unit is degree. - Sliding gesture: id, downPoint (array consisting of [x, y]), upPoint (array consisting of [x, y]), direction, speed, and actualSpeed. - Drag event: action ("start" | "end"); "start" contains id, point, hostName, and actualDuration. The value of end contains point, dropResult ("success" | "fail"), id (target node ID, which is contained only when the operation is successful), and host name. - Touch event: action ("down" | "up"), fingerId, point; If the value is down, the value also contains the ID (hit node ID).
  *
- * The callback receives event data through the borrowed {@link OH_ArkUI_NativeModule_UIJsonWrapper} object
- * without obtaining the ownership of the object. The object is valid only during the callback execution. The callback
- * must not retain or destroy the object.
- * All position coordinates in the event data are relative to the screen (display), in physical pixels (px).
- * The top layer of the event data always contains the **schemaVersion** field.
- * The top layer structure is { "schemaVersion": 1, "type": "<event type>", ... }.
- *
- * The following table lists the fields corresponding to each event type.
- * - Tap gesture or tap event: **id**, **point**, **count**, and **fingers**.
- * - Long press gesture: **id**, **point**, **actualDuration** (in milliseconds), and **action** (**"end"**).
- * - Pan gesture: **id**, **point**, **direction**, and **action** (**"start"** | **"end"** | **"cancel"**).
- * - Pinch gesture: **id**, **point** (an array consisting of [x, y]), **fingers**, and **action** (**"start"** | **"end"** | **"cancel"**).
- *   The **scale** field is included only when **action** is set to **"end"**.
- * - Rotation gesture: **id**, **point** (an array consisting of [x, y]), **fingers**, and **action** (**"start"** | **"end"** | **"cancel"**).
- *   The **angle** field is included only when **action** is set to **"end"**. The unit is degree.
- * - Swipe gesture: **id**, **downPoint** (an array consisting of [x, y]), **upPoint** (an array consisting of [x, y]),
- *   **direction**, **speed**, and **actualSpeed**.
- * - Drag event: **action**(**"start"** | **"end"**); When **action** is set to **"start"**, **id**, **point**,
- * **hostName**, and **actualDuration** are included.
- *   When **action** is set to **"end"**, **point**, **dropResult**(**"success"** | **"fail"**), **id**(ID of the target
- *   node, included only when the operation is successful), and **hostName** are included.
- * - Touch event: **action**(**"down"** | **"up"**), **fingerId**, and **point**; When **action** is set to **"down"**,
- * **id**(ID of the hit node) is also included.
- *
- * @param json [Input parameter] Borrowed JSON object, which is valid only during the execution of this callback.
- * @param userData [Input parameter] Custom user data passed during registration, which can be **NULL**. The
- *     framework does not obtain the ownership of the pointer,
- *     or dereference or release the pointer.
+ * @param json [in] Borrowed JSON object, which is valid only during the callback.
+ * @param userData [in] User-defined data transferred during registration. The value can be null. The framework does
+ *     not take ownership of it, nor does it dereference or release the pointer.
  * @since 26.1.0
  */
 typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(
@@ -177,20 +152,18 @@ typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(
  * {@link OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver}
  * to unregister the callback.
  *
- * @param uiContext [Input parameter] Pointer to the UI instance. The value cannot be **NULL**.
- * @param eventMask [Input parameter] Bit mask of the event type to listen for. The value is
- *     a bitwise OR combination of the enumerated values of
- *     {@link OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType}.
- *     The supported flag bits range from OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TAP to
- *     OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TOUCH. Bits beyond the range will be ignored.
- *     If no supported flag bit is set, {@link ARKUI_ERROR_CODE_PARAM_INVALID} is returned.
- * @param registerID [Output parameter] Pointer to the observer registration ID. The value cannot be **NULL**.
- *     The value pointed to by this parameter does not need to be initialized. When the registration is successful, the
- *     registration ID is written. When the registration fails, the value is set to **0**.
- * @param callback [Input parameter] Callback called when a matching event occurs. The value cannot be **NULL**.
- * @param userData [Input parameter] Custom user data passed to the callback, the value of which can be **NULL**.
- *     The framework does not obtain the ownership of the pointer.
- *     The caller must ensure that the data remains valid until the observer is unregistered.
+ * @param uiContext [in] Pointer to the UI instance, which cannot be null.
+ * @param eventMask [in] Bit mask of the event type to be listened on. The value consists of the enumerated values
+ *     of {@link OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType} by bit or. The supported flag bits range
+ *     from OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TAP to
+ *     OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TOUCH. The bits outside the range are ignored. Returns
+ *     {@link ARKUI_ERROR_CODE_PARAM_INVALID} if no supported flags are set.
+ * @param registerID [out] Pointer to the watcher registration ID. The value cannot be NULL. The value it points to
+ *     does not need to be initialized. If the registration is successful, the registration ID is written. If the
+ *     registration fails, the registration ID is set to 0.
+ * @param callback [in] Callback function invoked when an event occurs. The value cannot be NULL.
+ * @param userData [in] User-defined data transferred to the callback. The value can be NULL. The framework does not
+ *     take ownership of it; The caller must ensure that the data remains valid until the watcher logs out.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} Operations succeeded. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The mandatory pointer parameter is set to **NULL**, or **eventMask**
@@ -214,7 +187,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserve
  *
  * This function is not thread-safe and cannot be called in a non-main thread.
  *
- * @param registerID [Input parameter] Registration ID returned when the registration is successful.
+ * @param registerID [in] Registration ID returned when the registration is successful.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} Operations succeeded. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} Invalid registration ID. </li>
@@ -259,18 +232,16 @@ typedef enum {
  * **ARKUI_ERROR_CODE_NO_ERROR**.
  * The caller must call **OH_ArkUI_NativeModule_UIJsonWrapperDestroy** to release the object.
  *
- * @param context [Input parameter] UI context used for initiating a request.
- * @param requestId [Input parameter] Identifier assigned to the accepted request.
- * @param errorCode [Input parameter] Request processing result.
- * @param json [Input parameter] Immutable JSON result. If the request fails, the value is **NULL**. If the request
- *     is successful, the value contains the control tree represented in the JSON structure.
- *     The top layer of the JSON object contains the **schemaVersion** field. You must release the object after use.
- * @param userData [Input parameter] Data passed by the caller to **OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync**.
- *     The value can be **NULL**, indicating that no custom context is provided.
- *     The pointer is returned as it is, and the framework does not dereference or release the data it points to.
- *     The ownership of the data remains with the caller, which must ensure that the data remains valid until this
- *     callback returns.
- * @release ui_json_wrapper/OH_ArkUI_NativeModule_UIJsonWrapperDestroy {json}.
+ * @param context [in] UI context used when a request is initiated.
+ * @param requestId [in] Identifier assigned to the accepted request.
+ * @param errorCode [in] Request processing result.
+ * @param json [in] Immutable JSON result. If the request fails, the value is NULL. If the request succeeds, the
+ *     control tree in JSON format is included. The top level of the JSON object contains the schemaVersion field. The
+ *     developer must release the object after using it.
+ * @param userData [in] Data sent by the invoker to the OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync. Can be NULL,
+ *     indicating that no custom context is provided. The pointer is returned as is, and the framework does not
+ *     dereference or release the data it points to. The ownership of the data remains with the caller. The caller must
+ *     ensure that the data is valid until the callback is returned.
  * @since 26.1.0
  */
 typedef void (*OH_ArkUI_NativeModule_UIAgentJsonCallback)(ArkUI_ContextHandle context, uint64_t requestId, 
@@ -278,13 +249,12 @@ typedef void (*OH_ArkUI_NativeModule_UIAgentJsonCallback)(ArkUI_ContextHandle co
 
 /**
  * @brief Creates a UI tree collection request.
- * @param treeType [Input parameter] UI tree type. The value must be an enumerated value of
- *     **OH_ArkUI_NativeModule_UIAgentTreeType**.
- * @param request [Output parameter] Address of the pointer to the created request object. The value cannot be
- *     **NULL**. If the creation is successful, the request is dereferenced to a non-null pointer that points to a valid
- *     {@link OH_ArkUI_NativeModule_UIAgentTreeRequest} object. The caller has the ownership of the object and must call
- *     {@link OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy} to release the object after use.
- *     If the creation fails, the request is dereferenced to **NULL** and the caller does not need to release it.
+ * @param treeType [in] UI tree type, which must be an enumerated value in OH_ArkUI_NativeModule_UIAgentTreeType.
+ * @param request [out] Address of the pointer for receiving the created request object. The value cannot be NULL.
+ *     When the creation is successful, the request is dereferenced as a non-null pointer and points to a valid
+ *     {@link OH_ArkUI_NativeModule_UIAgentTreeRequest} object. The caller has the ownership of the object. After the
+ *     object is used, {@link OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy} must be called to release the object. If
+ *     the creation fails, the request dereference is NULL and the caller does not need to release the request.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The request is successfully created. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The value of **request** is **NULL**, or the value of **treeType** is
@@ -302,7 +272,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestCreate(OH_ArkUI_NativeMo
  * @brief Destroys a UI tree collection request object.
  *
  * If **NULL** is passed, no operation is performed.
- * @param request [Input parameter] Request object to be destroyed.
+ * @param request [in] Request object to be destroyed.
  * @since 26.1.0
  */
 void OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy(OH_ArkUI_NativeModule_UIAgentTreeRequest *request);
@@ -314,8 +284,8 @@ void OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy(OH_ArkUI_NativeModule_UIAge
  * the filtered node are mounted to the nearest ancestor node that is still retained,
  * and the original relative order is retained.
  *
- * @param request [Input parameter] Request object to be configured.
- * @param enabled [Input parameter] Indicates whether to filter pure layout nodes.
+ * @param request [in] Request object to be configured.
+ * @param enabled [in] Indicates whether to filter pure layout nodes.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The option is set successfully. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The value of **request** is **NULL**. </li>
@@ -338,9 +308,9 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterPureLayoutNodes
  * {@link OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold}.
  * Modifying this option does not change the threshold.
  *
- * @param request [Input parameter] Request object to be configured, the value of which cannot be **NULL**.
- * @param enabled [Input parameter] The value **true** indicates that occlusion filtering is enabled, and **false**
- *     indicates that occlusion filtering is disabled.
+ * @param request [in] Request object to be configured, which cannot be null.
+ * @param enabled [in] true indicates that occlusion filtering is enabled, and false indicates that occlusion
+ *     filtering is disabled.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The option is set successfully. Setting this parameter to **false** for a
  *     complete tree collection request will also succeed. </li>
@@ -366,8 +336,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes(
  * If occlusion filtering is not enabled using {@link OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes},
  * this threshold does not take effect.
  *
- * @param request [Input parameter] UI tree collection request.
- * @param threshold [Input parameter] Threshold of opacity. The value range is [0.0, 1.0].
+ * @param request [in] UI tree collection request.
+ * @param threshold [in] Opacity threshold. The value range is [0.0, 1.0].
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The threshold is set successfully. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The value of **request** is **NULL**. </li>
@@ -391,9 +361,9 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThres
  * This option is not implicitly enabled for advanced attribute collection, and fields specific to this option are not
  * collected.
  *
- * @param request [Input parameter] Request object to be configured, the value of which cannot be **NULL**.
- * @param enabled [Input parameter] The value **true** indicates that interaction information is collected, and
- *     **false** indicates that interaction information is not collected.
+ * @param request [in] Request object to be configured, which cannot be null.
+ * @param enabled [in] The value true indicates that interaction information is collected. The value false indicates
+ *     that interaction information is not collected.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The option is set successfully. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The value of **request** is **NULL**. </li>
@@ -414,9 +384,9 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo(
  * This option is not implicitly enabled for advanced attribute collection, and fields specific to this option are not
  * collected.
  *
- * @param request [Input parameter] Request object to be configured, the value of which cannot be **NULL**.
- * @param enabled [Input parameter] The value **true** indicates that accessibility information is collected, and
- *     **false** indicates that accessibility information is not collected.
+ * @param request [in] Request object to be configured, which cannot be null.
+ * @param enabled [in] The value true indicates that accessibility information is collected. The value false
+ *     indicates that accessibility information is not collected.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The option is set successfully. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The value of **request** is **NULL**. </li>
@@ -441,9 +411,9 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo(
  * This option is independent of the advanced functional attribute collection option and does not change the nodes
  * retained in the UI tree.
  *
- * @param request [Input parameter] Request object to be configured, the value of which cannot be **NULL**.
- * @param enabled [Input parameter] The value **true** indicates that advanced visual attributes are collected, and
- *     **false** indicates that advanced visual attributes are not collected.
+ * @param request [in] Request object to be configured, which cannot be null.
+ * @param enabled [in] The value true indicates that advanced visual attributes are collected. The value false
+ *     indicates that advanced visual attributes are not collected.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The option is set successfully. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The value of **request** is **NULL**. </li>
@@ -467,9 +437,9 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperti
  * This option is independent of the advanced visual attribute collection option and does not change the nodes retained
  * in the UI tree.
  *
- * @param request [Input parameter] Request object to be configured, the value of which cannot be **NULL**.
- * @param enabled [Input parameter] The value **true** indicates that advanced functional attributes are collected,
- *     and **false** indicates that advanced functional attributes are not collected.
+ * @param request [in] Request object to be configured. The value cannot be null.
+ * @param enabled [in] true indicates that advanced function attributes are collected. false indicates that advanced
+ *     function attributes are not collected.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The option is set successfully. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The value of **request** is **NULL**. </li>
@@ -488,18 +458,16 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProp
  * breaks exceeds 5 MiB, the request fails.
  * Partial JSON data will not be returned.
  *
- * @param context [Input parameter] UI context to which the UI tree to be collected belongs.
- * @param request [Input parameter] Collection request.
- * @param format [Input parameter] JSON output format.
- * @param json [Output parameter] Output parameter used to receive the immutable JSON result object. The value
- *     cannot be **NULL**,
- *     and must point to writable storage that is valid throughout the call. The caller does not need to initialize
- *     **json** in advance.
- *     On success, the value of **json** is not **NULL**, and the top layer of the result object contains the
- *     **schemaVersion** field. The caller has the ownership of the result object,
- *     and must call {@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy} to release the object.
- *     In case of any failure, as long as **json** points to a valid writable storage space, **json** is set to
- *     **NULL**, and the caller does not need to release the result object.
+ * @param context [in] UI context to which the UI tree to be collected belongs.
+ * @param request [in] Collection request.
+ * @param format [in] JSON output format.
+ * @param json [out] Output parameter used to receive an immutable JSON result object. It cannot be NULL and must
+ *     point to a valid writable storage space during the invoking. The caller does not need to initialize *json in
+ *     advance. If the operation is successful, *json is not NULL, and the top level of the result object contains the
+ *     schemaVersion field. The caller has ownership of the resulting object and must call
+ *     {@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy} to release the object. In the case of any failure, *json is
+ *     set to NULL as long as JSON points to a valid writable storage space, and the caller does not need to release the
+ *     result object.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR}. The collection is successful. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID}. The parameter or output format is invalid. </li>
@@ -526,20 +494,19 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJson(ArkUI_ContextHandle con
  * Therefore, the caller can destroy or reuse the request object immediately after the call returns.
  * Each accepted request is completed only once on the UI thread.
  *
- * @param context [Input parameter] UI context to which the UI tree to be collected belongs.
- * @param request [Input parameter] Collection request.
- * @param format [Input parameter] JSON output format.
- * @param callback [Input parameter] Callback called when the request is complete. When the request is successful,
- *     the callback obtains the ownership of the JSON object.
- *     You must call **OH_ArkUI_NativeModule_UIJsonWrapperDestroy** to release the object.
- *     The top layer of the JSON object contains the **schemaVersion** field.
- * @param userData [Input parameter] Data provided by the caller and passed to the callback. The value can be
- *     **NULL**, indicating that no custom context is provided.
- *     The framework only stores the pointer value until the request is complete and returns it as it is. The framework
- *     does not copy, dereference, or release the data pointed to by the pointer.
- *     The data is owned by the caller, which must ensure that the data remains valid until the completion callback
- *     returns. The pointer is not retained if the request is synchronously rejected.
- * @param requestId [Output parameter] Output parameter for receiving the identifier of an accepted request.
+ * @param context [in] UI context to which the UI tree to be collected belongs.
+ * @param request [in] Collection request.
+ * @param format [in] JSON output format.
+ * @param callback [in] Callback function invoked when a request is complete. When the request is successful, the
+ *     callback obtains the ownership of the JSON object in the JSON parameter. You must call
+ *     OH_ArkUI_NativeModule_UIJsonWrapperDestroy to release the object. The top level of the JSON object contains the
+ *     schemaVersion field.
+ * @param userData [in] Data provided by the caller and transferred to the callback. The value can be NULL,
+ *     indicating that the user-defined context is not provided. The framework only saves the pointer value until the
+ *     request is complete and returns it as it is. It does not copy, dereference, or release the data pointed to by the
+ *     pointer. The data is owned by the caller. The caller must ensure that the data is valid until the callback is
+ *     complete. This pointer is not retained when a request is rejected synchronously.
+ * @param requestId [out] Output parameter to receive the identifier of the accepted request.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The request has been accepted. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID}. The parameter or output format is invalid. </li>
@@ -547,6 +514,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJson(ArkUI_ContextHandle con
  *     <li>{@link ARKUI_ERROR_CODE_NODE_ON_INVALID_THREAD}. The method is called on a non-UI thread. </li>
  *     <li>{@link ARKUI_ERROR_CODE_COMMAND_UNFINISHED} The previous request has not been completed. </li>
  *     </ul>
+ * @release arkui/ui_json_wrapper.h/OH_ArkUI_NativeModule_UIJsonWrapperDestroy {json}
  * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync(ArkUI_ContextHandle context,
@@ -564,14 +532,13 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync(ArkUI_ContextHandl
  * occupied by the result.
  * This function must be called on the UI thread.
  *
- * @param uiContext [Input parameter] Context of the target UI instance whose text is to be collected.
- * @param pageText [Output parameter] Address of the output pointer for receiving the result object. The value
- *     cannot be **NULL**. The caller must initialize the pointer to **NULL**.
- *     If the call is successful, the address to which the output pointer points is a valid
- *     {@link OH_ArkUI_NativeModule_UIJsonWrapper} object. The top layer of the JSON object contains
- *     the **schemaVersion** field used for compatibility check. After using this object, the caller must call
- *     {@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy} to release
- *     it. If the call fails, the object pointer is null.
+ * @param uiContext [in] Context of the target UI instance whose text is to be collected.
+ * @param pageText [out] Address of the output pointer for receiving the result object. The value cannot be NULL.
+ *     The caller must initialize the pointer to NULL. When the interface is invoked successfully, the address pointed
+ *     by the output pointer is a valid {@link OH_ArkUI_NativeModule_UIJsonWrapper} object. The top layer of the JSON
+ *     object contains the schemaVersion field for compatibility check. The caller must call
+ *     {@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy} to release the object after using it. If the call fails, the
+ *     object pointer to which it points is NULL.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} Operations succeeded. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The value of **pageText** is **NULL**. </li>
@@ -737,13 +704,12 @@ typedef enum OH_ArkUI_NativeModule_UIContentChangeEventType {
  * ArkUI only borrows **userData** and does not obtain its ownership. ArkUI will not access or release the data pointed
  * to by **userData**.
  *
- * @param event [Input parameter] Pointer to the immutable event snapshot.
- * @param userData [Input parameter] Pointer passed during callback registration, the value of which can be **NULL**.
+ * @param event [in] Pointer to the immutable event snapshot.
+ * @param userData [in] Pointer transferred during callback registration. The value can be NULL.
  * @since 26.1.0
  */
 typedef void (*OH_ArkUI_NativeModule_UIContentChangeEventCallback)(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, void* userData);
-
 /**
  * @brief Subscribes to ArkUI status change events of the selected class for a specified UI context.
  *
@@ -797,9 +763,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_RegisterUIContentChangeEvent(
  * distributed.
  * This function must be called on the UI thread. Calling it from a non-UI thread will cause the process to terminate.
  *
- * @param uiContext [Input parameter] UI context to which the subscription belongs.
- * @param subscriptionId [Input parameter] ID of a subscription that belongs to the specified UI context and is
- *     still valid. The value must be a non-zero value.
+ * @param uiContext [in] UI context to which the subscription belongs.
+ * @param subscriptionId [in] Subscription ID that belongs to uiContext and is still valid. It must be a non-zero value.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} Operations succeeded. </li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} **uiContext** is set to **NULL** or is no longer active. </li>
@@ -815,8 +780,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UnRegisterUIContentChangeEvent(
 /**
  * @brief Obtains the event type from the ArkUI status change event snapshot.
  *
- * @param event [Input parameter] Pointer to the event snapshot. This parameter is valid only during callback execution.
- * @param type [Output parameter] Pointer to the event type, which is written when operations are successful.
+ * @param event [in] Pointer to the event snapshot, valid only during callback execution.
+ * @param type [out] Pointer to receive the event type, which is written when the operation is successful.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} Operations succeeded. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The value of **event** or **type** is NULL. </li>
@@ -832,8 +797,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetType(
  * The timestamp is recorded when the event is complete. The unit is nanosecond. The monotonic clock is used, which does
  * not represent the calendar time.
  *
- * @param event [Input parameter] Pointer to the event snapshot. This parameter is valid only during callback execution.
- * @param nanoTimestamp [Output parameter] Pointer to the monotonic timestamp, which is written when operations are
+ * @param event [in] Pointer to the event snapshot, valid only during callback execution.
+ * @param nanoTimestamp [out] Pointer to the monotonous timestamp. The value is written when the operation is
  *     successful. The unit is nanosecond.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} Operations succeeded. </li>
@@ -843,7 +808,6 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetType(
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, uint64_t* nanoTimestamp);
-
 /**
  * @brief Obtains the UI context associated with the ArkUI status change event snapshot.
  *
@@ -861,7 +825,6 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp(
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContext(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, ArkUI_ContextHandle* uiContext);
-
 /**
  * @brief Obtains the content change event details from the ArkUI status change event snapshot and returns the details
  * as a JSON object.
@@ -911,19 +874,18 @@ typedef struct OH_ArkUI_NativeModule_ImageCollection OH_ArkUI_NativeModule_Image
  * points to.
  * The caller must ensure that the object remains valid until the callback is complete.
  *
- * @param errorCode [Input parameter] Overall processing result of the request.
+ * @param errorCode [in] Overall processing result of a request.
  *     <ul>
- *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} All result items are successfully collected. </li>
- *     <li>{@link ARKUI_ERROR_CODE_COLLECTION_PARTIAL_FAILED} Some result items fail to be collected. </li>
- *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} The associated UI context becomes invalid after the request is
- *     accepted. </li>
- *     <li>{@link ARKUI_ERROR_CODE_RESOURCE_EXHAUSTED} Collection allocation fails. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} indicates that all result items are successful. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_COLLECTION_PARTIAL_FAILED} indicates that some result items fail to be collected.
+ *     </li>
+ *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} indicates that the associated UI context becomes invalid after
+ *     the request is accepted. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_RESOURCE_EXHAUSTED} indicates that the collection fails to be allocated. </li>
  *     </ul>
- * @param collection [Input parameter] Result collection. If all result items are successful or some result items
- *     fail, the value is not **NULL**.
- *     If the UI context is invalid or the collection allocation fails, the value is **NULL**.
- * @param userData [Input parameter] Context pointer defined by the caller, the value of which can be **NULL**.
- * @release OH_ArkUI_NativeModule_ImageCollectionDestroy {collection}
+ * @param collection [in] Result set. If all result items are successful or some result items fail, the value is not
+ *     NULL. <b>NULL</b> when the UI context is invalid or the set allocation fails.
+ * @param userData [in] Context pointer defined by the caller. The value can be NULL.
  * @since 26.1.0
  */
 typedef void (*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode errorCode,
@@ -957,14 +919,15 @@ typedef void (*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode er
  * If the previous request is not complete, this function returns {@link ARKUI_ERROR_CODE_COMMAND_UNFINISHED}.
  * The caller must wait until the request is complete before submitting the next request.
  *
- * @param context [Input parameter] ArkUI context used to process the request, the value of which cannot be **NULL**.
- * @param nodeIds [Input parameter] Pointer to the first element of the node ID array. The array contains *x*(the
- *     value of **count**) unique ArkUI node IDs.
- *     The pointer cannot be null.
- * @param count [Input parameter] Number of node IDs. The value range is (0, 20].
- * @param callback [Input parameter] Callback used to receive the result. The value cannot be **NULL**.
- * @param userData [Input parameter] Context pointer defined by the caller, which will be passed to the callback
- *     without any modification. The value can be **NULL**.
+ * @param context [in] ArkUI context used to process requests, which cannot be NULL</b>.
+ * @param nodeIds [in] Pointer to the first element of the node ID array. The array contains <b>count</b> unique
+ *     ArkUI node IDs. The pointer cannot be NULL.
+ * @param count [in] Number of node IDs. The value ranges from 0 to 20.
+ * @param callback [in] Callback function for receiving results. The value cannot be NULL. The callback receives the
+ *     result set through its collection parameter. The caller has ownership of each non-empty collection and must call
+ *     OH_ArkUI_NativeModule_ImageCollectionDestroy to release it.
+ * @param userData [in] Context pointer defined by the invoker, which is transferred to the callback as it is. The
+ *     value can be NULL</b>.
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The framework has accepted the request. </li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} The **context** parameter is set to **NULL** or invalid. </li>
@@ -975,6 +938,7 @@ typedef void (*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode er
  *     <li>{@link ARKUI_ERROR_CODE_DUPLICATE_NODE_ID} Duplicate node IDs. </li>
  *     <li>{@link ARKUI_ERROR_CODE_COMMAND_UNFINISHED} The previous request has not been completed. </li>
  *     </ul>
+ * @release OH_ArkUI_NativeModule_ImageCollectionDestroy {collection}
  * @since 26.1.0
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_GetImagesByNodeIdAsync(ArkUI_ContextHandle context, const int32_t* nodeIds,
@@ -995,20 +959,18 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_GetImagesByNodeIdAsync(ArkUI_ContextHandle
  *
  * The caller must not call this function and other collection operation APIs concurrently for the same collection.
  *
- * @param collection [Input parameter] Image collection from which the result items are to be obtained. The value
- *     cannot be **NULL**.
- * @param nodeId [Input parameter] ID of the ArkUI node corresponding to the result item to be obtained.
- * @param outPixelmap [Output parameter] Output parameter for receiving **PixelMap** whose ownership has been
- *     transferred. The value cannot be **NULL**.
- *     For a failed result item, the **PixelMap** pointer to which the result item points is set to **NULL**.
- * @param outItemError [Output parameter] Output parameter for receiving the error code of the result item. The
- *     value cannot be **NULL**.
+ * @param collection [in] Image set from which the result item is to be obtained. The value cannot be NULL.
+ * @param nodeId [in] ID of the ArkUI node corresponding to the result item to be obtained.
+ * @param outPixelmap [out] Output parameter for receiving the PixelMap whose ownership has been transferred. The
+ *     value cannot be null. The PixelMap pointer to a failed result item is set to NULL.
+ * @param outItemError [out] Output parameter for receiving the error code of the result item. The value cannot be NULL.
  *     <ul>
- *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The result item is successfully collected. </li>
- *     <li>{@link ARKUI_ERROR_CODE_NODE_NOT_FOUND} The ArkUI node corresponding to the requested node ID is not found
- *     during image collection. </li>
- *     <li>{@link ARKUI_ERROR_CODE_RESOURCE_EXHAUSTED} Memory allocation for generating the image result fails. </li>
- *     <li>{@link ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT} The snapshot times out. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} indicates that the result item is successfully collected. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_NODE_NOT_FOUND} indicates that the ArkUI node corresponding to the requested node ID
+ *     is not found during image capture. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_RESOURCE_EXHAUSTED} indicates that the memory required to generate image results has
+ *     failed to be allocated. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT} indicates that the screenshot times out. </li>
  *     </ul>
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} The result item is successfully obtained, including the result item that
@@ -1036,8 +998,8 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_ImageCollectionTakeItemByNodeId(
  *
  * The caller must not call this function and other collection operation APIs concurrently for the same collection.
  *
- * @param collection [Input parameter] Image collection to be destroyed. The value can be **NULL**.
- *     If **collection** is set to **NULL**, no operation is performed.
+ * @param collection [in] Image set to be destroyed. The value can be NULL. If <b>collection</b> is <b>NULL</b>, no
+ *     action is performed.
  * @since 26.1.0
  */
 void OH_ArkUI_NativeModule_ImageCollectionDestroy(OH_ArkUI_NativeModule_ImageCollection* collection);

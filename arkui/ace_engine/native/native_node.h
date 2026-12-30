@@ -1,19 +1,4 @@
 /**
- * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-/**
  * @addtogroup ArkUI_NativeModule
  * @{
  *
@@ -34,7 +19,6 @@
  * @kit ArkUI
  * @since 12
  */
-
 #ifndef ARKUI_NATIVE_NODE_H
 #define ARKUI_NATIVE_NODE_H
 
@@ -44,22 +28,17 @@
 
 #include "node_attributes/custom_attributes.h"
 
-#ifdef __cplusplus
-#include <cstdint>
-#else
-#include <stdint.h>
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 /**
  * @brief Define components max function size.
  *
  * @since 12
  */
 #define MAX_NODE_SCOPE_NUM 1000
+
+#include <cstdint>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @brief Enumerates the component types that can be created by ArkUI on the native side.
@@ -69,92 +48,131 @@ extern "C" {
 typedef enum {
     /** Custom node. */
     ARKUI_NODE_CUSTOM = 0,
+
     /** Text. */
     ARKUI_NODE_TEXT = 1,
+
     /** Text span. */
     ARKUI_NODE_SPAN = 2,
+
     /** Image span. */
     ARKUI_NODE_IMAGE_SPAN = 3,
+
     /** Image. */
     ARKUI_NODE_IMAGE = 4,
+
     /** Toggle. */
     ARKUI_NODE_TOGGLE = 5,
+
     /** Loading icon. */
     ARKUI_NODE_LOADING_PROGRESS = 6,
+
     /** Single-line text input. */
     ARKUI_NODE_TEXT_INPUT = 7,
+
     /** Multi-line text input. */
     ARKUI_NODE_TEXT_AREA = 8,
+
     /** Icon. */
     ARKUI_NODE_BUTTON = 9,
+
     /** Progress indicator. */
     ARKUI_NODE_PROGRESS = 10,
+
     /** Check box. */
     ARKUI_NODE_CHECKBOX = 11,
+
     /** XComponent of the SURFACE type. */
     ARKUI_NODE_XCOMPONENT = 12,
+
     /** Date picker. */
     ARKUI_NODE_DATE_PICKER = 13,
+
     /** Time picker. */
     ARKUI_NODE_TIME_PICKER = 14,
+
     /** Text picker. */
     ARKUI_NODE_TEXT_PICKER = 15,
+
     /** Calendar picker. */
     ARKUI_NODE_CALENDAR_PICKER = 16,
+
     /** Slider. */
     ARKUI_NODE_SLIDER = 17,
+
     /** Radio button. */
     ARKUI_NODE_RADIO = 18,
+
     /** Frame animation component. */
     ARKUI_NODE_IMAGE_ANIMATOR = 19,
+
     /** XComponent of the TEXTURE type.
      *  @since 18
      */
     ARKUI_NODE_XCOMPONENT_TEXTURE,
+
     /** Check box group.
      *  @since 15
      */
     ARKUI_NODE_CHECKBOX_GROUP = 21,
+
     /**
      * Text editor.
      * @since 24
      */
     ARKUI_NODE_TEXT_EDITOR = 22,
+
     /**
      * Arc alphabet index component.
      * @since 26.0.1
      */
     ARKUI_NODE_ARC_ALPHABET_INDEXER = 23,
+
     /** Stack container. */
     ARKUI_NODE_STACK = MAX_NODE_SCOPE_NUM,
+
     /** Swiper. */
     ARKUI_NODE_SWIPER,
+
     /** Scrollable container. */
     ARKUI_NODE_SCROLL,
+
     /** List. */
     ARKUI_NODE_LIST,
+
     /** List item. */
     ARKUI_NODE_LIST_ITEM,
+
     /** List item group. */
     ARKUI_NODE_LIST_ITEM_GROUP,
+
     /** Column container. */
     ARKUI_NODE_COLUMN,
+
     /** Row container. */
     ARKUI_NODE_ROW,
+
     /** Flex container. */
     ARKUI_NODE_FLEX,
+
     /** Refresh component. */
     ARKUI_NODE_REFRESH,
+
     /** Water flow container. */
     ARKUI_NODE_WATER_FLOW,
+
     /** Water flow item. */
     ARKUI_NODE_FLOW_ITEM,
+
     /** Relative layout component. */
     ARKUI_NODE_RELATIVE_CONTAINER,
+
     /** Grid. */
     ARKUI_NODE_GRID,
+
     /** Grid item. */
     ARKUI_NODE_GRID_ITEM,
+
     /**
      * Custom span. Common attributes cannot be set or obtained. You can use
      * {@link OH_ArkUI_NodeCustomEvent_GetCustomSpanMeasureInfo},
@@ -163,41 +181,48 @@ typedef enum {
      * this type. For details about the usage, see text_capi_sample.
      */
     ARKUI_NODE_CUSTOM_SPAN,
+
     /**
      * In-application embedded component.
      * @since 20
      */
     ARKUI_NODE_EMBEDDED_COMPONENT,
+
     /**
      * Undefined component type. It specifies all component types in the color inversion API.
      * @since 20
      */
     ARKUI_NODE_UNDEFINED,
+
     /**
      * **Picker** component, which is used to implement user selection operations.
      * @since 23
      */
     ARKUI_NODE_PICKER = 1018,
+
     /**
      * Arc list.
      * @since 26.0.0
      */
     ARKUI_NODE_ARC_LIST = 1019,
+
     /**
      * Arc list item.
      * @since 26.0.0
      */
     ARKUI_NODE_ARC_LIST_ITEM = 1020,
+
     /**
      * Arc scrollbar.
      * @since 26.0.0
      */
     ARKUI_NODE_ARC_SCROLL_BAR = 1021,
+
     /**
      * Arc swipe container.
      * @since 26.0.1
      */
-    ARKUI_NODE_ARC_SWIPER = 1022,
+    ARKUI_NODE_ARC_SWIPER = 1022
 } ArkUI_NodeType;
 
 /**
@@ -225,6 +250,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_WIDTH = 0,
+
     /**
      * @brief Height attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -244,6 +270,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_HEIGHT,
+
     /**
      * @brief Background color attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -263,6 +290,7 @@ typedef enum {
      *
      */
     NODE_BACKGROUND_COLOR,
+
     /**
      * @brief Background image attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -295,6 +323,7 @@ typedef enum {
      *
      */
     NODE_BACKGROUND_IMAGE,
+
     /**
      * @brief Padding attribute, which can be set (through {@link setAttribute}), reset (through
      * {@link resetAttribute}), and obtained (through {@link getAttribute}) as required.<br>
@@ -345,6 +374,7 @@ typedef enum {
      *
      */
     NODE_ID,
+
     /**
      * @brief Interactivity attribute, which can be set, reset, and obtained as required through APIs.
      * <br>Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:
@@ -357,6 +387,7 @@ typedef enum {
      *
      */
     NODE_ENABLED,
+
     /**
      * @brief Margin attribute, which can be set (through {@link setAttribute}), reset (through {@link resetAttribute}),
      * and obtained (through {@link getAttribute}) as required.<br>
@@ -394,6 +425,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_MARGIN,
+
     /**
      * @brief Translate attribute, which can be set, reset, and obtained as required through APIs.
      * This attribute is mutually exclusive with **NODE_TRANSLATE_WITH_PERCENT**. A component can use only one
@@ -415,6 +447,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_TRANSLATE,
+
     /**
      * @brief Scale attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -433,6 +466,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_SCALE,
+
     /**
      * @brief Rotate attribute, which can be set, reset, and obtained as required through APIs.
      * This attribute is mutually exclusive with **NODE_ROTATE_ANGLE**. A component can use only one rotation
@@ -459,6 +493,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_ROTATE,
+
     /**
      * @brief Brightness attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -475,6 +510,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_BRIGHTNESS,
+
     /**
      * @brief Saturation attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -491,6 +527,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_SATURATION,
+
     /**
      * @brief Blur attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -508,6 +545,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_BLUR,
+
     /**
      * @brief Linear gradient attribute, which can be set, reset, and obtained as required through APIs.
      * This attribute is mutually exclusive with **NODE_SWEEP_GRADIENT** and **NODE_RADIAL_GRADIENT**. A component
@@ -549,6 +587,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_LINEAR_GRADIENT,
+
     /**
      * @brief Alignment attribute for component content in the element drawing area, which can be set (through
      * {@link setAttribute}), reset (through {@link resetAttribute}), and obtained (through {@link getAttribute}) as
@@ -570,6 +609,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_ALIGNMENT,
+
     /**
      * @brief Opacity attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -584,6 +624,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_OPACITY,
+
     /**
      * @brief Border width attribute, which can be set (through {@link setAttribute}), reset (through
      * {@link resetAttribute}), and obtained (through {@link getAttribute}) as required.<br>
@@ -616,6 +657,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_BORDER_WIDTH,
+
     /**
      * @brief Border corner radius attribute, which can be set (through {@link setAttribute}), reset (through
      * {@link resetAttribute}), and obtained (through {@link getAttribute}) as required.<br>
@@ -653,6 +695,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_BORDER_RADIUS,
+
     /**
      * @brief Border color attribute, which can be set (through {@link setAttribute}), reset (through
      * {@link resetAttribute}), and obtained (through {@link getAttribute}) as required.<br>
@@ -685,6 +728,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_BORDER_COLOR,
+
     /**
      * @brief Border line style attribute, which can be set (through {@link setAttribute}), reset (through
      * {@link resetAttribute}), and obtained (through {@link getAttribute}) as required.<br>
@@ -722,6 +766,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_BORDER_STYLE,
+
     /**
      * @brief Z-index attribute for the stack sequence. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -736,6 +781,7 @@ typedef enum {
      *
      */
     NODE_Z_INDEX,
+
     /**
      * @brief Visibility attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -760,6 +806,7 @@ typedef enum {
      *
      */
     NODE_VISIBILITY,
+
     /**
      * @brief Clip attribute, which controls whether to clip the area of child components that extends beyond the
      * current component range. This attribute can be set, reset, and obtained as required through APIs.
@@ -781,6 +828,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_CLIP,
+
     /**
      * @brief Clipping shape on the component. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -866,6 +914,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_CLIP_SHAPE,
+
     /**
      * @brief Transform attribute, which can be used to translate, rotate, and scale components. This attribute can be
      * set, reset, and obtained as required through APIs.
@@ -891,6 +940,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_TRANSFORM,
+
     /**
      * @brief Hit test behavior attribute, which can be set, reset, and obtained as required through APIs.
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
@@ -908,6 +958,7 @@ typedef enum {
      *
      */
     NODE_HIT_TEST_BEHAVIOR,
+
     /**
      * @brief Offset of the component's upper left corner relative to the parent container's. This attribute can be
      * set (through {@link setAttribute}), reset (through {@link resetAttribute}), and obtained (through
@@ -932,6 +983,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_POSITION,
+
     /**
      * @brief Shadow attribute, which can be set, reset, and obtained as required through APIs.
      * This attribute is mutually exclusive with **NODE_CUSTOM_SHADOW**. A component can use only one shadow
@@ -949,6 +1001,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_SHADOW,
+
     /**
      * @brief User-defined shadow effect, which is mutually exclusive with NODE_SHADOW. A component can use only one shadow
      * attribute setting mode. If the shadow attribute setting mode is set at the same time, the shadow attribute setting
@@ -1034,6 +1087,7 @@ typedef enum {
      * @ingroup Background Display
      */
     NODE_BACKGROUND_IMAGE_SIZE_WITH_STYLE,
+
     /**
      * @brief Background blur attribute. The blur effect is applied between the background layer and the content
      * layer of the component. This attribute can be set, reset, and obtained as required through APIs.
@@ -1071,6 +1125,7 @@ typedef enum {
      * @ingroup Background Display
      */
     NODE_BACKGROUND_BLUR_STYLE,
+
     /**
      * @brief Center point attribute for image transformation and transition, which affects the center point
      * behavior of transformation and transition attributes such as rotation
@@ -1107,6 +1162,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_TRANSFORM_CENTER,
+
     /**
      * @brief Transition opacity attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -1144,6 +1200,7 @@ typedef enum {
      * @ingroup Animate
      */
     NODE_OPACITY_TRANSITION,
+
     /**
      * @brief Transition rotation attribute, which takes effect only when a component is inserted or deleted. This
      * attribute can be set, reset, and obtained as required through APIs.
@@ -1185,6 +1242,7 @@ typedef enum {
      * @ingroup Animate
      */
     NODE_ROTATE_TRANSITION,
+
     /**
      * @brief Transition scaling attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -1220,6 +1278,7 @@ typedef enum {
      * @ingroup Animate
      */
     NODE_SCALE_TRANSITION,
+
     /**
      * @brief Transition translation attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -1255,6 +1314,7 @@ typedef enum {
      * @ingroup Animate
      */
     NODE_TRANSLATE_TRANSITION,
+
     /**
      * @brief Slide-in and slide-out of the component from the screen edge during transition. This attribute can
      * be set, reset, and obtained as required through APIs.
@@ -1393,6 +1453,7 @@ typedef enum {
      *
      */
     NODE_OVERLAY,
+
     /**
      * @brief Sweep gradient effect. This attribute can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -1435,6 +1496,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_SWEEP_GRADIENT,
+
     /**
      * @brief Radial gradient effect. This attribute can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -1471,6 +1533,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_RADIAL_GRADIENT,
+
     /**
      * @brief The mask of the specified shape is added to the component. The attribute setting, attribute reset, and
      * attribute obtaining interfaces are supported.
@@ -1583,6 +1646,7 @@ typedef enum {
      * @ingroup Visual [Visual Properties]
      */
     NODE_MASK,
+
     /**
      * @brief Blends the component's background with the content of the component's child node. It is used for
      * visual composition scenarios such as overlay transparency effects and color blending. This attribute can be
@@ -1607,6 +1671,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_BLEND_MODE,
+
     /**
      * @brief Direction of the main axis within the container element. This attribute can be set, reset, and obtained
      * as required through APIs.<br>
@@ -1628,6 +1693,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_DIRECTION,
+
     /**
      * @brief Size constraint attribute, used to restricts the size range during component layout. This attribute can
      * be set, reset, and obtained as required through APIs.<br>
@@ -1655,6 +1721,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_CONSTRAINT_SIZE,
+
     /**
      * @brief Grayscale effect. This attribute can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -1670,6 +1737,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_GRAY_SCALE,
+
     /**
      * @brief Image inversion ratio. This attribute can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -1685,6 +1753,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_INVERT,
+
     /**
      * @brief Sepia conversion ratio. This attribute can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -1700,6 +1769,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_SEPIA,
+
     /**
      * @brief Contrast attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -1716,6 +1786,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_CONTRAST,
+
     /**
      * @brief Foreground color attribute, which supports attribute setting and attribute obtaining interfaces. The
      * attribute resetting interface has no effect. The foreground color is an attribute type that cannot be
@@ -1759,6 +1830,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_OFFSET,
+
     /**
      * @brief Anchor of a component's child element during locating. This attribute can be set, reset, and obtained
      * as required through APIs.<br>
@@ -1780,7 +1852,6 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_MARK_ANCHOR,
-
     /**
      * @brief Position of the background image in the component, that is, the coordinates relative to the
      * upper left corner of the component. This attribute can be set, reset, and obtained as required through APIs.
@@ -1812,6 +1883,7 @@ typedef enum {
      * @ingroup Background Display
      */
     NODE_BACKGROUND_IMAGE_POSITION,
+
     /**
      * @brief Alignment rules of the child components in the relative container. This attribute can be set, reset,
      * and obtained as required through APIs. This attribute takes effect only when the parent container is a
@@ -1834,6 +1906,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_ALIGN_RULES,
+
     /**
      * @brief Alignment mode of the child component along the cross axis of the parent container. This attribute can
      * be set, reset, and obtained as required through APIs.<br>
@@ -1856,6 +1929,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_ALIGN_SELF,
+
     /**
      * @brief Percentage of the parent container's remaining space that is allocated to the component. This attribute
      * can be set, reset, and obtained as required through APIs.<br>
@@ -1876,6 +1950,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_FLEX_GROW,
+
     /**
      * @brief Percentage of the parent container's shrink size that is allocated to the component. This attribute can
      * be set, reset, and obtained as required through APIs.<br>
@@ -1897,6 +1972,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_FLEX_SHRINK,
+
     /**
      * @brief Base size of the component. This attribute can be set, reset, and obtained as required through APIs.<br>
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the return
@@ -1941,7 +2017,6 @@ typedef enum {
      * @since 12
      */
     NODE_ACCESSIBILITY_GROUP,
-
     /**
      * @brief Sets the accessibility text. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -1954,7 +2029,6 @@ typedef enum {
      * @since 12
      */
     NODE_ACCESSIBILITY_TEXT,
-
     /**
      * @brief Sets the accessibility service model. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -1973,7 +2047,6 @@ typedef enum {
      * @since 12
      */
     NODE_ACCESSIBILITY_MODE,
-
     /**
      * @brief Sets the accessibility description.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -1987,7 +2060,6 @@ typedef enum {
      * @since 12
      */
     NODE_ACCESSIBILITY_DESCRIPTION,
-
     /**
      * @brief Component focus status. This attribute can be set and obtained as required through APIs.
      * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
@@ -2006,6 +2078,7 @@ typedef enum {
      * @ingroup Interaction
      */
     NODE_FOCUS_STATUS,
+
     /**
      * @brief Aspect ratio attribute, which can be set, reset, and obtained as required through APIs.<br>
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the return
@@ -2026,6 +2099,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_ASPECT_RATIO,
+
     /**
      * @brief Weight of the component within the **Row**, **Column**, or **Flex** layout. This attribute can be set,
      * reset, and obtained as required through APIs.<br>
@@ -2047,6 +2121,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_LAYOUT_WEIGHT,
+
     /**
      * @brief Display priority of the component within the **Row**, **Column**, or **Flex** (single-line) layout in
      * the layout container. This attribute can be set, reset, and obtained as required through APIs.<br>
@@ -2068,6 +2143,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_DISPLAY_PRIORITY,
+
     /**
      * @brief Outline width of an element, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -2088,6 +2164,7 @@ typedef enum {
      * @ingroup Visual
      */
     NODE_OUTLINE_WIDTH,
+
     /**
      * @brief Width attribute, which can be set, reset, and obtained as required through APIs.<br>
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the return
@@ -2108,6 +2185,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_WIDTH_PERCENT,
+
     /**
      * @brief Height attribute, which can be set, reset, and obtained as required through APIs.<br>
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the return
@@ -2128,6 +2206,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_HEIGHT_PERCENT,
+
     /**
      * @brief Padding attribute, which can be set, reset, and obtained as required through APIs.<br>
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the return
@@ -2164,6 +2243,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_PADDING_PERCENT,
+
     /**
      * @brief Margin attribute, which can be set, reset, and obtained as required through APIs.<br>
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the return
@@ -2476,6 +2556,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_BORDER_WIDTH_PERCENT = 85,
+
     /**
      * @brief Border corner radius attribute, which can be set, reset, and obtained as required through APIs.<br>
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the return
@@ -2525,7 +2606,6 @@ typedef enum {
      * @since 12
      */
     NODE_ACCESSIBILITY_ID = 87,
-
     /**
      * @brief Define accessible actions, which can be set, reset, and obtained as required through APIs.
      *
@@ -2539,7 +2619,6 @@ typedef enum {
      * @since 12
      */
     NODE_ACCESSIBILITY_ACTIONS = 88,
-
     /**
      * @brief Define accessible role, which can be set, reset, and obtained as required through APIs.
      *
@@ -2552,7 +2631,6 @@ typedef enum {
      * @since 12
      */
     NODE_ACCESSIBILITY_ROLE = 89,
-
     /**
      * @brief Define accessible state, which can be set, reset, and obtained as required through APIs.
      *
@@ -2565,7 +2643,6 @@ typedef enum {
      * @since 12
      */
     NODE_ACCESSIBILITY_STATE = 90,
-
     /**
      * @brief Define accessible value, which can be set, reset, and obtained as required through APIs.
      *
@@ -2578,6 +2655,7 @@ typedef enum {
      * @since 12
      */
     NODE_ACCESSIBILITY_VALUE = 91,
+
     /**
      * @brief Safe area to be expanded to. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -2639,7 +2717,6 @@ typedef enum {
      * @ingroup Animate
      */
     NODE_TRANSITION = 94,
-
     /**
      * @brief Component ID. This attribute can be obtained as required through APIs.
      * The component ID is read-only and unique in a process.
@@ -2666,7 +2743,6 @@ typedef enum {
      *
      */
     NODE_FOCUS_BOX = 96,
-
     /**
      * @brief Moving distance limit for the component-bound click gesture. This attribute can be set as
      * required through APIs.
@@ -2945,7 +3021,6 @@ typedef enum {
      * @since 21
      */
     NODE_ALLOW_FORCE_DARK = 108,
-
     /**
      * @brief Pixel rounding policy of the component, used to avoid issues such as visual aliasing when the component
      * is rendered at a scaled size or non-integer-pixel position. This attribute can be set, reset, and obtained as
@@ -3356,23 +3431,6 @@ typedef enum {
     NODE_BORDER_RADIUS_TYPE = 123,
 
     /**
-     * @brief Inspector label, which helps you distinguish nodes of the same type to improve development, analysis,
-     * and debugging efficiency. This attribute can be set, reset, and obtained as required through APIs.
-     * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
-     * return value **ArkUI_AttributeItem** are as follows.
-     *
-     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .string: content of the inspector label. If a null pointer is passed, the local call is invalid. An empty
-     * string is supported.\n
-     * \n
-     * Format of the return value {@link ArkUI_AttributeItem}:\n
-     * .string: content of the inspector label.\n
-     * \n
-     * @since 26.0.0
-     */
-    NODE_INSPECTOR_LABEL = 126,
-
-    /**
      * @brief {@link NODE_ID} of the next focus component for accessibility of this component. After the node ID of
      * the component is set, the accessibility service searches for the component whose node ID is the same as that
      * of the next focus component on the current page. If no such component exists, the setting is invalid. This
@@ -3419,6 +3477,23 @@ typedef enum {
      * @since 26.0.0
      */
     NODE_ACCESSIBILITY_DEFAULT_FOCUS = 125,
+
+    /**
+     * @brief Inspector label, which helps you distinguish nodes of the same type to improve development, analysis,
+     * and debugging efficiency. This attribute can be set, reset, and obtained as required through APIs.
+     * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
+     * return value **ArkUI_AttributeItem** are as follows.
+     *
+     * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
+     * .string: content of the inspector label. If a null pointer is passed, the local call is invalid. An empty
+     * string is supported.\n
+     * \n
+     * Format of the return value {@link ArkUI_AttributeItem}:\n
+     * .string: content of the inspector label.\n
+     * \n
+     * @since 26.0.0
+     */
+    NODE_INSPECTOR_LABEL = 126,
 
     /**
      * @brief System material attribute, which can be set, reset, and obtained as required through APIs.
@@ -3514,6 +3589,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_CONTENT = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TEXT,
+
     /**
      * @brief Font color attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -3532,6 +3608,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_FONT_COLOR,
+
     /**
      * @brief Font size attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -3551,6 +3628,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_FONT_SIZE,
+
     /**
      * @brief Font style attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -3570,6 +3648,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_FONT_STYLE,
+
     /**
      * @brief Font weight attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -3589,6 +3668,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_FONT_WEIGHT,
+
     /**
      * @brief Text line height attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -3608,6 +3688,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_LINE_HEIGHT,
+
     /**
      * @brief Text decorative line style and its color. This attribute can be set, reset, and obtained as required
      * through APIs. This attribute is suitable for adding text decoration effects, such as underlines for links,
@@ -3642,6 +3723,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_DECORATION,
+
     /**
      * @brief Text case attribute, which can be set, reset, and obtained as required through APIs. This attribute is
      * suitable for controlling the text display format, such as automatically capitalizing titles or formatting
@@ -3663,6 +3745,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_CASE,
+
     /**
      * @brief Letter spacing attribute, which can be set, reset, and obtained as required through APIs. This
      * attribute is suitable for adjusting text layout effects, such as setting title letter spacing to enhance
@@ -3685,6 +3768,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_LETTER_SPACING,
+
     /**
      * @brief Maximum number of lines in the text. This attribute can be set, reset, and obtained as required through
      * APIs.
@@ -3705,6 +3789,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_MAX_LINES,
+
     /**
      * @brief Horizontal alignment mode of the text. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -3727,6 +3812,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_ALIGN,
+
     /**
      * @brief Text overflow attribute, which can be set, reset, and obtained as required through APIs. This attribute
      * is suitable for scenarios where text content exceeds the display area, such as using an ellipsis for a
@@ -3750,6 +3836,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_OVERFLOW,
+
     /**
      * @brief Font family attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -3769,6 +3856,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_FONT_FAMILY,
+
     /**
      * @brief Copy option attribute, which can be set, reset, and obtained as required through APIs. This attribute
      * is suitable for controlling text copy and paste behavior, such as prohibiting copying in a password input
@@ -3790,6 +3878,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_COPY_OPTION,
+
     /**
      * @brief Text baseline offset attribute, which can be set, reset, and obtained as required through APIs. This
      * attribute is suitable for adjusting the text baseline position, such as adjusting the offset when displaying
@@ -3810,6 +3899,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_BASELINE_OFFSET,
+
     /**
      * @brief Text shadow attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -3838,6 +3928,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_TEXT_SHADOW,
+
     /**
      * @brief Minimum font size attribute, which can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -3933,6 +4024,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_HEIGHT_ADAPTIVE_POLICY,
+
     /**
      * @brief Indentation of the first line. This attribute can be set, reset, and obtained as required through APIs.
      * The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -3969,6 +4061,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_WORD_BREAK,
+
     /**
      * @brief Ellipsis position. This attribute can be set, reset, and obtained as required through APIs. This
      * attribute is suitable for controlling the display position of the text ellipsis, such as trailing ellipsis
@@ -3990,6 +4083,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_ELLIPSIS_MODE,
+
     /**
      * @brief Line spacing attribute, which can be set, reset, and obtained as required through APIs. This attribute
      * is suitable for adjusting the spacing of multi-line text, such as optimizing the reading experience or
@@ -4018,6 +4112,7 @@ typedef enum {
      * @since 12
      */
     NODE_TEXT_LINE_SPACING,
+
     /**
      * @brief Font feature. **NODE_FONT_FEATURE** provides advanced typographic features in OpenType fonts. These
      * features such as ligatures and monospace are generally used in custom fonts and require support from the
@@ -4041,6 +4136,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_FONT_FEATURE,
+
     /**
      * @brief Whether to enable text entity recognition. The recognized entity types can be configured through the
      * **NODE_TEXT_ENABLE_DATA_DETECTOR_CONFIG** attribute. This attribute is suitable for recognizing specific
@@ -4064,6 +4160,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_ENABLE_DATA_DETECTOR,
+
     /**
      * @brief Text recognition configuration. This attribute is suitable for customizing the entity types to be
      * recognized (such as phone numbers, email addresses, and URLs) to implement precise text smart recognition and
@@ -4382,7 +4479,6 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_MIN_LINES = 1037,
-
     /**
      * @brief Enables the selected data detector.
      *
@@ -4854,6 +4950,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_SPAN_TEXT_BACKGROUND_STYLE,
+
     /**
      * @brief Text baseline offset attribute, which can be set, reset, and obtained as required through APIs.
      * This attribute is suitable for adjusting the baseline position of the text of the **Span** component, such
@@ -4872,6 +4969,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_SPAN_BASELINE_OFFSET,
+
     /**
      * @brief Text style attribute, which can be set, reset, and obtained as required through APIs.
      *
@@ -4920,6 +5018,7 @@ typedef enum {
      * @since 24
      */
     NODE_SPAN_FONT_WEIGHT = 2004,
+
     /**
      * @brief Defines the image source of the image span.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -4939,6 +5038,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_IMAGE_SPAN_SRC = MAX_NODE_SCOPE_NUM * ARKUI_NODE_IMAGE_SPAN,
+
     /**
      * @brief Alignment mode of the image with the text. This attribute can be set, reset, and obtained as
      * required through APIs.
@@ -4958,6 +5058,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_IMAGE_SPAN_VERTICAL_ALIGNMENT,
+
     /**
      * @brief Placeholder image address for the image span. This attribute can be set, reset, and obtained as
      * required through APIs.
@@ -4977,6 +5078,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_IMAGE_SPAN_ALT,
+
     /**
      * @brief Baseline offset attribute of the **ImageSpan** component. This attribute can be set, reset, and
      * obtained as required through APIs. A positive value means an upward offset, while a negative value means a
@@ -5019,6 +5121,7 @@ typedef enum {
      * @since 22
      */
     NODE_IMAGE_SPAN_COLOR_FILTER = 3004,
+
     /**
      * @brief Whether to enable the new SVG parsing capability, which allows you to set the scope of SVG parsing
      * functionality support. This attribute can be set, reset, and obtained as required through APIs. After the
@@ -5038,6 +5141,7 @@ typedef enum {
      * @since 22
      */
     NODE_IMAGE_SPAN_SUPPORT_SVG2 = 3005,
+
     /**
      * @brief Resizes the image span when stretching it with array or a lattice object.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5065,6 +5169,7 @@ typedef enum {
      * @since 26.0.1
      */
     NODE_IMAGE_SPAN_RESIZABLE = 3006,
+
     /**
      * @brief Defines the image source of the <Image> component.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5084,6 +5189,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_SRC = MAX_NODE_SCOPE_NUM * ARKUI_NODE_IMAGE,
+
     /**
      * @brief How the image is resized to fit its container.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5103,6 +5209,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_OBJECT_FIT,
+
     /**
      * @brief Interpolation effect of the image.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5122,6 +5229,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_INTERPOLATION,
+
     /**
      * @brief How the image is repeated.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5141,6 +5249,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_OBJECT_REPEAT,
+
     /**
      * @brief Color filter of the image.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5163,6 +5272,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_COLOR_FILTER,
+
     /**
      * @brief Auto resize attribute, which can be set, reset, and obtained as required through APIs.
      *
@@ -5180,6 +5290,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_AUTO_RESIZE,
+
     /**
      * @brief Placeholder image address attribute, which can be set, reset, and obtained as required through APIs.
      *
@@ -5199,6 +5310,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_ALT,
+
     /**
      * @brief Whether the image is draggable.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5217,6 +5329,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_DRAGGABLE,
+
     /**
      * @brief Image rendering mode. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -5235,6 +5348,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_RENDER_MODE,
+
     /**
      * @brief Whether the display size of an image follows the original size of the image source.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5256,6 +5370,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_FIT_ORIGINAL_SIZE,
+
     /**
      * @brief Fill color to be superimposed on the image.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5273,6 +5388,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_FILL_COLOR,
+
     /**
      * @brief Resizable image options.
      *
@@ -5306,6 +5422,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_RESIZABLE,
+
     /**
      * @brief Synchronous image loading attribute, which can be set, reset, and obtained as required through APIs.
      * The {@link NODE_IMAGE_ALT} placeholder image is always loaded asynchronously, and <b>syncLoad</b>
@@ -5326,6 +5443,7 @@ typedef enum {
      * @since 20
      */
     NODE_IMAGE_SYNC_LOAD = 4012,
+
     /**
      * @brief Decoding size of the image. This attribute works only when the target size is smaller than
      * the source size. This attribute can be set, reset, and obtained as required through APIs.
@@ -5348,6 +5466,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_SOURCE_SIZE = 4013,
+
     /**
      * @brief Transformation matrix of the image. This attribute can be set, reset, and obtained as
      * required through APIs. Affine image transformation can be implemented using floating-point numbers.
@@ -5369,6 +5488,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_IMAGE_MATRIX = 4014,
+
     /**
      * @brief Whether the image follows the system language direction, displaying a mirrored effect in a
      * right-to-left (RTL) language environments. This attribute can be set, reset, and obtained as
@@ -5392,6 +5512,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_MATCH_TEXT_DIRECTION = 4015,
+
     /**
      * @brief Image copy mode. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -5410,6 +5531,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_COPY_OPTION = 4016,
+
     /**
      * @brief Whether to enable the AI analyzer, which supports subject recognition, text recognition,
      * and object lookup. This attribute can be set, reset, and obtained as required through APIs.
@@ -5430,6 +5552,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_ENABLE_ANALYZER = 4017,
+
     /**
      * @brief Dynamic range attribute for image display, specifying the dynamic range mode for image
      * rendering (for example, SDR/HDR). This attribute can be set, reset, and obtained as required
@@ -5451,6 +5574,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_DYNAMIC_RANGE_MODE = 4018,
+
     /**
      * @brief Brightness attribute of the image in HDR mode, used to control brightness parameters for
      * high dynamic range display. This attribute can be set, reset, and obtained as required through
@@ -5473,6 +5597,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_HDR_BRIGHTNESS = 4019,
+
     /**
      * @brief Display orientation of the image content. This attribute can be set, reset, and obtained
      * as required through APIs.
@@ -5493,6 +5618,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_ORIENTATION = 4020,
+
     /**
      * @brief Whether to enable the new SVG parsing capability, which allows you to set the scope of SVG
      * parsing functionality support. This attribute can be set, reset, and obtained as required through
@@ -5513,6 +5639,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_SUPPORT_SVG2 = 4021,
+
     /**
      * @brief Transition effect when the image changes. This attribute can be set, reset, and obtained
      * as required through APIs.
@@ -5533,6 +5660,7 @@ typedef enum {
      * @since 21
      */
     NODE_IMAGE_CONTENT_TRANSITION = 4022,
+
     /**
      * @brief Placeholder image during the loading process. This attribute can be set, reset, and
      * obtained as required through APIs.
@@ -5554,6 +5682,7 @@ typedef enum {
      * @since 22
      */
     NODE_IMAGE_ALT_PLACEHOLDER = 4023,
+
     /**
      * @brief Placeholder image in the loading failure scenarios. This attribute can be set, reset,
      * and obtained as required through APIs.
@@ -5575,6 +5704,7 @@ typedef enum {
      * @since 22
      */
     NODE_IMAGE_ALT_ERROR = 4024,
+
     /**
      * @brief Whether to enable anti-aliasing for the edges of a bitmap image. This attribute can be
      * set, reset, and obtained as required through APIs.
@@ -5613,6 +5743,7 @@ typedef enum {
      * @ingroup Toggle
      */
     NODE_TOGGLE_SELECTED_COLOR = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TOGGLE,
+
     /**
      * @brief Color of the circular thumb for the component of the switch type.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5631,6 +5762,7 @@ typedef enum {
      * @ingroup Toggle
      */
     NODE_TOGGLE_SWITCH_POINT_COLOR,
+
     /**
      * @brief Toggle value of the component of the switch type. This attribute can be set, reset,
      * and obtained as required through APIs.
@@ -5685,6 +5817,7 @@ typedef enum {
      * @ingroup Information Display
      */
     NODE_LOADING_PROGRESS_COLOR = MAX_NODE_SCOPE_NUM * ARKUI_NODE_LOADING_PROGRESS,
+
     /**
      * @brief Whether to show the loading animation for the **LoadingProgress** component. This attribute can be set,
      * reset, and obtained as required through APIs.
@@ -5721,6 +5854,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_PLACEHOLDER = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TEXT_INPUT,
+
     /**
      * @brief Default text of the single-line text box. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -5741,6 +5875,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_TEXT,
+
     /**
      * @brief Caret color attribute, which can be set, reset, and obtained as required through APIs.
      *
@@ -5757,6 +5892,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_CARET_COLOR,
+
     /**
      * @brief Caret style attribute, which can be set, reset, and obtained as required through APIs.
      *
@@ -5773,6 +5909,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_CARET_STYLE,
+
     /**
      * @brief Underline of the single-line text box. This attribute can be set, reset, and obtained as required through
      * APIs.
@@ -5794,6 +5931,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_SHOW_UNDERLINE,
+
     /**
      * @brief Maximum number of characters in the text input. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -5811,6 +5949,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_MAX_LENGTH,
+
     /**
      * @brief Type of the **Enter** key. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -5830,6 +5969,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_ENTER_KEY_TYPE,
+
     /**
      * @brief Default placeholder text color when there is no input. This attribute can be set, reset, and obtained as
      * required through APIs.
@@ -5847,6 +5987,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_PLACEHOLDER_COLOR,
+
     /**
      * @brief Default placeholder text font (including the size, weight, style, and font family) when there is no input.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5876,6 +6017,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_PLACEHOLDER_FONT,
+
     /**
      * @brief Whether to enable the input method when the component obtains focus. This attribute can be set, reset, and
      * obtained as required through APIs.
@@ -5895,6 +6037,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_ENABLE_KEYBOARD_ON_FOCUS,
+
     /**
      * @brief Text input type. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -5913,6 +6056,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_TYPE,
+
     /**
      * @brief Background color of the selected text. This attribute can be set, reset, and obtained as required
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -5930,6 +6074,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_SELECTED_BACKGROUND_COLOR,
+
     /**
      * @brief Whether to display the password icon at the end of the password text box. This attribute can be set,
      * reset, and obtained as required through APIs.
@@ -5949,6 +6094,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_SHOW_PASSWORD_ICON,
+
     /**
      * @brief Editable state for the single-line text box. This attribute can be set and obtained as required through
      * APIs.
@@ -5970,6 +6116,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_EDITING,
+
     /**
      * @brief Style of the cancel button on the right of the single-line text box. This attribute can be set, reset, and
      * obtained as required through APIs.
@@ -5999,6 +6146,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_CANCEL_BUTTON,
+
     /**
      * @brief Text selection area. After set, the selected area will be highlighted. This attribute can be set,
      * reset, and obtained as required through APIs.
@@ -6018,6 +6166,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_TEXT_SELECTION,
+
     /**
      * @brief Color of the underline when it is shown. This attribute takes effect only after
      * **NODE_TEXT_INPUT_SHOW_UNDERLINE** is set to **1** to show the underline. The default underline color configured
@@ -6053,6 +6202,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_UNDERLINE_COLOR,
+
     /**
      * @brief Whether to enable autofill.
      *
@@ -6071,6 +6221,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_ENABLE_AUTO_FILL,
+
     /**
      * @brief Autofill type.
      *
@@ -6090,6 +6241,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_CONTENT_TYPE,
+
     /**
      * @brief Rules for generating passwords. When autofill is used, these rules are transparently transmitted to
      * Password Vault for generating a new password.
@@ -6108,6 +6260,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_PASSWORD_RULES,
+
     /**
      * @brief Whether to select all text in the initial state. This attribute is not available for the inline input
      * style.
@@ -6127,6 +6280,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_SELECT_ALL,
+
     /**
      * @brief Regular expression for input filtering. Only inputs that comply with the regular expression can be
      * displayed. Other inputs are filtered out. For single-character input scenarios, only single-character matching is
@@ -6149,6 +6303,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_INPUT_FILTER,
+
     /**
      * @brief Text box style (default style or inline input style). The inline input style is a borderless embedded
      * input style where the input box blends directly into the page content. The inline input style is only available
@@ -6172,6 +6327,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_STYLE,
+
     /**
      * @brief Caret position. Sets the position of the caret. Returns the position information of the caret. If this API
      * is called when the caret position is updated in the current frame, it will not take effect.
@@ -6193,6 +6349,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_CARET_OFFSET,
+
     /**
      * @brief Position of the edited text area relative to the component and its size.
      *
@@ -6207,6 +6364,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_CONTENT_RECT,
+
     /**
      * @brief Number of lines of the edited text.
      *
@@ -6218,6 +6376,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_CONTENT_LINE_COUNT,
+
     /**
      * @brief Whether to hide the text selection menu when the text box is long-pressed, double-tapped, or
      * right-clicked. This attribute can be set, reset, and obtained as required through APIs.
@@ -6242,6 +6401,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_SELECTION_MENU_HIDDEN,
+
     /**
      * @brief Whether the text box loses focus after the **Enter** key is pressed to submit information.
      *
@@ -6262,6 +6422,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_BLUR_ON_SUBMIT,
+
     /**
      * @brief Custom keyboard.
      *
@@ -6861,6 +7022,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_TEXT,
+
     /**
      * @brief Maximum number of characters in the text input.
      *
@@ -6879,6 +7041,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_MAX_LENGTH,
+
     /**
      * @brief Default placeholder text color when there is no input.
      *
@@ -6920,6 +7083,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_PLACEHOLDER_FONT,
+
     /**
      * @brief Caret color attribute, which can be set, reset, and obtained as required through APIs.
      *
@@ -6936,6 +7100,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_CARET_COLOR,
+
     /**
      * @brief Editable state for the multi-line text box.
      *
@@ -6956,6 +7121,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_EDITING,
+
     /**
      * @brief Text area type. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -6973,6 +7139,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_TYPE,
+
     /**
      * @brief Whether to show a counter and its style when the number of input characters exceeds a threshold.
      *
@@ -7012,6 +7179,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_SHOW_COUNTER,
+
     /**
      * @brief Whether to hide the text selection menu when the text box is long-pressed, double-tapped, or
      * right-clicked.
@@ -7033,6 +7201,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_SELECTION_MENU_HIDDEN,
+
     /**
      * @brief Whether the multi-line text box loses focus after the **Enter** key is pressed to submit information.
      *
@@ -7053,6 +7222,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_BLUR_ON_SUBMIT,
+
     /**
      * @brief Regular expression for input filtering.
      *
@@ -7073,6 +7243,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_INPUT_FILTER,
+
     /**
      * @brief Background color of the selected text.
      *
@@ -7091,6 +7262,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_SELECTED_BACKGROUND_COLOR,
+
     /**
      * @brief Type of the **Enter** key.
      *
@@ -7110,6 +7282,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_ENTER_KEY_TYPE,
+
     /**
      * @brief Whether to enable the input method when the **TextArea** component obtains focus in a way other than
      * clicking.
@@ -7131,6 +7304,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_ENABLE_KEYBOARD_ON_FOCUS,
+
     /**
      * @brief Caret position.
      *
@@ -7154,6 +7328,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_CARET_OFFSET,
+
     /**
      * @brief Position of the edited text area relative to the component and its size.
      *
@@ -7168,6 +7343,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_CONTENT_RECT,
+
     /**
      * @brief Number of lines of the edited text.
      *
@@ -7179,6 +7355,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_CONTENT_LINE_COUNT,
+
     /**
      * @brief Text selection range, which will be highlighted, when the component is focused.
      *
@@ -7199,6 +7376,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_TEXT_SELECTION,
+
     /**
      * @brief Whether to enable autofill.
      *
@@ -7217,6 +7395,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_ENABLE_AUTO_FILL,
+
     /**
      * @brief Autofill type.
      *
@@ -7293,6 +7472,7 @@ typedef enum {
      * @since 15
      */
     NODE_TEXT_AREA_LETTER_SPACING = 8023,
+
     /**
      * @brief Whether to enable preview text for the **TextArea** component.
      *
@@ -7998,6 +8178,7 @@ typedef enum {
      * @ingroup Information Display
      */
     NODE_PROGRESS_VALUE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_PROGRESS,
+
     /**
      * @brief Total value of the progress indicator. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -8015,6 +8196,7 @@ typedef enum {
      * @ingroup Information Display
      */
     NODE_PROGRESS_TOTAL,
+
     /**
      * @brief Color for the progress value on the progress indicator. This attribute can be set, reset, and obtained
      * as required through APIs.
@@ -8032,6 +8214,7 @@ typedef enum {
      * @ingroup Information Display
      */
     NODE_PROGRESS_COLOR,
+
     /**
      * @brief Type of the progress indicator. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -8049,6 +8232,7 @@ typedef enum {
      * @ingroup Information Display
      */
     NODE_PROGRESS_TYPE,
+
     /**
      * @brief Linear progress indicator style. This attribute can be set, reset, and obtained as required through APIs.
      * It does not take effect if the progress indicator type is not linear. In this case, set the progress indicator
@@ -8205,7 +8389,6 @@ typedef enum {
      * @since 15
      */
     NODE_CHECKBOX_GROUP,
-
     /**
      * @brief Defines the ID of the <b><XComponent></b> component.
      * This attribute can be set and obtained as required through APIs.
@@ -8327,7 +8510,6 @@ typedef enum {
      * @since 26.1.0
      */
     NODE_XCOMPONENT_BUFFER_QUEUE_SIZE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_XCOMPONENT + 5,
-
     /**
      * @brief Defines whether to display the lunar calendar in the date picker.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -8346,6 +8528,7 @@ typedef enum {
      * @ingroup Datepicker
      */
     NODE_DATE_PICKER_LUNAR = MAX_NODE_SCOPE_NUM * ARKUI_NODE_DATE_PICKER,
+
     /**
      * @brief Start date of the date picker. This attribute can be set, reset, and obtained as required through
      * APIs. The start date limits the valid range of date selection, and a selected date out of range is
@@ -8365,6 +8548,7 @@ typedef enum {
      * @ingroup Datepicker
      */
     NODE_DATE_PICKER_START,
+
     /**
      * @brief End date of the date picker. This attribute can be set, reset, and obtained as required through
      * APIs. The end date limits the valid range of date selection, and a selected date out of range is
@@ -8384,6 +8568,7 @@ typedef enum {
      * @ingroup Datepicker
      */
     NODE_DATE_PICKER_END,
+
     /**
      * @brief Date of the selected item in the date picker. This attribute can be set, reset, and obtained as
      * required through APIs.
@@ -8403,6 +8588,7 @@ typedef enum {
      * @ingroup Datepicker
      */
     NODE_DATE_PICKER_SELECTED,
+
     /**
      * @brief Text color, font size, and font weight for the top and bottom items in the date picker. This
      * attribute can be set, reset, and obtained as required through APIs.
@@ -8435,6 +8621,7 @@ typedef enum {
      * @ingroup Datepicker
      */
     NODE_DATE_PICKER_DISAPPEAR_TEXT_STYLE,
+
     /**
      * @brief Text color, font size, and font weight for all items except edge items and selected items in the
      * date picker. This attribute can be set, reset, and obtained as required through APIs.
@@ -8467,6 +8654,7 @@ typedef enum {
      * @ingroup Datepicker
      */
     NODE_DATE_PICKER_TEXT_STYLE,
+
     /**
      * @brief Text color, font size, and font weight of the selected item in the date picker. This attribute can
      * be set, reset, and obtained as required through APIs.
@@ -8499,6 +8687,7 @@ typedef enum {
      * @ingroup Datepicker
      */
     NODE_DATE_PICKER_SELECTED_TEXT_STYLE,
+
     /**
      * @brief Date column to be displayed. <b>DatePicker</b> displays different styles of date columns. This
      * attribute can be set, reset, and obtained as required through APIs.
@@ -8523,6 +8712,7 @@ typedef enum {
      * @since 18
      */
     NODE_DATE_PICKER_MODE = 13007,
+
     /**
      * @brief Whether to enable haptic feedback. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -8544,6 +8734,7 @@ typedef enum {
      * @since 18
      */
     NODE_DATE_PICKER_ENABLE_HAPTIC_FEEDBACK = 13008,
+
     /**
      * @brief Whether to enable looping for the date picker. This attribute can be set, reset, and obtained as
      * required through APIs.
@@ -8572,7 +8763,8 @@ typedef enum {
      * @ingroup Datepicker
      * @since 20
      */
-     NODE_DATE_PICKER_CAN_LOOP = 13009,
+    NODE_DATE_PICKER_CAN_LOOP = 13009,
+
     /**
      * @brief Defines the time of the selected item. in the timer picker.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -8590,6 +8782,7 @@ typedef enum {
      * @ingroup Timepicker
      */
     NODE_TIME_PICKER_SELECTED = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TIME_PICKER,
+
     /**
      * @brief Whether the display time of the time picker is in 24-hour format. This attribute can be set, reset,
      * and obtained as required through APIs.
@@ -8610,6 +8803,7 @@ typedef enum {
      * @ingroup Timepicker
      */
     NODE_TIME_PICKER_USE_MILITARY_TIME,
+
     /**
      * @brief Text style for edge items (the second item above or below the selected item). This attribute can
      * be set, reset, and obtained as required through APIs.
@@ -8642,6 +8836,7 @@ typedef enum {
      * @ingroup Timepicker
      */
     NODE_TIME_PICKER_DISAPPEAR_TEXT_STYLE,
+
     /**
      * @brief Text color, font size, and font weight for all items except edge items and selected items in the
      * time picker. This attribute can be set, reset, and obtained as required through APIs.
@@ -8674,6 +8869,7 @@ typedef enum {
      * @ingroup Timepicker
      */
     NODE_TIME_PICKER_TEXT_STYLE,
+
     /**
      * @brief Text color, font size, and font weight of the selected item in the time picker. This attribute
      * can be set, reset, and obtained as required through APIs.
@@ -8706,6 +8902,7 @@ typedef enum {
      * @ingroup Timepicker
      */
     NODE_TIME_PICKER_SELECTED_TEXT_STYLE,
+
     /**
      * @brief Start time of the timer picker. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -8725,6 +8922,7 @@ typedef enum {
      * @since 18
      */
     NODE_TIME_PICKER_START = 14005,
+
     /**
      * @brief End time of the timer picker. This attribute can be set, reset, and obtained as required through
      * APIs.
@@ -8744,6 +8942,7 @@ typedef enum {
      * @since 18
      */
     NODE_TIME_PICKER_END = 14006,
+
     /**
      * @brief Whether the AM/PM indicator automatically switches based on the hour in 12-hour format. This
      * attribute can be set, reset, and obtained as required through APIs. In the 24-hour format, this attribute
@@ -8809,6 +9008,7 @@ typedef enum {
      * @ingroup Textpicker
      */
     NODE_TEXT_PICKER_OPTION_RANGE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TEXT_PICKER,
+
     /**
      * @brief Index of the default selected item in the data selection range of the text picker. This attribute
      * can be set, reset, and obtained as required through APIs. This attribute can be used only after the option
@@ -8830,6 +9030,7 @@ typedef enum {
      * @ingroup Textpicker
      */
     NODE_TEXT_PICKER_OPTION_SELECTED,
+
     /**
      * @brief Value of the default selected item in the text picker. This attribute can be set, reset, and
      * obtained as required through APIs.
@@ -8849,6 +9050,7 @@ typedef enum {
      * @ingroup Textpicker
      */
     NODE_TEXT_PICKER_OPTION_VALUE,
+
     /**
      * @brief Text color, font size, and font weight for the top and bottom items in the text picker. This
      * attribute can be set, reset, and obtained as required through APIs.
@@ -8881,6 +9083,7 @@ typedef enum {
      * @ingroup Textpicker
      */
     NODE_TEXT_PICKER_DISAPPEAR_TEXT_STYLE,
+
     /**
      * @brief Text color, font size, and font weight for all items except the top, bottom, and selected items in
      * the text picker. This attribute can be set, reset, and obtained as required through APIs.
@@ -8913,6 +9116,7 @@ typedef enum {
      * @ingroup Textpicker
      */
     NODE_TEXT_PICKER_TEXT_STYLE,
+
     /**
      * @brief Text color, font size, and font weight of the selected item in the text picker. This attribute can
      * be set, reset, and obtained as required through APIs.
@@ -8945,6 +9149,7 @@ typedef enum {
      * @ingroup Textpicker
      */
     NODE_TEXT_PICKER_SELECTED_TEXT_STYLE,
+
     /**
      * @brief Index of the default selected item in the data selection range of the text picker. This attribute
      * can be set, reset, and obtained as required through APIs. This attribute can be used only after the option
@@ -8968,6 +9173,7 @@ typedef enum {
      * @ingroup Textpicker
      */
     NODE_TEXT_PICKER_SELECTED_INDEX,
+
     /**
      * @brief Whether to enable looping for the picker. This attribute can be set, reset, and obtained as
      * required through APIs.
@@ -8992,6 +9198,7 @@ typedef enum {
      * @ingroup Textpicker
      */
     NODE_TEXT_PICKER_CAN_LOOP,
+
     /**
      * @brief Height of each item in the text picker. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -9010,6 +9217,7 @@ typedef enum {
      * @ingroup Textpicker
      */
     NODE_TEXT_PICKER_DEFAULT_PICKER_ITEM_HEIGHT,
+
     /**
      * @brief Whether to enable haptic feedback. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -9031,6 +9239,7 @@ typedef enum {
      * @since 18
      */
     NODE_TEXT_PICKER_ENABLE_HAPTIC_FEEDBACK = 15010,
+
     /**
      * @brief Background color and border radius of the selected item. This attribute can be set, reset, and
      * obtained as required through APIs.
@@ -9060,6 +9269,7 @@ typedef enum {
      * @since 20
      */
     NODE_TEXT_PICKER_SELECTED_BACKGROUND_STYLE = 15011,
+
     /**
      * @brief Defines the style of the background in the selected state of the calendar picker.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -9083,6 +9293,7 @@ typedef enum {
      * @ingroup Calendarpicker
      */
     NODE_CALENDAR_PICKER_HINT_RADIUS = MAX_NODE_SCOPE_NUM * ARKUI_NODE_CALENDAR_PICKER,
+
     /**
      * @brief Date of the selected item in the calendar picker. This attribute can be set, reset, and obtained as
      * required through APIs.
@@ -9107,6 +9318,7 @@ typedef enum {
      * @ingroup Calendarpicker
      */
     NODE_CALENDAR_PICKER_SELECTED_DATE,
+
     /**
      * @brief How the calendar picker is aligned with the entry component. This attribute can be set, reset, and
      * obtained as required through APIs.
@@ -9133,6 +9345,7 @@ typedef enum {
      * @ingroup Calendarpicker
      */
     NODE_CALENDAR_PICKER_EDGE_ALIGNMENT,
+
     /**
      * @brief Text color, font size, and font weight in the entry area of the calendar picker.
      *
@@ -9159,6 +9372,7 @@ typedef enum {
      * @ingroup Calendarpicker
      */
     NODE_CALENDAR_PICKER_TEXT_STYLE,
+
     /**
      * @brief Start date of the calendar picker. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -9179,6 +9393,7 @@ typedef enum {
      * @since 18
      */
     NODE_CALENDAR_PICKER_START = 16004,
+
     /**
      * @brief End date of the calendar picker. This attribute can be set, reset, and obtained as required through
      * APIs.
@@ -9199,6 +9414,72 @@ typedef enum {
      * @since 18
      */
     NODE_CALENDAR_PICKER_END = 16005,
+
+    /**
+     * @brief Disabled date ranges of the calendar picker. This attribute can be set, reset, and obtained as
+     * required through APIs.
+     *
+     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * <ul>
+     * <li>.string: string representing the disabled date ranges. The format is "start_date,end_date" for each
+     * range, with multiple ranges separated by commas (,).<br>
+     * Format of the disabled date range: "1910-01-01,1910-12-31,2020-01-01,2020-12-31". Default value: empty
+     * string, indicating that no disabled date range is set.</li>
+     * </ul>
+     *
+     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * <ul>
+     * <li>.string: string representing the disabled date ranges. The format is "start_date,end_date" for each
+     * range, with multiple ranges separated by commas (,), for example,
+     * <b>"1910-01-01,1910-12-31"</b>.</li>
+     * </ul>
+     *
+     * @ingroup Calendarpicker
+     * @since 19
+     */
+    NODE_CALENDAR_PICKER_DISABLED_DATE_RANGE = 16006,
+
+    /**
+     * @brief Whether to highlight the current system date in the calendar picker. This attribute can be set,
+     * reset, and obtained as required through APIs.
+     *
+     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * <ul>
+     * <li>.value[0].i32: whether to highlight the current system date in the calendar picker. <b>1</b> to
+     * highlight; <b>0</b> otherwise.</li>
+     * </ul>
+     *
+     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * <ul>
+     * <li>.value[0].i32: whether the current system date is highlighted in the calendar picker.</li>
+     * </ul>
+     *
+     * @ingroup Calendarpicker
+     * @since 19
+     */
+    NODE_CALENDAR_PICKER_MARK_TODAY = 16007,
+
+    /**
+     * @brief Defines the first day of the week for the calendar picker.
+     * This attribute can be set, reset, and obtained as required through APIs.
+     *
+     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
+     * <ul>
+     * <li>value[0].i32: first day of the week. The value range is [0, 7].
+     * <b>0</b>: follows the system region. <b>1</b>: Monday. <b>2</b>: Tuesday. <b>3</b>: Wednesday. <b>4</b>: Thursday.
+     * <b>5</b>: Friday. <b>6</b>: Saturday. <b>7</b>: Sunday. The default value is <b>0</b> (follows the system region).</li>
+     * </ul>
+     *
+     * **Format of the return value {@link ArkUI_AttributeItem}:**
+     * <ul>
+     * <li>value[0].i32: first day of the week.</li>
+     * </ul>
+     *
+     * @ingroup Calendarpicker
+     * @since 26.1.0
+     */
+    NODE_CALENDAR_PICKER_FIRST_DAY_OF_WEEK = 16008,
+
     /**
      * @brief Defines the color of the slider. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -9683,6 +9964,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_IMAGES = ARKUI_NODE_IMAGE_ANIMATOR * MAX_NODE_SCOPE_NUM,
+
     /**
      * @brief Playback status of the frame-by-frame animation. This attribute can be set, reset, and
      * obtained as required through APIs.
@@ -9702,6 +9984,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_STATE = 19001,
+
     /**
      * @brief Playback duration of the frame-by-frame animation. This attribute does not take effect
      * when a separate duration is set for any of the image frames. This attribute can be set, reset,
@@ -9720,6 +10003,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_DURATION = 19002,
+
     /**
      * @brief Playback direction of the frame-by-frame animation. This attribute can be set, reset, and
      * obtained as required through APIs.
@@ -9741,6 +10025,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_REVERSE = 19003,
+
     /**
      * @brief Whether the image size is fixed at the component size. This attribute can be set, reset,
      * and obtained as required through APIs.
@@ -9764,6 +10049,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_FIXED_SIZE = 19004,
+
     /**
      * @brief Status before and after execution of the frame-by-frame animation in the current playback
      * direction. This attribute can be set, reset, and obtained as required through APIs.
@@ -9784,6 +10070,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_FILL_MODE = 19005,
+
     /**
      * @brief Number of times that the frame-by-frame animation is played. This attribute can be set,
      * reset, and obtained as required through APIs.
@@ -9801,6 +10088,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_ITERATION = 19006,
+
     /**
      * @brief Defines the interpolation effect of the frame images, which mitigates aliasing during image scaling.
      * This attribute can be set, reset, and obtained as required through APIs.
@@ -10696,7 +10984,6 @@ typedef enum {
      * @since 26.1.0
      */
     NODE_TEXT_EDITOR_SHOW_UNDERLINE = 22038,
-
     /**
      * @brief Sets the color of the underline. This attribute can be set, reset, and obtained as required through APIs.
      * This attribute takes effect only after NODE_TEXT_EDITOR_SHOW_UNDERLINE is set to **1**.
@@ -10934,7 +11221,6 @@ typedef enum {
      * @since 26.1.0
      */
     NODE_TEXT_EDITOR_INPUT_FILTER = 22048,
-
     /**
      * @brief This interface is used to set whether to display the soft keyboard when the TextEditor component
      * obtains the focus.The interface for setting, resetting, and obtaining attributes is supported.
@@ -10977,7 +11263,6 @@ typedef enum {
      * @since 26.0.1
      */
     NODE_ARC_ALPHABET_INDEXER_ARRAY = MAX_NODE_SCOPE_NUM * ARKUI_NODE_ARC_ALPHABET_INDEXER,
-
     /**
      * @brief Defines the text color of the index item in the unselected state.
      * The attribute can be set, reset, and obtained as required through APIs.
@@ -10997,7 +11282,6 @@ typedef enum {
      * @since 26.0.1
      */
     NODE_ARC_ALPHABET_INDEXER_COLOR,
-
     /**
      * @brief Defines the text color of the index item in the selected state.
      * The attribute can be set, reset, and obtained as required through APIs.
@@ -11017,7 +11301,6 @@ typedef enum {
      * @since 26.0.1
      */
     NODE_ARC_ALPHABET_INDEXER_SELECTED_COLOR,
-
     /**
      * @brief Defines the text color of the popup.
      * The attribute can be set, reset, and obtained as required through APIs.
@@ -11314,6 +11597,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_SCROLL_BAR_DISPLAY_MODE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_SCROLL,
+
     /**
      * @brief Width of the scrollbar. This attribute can be set, reset, and obtained as required through APIs. {@link
      * List}, {@link Scroll}, and {@link WaterFlow} support this attribute since API version 12, and {@link Grid}
@@ -11334,6 +11618,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_SCROLL_BAR_WIDTH,
+
     /**
      * @brief Color of the scrollbar. This attribute can be set, reset, and obtained as required through APIs. {@link
      * List}, {@link Scroll}, and {@link WaterFlow} support this attribute since API version 12, and {@link Grid}
@@ -11354,6 +11639,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_SCROLL_BAR_COLOR,
+
     /**
      * @brief Scroll direction. This attribute can be set, reset, and obtained as required through APIs.
      * <br>The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -11406,6 +11692,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_SCROLL_EDGE_EFFECT,
+
     /**
      * @brief Whether to support scroll gestures. When this attribute is set to **0**, scrolling by finger or mouse is
      * not supported, but the scrolling controller API is not affected.
@@ -11427,6 +11714,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_SCROLL_ENABLE_SCROLL_INTERACTION,
+
     /**
      * @brief Friction coefficient. It applies only to gestures in the scrolling area, and it only indirectly affects
      * the scroll chaining during the inertial scrolling process.
@@ -11449,6 +11737,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_SCROLL_FRICTION,
+
     /**
      * @brief Scroll snapping mode of the {@link Scroll} component. This attribute can be set, reset, and obtained as
      * required through APIs. If both swipe-to-turn-pages and scroll snapping are set, scroll snapping takes effect
@@ -11516,6 +11805,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_SCROLL_NESTED_SCROLL,
+
     /**
      * @brief Position to scroll to for the {@link Scroll} component. This attribute can be set, reset, and obtained as
      * required through APIs.
@@ -12021,6 +12311,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_LIST_DIRECTION = MAX_NODE_SCOPE_NUM * ARKUI_NODE_LIST,
+
     /**
      * @brief Whether to pin the header to the top or the footer to the bottom in the {@link ListItemGroup} component.
      * It is used together with the **ListItemGroup** component. This attribute can be set, reset, and obtained as
@@ -12045,6 +12336,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_LIST_STICKY,
+
     /**
      * @brief Spacing between list items. This attribute can be set, reset, and obtained as required through APIs.
      * <br>The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -12063,6 +12355,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_LIST_SPACE,
+
     /**
      * @brief Adapter of the **List** component. This attribute can be set, reset, and obtained as required through
      * APIs.
@@ -12103,7 +12396,6 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_LIST_CACHED_COUNT,
-
     /**
      * @brief Scrolls to the item with the specified index. When **smooth** is set to **true**, all passed items are
      * loaded and counted in layout calculation. This may result in performance issues if a large number of items are
@@ -12191,6 +12483,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_LIST_INITIAL_INDEX = 1003008,
+
     /**
      * @brief Style of the divider for the list items. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -13167,6 +13460,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_LIST_ITEM_GROUP_SET_HEADER = MAX_NODE_SCOPE_NUM * ARKUI_NODE_LIST_ITEM_GROUP,
+
     /**
      * @brief Footer component of **ListItemGroup**. This attribute can be set, reset, and obtained as required through
      * APIs.
@@ -13186,6 +13480,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_LIST_ITEM_GROUP_SET_FOOTER,
+
     /**
      * @brief Style of the divider for the list items. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -13280,6 +13575,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_COLUMN_ALIGN_ITEMS = MAX_NODE_SCOPE_NUM * ARKUI_NODE_COLUMN,
+
     /**
      * @brief Vertical alignment mode of child components in the Column component. This attribute can be set, reset,
      * and obtained as required through APIs. This attribute is used when the vertical alignment mode of child
@@ -13395,6 +13691,7 @@ typedef enum {
      * @ingroup Layout
      */
     NODE_ROW_ALIGN_ITEMS = MAX_NODE_SCOPE_NUM * ARKUI_NODE_ROW,
+
     /**
      * @brief Horizontal alignment mode of child components in the **Row** component. This attribute can be set, reset,
      * and obtained as required through APIs. This attribute is used when the horizontal alignment mode of child
@@ -13549,6 +13846,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_REFRESH_REFRESHING = MAX_NODE_SCOPE_NUM * ARKUI_NODE_REFRESH,
+
     /**
      * @brief Custom content in the pull-down area. This attribute can be set and reset as required through APIs.
      * <br>The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute is as follows.
@@ -13561,6 +13859,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_REFRESH_CONTENT,
+
     /**
      * @brief Pull-down follow ratio. This attribute can be set, reset, and obtained as required through APIs.
      * <br>The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and the format of the
@@ -13580,6 +13879,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_REFRESH_PULL_DOWN_RATIO = 1009002,
+
     /**
      * @brief Pull-down offset that triggers refresh. This attribute can be set, reset, and obtained as required through
      * APIs.
@@ -13599,6 +13899,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_REFRESH_OFFSET = 1009003,
+
     /**
      * @brief Whether to initiate a refresh when the pull-down distance exceeds the value of {@link refreshOffset}. This
      * attribute can be set, reset, and obtained as required through APIs.
@@ -13619,6 +13920,7 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_REFRESH_PULL_TO_REFRESH = 1009004,
+
     /**
      * @brief Maximum pull-down distance for refreshing. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -13640,6 +13942,7 @@ typedef enum {
      * @since 20
      */
     NODE_REFRESH_MAX_PULL_DOWN_DISTANCE = 1009005,
+
     /**
      * @brief Whether to enable the pull-up-to-cancel gesture for refreshing operations. This attribute can be set,
      * reset, and obtained as required through APIs.
@@ -13682,7 +13985,6 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_WATER_FLOW_LAYOUT_DIRECTION = MAX_NODE_SCOPE_NUM * ARKUI_NODE_WATER_FLOW,
-
     /**
      * @brief Number of columns in the water flow layout. If this attribute is not set, one column is used by default.
      * This attribute can be set, reset, and obtained as required through APIs. For example, **'1fr 1fr 2fr'** indicates
@@ -13706,7 +14008,6 @@ typedef enum {
      * @ingroup Scrollable Container Component
      */
     NODE_WATER_FLOW_COLUMN_TEMPLATE,
-
     /**
      * @brief Number of rows in the water flow layout. If this attribute is not set, one row is used by default. This
      * attribute can be set, reset, and obtained as required through APIs. For example, **'1fr 1fr 2fr'** indicates
@@ -14009,7 +14310,6 @@ typedef enum {
      * @since 26.0.0
      */
     NODE_WATER_FLOW_SUPPORT_EMPTY_BRANCH_IN_LAZY_LOADING = 1010014,
-
     /**
      * @brief Sets the head display component of the waterfall component. The head is shown at the beginning of the main
      * axis, participating in the total size of the waterfall flow and the rollable boundary.
@@ -14034,7 +14334,6 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 26.1.0
      */
     NODE_WATER_FLOW_SET_HEADER = 1010015,
-
     /**
      * @brief Sets the tail display component of the waterfall component. The tail is shown at the end of the main axis,
      * participating in the total size of the waterfall flow and the rollable boundary.
@@ -14062,7 +14361,6 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 26.1.0
      */
     NODE_WATER_FLOW_SET_FOOTER = 1010016,
-
     /**
      * @brief For the head display assembly set by {@link NODE_WATER_FLOW_SET_HEADER} and the tail display assembly set by
      * {@link NODE_WATER_FLOW_SET_FOOTER}, set whether the head is ceiling-mounted and whether the tail is bottom-mounted.
@@ -14139,7 +14437,6 @@ The format of * as the return value of the attribute setting method parameter an
      * @ingroup Layout
      */
     NODE_RELATIVE_CONTAINER_BARRIER,
-
     /**
      * @brief Number of columns in the **Grid** component. If this attribute is not set, one column is used by default.
      * This attribute can be set, reset, and obtained as required through APIs. For example, **'1fr 1fr 2fr'** indicates
@@ -14163,7 +14460,6 @@ The format of * as the return value of the attribute setting method parameter an
      * @ingroup Scrollable Container Component
      */
     NODE_GRID_COLUMN_TEMPLATE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_GRID,
-
     /**
      * @brief Number of rows or the minimum row height in the **Grid** component. If this parameter is not set, one row
      * is used by default. This attribute can be set, reset, and obtained as required through APIs. For example, **'1fr
@@ -14679,71 +14975,6 @@ The format of * as the return value of the attribute setting method parameter an
      */
     NODE_TEXT_PICKER_COLUMN_WIDTHS = 15009,
     /**
-     * @brief Disabled date ranges of the calendar picker. This attribute can be set, reset, and obtained as
-     * required through APIs.
-     *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
-     * <ul>
-     * <li>.string: string representing the disabled date ranges. The format is "start_date,end_date" for each
-     * range, with multiple ranges separated by commas (,).<br>
-     * Format of the disabled date range: "1910-01-01,1910-12-31,2020-01-01,2020-12-31". Default value: empty
-     * string, indicating that no disabled date range is set.</li>
-     * </ul>
-     *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
-     * <ul>
-     * <li>.string: string representing the disabled date ranges. The format is "start_date,end_date" for each
-     * range, with multiple ranges separated by commas (,), for example,
-     * <b>"1910-01-01,1910-12-31"</b>.</li>
-     * </ul>
-     *
-     * @ingroup Calendarpicker
-     * @since 19
-     */
-    NODE_CALENDAR_PICKER_DISABLED_DATE_RANGE = 16006,
-
-    /**
-     * @brief Whether to highlight the current system date in the calendar picker. This attribute can be set,
-     * reset, and obtained as required through APIs.
-     *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
-     * <ul>
-     * <li>.value[0].i32: whether to highlight the current system date in the calendar picker. <b>1</b> to
-     * highlight; <b>0</b> otherwise.</li>
-     * </ul>
-     *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
-     * <ul>
-     * <li>.value[0].i32: whether the current system date is highlighted in the calendar picker.</li>
-     * </ul>
-     *
-     * @ingroup Calendarpicker
-     * @since 19
-     */
-    NODE_CALENDAR_PICKER_MARK_TODAY = 16007,
-
-    /**
-     * @brief Defines the first day of the week for the calendar picker.
-     * This attribute can be set, reset, and obtained as required through APIs.
-     *
-     * **Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:**
-     * <ul>
-     * <li>value[0].i32: first day of the week. The value range is [0, 7].
-     * <b>0</b>: follows the system region. <b>1</b>: Monday. <b>2</b>: Tuesday. <b>3</b>: Wednesday. <b>4</b>: Thursday.
-     * <b>5</b>: Friday. <b>6</b>: Saturday. <b>7</b>: Sunday. The default value is <b>0</b> (follows the system region).</li>
-     * </ul>
-     *
-     * **Format of the return value {@link ArkUI_AttributeItem}:**
-     * <ul>
-     * <li>value[0].i32: first day of the week.</li>
-     * </ul>
-     *
-     * @ingroup Calendarpicker
-     * @since 26.1.0
-     */
-    NODE_CALENDAR_PICKER_FIRST_DAY_OF_WEEK = 16008,
-
-    /**
      * @brief Defines the want used to start EmbeddedUIExtensionAbility.
      * This attribute can be set as required through APIs.
      *
@@ -14791,6 +15022,7 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 23
      */
     NODE_PICKER_OPTION_SELECTED_INDEX = MAX_NODE_SCOPE_NUM * ARKUI_NODE_PICKER,
+
     /**
      * @brief Defines whether to enable haptic feedback. This attribute can be set, reset, and obtained as
      * required through APIs.
@@ -14812,6 +15044,7 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 23
      */
     NODE_PICKER_ENABLE_HAPTIC_FEEDBACK = 1018001,
+
     /**
      * @brief Whether the picker supports looping. This attribute can be set, reset, and obtained as required
      * through APIs.
@@ -14838,6 +15071,7 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 23
      */
     NODE_PICKER_CAN_LOOP = 1018002,
+
     /**
      * @brief Picker indicator style. This attribute can be set, reset, and obtained as required through APIs.
      *
@@ -14865,6 +15099,7 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 23
      */
     NODE_PICKER_SELECTION_INDICATOR = 1018003,
+
     /**
      * @brief Number of displayed items in the <b>Picker</b> container. The semantics is the same as that of
      * {@link displayedItemCount} in {@link UIPickerComponent} on the ArkTS side. If this attribute is not set,
@@ -14912,6 +15147,34 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 26.0.0
      */
     NODE_PICKER_ITEM_HEIGHT = 1018005,
+
+    /**
+     * @brief Text style of the selected item of the <b>Picker</b> component. This property can be set, reset, and
+     * fetched on demand.
+     *
+     * ** Parameter format of {@link ArkUI_AttributeItem} when setting attributes: * *
+     * <ul>
+     * <li>.object: text style of the selected item. The parameter type is {@link ArkUI_PickerComponentTextStyle}.
+     * Use {@link OH_ArkUI_PickerComponentTextStyle_Create} to create an instance. Use
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetColor},
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetFontSize}, {@link OH_ArkUI_PickerComponentTextStyle_SetFontWeight},
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetMinFontSize},
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize},
+     * {@link OH_ArkUI_PickerComponentTextStyle_SetOverflow} After the attribute is set, pass the pointer to
+     * **.object**.
+     * After the setting is complete, call {@link OH_ArkUI_PickerComponentTextStyle_Dispose} to destroy the instance. If
+     * this parameter is not set, the default style is used. </li>
+     * </ul>
+     *
+     * ** Format of the return value {@link ArkUI_AttributeItem}: * *
+     * <ul>
+     * <li>.object: text style of the selected item. The parameter type is {@link ArkUI_PickerComponentTextStyle}. </li>
+     * </ul>
+     *
+     * @ingroup Picker[Container Slide Selector]
+     * @since 26.1.0
+     */
+    NODE_PICKER_SELECTED_TEXT_STYLE = 1018007,
 
     /**
      * @brief Crown sensitivity of the **ArcList** component, which can be set, reset, and obtained as required through
@@ -14977,7 +15240,6 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 26.0.0
      */
     NODE_ARC_LIST_CACHED_COUNT = 1019002,
-
     /**
      * @brief Scrolls to the list item corresponding to a specified index value. When the animation is enabled, all
      * passed list items are loaded and counted in layout calculation. This may result in performance issues if a large
@@ -15125,7 +15387,6 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 26.0.0
      */
     NODE_ARC_LIST_SCROLL_BAR_WIDTH = 1019009,
-
     /**
      * @brief Whether the **ArcList** component supports scroll gestures. This attribute can be set, reset, and obtained
      * as required through APIs. The format of the {@link ArkUI_AttributeItem} parameter for setting the attribute and
@@ -15296,34 +15557,6 @@ The format of * as the return value of the attribute setting method parameter an
      * @since 26.0.0
      */
     NODE_ARC_SCROLL_BAR_DISPLAY_MODE = 1021001,
-
-    /**
-     * @brief Text style of the selected item of the <b>Picker</b> component. This property can be set, reset, and
-     * fetched on demand.
-     *
-     * ** Parameter format of {@link ArkUI_AttributeItem} when setting attributes: * *
-     * <ul>
-     * <li>.object: text style of the selected item. The parameter type is {@link ArkUI_PickerComponentTextStyle}.
-     * Use {@link OH_ArkUI_PickerComponentTextStyle_Create} to create an instance. Use
-     * {@link OH_ArkUI_PickerComponentTextStyle_SetColor},
-     * {@link OH_ArkUI_PickerComponentTextStyle_SetFontSize}, {@link OH_ArkUI_PickerComponentTextStyle_SetFontWeight},
-     * {@link OH_ArkUI_PickerComponentTextStyle_SetMinFontSize},
-     * {@link OH_ArkUI_PickerComponentTextStyle_SetMaxFontSize},
-     * {@link OH_ArkUI_PickerComponentTextStyle_SetOverflow} After the attribute is set, pass the pointer to
-     * **.object**.
-     * After the setting is complete, call {@link OH_ArkUI_PickerComponentTextStyle_Dispose} to destroy the instance. If
-     * this parameter is not set, the default style is used. </li>
-     * </ul>
-     *
-     * ** Format of the return value {@link ArkUI_AttributeItem}: * *
-     * <ul>
-     * <li>.object: text style of the selected item. The parameter type is {@link ArkUI_PickerComponentTextStyle}. </li>
-     * </ul>
-     *
-     * @ingroup Picker[Container Slide Selector]
-     * @since 26.1.0
-     */
-    NODE_PICKER_SELECTED_TEXT_STYLE = 1018007,
 
     /**
      * @brief Defines the index of the child component currently displayed in the ArcSwiper.
@@ -15503,9 +15736,8 @@ The format of * as the return value of the attribute setting method parameter an
      * @ingroup Navigation Related Components
      * @since 26.0.1
      */
-    NODE_ARC_SWIPER_DISABLE_TRANSITION_ANIMATION,
+    NODE_ARC_SWIPER_DISABLE_TRANSITION_ANIMATION
 } ArkUI_NodeAttributeType;
-
 /**
  * @brief Define component event max args size.
  *
@@ -15546,10 +15778,8 @@ typedef struct {
 typedef struct {
     /** Pointer to the text content string in the text change event. */
     const char* pStr;
-
     /** Pointer to the extended string in the text change event, used to store additional text information. */
     const char* pExtendStr;
-
     /**
      * Numeric parameter value of the event, used to record the numeric information in the text change event.
      * The value range is [-2147483648, 2147483647].
@@ -15592,6 +15822,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_EVENT_ON_APPEAR,
+
     /**
      * @brief Unmount event. This event is triggered when the component is unmounted from the component tree and
      * disappears. \n
@@ -15638,6 +15869,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_EVENT_ON_AREA_CHANGE,
+
     /**
      * @brief Event of obtaining focus. This event is triggered when the component obtains the focus. \n
      * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -15647,6 +15879,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_ON_FOCUS,
+
     /**
      * @brief Event of losing focus. This event is triggered when the component loses the focus. \n
      * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -15656,6 +15889,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_ON_BLUR,
+
     /**
      * @brief Click event. This event is triggered when the component is clicked. \n
      * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -15683,6 +15917,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_ON_CLICK,
+
     /**
      * @brief Custom component event interception. This event is triggered when the component is touched. \n
      * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -15691,6 +15926,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_ON_TOUCH_INTERCEPT,
+
     /**
      * @brief Visible area change event. This event is triggered when the ratio of the component's visible area to its
      * total area is greater than or less than the threshold. Before registering the event, you need to use
@@ -15709,6 +15945,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_EVENT_ON_VISIBLE_AREA_CHANGE,
+
     /**
      * @brief Event triggered when the mouse pointer moves over or away from the component. \n
      * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -15723,6 +15960,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_ON_HOVER,
+
     /**
      * @brief Mouse event. This event is triggered when the component is clicked by a mouse device button or when the
      * mouse pointer moves within the component. \n
@@ -15732,6 +15970,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_ON_MOUSE,
+
     /**
      * @brief Attach event. This event is triggered when the component is attached to the component tree. \n
      * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -15741,6 +15980,7 @@ typedef enum {
      * @ingroup Interaction Event
      */
     NODE_EVENT_ON_ATTACH,
+
     /**
      * @brief Detach event. This event is triggered when the component is detached from the component tree. \n
      * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -15777,6 +16017,7 @@ typedef enum {
      * @ingroup Drag Event
      */
     NODE_ON_PRE_DRAG = 14,
+
     /**
      * @brief Event triggered when the user starts to drag an item. A drag operation is recognized only when the
      * dragged item is moved far enough. \n
@@ -15786,6 +16027,7 @@ typedef enum {
      * @ingroup Drag Event
      */
     NODE_ON_DRAG_START = 15,
+
     /**
      * @brief Event triggered when a dragged item enters the boundaries of the current component.
      *
@@ -15796,6 +16038,7 @@ typedef enum {
      * @ingroup Drag Event
      */
     NODE_ON_DRAG_ENTER = 16,
+
     /**
      * @brief Event triggered when a dragged item moves in the current component.
      *
@@ -15806,6 +16049,7 @@ typedef enum {
      * @ingroup Drag Event
      */
     NODE_ON_DRAG_MOVE = 17,
+
     /**
      * @brief Event triggered when a dragged item leaves the boundaries of the current component.
      *
@@ -15816,6 +16060,7 @@ typedef enum {
      * @ingroup Drag Event
      */
     NODE_ON_DRAG_LEAVE = 18,
+
     /**
      * @brief Event triggered when a dragged item is dropped on the current component. The component can obtain the
      * drag data for processing through the callback.
@@ -15827,6 +16072,7 @@ typedef enum {
      * @ingroup Drag Event
      */
     NODE_ON_DROP = 19,
+
     /**
      * @brief Event triggered when a drag operation ends. The drag source can obtain the drag result by registering
      * this callback.
@@ -15838,6 +16084,7 @@ typedef enum {
      * @ingroup Drag Event
      */
     NODE_ON_DRAG_END = 20,
+
     /**
      * @brief Event triggered when a key event occurs. The callback can be triggered during interactions with a focused
      * window using an external keyboard or other input device. \n
@@ -15849,6 +16096,7 @@ typedef enum {
      * @since 14
      */
     NODE_ON_KEY_EVENT = 21,
+
     /**
      * @brief Event triggered before the input method responds to the key action. If the return value of this callback
      * is <b>true</b>, the key event is considered consumed, and subsequent event callbacks (<b>keyboardShortcut</b>,
@@ -15862,6 +16110,7 @@ typedef enum {
      * @since 14
      */
     NODE_ON_KEY_PRE_IME = 22,
+
     /**
      * @brief Event triggered when the bound component receives a focus axis event after gaining focus. The event
      * callback is triggered by interactions with a joystick and a focused component. \n
@@ -16051,7 +16300,6 @@ typedef enum {
      * @since 24
      */
     NODE_ON_NEED_SOFTKEYBOARD = 36,
-
     /**
      * @brief This callback is invoked when the events and gestures on this node and
      * higher-priority nodes are collected. \n
@@ -16078,7 +16326,7 @@ typedef enum {
      * @since 26.1.0
      */
     NODE_ON_TOUCH_PAD_EVENT = 38,
- 
+
     /**
      * @brief Defines the interception event for touchpad event hit testing.
      *
@@ -16110,6 +16358,7 @@ typedef enum {
      * @ingroup Text Display
      */
     NODE_TEXT_ON_DETECT_RESULT_UPDATE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TEXT,
+
     /**
      * @brief Long-press event for the span component. This callback is triggered when the component is long-pressed.
      * When the event callback occurs, the {@link ArkUI_NodeEvent} object can be obtained from the
@@ -16197,6 +16446,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_ON_COMPLETE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_IMAGE,
+
     /**
      * @brief Image loading failure event.
      *
@@ -16212,6 +16462,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_ON_ERROR,
+
     /**
      * @brief SVG animation playback completion event.
      *
@@ -16223,6 +16474,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_ON_SVG_PLAY_FINISH,
+
     /**
      * @brief Event triggered during image download.
      *
@@ -16238,6 +16490,7 @@ typedef enum {
      * @ingroup Image
      */
     NODE_IMAGE_ON_DOWNLOAD_PROGRESS,
+
     /**
      * @brief Defines the event triggered when the toggle status changes.
      *
@@ -16252,6 +16505,7 @@ typedef enum {
      * @ingroup Toggle
      */
     NODE_TOGGLE_ON_CHANGE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TOGGLE,
+
     /**
      * @brief Defines the event triggered when the text input content changes.
      *
@@ -16266,6 +16520,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_ON_CHANGE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TEXT_INPUT,
+
     /**
      * @brief Event triggered when the **Enter** key on the keyboard is pressed for the **TextInput** component.
      *
@@ -16279,6 +16534,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_ON_SUBMIT,
+
     /**
      * @brief Event triggered when the cut button on the clipboard, which displays when the text box is long
      * pressed, is clicked.
@@ -16293,6 +16549,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_ON_CUT,
+
     /**
      * @brief Defines the event triggered when the paste button on the pasteboard, which displays when the text box
      * is long pressed, is clicked.
@@ -16314,6 +16571,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_INPUT_ON_PASTE,
+
     /**
      * @brief Event triggered when the text selection position changes.
      *
@@ -16561,6 +16819,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_ON_CHANGE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_TEXT_AREA,
+
     /**
      * @brief Defines the event triggered when the paste button on the pasteboard, which displays when the text box is
      * long pressed, is clicked.
@@ -16582,6 +16841,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_ON_PASTE,
+
     /**
      * @brief Event triggered when the text selection position changes.
      *
@@ -16596,6 +16856,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_ON_TEXT_SELECTION_CHANGE,
+
     /**
      * @brief Event triggered when matching with the regular expression specified by
      * **NODE_TEXT_AREA_INPUT_FILTER** fails.
@@ -16610,6 +16871,7 @@ typedef enum {
      * @ingroup Text Input
      */
     NODE_TEXT_AREA_ON_INPUT_FILTER_ERROR,
+
     /**
      * @brief Event triggered when the text content is scrolled.
      *
@@ -16973,6 +17235,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_EVENT_ON_START = MAX_NODE_SCOPE_NUM * ARKUI_NODE_IMAGE_ANIMATOR,
+
     /**
      * @brief Event triggered when the frame-by-frame animation playback is paused.
      *
@@ -16983,6 +17246,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_EVENT_ON_PAUSE = 19001,
+
     /**
      * @brief Event triggered when the frame-by-frame animation playback is repeated.
      *
@@ -16993,6 +17257,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_EVENT_ON_REPEAT = 19002,
+
     /**
      * @brief Event triggered when the frame-by-frame animation playback returns to the initial state.
      *
@@ -17003,6 +17268,7 @@ typedef enum {
      * @ingroup ImageAnimator
      */
     NODE_IMAGE_ANIMATOR_EVENT_ON_CANCEL = 19003,
+
     /**
      * @brief Event triggered when the frame-by-frame animation playback is complete or stopped.
      *
@@ -17459,6 +17725,7 @@ typedef enum {
      * @return Does not return or returns a number that sets the actual scroll distance of the scroll component.
      */
     NODE_SCROLL_EVENT_ON_WILL_SCROLL,
+
     /**
      * @brief Event triggered when the scrollable container scrolls. This event is triggered under the following
      * scenarios:
@@ -17478,6 +17745,7 @@ typedef enum {
      *
      */
     NODE_SCROLL_EVENT_ON_DID_SCROLL,
+
     /**
      * @brief Event triggered when the scrollable container starts scrolling. The **List**, **Scroll**, and **WaterFlow*
      * * components support this event since API version 12, and the **Grid** component supports this event since API
@@ -17582,7 +17850,6 @@ typedef enum {
      * @since 20
      */
     NODE_SCROLL_EVENT_ON_ZOOM_STOP,
-
     /**
      * @brief Event triggered when the user is about to drag the scrollable component.
      * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -17592,7 +17859,6 @@ typedef enum {
      * @since 21
      */
     NODE_SCROLL_EVENT_ON_WILL_START_DRAGGING = 1002013,
-
     /**
      * @brief Event triggered when the user ends dragging the scrollable component.
      * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -17603,7 +17869,6 @@ typedef enum {
      * @since 21
      */
     NODE_SCROLL_EVENT_ON_DID_STOP_DRAGGING = 1002014,
-
     /**
      * @brief Event triggered when the scrollable component's flinging animation is about to start.
      * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -17613,7 +17878,6 @@ typedef enum {
      * @since 21
      */
     NODE_SCROLL_EVENT_ON_WILL_START_FLING = 1002015,
-
     /**
      * @brief Event triggered when the scrollable component's flinging animation ends.
      * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
@@ -17623,7 +17887,6 @@ typedef enum {
      * @since 21
      */
     NODE_SCROLL_EVENT_ON_DID_STOP_FLING = 1002016,
-
     /**
      * @brief Event triggered when a child component of {@link ARKUI_NODE_LIST} enters or leaves the list display area.
      * This event is triggered in the following scenarios:
@@ -17659,6 +17922,7 @@ typedef enum {
      * @return Does not return or returns a number that sets the actual scroll distance of the scroll component. \n
      */
     NODE_LIST_ON_WILL_SCROLL,
+
     /**
      * @brief Event triggered when the {@link ARKUI_NODE_LIST} component scrolls. This event is triggered under the
      * following scenarios:
@@ -17731,6 +17995,102 @@ typedef enum {
     NODE_LIST_ITEM_ON_SELECT = MAX_NODE_SCOPE_NUM * ARKUI_NODE_LIST_ITEM,
 
     /**
+     * @brief Defines the event triggered when a child component enters or leaves the ArcList display area.
+     *
+     * Conditions for triggering the event:\n
+     * This event is triggered once when the list is initialized and when the index value of the first or last child
+     * component in the ArcList display area changes.\n
+     * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.\n
+     * {@link ArkUI_NodeComponentEvent} contains 3 parameters:\n
+     * <b>ArkUI_NodeComponentEvent.data[0].i32</b>: index value of the first child component in the ArcList display
+     * area.\n
+     * <b>ArkUI_NodeComponentEvent.data[1].i32</b>: index value of the last child component in the ArcList display
+     * area.\n
+     * <b>ArkUI_NodeComponentEvent.data[2].i32</b>: index value of the child component in the middle position of the
+     * ArcList display area.\n
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_SCROLL_INDEX = MAX_NODE_SCOPE_NUM * ARKUI_NODE_ARC_LIST,
+
+    /**
+     * @brief Event triggered when the **ArcList** component reaches the start position.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_REACH_START = 1019001,
+
+    /**
+     * @brief Event triggered when the **ArcList** component reaches the end position.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_REACH_END = 1019002,
+
+    /**
+     * @brief Event triggered when the **ArcList** component starts scrolling.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_SCROLL_START = 1019003,
+
+    /**
+     * @brief Event triggered when the **ArcList** component stops scrolling.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_SCROLL_STOP = 1019004,
+
+    /**
+     * @brief Event triggered when the **ArcList** component is about to scroll. This event is triggered in the
+     * following scenarios:
+     * <br>1. The **ArcList** component is about to scroll.
+     * <br>2. Scrolling is initiated by calling the controller API.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} contains the following parameters:
+     * <br>**ArkUI_NodeComponentEvent.data[0].f32**: distance of this scrolling, in vp. A positive value indicates
+     * that the content scrolls upwards, and a negative value indicates that the content scrolls downwards.
+     * <br>**ArkUI_NodeComponentEvent.data[1].i32**: current scroll state. The data type is
+     * {@link ArkUI_ScrollState}.
+     * <br>**ArkUI_NodeComponentEvent.data[2].i32**: scroll source. The parameter type is
+     * {@link ArkUI_ScrollSource}.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_WILL_SCROLL = 1019005,
+
+    /**
+     * @brief Event triggered when the **ArcList** component scrolls. This event is triggered in the following
+     * scenarios:
+     * <br>1. The **ArcList** component scrolls.
+     * <br>2. Scrolling is initiated by calling the controller API.
+     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
+     * {@link ArkUI_NodeComponentEvent}.
+     * <br>{@link ArkUI_NodeComponentEvent} contains the following parameters:
+     * <br>**ArkUI_NodeComponentEvent.data[0].f32**: scrolling distance of this frame, in vp. A positive value
+     * indicates that the content scrolls upwards, and a negative value indicates that the content scrolls
+     * downwards.
+     * <br>**ArkUI_NodeComponentEvent.data[1].i32**: current scroll state. The data type is
+     * {@link ArkUI_ScrollState}.
+     *
+     * @since 26.0.0
+     */
+    NODE_ARC_LIST_ON_DID_SCROLL = 1019006,
+    /**
      * @brief Event triggered when the refresh state of the **ARKUI_NODE_REFRESH** object changes. When the event
      * callback occurs, the union type in the {@link ArkUI_NodeEvent} object is {@link ArkUI_NodeComponentEvent}.
      * <br>{@link ArkUI_NodeComponentEvent} contains the following parameter:
@@ -17757,7 +18117,6 @@ typedef enum {
      *
      */
     NODE_REFRESH_ON_REFRESH,
-
     /**
      * @brief Event triggered when the pull-down distance of the **ARKUI_NODE_REFRESH** object changes. When the event
      * callback occurs, the union type in the {@link ArkUI_NodeEvent} object is {@link ArkUI_NodeComponentEvent}.
@@ -17889,6 +18248,7 @@ typedef enum {
      * @since 22
      */
     NODE_GRID_ON_SCROLL_BAR_UPDATE = 1013003,
+
     /**
      * @brief **ARKUI_NODE_GRID** component's child drag start event.
      * <br>This event is triggered in the following scenarios:
@@ -18022,6 +18382,7 @@ typedef enum {
      * @since 23
      */
     NODE_GRID_ITEM_ON_SELECT = MAX_NODE_SCOPE_NUM * ARKUI_NODE_GRID_ITEM,
+
     /**
      * @brief Defines the event triggered when an item is selected in the <b>ARKUI_NODE_PICKER</b> component.
      *
@@ -18034,6 +18395,7 @@ typedef enum {
      * @since 23
      */
     NODE_PICKER_EVENT_ON_CHANGE = MAX_NODE_SCOPE_NUM * ARKUI_NODE_PICKER,
+
     /**
      * @brief Event triggered when an item is selected in the <b>Picker</b> container and the scrolling
      * stops.
@@ -18046,103 +18408,6 @@ typedef enum {
      * @since 23
      */
     NODE_PICKER_EVENT_ON_SCROLL_STOP = 1018001,
-
-    /**
-     * @brief Defines the event triggered when a child component enters or leaves the ArcList display area.
-     *
-     * Conditions for triggering the event:\n
-     * This event is triggered once when the list is initialized and when the index value of the first or last child
-     * component in the ArcList display area changes.\n
-     * When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.\n
-     * {@link ArkUI_NodeComponentEvent} contains 3 parameters:\n
-     * <b>ArkUI_NodeComponentEvent.data[0].i32</b>: index value of the first child component in the ArcList display
-     * area.\n
-     * <b>ArkUI_NodeComponentEvent.data[1].i32</b>: index value of the last child component in the ArcList display
-     * area.\n
-     * <b>ArkUI_NodeComponentEvent.data[2].i32</b>: index value of the child component in the middle position of the
-     * ArcList display area.\n
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_SCROLL_INDEX = MAX_NODE_SCOPE_NUM * ARKUI_NODE_ARC_LIST,
-
-    /**
-     * @brief Event triggered when the **ArcList** component reaches the start position.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_REACH_START = 1019001,
-
-    /**
-     * @brief Event triggered when the **ArcList** component reaches the end position.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_REACH_END = 1019002,
-
-    /**
-     * @brief Event triggered when the **ArcList** component starts scrolling.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_SCROLL_START = 1019003,
-
-    /**
-     * @brief Event triggered when the **ArcList** component stops scrolling.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} does not contain parameters.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_SCROLL_STOP = 1019004,
-
-    /**
-     * @brief Event triggered when the **ArcList** component is about to scroll. This event is triggered in the
-     * following scenarios:
-     * <br>1. The **ArcList** component is about to scroll.
-     * <br>2. Scrolling is initiated by calling the controller API.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} contains the following parameters:
-     * <br>**ArkUI_NodeComponentEvent.data[0].f32**: distance of this scrolling, in vp. A positive value indicates
-     * that the content scrolls upwards, and a negative value indicates that the content scrolls downwards.
-     * <br>**ArkUI_NodeComponentEvent.data[1].i32**: current scroll state. The data type is
-     * {@link ArkUI_ScrollState}.
-     * <br>**ArkUI_NodeComponentEvent.data[2].i32**: scroll source. The parameter type is
-     * {@link ArkUI_ScrollSource}.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_WILL_SCROLL = 1019005,
-
-    /**
-     * @brief Event triggered when the **ArcList** component scrolls. This event is triggered in the following
-     * scenarios:
-     * <br>1. The **ArcList** component scrolls.
-     * <br>2. Scrolling is initiated by calling the controller API.
-     * <br>When the event callback occurs, the union type in the {@link ArkUI_NodeEvent} object is
-     * {@link ArkUI_NodeComponentEvent}.
-     * <br>{@link ArkUI_NodeComponentEvent} contains the following parameters:
-     * <br>**ArkUI_NodeComponentEvent.data[0].f32**: scrolling distance of this frame, in vp. A positive value
-     * indicates that the content scrolls upwards, and a negative value indicates that the content scrolls
-     * downwards.
-     * <br>**ArkUI_NodeComponentEvent.data[1].i32**: current scroll state. The data type is
-     * {@link ArkUI_ScrollState}.
-     *
-     * @since 26.0.0
-     */
-    NODE_ARC_LIST_ON_DID_SCROLL = 1019006,
 
     /**
      * @brief Defines the event triggered when the index of the currently displayed element of this
@@ -18216,7 +18481,7 @@ typedef enum {
      * @ingroup Navigation Related Components
      * @since 26.0.1
      */
-    NODE_ARC_SWIPER_EVENT_ON_GESTURE_SWIPE,
+    NODE_ARC_SWIPER_EVENT_ON_GESTURE_SWIPE
 } ArkUI_NodeEventType;
 
 /**
@@ -18367,6 +18632,17 @@ ArkUI_TouchTestInfo* OH_ArkUI_NodeEvent_GetTouchTestInfo(ArkUI_NodeEvent* nodeEv
 OH_ArkUI_TextEditorChangeEvent* OH_ArkUI_NodeEvent_GetTextEditorOnWillChangeEvent(ArkUI_NodeEvent* event);
 
 /**
+ * @brief Obtains the **ArkUI_GestureCollectInterceptInfo** object from a specified **ArkUI_NodeEvent** object.
+ *
+ * @param nodeEvent Pointer to the **ArkUI_NodeEvent** object.
+ * @return Pointer to the **ArkUI_GestureCollectInterceptInfo** object. This return value is valid only during the
+ *     callback and does not need to be released.<br>**null** is returned if the input parameter is invalid or is not
+ *     the gesture collection interception information.
+ * @since 26.0.0
+ */
+ArkUI_GestureCollectInterceptInfo* OH_ArkUI_NodeEvent_GetGestureCollectInterceptInfo(ArkUI_NodeEvent* nodeEvent);
+
+/**
  * @brief Enumerates the flags passed to indicate the need to re-execute measurement, layout, or rendering when a
  * custom component calls the <b>::markDirty</b> API.
  *
@@ -18382,8 +18658,9 @@ typedef enum {
 
     /** Re-layout. */
     NODE_NEED_LAYOUT,
+
     /** Re-rendering. */
-    NODE_NEED_RENDER,
+    NODE_NEED_RENDER
 } ArkUI_NodeDirtyFlag;
 
 /**
@@ -18421,14 +18698,18 @@ typedef struct ArkUI_NodeAdapterEvent ArkUI_NodeAdapterEvent;
 typedef enum {
     /** This event occurs when the component is attached to the adapter. */
     NODE_ADAPTER_EVENT_WILL_ATTACH_TO_NODE = 1,
+
     /** This event occurs when the component is detached from the adapter. */
     NODE_ADAPTER_EVENT_WILL_DETACH_FROM_NODE = 2,
+
     /** This event occurs when the adapter obtains the unique ID of the new element to add. */
     NODE_ADAPTER_EVENT_ON_GET_NODE_ID = 3,
+
     /** This event occurs when the adapter obtains the content of the new element to add. */
     NODE_ADAPTER_EVENT_ON_ADD_NODE_TO_ADAPTER = 4,
+
     /** This event occurs when the adapter removes an element. */
-    NODE_ADAPTER_EVENT_ON_REMOVE_NODE_FROM_ADAPTER = 5,
+    NODE_ADAPTER_EVENT_ON_REMOVE_NODE_FROM_ADAPTER = 5
 } ArkUI_NodeAdapterEventType;
 
 /**
@@ -18700,7 +18981,6 @@ typedef struct {
      * @since 12
      */
     void (*disposeNode)(ArkUI_NodeHandle node);
-
     /**
      * @brief Attaches a component to a parent node. This API is used for node operations, and you are advised to call
      * this API in the main thread.
@@ -18771,7 +19051,6 @@ typedef struct {
      * @since 12
      */
     int32_t (*insertChildBefore)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child, ArkUI_NodeHandle sibling);
-
     /**
      * @brief Attaches a component to a parent node, with the position specified by **position**. This API is used for
      * node operations, and you are advised to call this API in the main thread.
@@ -18913,7 +19192,6 @@ typedef struct {
      * @since 12
      */
     uint32_t (*getTotalChildCount)(ArkUI_NodeHandle node);
-
     /**
      * @brief Obtains the child node at the specified index.
      *
@@ -19333,8 +19611,9 @@ int32_t OH_ArkUI_NodeCustomEvent_GetCustomSpanDrawInfo(
 typedef enum {
     /** Attach event. */
     NODE_CONTENT_EVENT_ON_ATTACH_TO_WINDOW = 0,
+
     /** Detach event. */
-    NODE_CONTENT_EVENT_ON_DETACH_FROM_WINDOW = 1,
+    NODE_CONTENT_EVENT_ON_DETACH_FROM_WINDOW = 1
 } ArkUI_NodeContentEventType;
 
 /**
@@ -19346,10 +19625,11 @@ typedef enum {
      * @error Operation successful.
      */
     ARKUI_INSPECTOR_NATIVE_RESULT_SUCCESSFUL = 0,
+
     /**
      * @error Parameter error.
      */
-    ARKUI_INSPECTOR_NATIVE_RESULT_BAD_PARAMETER = -1,
+    ARKUI_INSPECTOR_NATIVE_RESULT_BAD_PARAMETER = -1
 } ArkUI_InspectorErrorCode;
 
 /**
@@ -19813,23 +20093,6 @@ int32_t OH_ArkUI_NodeUtils_GetAttachedNodeHandleById(const char* id, ArkUI_NodeH
 int32_t OH_ArkUI_NodeUtils_MoveTo(ArkUI_NodeHandle node, ArkUI_NodeHandle target_parent, int32_t index);
 
 /**
- * @brief Triggers the node attribute update in this frame.
- *
- * If the attributes of the current node are modified after the build phase, these changes do not take effect
- * immediately but are deferred for batch processing in the next frame.
- *
- * This API forces immediate node updates within the current frame, ensuring that rendering effects are applied
- * synchronously.
- *
- * @param node Node whose attributes are to be updated.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- * @since 21
- */
-int32_t OH_ArkUI_NativeModule_InvalidateAttributes(ArkUI_NodeHandle node);
-
-/**
  * @brief Sets the cross-language option for the target node.
  *
  * @param node Pointer to the target node.
@@ -19866,7 +20129,6 @@ int32_t OH_ArkUI_NodeUtils_GetCrossLanguageOption(ArkUI_NodeHandle node, ArkUI_C
  */
 int32_t OH_ArkUI_RegisterLayoutCallbackOnNodeHandle(ArkUI_NodeHandle node,
     void* userData, void (*onLayoutCompleted)(void* userData));
-
 
 /**
  * @brief Registers a drawing completion callback function for a specific node.
@@ -19958,51 +20220,6 @@ int32_t OH_ArkUI_GetNodeSnapshotSizeLimitation(int32_t* maxWidth, int32_t* maxHe
 int32_t OH_ArkUI_NodeUtils_GetPositionToParent(ArkUI_NodeHandle node, ArkUI_IntOffset* globalOffset);
 
 /**
- * @brief Adds the polymorphic style states supported by the component. To handle states efficiently, specify the
- * states of interest and their corresponding handlers. When a state of interest occurs, the handler will be executed.
- * You can adjust the UI style based on the current state within the callback. If this API is called multiple times on
- * the same node, the last set of states and handlers will take precedence. Some component types have default system
- * handling for certain states. For example, the **Button** component has a default style effect for the PRESSED state.
- * When custom state handling is implemented on such components, the default style effect will be applied first,
- * followed by the custom style changes, resulting in a combined effect. To disable the default style effects, set
- * **excludeInner** to **true**, if this is allowed by the system implementation. When this API is called, the provided
- * handler function will be executed immediately. There is no need to explicitly register a listener for the NORMAL
- * state. Once a non-NORMAL state is registered, the system will automatically notify your application when the state
- * changes back to NORMAL.
- *
- * @param node Target node.
- * @param uiStates Target UI states to be handled on the node. The combination of all target UI states can be
- *     calculated using the **\|** operator. Example: targetUIStates = ArkUI_UIState::PRESSED \| ArkUI_UIState::FOCUSED
- * @param statesChangeHandler Handler for UI state changes. It returns the current UI status. The value is the result
- *     of combining all current state enum values using the **\|** operator. You can determine the state using the
- *     **&** operator. Example: **if (currentStates & ArkUI_UIState::PRESSED == ArkUI_UIState::PRESSED)**. However, for
- *     checking the normal state, use the equality operator directly. Example:
- *     **if (currentStates == ArkUI_UIState::NORMAL)**.
- * @param excludeInner Whether to disable the default state styles. **true**: Disable the default state styles.
- *     **false**: Do not disable the default state styles.
- * @param userData Pointer to the custom data used in the **onDrawCompleted** callback.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- * @since 20
- */
-ArkUI_ErrorCode OH_ArkUI_AddSupportedUIStates(ArkUI_NodeHandle node, int32_t uiStates,
-    void (statesChangeHandler)(int32_t currentStates, void* userData), bool excludeInner, void* userData);
-
-/**
- * @brief Removes registered UI states. When all states registered using **OH_ArkUI_AddSupportedUIStates** are removed,
- * the registered **stateChangeHandler** will no longer be executed.
- *
- * @param node Target node.
- * @param uiStates Target UI states to be removed.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- * @since 20
- */
-ArkUI_ErrorCode OH_ArkUI_RemoveSupportedUIStates(ArkUI_NodeHandle node, int32_t uiStates);
-
-/**
  * @brief Executes the specified callback in the target UI context. For the implementation example, see Ensuring
  * Multi-Instance Functionality in the NDK.
  *
@@ -20018,19 +20235,6 @@ ArkUI_ErrorCode OH_ArkUI_RemoveSupportedUIStates(ArkUI_NodeHandle node, int32_t 
  * @since 20
  */
 int32_t OH_ArkUI_RunTaskInScope(ArkUI_ContextHandle uiContext, void* userData, void(*callback)(void* userData));
-
-/**
- * @brief Obtain a node by its unique ID.
- *
- * @param uniqueId Unique ID of the target node.
- * @param node Pointer to the target node.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- *     <br>Returns {@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} if C API initialization failed.
- * @since 20
- */
-int32_t OH_ArkUI_NodeUtils_GetNodeHandleByUniqueId(const uint32_t uniqueId, ArkUI_NodeHandle* node);
 
 /**
  * @brief Obtains the unique ID of the target node.
@@ -20093,91 +20297,19 @@ int32_t OH_ArkUI_NativeModule_AdoptChild(ArkUI_NodeHandle node, ArkUI_NodeHandle
 int32_t OH_ArkUI_NativeModule_RemoveAdoptedChild(ArkUI_NodeHandle node, ArkUI_NodeHandle child);
 
 /**
- * @brief Sets the color inversion algorithm for the component and instance. For details, see Using Color Inversion for
- * Quick Dark Mode Adaptation.
+ * @brief Obtains the root node of the page of a specified instance.
  *
- * @param uiContext Pointer to the UI instance object.<br>  If the value is **null**, this function applies to the
- *     entire application process.
- * @param forceDark Whether to use the color inversion capability. **true** to use; **false** otherwise.
- * @param nodeType Component scope where the color inversion capability takes effect.<br>   **ARKUI_NODE_UNDEFINED**
- *     indicates that the setting takes effect for all component types.
- * @param colorInvertFunc Pointer to the custom color inversion algorithm function.<br> If the value is **nullptr**,
- *     the default color inversion algorithm is used for the component, that is, the three primary colors are inverted.
+ * @param context Pointer to the UI instance object.
+ * @param rootNode Handle to the target root node. If the page corresponding to the context does not have a root node,
+ *     this parameter is set to null.
  * @return Result code.
  *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} if a C API initialization error occurs.
- *     <br>Returns {@link ARKUI_ERROR_CODE_FORCE_DARK_CONFIG_INVALID} if the input parameter of the color inversion
- *         capability is incorrect.
- * @since 20
- */
-int32_t OH_ArkUI_SetForceDarkConfig(ArkUI_ContextHandle uiContext, bool forceDark, ArkUI_NodeType nodeType,
-    uint32_t (*colorInvertFunc)(uint32_t color));
-
-/**
- * @brief Registers a basic event callback for the target node.
- *
- * Currently, the following event types are supported: **NODE_ON_CLICK_EVENT**, **NODE_TOUCH_EVENT**,
- * **NODE_EVENT_ON_APPEAR**, **NODE_EVENT_ON_DISAPPEAR**, **NODE_ON_KEY_EVENT**, **NODE_ON_FOCUS**, **NODE_ON_BLUR**,
- * **NODE_ON_HOVER**, **NODE_ON_MOUSE**, and **NODE_ON_SIZE_CHANGE**. For details, see
- * {@link ArkUI_NodeEventType}.
- *
- * @param node Target node.
- * @param eventType Event type.
- * @param userData Pointer to the user-defined data for processing custom data within the callback function. You are
- *     responsible for ensuring the validity of the data when the custom function is executed.
- * @param callback Pointer to the user-defined callback function.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} if C API initialization failed.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} if an instance error occurs.
  *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NODE_UNSUPPORTED_EVENT_TYPE} if the event type is not supported.
- * @since 21
+ * @since 24
  */
-int32_t OH_ArkUI_NativeModule_RegisterCommonEvent(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType,
-    void* userData, void (*callback)(ArkUI_NodeEvent* event));
-
-/**
- * @brief Unregisters the basic event callback for the target node.
- *
- * For details about the supported event types, see {@link OH_ArkUI_NativeModule_RegisterCommonEvent}.
- *
- * @param node Target node.
- * @param eventType Event type.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NODE_UNSUPPORTED_EVENT_TYPE} if the event type is not supported.
- * @since 21
- */
-int32_t OH_ArkUI_NativeModule_UnregisterCommonEvent(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType);
-
-/**
- * @brief Registers a basic event callback for visible area changes with a constrained callback interval.
- *
- * @param node Target node.
- * @param ratios Pointer to the array of threshold ratios, representing the visible area of the component.
- * @param size Size of the array of threshold ratios.
- * @param expectedUpdateInterval Expected calculation interval.
- * @param userData Pointer to the user-defined data for processing custom data within the callback function. You are
- *     responsible for ensuring the validity of the data when the custom function is executed.
- * @param callback Pointer to the user-defined callback function.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- * @since 21
- */
-int32_t OH_ArkUI_NativeModule_RegisterCommonVisibleAreaApproximateChangeEvent(ArkUI_NodeHandle node, float* ratios,
-    int32_t size, float expectedUpdateInterval, void* userData, void (*callback)(ArkUI_NodeEvent* event));
-
-/**
- * @brief Unregisters the basic event callback for visible area changes with a constrained callback interval.
- *
- * @param node Target node.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- * @since 21
- */
-int32_t OH_ArkUI_NativeModule_UnregisterCommonVisibleAreaApproximateChangeEvent(ArkUI_NodeHandle node);
+int32_t OH_ArkUI_NativeModule_GetPageRootNodeHandleByContext(ArkUI_ContextHandle context, ArkUI_NodeHandle* rootNode);
 
 /**
  * @brief Converts the coordinates of a point from the coordinate system of a specified node to that of the current
@@ -20226,15 +20358,83 @@ int32_t OH_ArkUI_NativeModule_ConvertPositionFromWindow(ArkUI_NodeHandle targetN
     ArkUI_IntOffset* localPosition);
 
 /**
- * @brief Stops the page turning animation that is being executed on the specified **Swiper** node.
+ * @brief Obtain a node by its unique ID.
  *
- * @param node Specified node.
+ * @param uniqueId Unique ID of the target node.
+ * @param node Pointer to the target node.
  * @return Result code.
  *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
  *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- * @since 22
+ *     <br>Returns {@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} if C API initialization failed.
+ * @since 20
  */
-int32_t OH_ArkUI_Swiper_FinishAnimation(ArkUI_NodeHandle node);
+int32_t OH_ArkUI_NodeUtils_GetNodeHandleByUniqueId(const uint32_t uniqueId, ArkUI_NodeHandle* node);
+
+/**
+ * @brief Sets the color inversion algorithm for the component and instance. For details, see Using Color Inversion for
+ * Quick Dark Mode Adaptation.
+ *
+ * @param uiContext Pointer to the UI instance object.<br>  If the value is **null**, this function applies to the
+ *     entire application process.
+ * @param forceDark Whether to use the color inversion capability. **true** to use; **false** otherwise.
+ * @param nodeType Component scope where the color inversion capability takes effect.<br>   **ARKUI_NODE_UNDEFINED**
+ *     indicates that the setting takes effect for all component types.
+ * @param colorInvertFunc Pointer to the custom color inversion algorithm function.<br> If the value is **nullptr**,
+ *     the default color inversion algorithm is used for the component, that is, the three primary colors are inverted.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} if a C API initialization error occurs.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_FORCE_DARK_CONFIG_INVALID} if the input parameter of the color inversion
+ *         capability is incorrect.
+ * @since 20
+ */
+int32_t OH_ArkUI_SetForceDarkConfig(ArkUI_ContextHandle uiContext, bool forceDark, ArkUI_NodeType nodeType,
+    uint32_t (*colorInvertFunc)(uint32_t color));
+
+/**
+ * @brief Adds the polymorphic style states supported by the component. To handle states efficiently, specify the
+ * states of interest and their corresponding handlers. When a state of interest occurs, the handler will be executed.
+ * You can adjust the UI style based on the current state within the callback. If this API is called multiple times on
+ * the same node, the last set of states and handlers will take precedence. Some component types have default system
+ * handling for certain states. For example, the **Button** component has a default style effect for the PRESSED state.
+ * When custom state handling is implemented on such components, the default style effect will be applied first,
+ * followed by the custom style changes, resulting in a combined effect. To disable the default style effects, set
+ * **excludeInner** to **true**, if this is allowed by the system implementation. When this API is called, the provided
+ * handler function will be executed immediately. There is no need to explicitly register a listener for the NORMAL
+ * state. Once a non-NORMAL state is registered, the system will automatically notify your application when the state
+ * changes back to NORMAL.
+ *
+ * @param node Target node.
+ * @param uiStates Target UI states to be handled on the node. The combination of all target UI states can be
+ *     calculated using the **\|** operator. Example: targetUIStates = ArkUI_UIState::PRESSED \| ArkUI_UIState::FOCUSED
+ * @param statesChangeHandler Handler for UI state changes. It returns the current UI status. The value is the result
+ *     of combining all current state enum values using the **\|** operator. You can determine the state using the
+ *     **&** operator. Example: **if (currentStates & ArkUI_UIState::PRESSED == ArkUI_UIState::PRESSED)**. However, for
+ *     checking the normal state, use the equality operator directly. Example:
+ *     **if (currentStates == ArkUI_UIState::NORMAL)**.
+ * @param excludeInner Whether to disable the default state styles. **true**: Disable the default state styles.
+ *     **false**: Do not disable the default state styles.
+ * @param userData Pointer to the custom data used in the **onDrawCompleted** callback.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 20
+ */
+ArkUI_ErrorCode OH_ArkUI_AddSupportedUIStates(ArkUI_NodeHandle node, int32_t uiStates,
+    void (statesChangeHandler)(int32_t currentStates, void* userData), bool excludeInner, void* userData);
+
+/**
+ * @brief Removes registered UI states. When all states registered using **OH_ArkUI_AddSupportedUIStates** are removed,
+ * the registered **stateChangeHandler** will no longer be executed.
+ *
+ * @param node Target node.
+ * @param uiStates Target UI states to be removed.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 20
+ */
+ArkUI_ErrorCode OH_ArkUI_RemoveSupportedUIStates(ArkUI_NodeHandle node, int32_t uiStates);
 
 /**
  * @brief Submits the **asyncUITask** function to a non-UI thread provided by the ArkUI framework for execution. After
@@ -20277,52 +20477,6 @@ int32_t OH_ArkUI_PostAsyncUITask(ArkUI_ContextHandle context, void* asyncUITaskD
 int32_t OH_ArkUI_PostUITask(ArkUI_ContextHandle context, void* taskData, void (*task)(void* taskData));
 
 /**
- * @brief Sets the visibility of the menu bar.
- *
- * @param uiContext ArkUI context handle, which specifies the context of the ArkUI container.
- * @param visible Whether the menu bar is visible. The value **true** indicates that the menu bar is visible, and
- *     **false** indicates the opposite.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} if an instance error occurs (for example, the
- *         **uiContext** pointer is null, the container cannot be obtained through **uiContext**, or **uiContext** does
- *         not belong to atomic services).
- * @since 23
- */
-int32_t OH_ArkUI_NativeModule_AtomicServiceMenuBarSetVisible(ArkUI_ContextHandle uiContext, bool visible);
-
-/**
- * @brief Registers a callback for listening for component size and area changes. This API can be called for a valid
- * {@link ArkUI_NodeHandle} node at any time. The newly registered callback will replace the previously registered
- * callback for this event and take effect from the next frame. When the callback is no longer needed, use
- * {@link OH_ArkUI_NativeModule_UnregisterCommonAreaApproximateChangeEvent} to unregister it. Otherwise, the callback
- * will be automatically unregistered when the node is released.
- *
- * @param node {@link ArkUI_NodeHandle} pointer.
- * @param expectedUpdateInterval Interval at which the callback is triggered by the expected calculation area change,
- *     in ms.
- * @param userData Pointer to the custom data.
- * @param callback Pointer to the event callback.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- * @since 26.0.0
- */
-int32_t OH_ArkUI_NativeModule_RegisterCommonAreaApproximateChangeEvent(ArkUI_NodeHandle node,
-    float expectedUpdateInterval, void* userData, void (*callback)(ArkUI_NodeEvent* event));
-
-/**
- * @brief Unregisters the callback for listening for component size and area changes.
- *
- * @param node {@link ArkUI_NodeHandle} pointer.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- * @since 26.0.0
- */
-int32_t OH_ArkUI_NativeModule_UnregisterCommonAreaApproximateChangeEvent(ArkUI_NodeHandle node);
-
-/**
  * @brief Submits the **task** function to the UI thread for execution. The thread calling this API will block until
  * the **task** function completes execution. Calling this API from the UI thread is equivalent to synchronously
  * calling the **task** function.
@@ -20346,6 +20500,86 @@ int32_t OH_ArkUI_NativeModule_UnregisterCommonAreaApproximateChangeEvent(ArkUI_N
  * @since 22
  */
 int32_t OH_ArkUI_PostUITaskAndWait(ArkUI_ContextHandle context, void* taskData, void (*task)(void* taskData));
+
+/**
+ * @brief Registers a basic event callback for the target node.
+ *
+ * Currently, the following event types are supported: **NODE_ON_CLICK_EVENT**, **NODE_TOUCH_EVENT**,
+ * **NODE_EVENT_ON_APPEAR**, **NODE_EVENT_ON_DISAPPEAR**, **NODE_ON_KEY_EVENT**, **NODE_ON_FOCUS**, **NODE_ON_BLUR**,
+ * **NODE_ON_HOVER**, **NODE_ON_MOUSE**, and **NODE_ON_SIZE_CHANGE**. For details, see
+ * {@link ArkUI_NodeEventType}.
+ *
+ * @param node Target node.
+ * @param eventType Event type.
+ * @param userData Pointer to the user-defined data for processing custom data within the callback function. You are
+ *     responsible for ensuring the validity of the data when the custom function is executed.
+ * @param callback Pointer to the user-defined callback function.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NODE_UNSUPPORTED_EVENT_TYPE} if the event type is not supported.
+ * @since 21
+ */
+int32_t OH_ArkUI_NativeModule_RegisterCommonEvent(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType,
+    void* userData, void (*callback)(ArkUI_NodeEvent* event));
+
+/**
+ * @brief Unregisters the basic event callback for the target node.
+ *
+ * For details about the supported event types, see {@link OH_ArkUI_NativeModule_RegisterCommonEvent}.
+ *
+ * @param node Target node.
+ * @param eventType Event type.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NODE_UNSUPPORTED_EVENT_TYPE} if the event type is not supported.
+ * @since 21
+ */
+int32_t OH_ArkUI_NativeModule_UnregisterCommonEvent(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType);
+
+/**
+ * @brief Triggers the node attribute update in this frame.
+ *
+ * If the attributes of the current node are modified after the build phase, these changes do not take effect
+ * immediately but are deferred for batch processing in the next frame.
+ *
+ * This API forces immediate node updates within the current frame, ensuring that rendering effects are applied
+ * synchronously.
+ *
+ * @param node Node whose attributes are to be updated.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 21
+ */
+int32_t OH_ArkUI_NativeModule_InvalidateAttributes(ArkUI_NodeHandle node);
+
+/**
+ * @brief Stops the page turning animation that is being executed on the specified **Swiper** node.
+ *
+ * @param node Specified node.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 22
+ */
+int32_t OH_ArkUI_Swiper_FinishAnimation(ArkUI_NodeHandle node);
+
+/**
+ * @brief Sets the visibility of the menu bar.
+ *
+ * @param uiContext ArkUI context handle, which specifies the context of the ArkUI container.
+ * @param visible Whether the menu bar is visible. The value **true** indicates that the menu bar is visible, and
+ *     **false** indicates the opposite.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} if an instance error occurs (for example, the
+ *         **uiContext** pointer is null, the container cannot be obtained through **uiContext**, or **uiContext** does
+ *         not belong to atomic services).
+ * @since 23
+ */
+int32_t OH_ArkUI_NativeModule_AtomicServiceMenuBarSetVisible(ArkUI_ContextHandle uiContext, bool visible);
 
 /**
  * @brief Starts a simulated drag on a **Swiper** node. {@link OH_ArkUI_Swiper_FakeDragBy} can be used to simulate a
@@ -20430,6 +20664,66 @@ int32_t OH_ArkUI_Swiper_ShowPrevious(ArkUI_NodeHandle node);
 int32_t OH_ArkUI_Swiper_ShowNext(ArkUI_NodeHandle node);
 
 /**
+ * @brief Registers a basic event callback for visible area changes with a constrained callback interval.
+ *
+ * @param node Target node.
+ * @param ratios Pointer to the array of threshold ratios, representing the visible area of the component.
+ * @param size Size of the array of threshold ratios.
+ * @param expectedUpdateInterval Expected calculation interval.
+ * @param userData Pointer to the user-defined data for processing custom data within the callback function. You are
+ *     responsible for ensuring the validity of the data when the custom function is executed.
+ * @param callback Pointer to the user-defined callback function.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 21
+ */
+int32_t OH_ArkUI_NativeModule_RegisterCommonVisibleAreaApproximateChangeEvent(ArkUI_NodeHandle node, float* ratios,
+    int32_t size, float expectedUpdateInterval, void* userData, void (*callback)(ArkUI_NodeEvent* event));
+
+/**
+ * @brief Unregisters the basic event callback for visible area changes with a constrained callback interval.
+ *
+ * @param node Target node.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 21
+ */
+int32_t OH_ArkUI_NativeModule_UnregisterCommonVisibleAreaApproximateChangeEvent(ArkUI_NodeHandle node);
+
+/**
+ * @brief Registers a callback for listening for component size and area changes. This API can be called for a valid
+ * {@link ArkUI_NodeHandle} node at any time. The newly registered callback will replace the previously registered
+ * callback for this event and take effect from the next frame. When the callback is no longer needed, use
+ * {@link OH_ArkUI_NativeModule_UnregisterCommonAreaApproximateChangeEvent} to unregister it. Otherwise, the callback
+ * will be automatically unregistered when the node is released.
+ *
+ * @param node {@link ArkUI_NodeHandle} pointer.
+ * @param expectedUpdateInterval Interval at which the callback is triggered by the expected calculation area change,
+ *     in ms.
+ * @param userData Pointer to the custom data.
+ * @param callback Pointer to the event callback.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 26.0.0
+ */
+int32_t OH_ArkUI_NativeModule_RegisterCommonAreaApproximateChangeEvent(ArkUI_NodeHandle node,
+    float expectedUpdateInterval, void* userData, void (*callback)(ArkUI_NodeEvent* event));
+
+/**
+ * @brief Unregisters the callback for listening for component size and area changes.
+ *
+ * @param node {@link ArkUI_NodeHandle} pointer.
+ * @return Result code.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
+ * @since 26.0.0
+ */
+int32_t OH_ArkUI_NativeModule_UnregisterCommonAreaApproximateChangeEvent(ArkUI_NodeHandle node);
+
+/**
  * @brief Displays the previous page of the **ArcSwiper** node.
  *
  * @param node **ArkUI_NodeHandle** pointer.
@@ -20461,32 +20755,6 @@ int32_t OH_ArkUI_ArcSwiper_ShowNext(ArkUI_NodeHandle node);
  * @since 26.0.1
  */
 int32_t OH_ArkUI_ArcSwiper_FinishAnimation(ArkUI_NodeHandle node);
-
-/**
- * @brief Obtains the root node of the page of a specified instance.
- *
- * @param context Pointer to the UI instance object.
- * @param rootNode Handle to the target root node. If the page corresponding to the context does not have a root node,
- *     this parameter is set to null.
- * @return Result code.
- *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *     <br>Returns {@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} if C API initialization failed.
- *     <br>Returns {@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} if an instance error occurs.
- *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
- * @since 24
- */
-int32_t OH_ArkUI_NativeModule_GetPageRootNodeHandleByContext(ArkUI_ContextHandle context, ArkUI_NodeHandle* rootNode);
-
-/**
- * @brief Obtains the **ArkUI_GestureCollectInterceptInfo** object from a specified **ArkUI_NodeEvent** object.
- *
- * @param nodeEvent Pointer to the **ArkUI_NodeEvent** object.
- * @return Pointer to the **ArkUI_GestureCollectInterceptInfo** object. This return value is valid only during the
- *     callback and does not need to be released.<br>**null** is returned if the input parameter is invalid or is not
- *     the gesture collection interception information.
- * @since 26.0.0
- */
-ArkUI_GestureCollectInterceptInfo* OH_ArkUI_NodeEvent_GetGestureCollectInterceptInfo(ArkUI_NodeEvent* nodeEvent);
 
 /**
  * @brief Sets the child node mounting policy for a target node.
@@ -20523,8 +20791,9 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_GetChildMountPolicy(ArkUI_NodeHandle node,
  * ends, to ensure smoother animation effects while preventing frequent Vsync requests from affecting other
  * functionalities. Calling this function on a non-UI thread will cause the application to exit.
  *
- * @param context [in] Pointer to an ArkUI_ContextHandle.
- * @param enable [in] Whether to enable Dvsync. The value true enables Dvsync, and false disables Dvsync.
+ * @param context [in] Pointer to ArkUI_ContextHandle.
+ * @param enable [in] Whether to enable Dvsync. The value true indicates that Dvsync is enabled, and the value false
+ *     indicates that Dvsync is disabled.
  * @return Returns the result.
  *     <ul><li>{@link ARKUI_ERROR_CODE_NO_ERROR} The operation is successful.
  *     </li><li>{@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} Failed to initialize the CAPI.
@@ -20611,8 +20880,22 @@ typedef enum {
      *
      * @since 26.1.0
      */
-    OH_ARKUI_NATIVE_MODULE_ADOPT_POLICY_OVERLAY_POSITION_FOLLOWS_ADOPT_PARENT_CHAIN = 0,
+    OH_ARKUI_NATIVE_MODULE_ADOPT_POLICY_OVERLAY_POSITION_FOLLOWS_ADOPT_PARENT_CHAIN = 0
 } OH_ArkUI_AdoptPolicy;
+/**
+ * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 /**
  * @brief The current node accepts the target node as the auxiliary node. An admitted node cannot have a parent node.
@@ -20635,7 +20918,6 @@ typedef enum {
  *     </li></ul>
  * @since 26.1.0
  */
-
 int32_t OH_ArkUI_NativeModule_AdoptChildWithPolicy(
     ArkUI_NodeHandle node, ArkUI_NodeHandle child, OH_ArkUI_AdoptPolicy policy);
 
@@ -20664,6 +20946,6 @@ int32_t OH_ArkUI_NativeModule_SetAdoptedChildOverlayPositionCompensation(ArkUI_N
 #ifdef __cplusplus
 };
 #endif
-
 #endif // ARKUI_NATIVE_NODE_H
+
 /** @} */

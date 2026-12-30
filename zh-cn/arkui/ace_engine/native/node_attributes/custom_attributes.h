@@ -17,15 +17,14 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief ArkUI在Native侧的自定义节点事件类型。
+ * @brief ArkUI Custom Node event type on the native side.
  *
  * @since 12
  */
-
 /**
  * @file custom_attributes.h
  *
- * @brief 为NativeNode API提供自定义节点事件定义。
+ * @brief Provides custom node event definitions for <b>NativeNode</b> APIs.
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -47,41 +46,45 @@ extern "C" {
  * @since 12
  */
 typedef enum {
-/**
-     * 自定义测量类型。
- * @since 12
- */
-ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE = 1 << 0,
-/**
-     * 自定义布局类型。
- * @since 12
- */
-ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT = 1 << 1,
-/**
-     * 自定义内容层绘制类型。
- * @since 12
- */
-ARKUI_NODE_CUSTOM_EVENT_ON_DRAW = 1 << 2,
-/**
-     * 自定义前景绘制类型。
- * @since 12
- */
-ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW = 1 << 3,
-/**
-     * 自定义浮层绘制类型。
- * @since 12
- */
-ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW = 1 << 4,
-/**
-     * 自定义内容层前景绘制类型。
- * @since 20
- */
-ARKUI_NODE_CUSTOM_EVENT_ON_DRAW_FRONT = 1 << 5,
-/**
-     * 自定义内容层背景绘制类型。
- * @since 20
- */
-ARKUI_NODE_CUSTOM_EVENT_ON_DRAW_BEHIND = 1 << 6
+    /**
+     * @brief 自定义测量类型。
+     *
+     * @since 12
+     */
+    ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE = 1 << 0,
+    /**
+     * Custom layout.
+     * @since 12
+     */
+    ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT = 1 << 1,
+    /**
+     * @brief 自定义内容层绘制类型。
+     *
+     * @since 12
+     */
+    ARKUI_NODE_CUSTOM_EVENT_ON_DRAW = 1 << 2,
+    /**
+     * @brief 自定义前景绘制类型。
+     *
+     * @since 12
+     */
+    ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW = 1 << 3,
+    /**
+     * Custom overlay layer drawing.
+     * @since 12
+     */
+    ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW = 1 << 4,
+    /**
+     * @brief 自定义内容层前景绘制类型。
+     *
+     * @since 20
+     */
+    ARKUI_NODE_CUSTOM_EVENT_ON_DRAW_FRONT = 1 << 5,
+    /**
+     * Custom content layer background drawing.
+     * @since 20
+     */
+    ARKUI_NODE_CUSTOM_EVENT_ON_DRAW_BEHIND = 1 << 6
 } ArkUI_NodeCustomEventType;
 
 #ifdef __cplusplus

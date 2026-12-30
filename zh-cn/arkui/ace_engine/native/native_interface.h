@@ -12,20 +12,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 /**
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief 提供ArkUI在Native侧的UI能力，如UI组件创建、销毁、树节点操作、属性设置、事件监听等。
+ * @brief Provides UI capabilities of ArkUI on the native side, such as UI component creation and destruction,
+ * tree node operations, attribute setting, and event listening.
  *
  * @since 12
  */
-
 /**
  * @file native_interface.h
  *
- * @brief 提供NativeModule接口的统一入口函数。
+ * @brief Provides a unified entry for the native module APIs.
  *
  * @library libace_ndk.z.so
  * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -45,18 +44,18 @@ extern "C" {
 #endif
 
 /**
- * @brief 定义Native接口集合类型。
+ * @brief Enumerates the types of native API collections.
  *
  * @since 12
  */
 typedef enum {
-    /** UI组件相关接口类型，详见{@link native_node.h}中的{@link 结构体}类型定义。 */
+/** API related to UI components. For details, see the struct definition in <arkui/native_node.h>. */
     ARKUI_NATIVE_NODE,
-    /** 弹窗相关接口类型，详见{@link native_dialog.h}中的{@link 结构体}类型定义。 */
+/** API related to dialog boxes. For details, see the struct definition in <arkui/native_dialog.h>. */
     ARKUI_NATIVE_DIALOG,
-    /** 手势相关接口类型，详见{@link native_gesture.h}中的{@link 结构体}类型定义。 */
+/** API related to gestures. For details, see the struct definition in <arkui/native_gesture.h>. */
     ARKUI_NATIVE_GESTURE,
-    /** 动画相关接口类型，详见{@link native_animate.h}中的{@link 结构体}类型定义。*/
+/** API related to animations. For details, see the struct definition in <arkui/native_animate.h>.*/
     ARKUI_NATIVE_ANIMATE,
     /**
      * 多线程UI组件相关接口类型，详见{@link native_node.h}中的{@link 结构体}类型定义。
@@ -90,19 +89,17 @@ typedef enum {
      */
     OH_ARKUI_NATIVEMODULE_CHECK_TYPE_NODE_DISPOSED = 1,
     /**
-     * @brief 属性匹配检查类型：检测传递给SetAttribute/GetAttribute/ResetAttribute的
-     * ArkUI_NodeAttributeType是否与节点实际组件类型匹配。
+     * @brief 属性匹配检查类型：检测传递给SetAttribute/GetAttribute/ResetAttribute的ArkUI_NodeAttributeType是否匹配节点的实际组件类型。
      *
      * @since 26.1.0
      */
     OH_ARKUI_NATIVEMODULE_CHECK_TYPE_ATTRIBUTE_MATCH = 2,
     /**
-     * @brief 多线程竞争检查类型：检测调用多线程API时，是否已有其他线程
-     * 正在操作同一棵组件树。
+     * @brief 多线程竞争条件检查类型：检测在调用多线程API时，是否已经有其他线程对同一组件树正在进行操作。
      *
      * @since 26.1.0
      */
-    OH_ARKUI_NATIVEMODULE_CHECK_TYPE_MULTI_THREAD = 3,
+    OH_ARKUI_NATIVEMODULE_CHECK_TYPE_MULTI_THREAD = 3
 } OH_ArkUI_NativeModule_RuntimeCheckType;
 
 /**
@@ -138,13 +135,15 @@ typedef enum {
      */
     OH_ARKUI_NATIVEMODULE_CHECK_MODE_CRASH = 2
 } OH_ArkUI_NativeModule_RuntimeCheckMode;
+
 /**
- * @brief 需调用该函数初始化C-API环境，并获取指定类型的Native模块接口集合。
+ * @brief Initializes the C API environment and obtains the native module API collection of the specified type.
  *
- * @param type 表示ArkUI提供的Native接口集合大类，例如<b>ARKUI_NATIVE_NODE</b>、<b>ARKUI_NATIVE_GESTURE</b>。
- * @param structName 表示Native接口结构体的名称，可通过查询对应头文件内的结构体定义获取，
- * 例如<arkui/native_node.h>中的<b>ArkUI_NativeNodeAPI_1</b>。
- * @return 返回Native接口抽象指针，在转换为具体类型后进行使用。
+ * @param type Type of the native API collection provided by ArkUI, for example, <b>ARKUI_NATIVE_NODE</b> or
+ *     <b>ARKUI_NATIVE_GESTURE</b>.
+ * @param structName Pointer to the name of a native API struct, which can be obtained by querying the struct
+ *     definition in the corresponding header file, for example, <b>ArkUI_NativeNodeAPI_1</b> in <arkui/native_node.h>.
+ * @return Pointer to the native API abstraction, which must be cast to the specific type for use.
  * @code {.cpp}
  * #include<arkui/native_interface.h>
  * #include<arkui/native_node.h>
@@ -192,9 +191,9 @@ const char* OH_ArkUI_NativeModule_GetErrorMessage();
  * debug应用构建默认为{@link ARKUI_RUNTIME_CHECK_MODE_CRASH}，
  * release应用构建默认为{@link ARKUI_RUNTIME_CHECK_MODE_DISABLED}。
  *
- * @param checkType [入参] 指定要配置的运行时检查类型，
+ * @param checkType [in] 指定要配置的运行时检查类型，
  *     取值为{@link OH_ArkUI_NativeModule_RuntimeCheckType}中的枚举值。
- * @param mode [入参] 指定运行时检查模式，取值为{@link OH_ArkUI_NativeModule_RuntimeCheckMode}中的枚举值。
+ * @param mode [in] 指定运行时检查模式，取值为{@link OH_ArkUI_NativeModule_RuntimeCheckMode}中的枚举值。
  * @return 返回值：
  *     <ul><li>设置更新成功返回{@link ARKUI_ERROR_CODE_NO_ERROR}。
  *     </li><li>checkType或mode无效时返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。</li></ul>
@@ -205,8 +204,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_SetRuntimeCheckMode(
     OH_ArkUI_NativeModule_RuntimeCheckType checkType, OH_ArkUI_NativeModule_RuntimeCheckMode mode);
 
 /**
- * @brief 初始化C-API环境，并基于结构体类型获取对应结构体指针。
- * 适用于已确定Native接口集合类型和接口结构体类型，需要获取具体Native接口结构体指针以调用ArkUI Native C API的场景。
+ * @brief Obtains the macro function corresponding to a struct pointer based on the struct type.
  *
  * @code {.cpp}
  * #include<arkui/native_interface.h>

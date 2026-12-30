@@ -61,48 +61,36 @@ extern "C" {
 #endif
 
 /**
- * @brief Defines an opaque, immutable JSON data object.
- *
- * The object holds a JSON string. It is used both to carry data delivered by the framework (UI
- * sensing) and to carry commands injected by the application (UI control).
- * The JSON object must contain a top-level schemaVersion field for version control and future
- * compatibility. This requirement applies both to JSON supplied by the application and to JSON
- * returned or delivered through callbacks by the framework, including results with no collected
- * content.
- *
- * The object is not reference-counted. Copying its pointer creates a borrowed alias, not an
- * independent object or an additional ownership claim. The owner must destroy the object exactly
- * once. Destruction invalidates all aliases and data pointers; do not use or destroy them again.
+ * @brief Defines an immutable JSON data object whose internal structure is not exposed to the public. This object
+ * stores a JSON character string, which is used to carry UI-aware data transferred by the framework and UI control
+ * commands injected by applications. This object does not use reference counting. Copying object pointers only produces
+ * borrowed aliases and does not create independent objects or increase ownership. The owner of an object must destroy
+ * the object only once. After destruction, all aliases and data pointers are invalid and cannot be used or destroyed
+ * again.
  *
  * @since 26.1.0
  */
 typedef struct OH_ArkUI_NativeModule_UIJsonWrapper OH_ArkUI_NativeModule_UIJsonWrapper;
 
 /**
- * @brief Creates a JSON data object from a caller-provided JSON string.
+ * @brief Creates a JSON data object based on the JSON character string provided by the caller. The string passed in is
+ * copied to the object. The caller takes ownership of the created object and must call
+ * {@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy} to release the object when it is no longer in use. Pointers
+ * returned by copying do not extend the life of the object, nor do they produce a new owner. After the object is
+ * destroyed, the pointer and all aliases are invalid and cannot be used or destroyed again. The input string must
+ * represent a valid JSON object, and the * input string must represent a valid JSON object. This function only copies
+ * the input character string and does not parse or verify the JSON content. The copy is saved as it is. Note: The data
+ * string passed in is still owned by the caller. Destroying the JSON-encapsulated object returned by this API does not
+ * release the memory pointed to by the data instead of the caller. If the parameter is incorrect, correct the input and
+ * try again. When the memory size overflows or memory allocation fails, reduce the input value or release resources
+ * before retrying to avoid busy cycles. On failure, ownership of any object is not transferred, and the object pointer
+ * to which a valid output parameter points is NULL.
  *
- * The provided string is copied into the object. The caller owns the created object and must
- * release it with {@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy} when it is no longer needed.
- * Copying the returned pointer does not retain the object or create another owner. After destruction,
- * the pointer and all its aliases are invalid and must not be reused or destroyed again.
- *
- * The provided string must represent a valid JSON object with a top-level schemaVersion field.
- * If this field is missing or its value is outside the supported version range, this function
- * returns {@link ARKUI_ERROR_CODE_PARAM_INVALID}; no default version is used. For example:
- * { "schemaVersion": 1, ... }
- *
- * Note: the data string passed to this function remains owned by the caller. Destroying the JSON
- * wrapper object returned by this API does not release the memory pointed to by data on the
- * caller's behalf.
- * A parameter error requires correcting the input before retrying. For a size-overflow or allocation
- * failure, reduce the input size or release resources before retrying; do not retry in a busy loop.
- * On failure, no object ownership is transferred and a valid output slot contains NULL.
- *
- * @param data [in] Pointer to the UTF-8 encoded JSON string. It must not be NULL and must remain valid for the
- *     duration of the call. The callee does not retain it. The string must contain a valid JSON
- *     object with a supported schemaVersion. An empty string is invalid.
- *     At least size bytes must be readable. The input need not be terminated by '\0'; the created object
- *     appends its own terminator. The JSON text must not contain embedded NUL bytes; encode U+0000 as a JSON escape.
+ * @param data [in] Pointer to the UTF-8 encoded JSON string. Cannot be NULL and must remain valid for the duration
+ *     of the call. The callee does not retain the pointer, parse or verify the string content, and copies it as-is.
+ *     Invalid empty string. At least size bytes must be readable. The input does not need to end with a null character.
+ *     The created object appends its own ending null character. The JSON text must not contain embedded null bytes, and
+ *     U+0000 should be represented by JSON escape.
  * @param size [in] Number of bytes to copy from data, excluding any terminating null character.
  *     The function copies exactly size bytes without checking the actual string length, then
  *     appends a null terminator to the copy. The value must be greater than 0;
@@ -111,12 +99,12 @@ typedef struct OH_ArkUI_NativeModule_UIJsonWrapper OH_ArkUI_NativeModule_UIJsonW
  *     and must release it with {@link OH_ArkUI_NativeModule_UIJsonWrapperDestroy}. It must not be
  *     NULL, requires no initialization, and on failure is set to NULL.
  * @return <ul>
- *         <li>{@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.</li>
- *         <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} if data or outOwned is NULL, size is 0, or data
- *             does not represent a valid JSON object, or schemaVersion is missing or unsupported.</li>
- *         <li>{@link ARKUI_ERROR_CODE_INTERNAL_ERROR} if the buffer size including its terminator cannot
- *             be represented on the current architecture, memory allocation fails, or copying fails.</li>
- *         </ul>
+ *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR}Operation succeeded. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} data or outOwned is NULL, or size is 0. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_INTERNAL_ERROR} The size of the buffer containing the ending null character cannot be
+ *     represented on the current schema,
+ *     or memory allocation or data replication fails. </li>
+ *     </ul>
  * @release ui_json_wrapper/OH_ArkUI_NativeModule_UIJsonWrapperDestroy {outOwned}
  * @since 26.1.0
  */
@@ -124,11 +112,9 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIJsonWrapperCreate(const char *data, uint
     OH_ArkUI_NativeModule_UIJsonWrapper **outOwned);
 
 /**
- * @brief Obtains the JSON string held by the object.
- *
- * The returned string is read-only and terminated by '\0'. It points to memory owned by the JSON
- * object and remains valid until the object is destroyed. The caller must not modify or free the
- * returned string. The JSON object contains a top-level schemaVersion field.
+ * @brief Obtains the JSON character string stored in an object. The returned string is read-only and ends with a null
+ * character. The memory where the character string is located is owned by the JSON object and is valid until the object
+ * is destroyed. The caller must not modify or release the returned string.
  *
  * @param json [in] The JSON data object. It must not be NULL.
  *     The object is borrowed and must remain valid for the entire call. The callee does not retain it.
@@ -141,13 +127,10 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIJsonWrapperCreate(const char *data, uint
 const char *OH_ArkUI_NativeModule_UIJsonWrapperGetData(const OH_ArkUI_NativeModule_UIJsonWrapper *json);
 
 /**
- * @brief Obtains the byte length of the JSON string.
- *
- * The returned length excludes the terminating '\0' character and includes the schemaVersion
- * field in the JSON string.
- *
- * A NULL input does not produce a size for an object. Provide a valid live object before retrying;
- * retrying with the same NULL input cannot succeed. This query does not allocate or release resources.
+ * @brief Obtains the length of a JSON string in bytes. The length returned does not contain the null character at the
+ * end. The length of the object is not obtained when NULL is passed. A valid object that has not been destroyed should
+ * be provided before retry. Retrying with the same NULL parameter will not succeed. This query does not allocate or
+ * release resources.
  *
  * @param json [in] The JSON data object. It must not be NULL.
  *     The object is borrowed and must remain valid for the entire call. The callee does not retain it.

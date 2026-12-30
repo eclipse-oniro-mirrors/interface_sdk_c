@@ -21,7 +21,6 @@
  *
  * @since 12
  */
-
 /**
  * @file custom_attributes.h
  *
@@ -48,7 +47,8 @@ extern "C" {
  */
 typedef enum {
     /**
-     * Custom measurement.
+     * @brief User-defined measurement type.
+     *
      * @since 12
      */
     ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE = 1 << 0,
@@ -58,12 +58,14 @@ typedef enum {
      */
     ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT = 1 << 1,
     /**
-     * Custom content layer drawing.
+     * @brief Customize the content layer drawing type.
+     *
      * @since 12
      */
     ARKUI_NODE_CUSTOM_EVENT_ON_DRAW = 1 << 2,
     /**
-     * Custom foreground drawing.
+     * @brief Customize the foreground drawing type.
+     *
      * @since 12
      */
     ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW = 1 << 3,
@@ -73,7 +75,8 @@ typedef enum {
      */
     ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW = 1 << 4,
     /**
-     * Custom content layer foreground drawing.
+     * @brief Customize the foreground drawing type of the content layer.
+     *
      * @since 20
      */
     ARKUI_NODE_CUSTOM_EVENT_ON_DRAW_FRONT = 1 << 5,
@@ -81,7 +84,7 @@ typedef enum {
      * Custom content layer background drawing.
      * @since 20
      */
-    ARKUI_NODE_CUSTOM_EVENT_ON_DRAW_BEHIND = 1 << 6,
+    ARKUI_NODE_CUSTOM_EVENT_ON_DRAW_BEHIND = 1 << 6
 } ArkUI_NodeCustomEventType;
 
 #ifdef __cplusplus
