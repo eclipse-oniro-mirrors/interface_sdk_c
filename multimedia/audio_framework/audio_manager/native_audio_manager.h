@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -17,24 +17,24 @@
  * @addtogroup OHAudio
  * @{
  *
- * @brief Provide the definition of the C interface for the audio module.
- *
- * @syscap SystemCapability.Multimedia.Audio.Core
+ * @brief Defines C APIs for the audio module,
+ * which can be used to implement audio playback and recording, as well as functions such as volume, device, and session
+ * management.
+ * It facilitates audio service development such as media playback, voice calls, and game audio.
  *
  * @since 12
- * @version 1.0
  */
 
 /**
  * @file native_audio_manager.h
  *
- * @brief Declare audio manager related interfaces.
+ * @brief The file declares the APIs for basic audio management.
+ * These APIs can be used to query audio scene information and listen for audio scene changes.
  *
  * @library libohaudio.so
  * @syscap SystemCapability.Multimedia.Audio.Core
  * @kit AudioKit
  * @since 12
- * @version 1.0
  */
 #ifndef NATIVE_AUDIO_MANAGER_H
 #define NATIVE_AUDIO_MANAGER_H
@@ -53,11 +53,11 @@ extern "C" {
 typedef struct OH_AudioManager OH_AudioManager;
 
 /**
- * @brief Prototype for the audio scene change function that is passed to
- *     {@link OH_AudioManager_RegisterAudioSceneChangeCallback}.
+ * @brief Defines the prototype of the callback for audio scene changes, which is passed in
+ * {@link OH_AudioManager_RegisterAudioSceneChangeCallback}.
  * 
- * @param userData userdata which is passed by register.
- * @param scene the latest audio scene.
+ * @param userData [in] Pointer to the user data passed in {@link OH_AudioManager_RegisterAudioSceneChangeCallback}.
+ * @param scene [in] Audio scene after the change.
  * @since 20
  */
 typedef void (*OH_AudioManager_OnAudioSceneChangeCallback) (
@@ -66,13 +66,13 @@ typedef void (*OH_AudioManager_OnAudioSceneChangeCallback) (
 );
 
 /**
- * @brief Get audio manager handle.
+ * @brief Obtains an audio manager instance, which is a singleton and is used to call audio manager APIs.
  *
- * @param audioManager the {@link OH_AudioManager} handle received from this function.
- * @return Function result code:
- *         {@link AUDIOCOMMON_RESULT_SUCCESS} If the execution is successful.
- *         {@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}:
- *                                                        1.The param of audioManager is nullptr;
+ * @param audioManager [out] Pointer to the **OH_AudioManager** instance.
+ * @return <ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if the function is executed successfully. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if **audioManager** is a null pointer. </li>
+ *     </ul>
  * @since 12
  */
 OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager);
@@ -86,42 +86,51 @@ OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager);
  * @param scene [out] Pointer to the obtained audio scene.
  * @return <ul>
  *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if the function is executed successfully. </li>
- *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}
- *     1. The **manager** parameter is a null pointer.
- *     2. The **scene** parameter is a null pointer. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} 1. If **manager** is a null pointer; 2. If **scene** is a null
+ *     pointer. </li>
  *     </ul>
  * @since 12
  */
 OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *scene);
 
 /**
- * @brief Register callback to receive audio scene changed events.
+ * @brief Registers a callback for audio scene changes.
+ * The audio scene indicates the system status related to audio calls. The caller can use this API to check whether the
+ * system enters or exits the call state.
+ * If you no longer need to listen for audio scene changes, you can call
+ * {@link OH_AudioManager_UnregisterAudioSceneChangeCallback} to unregister the callback.
  *
- * @param manager {@link OH_AudioManager} handle received from {@link OH_GetAudioManager}.
- * @param callback callback function which will be called when audio scene changed.
- * @param userData pointer to a data structure that will be passed to the callback functions.
- * @return
- *     {@link AUDIOCOMMON_RESULT_SUCCESS} if the execution is successful
- *     {@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}
- *                                                   1.param of manager is nullptr
- *                                                   2.param of callback is nullptr
- *     {@link #AUDIOCOMMON_RESULT_ERROR_SYSTEM} system process error occurs
+ * @param manager [in] Pointer to the audio manager instance obtained by calling {@link OH_GetAudioManager}.
+ * @param callback [in] Callback invoked when the audio scene changes.
+ * @param userData [in] Pointer to user data, which is carried when the callback is invoked. If no data needs to be
+ *     passed, you can pass a null pointer.
+ * @return <ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if the function is executed successfully. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} 1. If **manager** is a null pointer; 2. If **callback** is a
+ *     null pointer. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_SYSTEM} if a system error, such as a system service exception, occurred.
+ *     </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 20
  */
 OH_AudioCommon_Result OH_AudioManager_RegisterAudioSceneChangeCallback(OH_AudioManager *manager,
     OH_AudioManager_OnAudioSceneChangeCallback callback, void *userData);
 
 /**
- * @brief Unregister audio scene change callback.
+ * @brief Unregisters the callback for audio scene changes.
  *
- * @param manager {@link OH_AudioManager} handle received from {@link OH_GetAudioManager}.
- * @param callback callback function which registered in {@link OH_AudioManager_RegisterAudioSceneChangeCallback}.
- * @return
- *     {@link AUDIOCOMMON_RESULT_SUCCESS} if the execution is successful
- *     {@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}
- *                                                   1.param of manager is nullptr
- *                                                   2.param of callback is nullptr
- *     {@link #AUDIOCOMMON_RESULT_ERROR_SYSTEM} system process error occurs
+ * @param manager [in] Pointer to the audio manager instance obtained by calling {@link OH_GetAudioManager}.
+ * @param callback [in] Pointer to the callback passed by {@link OH_AudioManager_RegisterAudioSceneChangeCallback},
+ *     which is used to unregister the callback.
+ * @return <ul>
+ *     <li>{@link AUDIOCOMMON_RESULT_SUCCESS} if the function is executed successfully. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} 1. If **manager** is a null pointer; 2. If **callback** is a
+ *     null pointer. </li>
+ *     <li>{@link AUDIOCOMMON_RESULT_ERROR_SYSTEM} if a system error, such as a system service exception, occurred.
+ *     </li>
+ *     </ul>
+ * @concurrency unsafe
  * @since 20
  */
 OH_AudioCommon_Result OH_AudioManager_UnregisterAudioSceneChangeCallback(OH_AudioManager *manager,
