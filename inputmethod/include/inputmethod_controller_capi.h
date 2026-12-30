@@ -49,7 +49,7 @@ extern "C" {
  * @brief Bind the application to the input method service to establish a bidirectional interaction channel between the
  * application and the input method. This interface must be invoked after TextEditorProxy and AttachOptions are created.
  * The binding is successful.
-After *, the application can send requests and notifications to the input method through the returned
+ * After the application can send requests and notifications to the input method through the returned
  * InputMethodProxy. In addition, the input method can send text to the application through the callback function
  * registered in the TextEditorProxy.
  * Notifications such as insertion and deletion.
