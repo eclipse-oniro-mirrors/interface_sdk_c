@@ -212,8 +212,8 @@ InputMethod_ErrorCode OH_InputMethodProxy_NotifySelectionChange(
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. </li>
- *     <li>{@link IME_ERR_PARAMCHECK} - Parameter error. The possible cause is that the value of enterKey or textType is
- *     invalid. Check whether the enumerated value is within the valid range. </li>
+ *     <li>{@link IME_ERR_PARAMCHECK} - Incorrect parameter. The possible cause is that the value of enterKey or
+ *     textType is invalid. Check whether the enumerated value is within the valid range. </li>
  *     <li>{@link IME_ERR_IMCLIENT} - Input method client error. </li>
  *     <li>{@link IME_ERR_IMMS} - Input method service error. </li>
  *     <li>{@link IME_ERR_DETACHED} - The input method is not bound. If the input method is detached, re-attach is
