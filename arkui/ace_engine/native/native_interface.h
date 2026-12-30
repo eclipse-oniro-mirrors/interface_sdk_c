@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 /**
  * @addtogroup ArkUI_NativeModule
  * @{
@@ -21,6 +22,7 @@
  *
  * @since 12
  */
+
 /**
  * @file native_interface.h
  *
@@ -104,7 +106,7 @@ typedef enum {
      *
      * @since 26.1.0
      */
-    OH_ARKUI_NATIVEMODULE_CHECK_TYPE_MULTI_THREAD = 3
+    OH_ARKUI_NATIVEMODULE_CHECK_TYPE_MULTI_THREAD = 3,
 } OH_ArkUI_NativeModule_RuntimeCheckType;
 
 /**
@@ -141,7 +143,6 @@ typedef enum {
      */
     OH_ARKUI_NATIVEMODULE_CHECK_MODE_CRASH = 2
 } OH_ArkUI_NativeModule_RuntimeCheckMode;
-
 /**
  * @brief Initializes the C API environment and obtains the native module API collection of the specified type.
  *

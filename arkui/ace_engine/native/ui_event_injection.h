@@ -89,7 +89,7 @@ typedef enum {
      *
      * @since 26.1.0
      */
-    OH_ARKUI_NATIVE_MODULE_UI_EVENT_INJECTION_RESULT_INTERRUPTED_BY_USER = 3
+    OH_ARKUI_NATIVE_MODULE_UI_EVENT_INJECTION_RESULT_INTERRUPTED_BY_USER = 3,
 } OH_ArkUI_NativeModule_UIEventInjection_ResultCode;
 
 /**

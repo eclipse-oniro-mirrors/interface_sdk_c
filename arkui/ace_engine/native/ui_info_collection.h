@@ -710,6 +710,7 @@ typedef enum OH_ArkUI_NativeModule_UIContentChangeEventType {
  */
 typedef void (*OH_ArkUI_NativeModule_UIContentChangeEventCallback)(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, void* userData);
+
 /**
  * @brief Subscribes to ArkUI status change events of the selected class for a specified UI context.
  *
@@ -808,6 +809,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetType(
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, uint64_t* nanoTimestamp);
+
 /**
  * @brief Obtains the UI context associated with the ArkUI status change event snapshot.
  *
@@ -825,6 +827,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp(
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContext(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, ArkUI_ContextHandle* uiContext);
+
 /**
  * @brief Obtains the content change event details from the ArkUI status change event snapshot and returns the details
  * as a JSON object.

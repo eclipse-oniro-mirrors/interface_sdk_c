@@ -17,10 +17,8 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Defines the shared immutable JSON data object used by the UI perception and control APIs
- * for in-app intelligent agents and UI automation data collection scenarios. JSON is adopted as the
- * mainstream structured format for cross-language and cross-process consumption, as an alternative
- * to a large set of field accessors.
+ * @brief 定义UI感知与控制接口共用的不可变JSON数据对象，供应用内智能体或UI自动化采集场景使用。
+ * JSON是一种主流的结构化数据格式，可供不同编程语言和进程使用，避免为各个字段提供大量访问接口。
  *
  * @since 26.1.0
  */
@@ -28,19 +26,16 @@
 /**
  * @file ui_json_wrapper.h
  *
- * @brief Declares the shared JSON data object for APIs such as UI perception and control.
+ * @brief 声明UI感知与控制等接口共用的JSON数据对象。
  *
- * Errors are reported through the documented return values. errno is not an error-reporting channel
- * for these APIs; its value after a call is unspecified and must not be used to determine success or failure.
+ * 错误通过文档中规定的返回值报告。这些接口不使用errno传递错误；
+ * 调用后的errno值未定义，不得用它判断调用是否成功。
  *
- * These functions may be called from any thread, including the UI thread, within the object's
- * documented lifetime. Read-only queries on the same live object may run concurrently. The caller
- * must serialize destruction with all uses of that object and its borrowed data. Operations on
- * independent objects may run concurrently. These functions do not invoke application callbacks;
- * they may be called from callbacks when the ownership and lifetime requirements are met.
- * They are not async-signal-safe and must not be called from a signal handler.
- * Queries read local memory synchronously; creation and destruction also allocate or free memory.
- * There is no asynchronous completion or cancellation operation, and no maximum allocator latency is guaranteed.
+ * 在满足对象生命周期要求的前提下，这些函数可在任意线程（包括UI线程）调用。
+ * 对同一个有效对象的只读查询可并发执行，调用方必须保证销毁操作不与对象及其借用数据的任何使用并发。
+ * 对独立对象的操作可并发执行。这些函数不触发应用回调；满足所有权和生命周期要求时，可在回调中调用。
+ * 这些函数不具备异步信号安全性，不得在信号处理函数中调用。
+ * 查询同步读取本地内存，创建和销毁还会分配或释放内存，不提供异步完成或取消操作，也不保证内存分配器的最大耗时。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @include <arkui/ui_json_wrapper.h>
@@ -150,10 +145,10 @@ uint32_t OH_ArkUI_NativeModule_UIJsonWrapperGetSize(const OH_ArkUI_NativeModule_
  * 传入NULL时不执行任何操作。调用本函数后，
  * {@link OH_ArkUI_NativeModule_UIJsonWrapperGetData}返回的所有指针均失效。
  *
- * 注意：仅可对调用方明确拥有所有权的JSON封装对象调用本函数，
+ * 注意：仅可对调用方明确拥有所有权的JSON数据对象调用本函数，
  * 例如通过{@link OH_ArkUI_NativeModule_UIJsonWrapperCreate}创建的对象，
  * 或通过所有权转移函数明确取得所有权的对象。
- * 不得使用本函数释放由系统构造并传出的JSON封装对象，
+ * 不得使用本函数释放由系统构造并传出的JSON数据对象，
  * 例如通过{@link OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback}传入的对象。
  *
  * @param json [in] 要销毁的JSON数据对象，可以为NULL；传入NULL时不执行任何操作。

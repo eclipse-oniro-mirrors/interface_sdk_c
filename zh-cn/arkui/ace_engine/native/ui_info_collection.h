@@ -17,8 +17,8 @@
  * @addtogroup ArkUI_NativeModule
  * @{
  *
- * @brief Provides UI perception capabilities of ArkUI on the native side for in-app intelligent
- * agents and UI automation, enabling observation of user interaction events and hit nodes.
+ * @brief 为应用内智能体和UI自动化提供ArkUI在Native侧的UI感知能力，
+ * 支持监听用户交互事件并获取命中的节点。
  *
  * @since 26.1.0
  */
@@ -26,12 +26,10 @@
 /**
  * @file ui_info_collection.h
  *
- * @brief Declares the APIs used by in-app intelligent agents and UI automation to observe UI
- * interaction events and hit nodes.
+ * @brief 声明供应用内智能体和UI自动化使用的接口，用于监听UI交互事件并获取命中的节点。
  *
- * Status-returning functions report errors through ArkUI_ErrorCode. Asynchronous execution results
- * are reported through the documented completion callback. errno is not an error-reporting channel
- * for these APIs; its value after a call is unspecified and must not be used to determine success or failure.
+ * 返回状态码的函数通过ArkUI_ErrorCode报告错误，异步执行结果通过相应的完成回调报告。
+ * 这些接口不使用errno传递错误；调用后的errno值未定义，不得用它判断调用是否成功。
  *
  * @syscap SystemCapability.ArkUI.ArkUI.Full
  * @include <arkui/ui_info_collection.h>
@@ -232,7 +230,7 @@ typedef enum {
      */
     OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_FULL = 0,
     /**
-     * @brief 采集经过可见性、裁剪、离屏和遮挡过滤后的可见UI树。
+     * @brief 采集经过可见性、裁剪、离屏和完全透明节点过滤后的可见UI树。遮挡过滤默认不启用，可通过采集请求选项开启。
      *
      * @since 26.1.0
      */
@@ -531,7 +529,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetPageText(
 typedef struct OH_ArkUI_NativeModule_UIContentChangeEvent OH_ArkUI_NativeModule_UIContentChangeEvent;
 
 /**
- * @brief 定义UI内容变化事件类别的枚举。
+ * @brief 定义ArkUI内容变化事件类别的枚举。
  * @since 26.1.0
  */
 typedef enum OH_ArkUI_NativeModule_UIContentChangeEventCategory {
@@ -562,7 +560,7 @@ typedef enum OH_ArkUI_NativeModule_UIContentChangeEventCategory {
 } OH_ArkUI_NativeModule_UIContentChangeEventCategory;
 
 /**
- * @brief 定义可忽略的UI内容变化事件类型。
+ * @brief 定义可忽略的ArkUI内容变化事件类型。
  * @since 26.1.0
  */
 typedef enum OH_ArkUI_NativeModule_UIContentChangeIgnoreType {
@@ -679,6 +677,7 @@ typedef enum OH_ArkUI_NativeModule_UIContentChangeEventType {
  */
 typedef void (*OH_ArkUI_NativeModule_UIContentChangeEventCallback)(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, void* userData);
+
 /**
  * @brief 为指定UI上下文注册所选类别的ArkUI状态变化事件订阅。
  *
@@ -764,6 +763,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetType(
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, uint64_t* nanoTimestamp);
+
 /**
  * @brief 获取与ArkUI状态变化事件快照关联的UI上下文。
  *
@@ -779,6 +779,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp(
  */
 ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContext(
     const OH_ArkUI_NativeModule_UIContentChangeEvent* event, ArkUI_ContextHandle* uiContext);
+
 /**
  * @brief 从ArkUI状态变化事件快照中获取内容变化事件详情，并以JSON封装对象返回。
  *
