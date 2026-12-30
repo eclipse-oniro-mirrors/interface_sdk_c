@@ -27,12 +27,11 @@
  *
  * @brief Provides methods for binding and unbinding input methods.
  *
+ * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @include <inputmethod/inputmethod_controller_capi.h>
  * @library libohinputmethod.so
  * @kit IMEKit
- * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @since 12
- * @version 1.0
  */
 #ifndef OHOS_INPUTMETHOD_CONTROLLER_CAPI_H
 #define OHOS_INPUTMETHOD_CONTROLLER_CAPI_H

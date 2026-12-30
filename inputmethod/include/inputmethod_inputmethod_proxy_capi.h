@@ -28,12 +28,11 @@
  * @brief Provides methods for using the input method, allowing requests and notifications to be sent to the input
  * method application.
  *
+ * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @include <inputmethod/inputmethod_inputmethod_proxy_capi.h>
  * @library libohinputmethod.so
  * @kit IMEKit
- * @syscap SystemCapability.MiscServices.InputMethodFramework
  * @since 12
- * @version 1.0
  */
 #ifndef OHOS_INPUTMETHOD_INPUTMETHOD_PROXY_CAPI_H
 #define OHOS_INPUTMETHOD_INPUTMETHOD_PROXY_CAPI_H
