@@ -50,62 +50,106 @@
 extern "C" {
 #endif /* __cplusplus */
 /**
- * @brief Structure for configuring the text input behavior of the text input box. The input box transfers core input
- *     rules to the input method framework. The input method framework executes the corresponding input behavior based
- *     on the configuration. You can configure input attributes (such as the input type and text format) to meet input
- *     requirements in different scenarios and improve user input experience. This mode is applicable to text input
- *     scenarios that require refined control of input behavior. This structure is of the opaque type. The caller cannot
- *     directly access its internal members and can perform operations only through the function interface provided by
- *     this module. <br> <br>Function of the structure: <br>InputMethod_TextConfig carries the configuration information
- *     of the edit box. including input type, enter key type, pre-screen support, selection range, cursor information,
- *     avoidance information, window ID, placeholder text, abilityName, etc. The configuration information is used in
- *     the [OH_TextEditorProxy_GetTextConfigFunc](capi-inputmethod-text-editor-proxy-capi-h.
- *     md#oh_texteditorproxy_gettextconfigfunc) callback. Developers need to set configuration items in the config
- *     parameter in the callback. The input method framework adjusts the keyboard layout and input behavior accordingly.
- *     <br><br>InputMethod_TextConfig contains the following substructure information: <br>-
- *     [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md): cursor information, including the cursor
- *     position and height. This command can be obtained through
- *     [OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo). It returns a
- *     writable borrowable view with embedded cursor information by outputting double pointers. No new object is
- *     allocated and no ownership is transferred. <br>-
- *     [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md): avoidance information, including the
- *     location and size of the avoidance area. It can be obtained through
- *     [OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo). The
- *     output double pointer returns a writable borrowable view with embedded avoidance information. No new object is
- *     allocated and no ownership is transferred. <br> <br> Related functions: <br> <br> - Create/Destroy function: <br>
- *     | Function | Description | | -- | -- | |
- *     [OH_TextConfig_Create](capi-inputmethod-text-config-capi-h.md#oh_textconfig_create) | Creates a new
- *     InputMethod_TextConfig instance. | |
- *     [OH_TextConfig_Destroy](capi-inputmethod-text-config-capi-h.md#oh_textconfig_destroy) | Destroys an instance of
- *     InputMethod_TextConfig. | <br> <br>-Setting function (Set*): <br> | Function | Description |
- *     | -- | -- |
- *     | [OH_TextConfig_SetInputType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setinputtype) | Sets the text box type. |
- *     | [OH_TextConfig_SetEnterKeyType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setenterkeytype) | Sets the Enter key type. |
- *     | [OH_TextConfig_SetPreviewTextSupport](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setpreviewtextsupport) | Sets whether preview text is supported. |
- *     | [OH_TextConfig_SetSelection](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setselection) | Sets the selected text range. |
- *     | [OH_TextConfig_SetWindowId](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setwindowid) | Sets the window ID. |
- *     | [OH_TextConfig_SetPlaceholder](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setplaceholder) | Sets the placeholder text. |
- *     | [OH_TextConfig_SetAbilityName](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setabilityname) | Sets the ability name. |
- *     | [OH_TextConfig_SetConsumeKeyEvents](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setconsumekeyevents) | Sets whether the editor supports consuming key events. <br/>**Since: ** 26.0.0 | <br> <br>-Get function (Get*):
- *     <br> | Function | Description |
- *     | -- | -- |
- *     | [OH_TextConfig_GetInputType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getinputtype) | Obtains the text box type. |
- *     | [OH_TextConfig_GetEnterKeyType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getenterkeytype) | Obtains the Enter key type. |
- *     | [OH_TextConfig_IsPreviewTextSupported](capi-inputmethod-text-config-capi-h.md#oh_textconfig_ispreviewtextsupported) | Obtains whether preview text is supported. |
- *     | [OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo) | Obtains the cursor information (returns a writable borrowed view, no new object allocated). |
- *     | [OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo) | Obtains the avoidance information (returns a writable borrowed view, no new object allocated). |
- *     | [OH_TextConfig_GetSelection](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getselection) | Obtains the selected text range. |
- *     | [OH_TextConfig_GetWindowId](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getwindowid) | Obtains the window ID. |
- *     | [OH_TextConfig_GetPlaceholder](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getplaceholder) | Obtains the placeholder text. |
- *     | [OH_TextConfig_GetAbilityName](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getabilityname) | Obtains the ability name. |
- *     | [OH_TextConfig_GetConsumeKeyEvents](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getconsumekeyevents) | Obtains whether the editor supports consuming key events. <br/>**Since: ** 26.0.0 | <br> <br>Handles and ownership: Only valid
- *     handles created by this API or borrowed handles provided by the framework can be used. Only independently created
- *     objects can be destroyed. The object provided by the callback and the child object view of TextConfig are
- *     borrowed objects. The provider returns IME_ERR_PARAMCHECK for an unregistered or invalid handle. The null
- *     parameter still returns an error according to the original rule. <br>Protection boundary: Lifecycle check does
- *     not guarantee thread safety of object members, nor does it identify all invalid addresses after address reuse.
- *     After the object is destroyed, the pointer should be null. The callback object must not be retained after the
- *     callback ends.
+ * @brief Structure for configuring the text input behavior of the text box. The text box transfers core input rules to
+ * the input method framework. The input method framework executes the corresponding input behavior based on the
+ * configuration.
+ * Input attributes(such as the input type and text format) can meet input requirements in different scenarios and
+ * improve user input experience. They are applicable to text input scenarios that require refined control of input
+ * behavior.
+ * This structure is of the opaque type. The caller cannot directly access its internal members and can perform
+ * operations only through the function interface provided by this module.
+ * <br>
+ * <br>Use of the structure:
+ * <br>InputMethod_TextConfig carries the configuration information of the edit box, including the input type, enter key
+ * type, pre-screen support, selection range, cursor information, avoidance information, and window.
+ * ID, placeholder text, abilityName, etc. The configuration information is stored in the
+ * [OH_TextEditorProxy_GetTextConfigFunc](capi-inputmethod-text-editor-proxy-capi-h..
+This parameter is used in *md#oh_texteditorproxy_gettextconfigfunc) callback. Developers need to configure config in
+ * the callback.
+ * Set configuration items. The input method framework adjusts the keyboard layout and input behavior accordingly.
+ * <br>
+ * <br>Inclusion relationship:
+ * <br>InputMethod_TextConfig contains the following substructure information:
+ * <br>- [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md): cursor information, including the cursor
+ * position and height.
+ * [OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo), which is returned
+ * by outputting dual pointers
+ * Writable borrowing view with embedded cursor information, no new object allocated, no transfer of ownership.
+ * <br>- [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md): avoidance information, including
+ * the location and ruler of the avoidance area.
+ * inches. Available via
+ * [OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo)
+ * Get, return a writable borrowable view with embedded avoidance information by outputting double pointers, without
+ * allocating new objects and transferring ownership.
+ * <br>
+ * <br>Related functions: <br>
+ * <br>- Create/Destroy functions: <br>
+ * | Function | Description |
+ * | -- | -- |
+ * | [OH_TextConfig_Create](capi-inputmethod-text-config-capi-h.md#oh_textconfig_create) | Create a new
+ * InputMethod_TextConfig instance.|
+ * | [OH_TextConfig_Destroy](capi-inputmethod-text-config-capi-h.md#oh_textconfig_destroy) | Destroy a
+ * InputMethod_TextConfig instance.|
+ * <br>
+ * <br>-Set function (Set*): <br>
+ * | Function | Description |
+ * | -- | -- |
+ * | [OH_TextConfig_SetInputType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setinputtype) | Set text
+ * Type of the text box in the configuration information.|
+ * | [OH_TextConfig_SetEnterKeyType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setenterkeytype) | Set
+ * Set the Enter key function type in the text configuration information.|
+ * | [OH_TextConfig_SetPreviewTextSupport](capi-inputmethod-text-config-capi-h.
+ *md#oh_textconfig_setpreviewtextsupport) | Sets the pre-screen support.|
+ * | [OH_TextConfig_SetSelection](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setselection) | Set selected
+ *Text Range.|
+ * | [OH_TextConfig_SetWindowId](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setwindowid) | Set the window to which the window belongs.
+ * window ID.|
+ * | [OH_TextConfig_SetPlaceholder](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setplaceholder) | Set
+ * Placeholder text information.|
+ * | [OH_TextConfig_SetAbilityName](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setabilityname) | Setting
+ * abilityName information.|
+ * | [OH_TextConfig_SetConsumeKeyEvents](capi-inputmethod-text-config-capi-h.
+The *md#oh_textconfig_setconsumekeyevents) | sets whether the edit box has the capability of completely processing
+ * letters, characters, and function keys.
+The asterisk (*) is placed in the text configuration information. <br/>**Start version: ** 26.0. 0 |
+ * <br>
+ * <br>-Get function (Get*): <br>
+ * | Function | Description |
+ * | -- | -- |
+ * | [OH_TextConfig_GetInputType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getinputtype) | Obtain the input.
+ *Subrack type.|
+ * | [OH_TextConfig_GetEnterKeyType](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getenterkeytype) | Obtain
+ * Enter key function type.|
+ * | [OH_TextConfig_IsPreviewTextSupported](capi-inputmethod-text-config-capi-h.
+ *md#oh_textconfig_ispreviewtextsupported) | Obtains whether pre-screen display is supported.|
+ * | [OH_TextConfig_GetCursorInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getcursorinfo) | Obtain the light
+ * Label information(Returns a writable borrowable view of the embedded object by outputting a double pointer, without
+ * allocating a new object).|
+ * | [OH_TextConfig_GetTextAvoidInfo](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo) |
+ * Obtain avoidance information(Returns a writable borrowed view of an embedded object by outputting a double pointer,
+ * without allocating a new object).|
+ * | [OH_TextConfig_GetSelection](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getselection) | Obtain the selection
+ * Range information.|
+ * | [OH_TextConfig_GetWindowId](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getwindowid) | Obtain the window to which the window belongs.
+ * window ID.|
+ * | [OH_TextConfig_GetPlaceholder](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getplaceholder) | Obtain
+ * Placeholder text information.|
+ * | [OH_TextConfig_GetAbilityName](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getabilityname) | Obtain
+ * abilityName information.|
+ * | [OH_TextConfig_GetConsumeKeyEvents](capi-inputmethod-text-config-capi-h.
+The *md#oh_textconfig_getconsumekeyevents) | obtains whether the editing box in the text configuration has the capability of completely processing letters, characters, and function keys. <br/>**Start version: ** 26.0. 0 |
+ * <br>
+ * <br>Handles and ownership: Only valid handles created by this API or borrowed handles provided by the framework can
+ * be used. Only independently created objects can be destroyed.
+ * The object provided by the callback and the child object view of TextConfig are borrowed objects. The provider
+ * returns IME_ERR_PARAMCHECK for unregistered or expired handles,
+ * The null parameter still returns an error according to the original rule.
+ * <br>Protection boundary: Life cycle check does not guarantee the thread safety of object members, nor does it
+ * identify all invalid addresses after address reuse.
+ * The pointer should be left empty after the object is destroyed. The callback object must not be retained after the
+ * callback ends.
+ *
+ *
  * @since 12
  */
 typedef struct InputMethod_TextConfig InputMethod_TextConfig;
@@ -221,10 +265,10 @@ InputMethod_ErrorCode OH_TextConfig_SetWindowId(InputMethod_TextConfig *config, 
  * @param config Pointer to the {@link InputMethod_TextConfig} instance whose value is to be set.
  * @param placeholder Pointer to a UTF-16 encoded double-byte string. If a null pointer is passed, the placeholder text
  *     is an empty string.
- * @param length Number of UTF-16 characters to which **placeholder** points, excluding the null terminator. Value
- *     range: 0 to 255.1. If **length** is **0**, the placeholder text is an empty string.2. The maximum length of
- *     UTF-16 encoding is 255 characters (excluding the null terminator). If the length exceeds 255 characters, the
- *     extra characters will be truncated.
+ * @param length Number of elements in the memory to which **placeholder** points, including the null character of the
+ *     double-byte string.1. If **length** is **0**, the placeholder text is an empty string.2. The maximum length of
+ *     UTF-16 encoding is 255 characters (the null character of the string is not included in the count). If the length
+ *     exceeds 255 characters, the extra characters will be truncated.
  * @return {@link InputMethod_ErrorCode}:
  *     <ul>
  *     <li>IME_ERR_OK = 0: success. </li>
@@ -238,21 +282,29 @@ InputMethod_ErrorCode OH_TextConfig_SetPlaceholder(InputMethod_TextConfig *confi
     size_t length);
 
 /**
- * @brief Sets the ability name.
+ * @brief Set abilityName in the text configuration information. AbilityName is used to identify the ability to which an
+ * edit box belongs. The input method perceives the service scenario of the edit box based on the abilityName.
+ * <br>
+ * <br>Application scenario: Set the name of the authority to which the edit box belongs in the GetTextConfigFunc
+ * callback.
+ * <br>
+ * <br>Effect after use: After the setting is successful, the input method perceives the service scenario of the edit
+ * box based on the setting.
  *
- * @param config Pointer to the {@link InputMethod_TextConfig} instance whose value is to be set.
- * @param abilityName Pointer to a UTF-16 encoded double-byte string. If a null pointer is passed, the ability name is
- *     an empty string.
- * @param length Number of UTF-16 characters to which **abilityName** points, excluding the null terminator. Value
- *     range: 0 to 127.1. If **length** is **0**, the ability name is set to an empty string.2. The maximum length
- *     of UTF-16 encoding is 127 characters (excluding the null terminator). If the
- *     length exceeds 127 characters, the extra characters will be truncated.
+ *
+ * @param config Input pointer to the TextConfig instance whose value is to be set. Cannot be NULL.
+ * @param abilityName Input pointer to a UTF-16-encoded double-byte string. If the NULL pointer is transferred, the
+ *     abilityName is set to a null string. The function reads only this data.
+ * @param length Number of UTF-16 characters(excluding the end character) pointed to by the abilityName pointer.
+ *     This is an input parameter. Value range: 0–127. 1. If the length is 0, the abilityName is set to an empty string.
+ *     2. The maximum length of the UTF-16 code is 127 characters(excluding the end character). If the length exceeds
+ *     127 characters, the length will be truncated.
  * @return {@link InputMethod_ErrorCode}:
  *     <ul>
  *     <li>IME_ERR_OK = 0: success. </li>
  *     <li>IME_ERR_PARAMCHECK = 401: The object handle is not registered or has expired. </li>
  *     <li>IME_ERR_NULL_POINTER = 12802000: Unexpected null pointer. The value of config is NULL. </li>
- *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
+ *     <li>For details about the error codes, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
  * @since 20
  */
@@ -323,52 +375,63 @@ InputMethod_ErrorCode OH_TextConfig_GetEnterKeyType(
  */
 InputMethod_ErrorCode OH_TextConfig_IsPreviewTextSupported(InputMethod_TextConfig *config, bool *supported);
 /**
- * @brief Obtains the cursor information in the text configuration information. This API uses a double pointer
- * parameter and allocates memory inside the function to return the {@link InputMethod_CursorInfo} object.
- * <br> <br>Application scenario: This function is called when you need to read the set cursor information.
- * <br> <br> Effect: cursorInfo points to the {@link InputMethod_CursorInfo} object allocated inside the function,
- * which contains information such as the cursor position and height.
- * <br> <br>Memory management: cursorInfo is a double pointer (output pointer). The function allocates memory inside
- * the function to create the {@link InputMethod_CursorInfo} object and returns it through this parameter. The
- * returned {@link InputMethod_CursorInfo} object must be released by calling {@link OH_CursorInfo_Destroy} after use;
- * otherwise, a memory leak will occur. It must not be directly released with free.
+ * @brief Obtains the cursor information in the text configuration information. This interface uses double pointer
+ * parameters. The {@link InputMethod_CursorInfo} object is returned from the internal memory allocated by the function.
+ * <br>
+ * <br>Application scenario: This function is called when you need to read the set cursor information.
+ * <br>
+ * <br>Effect: After the function is invoked successfully, cursorInfo points to the {@link InputMethod_CursorInfo}
+ * object allocated by the function, including the cursor position and height.
+ * <br>
+ * <br>Memory management: cursorInfo is a dual pointer(output pointer). The function allocates memory to create the
+ * {@link InputMethod_CursorInfo} object and returns the {@link InputMethod_CursorInfo} object through this parameter.
+ * The returned {@link InputMethod_CursorInfo} object must be released by calling {@link OH_CursorInfo_Destroy} after it
+ * is used. Otherwise, memory leakage occurs. Do not use free to directly release the file.
+ *
+ *
  * @param config [in] Input pointer to the TextConfig instance whose value is to be obtained. Cannot be NULL.
- * @param cursorInfo [out] Output dual pointer, which cannot be NULL. Memory is allocated inside the function to create
- *     a {@link InputMethod_CursorInfo} instance and returned through this dual pointer. The returned object must be
- *     released by calling {@link OH_CursorInfo_Destroy} after use. It must not be released directly with free;
- *     otherwise, a memory leak will occur.
+ * @param cursorInfo [out] Output dual pointer, which cannot be NULL. The function internally allocates memory to
+ *     create the {@link InputMethod_CursorInfo} instance and returns the {@link InputMethod_CursorInfo} instance
+ *     through this double pointer. The returned object must be released by calling {@link OH_CursorInfo_Destroy} after
+ *     being used. Do not use free to release the returned object. Otherwise, memory leakage occurs.
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. </li>
  *     <li>{@link IME_ERR_PARAMCHECK} - The object handle is not registered or invalid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. The value of config or cursorInfo is NULL. </li>
- *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
+ *     <li>For details about the error codes, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
  * @since 12
  */
 InputMethod_ErrorCode OH_TextConfig_GetCursorInfo(InputMethod_TextConfig *config, InputMethod_CursorInfo **cursorInfo);
 
 /**
- * @brief Obtains the avoidance information in the text configuration information. This API uses a double pointer
- * parameter and allocates memory inside the function to return the {@link InputMethod_TextAvoidInfo} object.
- * <br> <br> Usage scenario: This function is called when you need to read the configured avoidance information.
- * <br> <br> Effect: avoidInfo points to the {@link InputMethod_TextAvoidInfo} object allocated inside the function,
- * which contains information such as the position and size of the avoidance area.
- * <br> <br>Memory management: avoidInfo is a double pointer (output pointer). The function allocates memory inside
- * the function to create the {@link InputMethod_TextAvoidInfo} object and returns it through this parameter. The
- * returned {@link InputMethod_TextAvoidInfo} object must be released by calling {@link OH_TextAvoidInfo_Destroy}
- * after use; otherwise, a memory leak will occur. It must not be directly released with free.
+ * @brief Obtains the avoidance information in the text configuration information. This interface uses double pointer
+ * parameters. The {@link InputMethod_TextAvoidInfo} object is returned from the internal memory allocated by the
+ * function.
+ * <br>
+ * <br>Application scenario: This function is invoked when the configured avoidance information needs to be read.
+ * <br>
+ * <br>Effect after the function is invoked successfully, avoidInfo points to the {@link InputMethod_TextAvoidInfo}
+ * object allocated by the function, including the position and size of the avoidance area.
+ * <br>
+ * <br>Memory management: avoidInfo is a double pointer(output pointer). The function allocates memory to create the
+ * {@link InputMethod_TextAvoidInfo} object and returns the object through this parameter.
+ * The returned {@link InputMethod_TextAvoidInfo} object must be released by calling {@link OH_TextAvoidInfo_Destroy}
+ * after it is used. Otherwise, memory leakage occurs. Do not use free to directly release the file.
+ *
+ *
  * @param config [in] Input pointer, indicating text configuration information. Cannot be NULL.
- * @param avoidInfo [out] Output dual pointer, which cannot be NULL. Memory is allocated inside the function to create
- *     a {@link InputMethod_TextAvoidInfo} instance and returned through this dual pointer. The returned object must
- *     be released by calling {@link OH_TextAvoidInfo_Destroy} after use. It must not be released directly with free;
- *     otherwise, a memory leak will occur.
+ * @param avoidInfo [out] Output dual pointer, which cannot be NULL. The function internally allocates memory to
+ *     create the {@link InputMethod_TextAvoidInfo} instance and returns the {@link InputMethod_TextAvoidInfo} instance
+ *     through this double pointer. The returned object must be released by calling {@link OH_TextAvoidInfo_Destroy}
+ *     after being used. Do not use free to release the returned object. Otherwise, memory leakage occurs.
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. </li>
  *     <li>{@link IME_ERR_PARAMCHECK} - The object handle is not registered or invalid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. The value of config or avoidInfo is NULL. </li>
- *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
+ *     <li>For details about the error codes, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
  * @since 12
  */
@@ -410,15 +473,17 @@ InputMethod_ErrorCode OH_TextConfig_GetWindowId(InputMethod_TextConfig *config, 
 /**
  * @brief Obtains the placeholder text.
  *
- * @param config Pointer to the {@link InputMethod_TextConfig} instance whose value is to be obtained.
- * @param placeholder Pointer to the placeholder text. The memory of this pointer is maintained by the caller. A two-step
- *     calling strategy is used: pass NULL in the first call to obtain the actual length, and pass allocated memory of
- *     sufficient size in the second call to obtain the full content. The maximum length is 255 UTF-16 characters
- *     (excluding the null terminator). It is recommended to allocate length+1 elements to include the null terminator.
- * @param length Input/output pointer to the length of the placeholder text (in UTF-16 characters, excluding the null
- *     terminator). As an input parameter, it indicates the available length of the memory to which **placeholder**
- *     points (up to 255 characters). As an output parameter, it indicates the actual length of the placeholder text.
- *     Cannot be NULL.
+ * @param config [in] Input pointer to the TextConfig instance whose value is to be obtained. Cannot be NULL.
+ * @param placeholder [out] Output pointer, which is used to store the placeholder text information. The pointer
+ *     memory is allocated and maintained by the caller. The two-step invoking strategy is adopted. For the first time,
+ *     NULL can be transferred to obtain the actual length. The second transfer has enough memory allocated to get the
+ *     complete content. A maximum of 255 UTF-16 characters(excluding the ending character) are supported. You are
+ *     advised to reserve length + 1 element space to contain the ending character.
+ * @param length [in/out] Input/output pointer, which is a placeholder for the length of the text information.(Unit:
+ *     number of UTF-16 characters, excluding the end character) When used as an input parameter, this parameter
+ *     indicates the available memory length to which placeholder points. A maximum of 255 characters are supported.
+ *     When used as an output parameter, this parameter indicates the actual length of the placeholder text. Cannot be
+ *     NULL.
  * @return {@link InputMethod_ErrorCode}:
  *     <ul>
  *     <li>IME_ERR_OK = 0: success. </li>
@@ -436,15 +501,16 @@ InputMethod_ErrorCode OH_TextConfig_GetPlaceholder(InputMethod_TextConfig *confi
 /**
  * @brief Obtains the ability name.
  *
- * @param config Pointer to the {@link InputMethod_TextConfig} instance whose value is to be obtained.
- * @param abilityName Pointer to the ability name. The memory of this pointer is maintained by the caller. A two-step
- *     calling strategy is used: pass NULL in the first call to obtain the actual length, and pass allocated memory of
- *     sufficient size in the second call to obtain the full content. The maximum length is 127 UTF-16 characters
- *     (excluding the null terminator). It is recommended to allocate length+1 elements.
- * @param length Input/output pointer to the length of the ability name (in UTF-16 characters, excluding the null
- *     terminator). As an input parameter, it indicates the available length of the memory to which **abilityName**
- *     points (up to 127 characters). As an output parameter, it indicates the actual length of the ability name.
- *     Cannot be NULL.
+ * @param config [in] Input pointer to the TextConfig instance whose value is to be obtained. Cannot be NULL.
+ * @param abilityName [out] Output pointer, which is used to store abilityName. The memory of the pointer is
+ *     allocated and maintained by the caller. The two-step invoking strategy is adopted. For the first time, NULL can
+ *     be transferred to obtain the actual length. The second transfer has enough memory allocated to get the complete
+ *     content. A maximum of 127 UTF-16 characters(excluding the ending character) are supported. You are advised to
+ *     reserve length+1 element space during allocation.
+ * @param length [in/out] Input/output pointer, length of abilityName(Unit: number of UTF-16 characters, excluding
+ *     the end character) When this parameter is used as an input parameter, this parameter indicates the available
+ *     memory length pointed to by abilityName. A maximum of 127 characters are supported. Actual length of abilityName
+ *     when used as an output parameter. Cannot be NULL.
  * @return {@link InputMethod_ErrorCode}:
  *     <ul>
  *     <li>IME_ERR_OK = 0: success. </li>

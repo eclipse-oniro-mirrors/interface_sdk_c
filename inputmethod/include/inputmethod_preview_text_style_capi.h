@@ -86,7 +86,7 @@ typedef struct OH_InputMethod_PreviewTextStyle OH_InputMethod_PreviewTextStyle;
 
 /**
  * @brief Create a new {@link OH_InputMethod_PreviewTextStyle} instance. The default underline style is
- * {@link OH_INPUTMETHOD_UNDERLINE_STYLE_NONE}. The default underline color is 0, and hasUnderlineColor is false.
+ * {@link OH_INPUTMETHOD_UNDERLINE_STYLE_NONE}. The default underline color is 0 and hasUnderlineColor is false.
  * <br>
  * <br>Application scenario: This function is called when you need to construct a pre-screen text style object.
  * <br>
@@ -95,8 +95,7 @@ typedef struct OH_InputMethod_PreviewTextStyle OH_InputMethod_PreviewTextStyle;
  * Destroy. Create and Destroy must be used in pairs. If the memory is not destroyed, a memory leak occurs.
  *
  * @return If the creation is successful, a pointer to the newly created {@link OH_InputMethod_PreviewTextStyle}
- *     instance is returned. If the creation fails, NULL is returned,
- * Possible failure causes are insufficient memory.
+ *     instance is returned. If the creation fails, NULL is returned. The possible cause is insufficient memory.
  * @since 26.1.0
  */
 OH_InputMethod_PreviewTextStyle *OH_InputMethod_PreviewTextStyle_Create(void);

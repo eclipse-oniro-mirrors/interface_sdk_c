@@ -185,23 +185,32 @@ InputMethod_ErrorCode OH_PrivateCommand_SetKey(InputMethod_PrivateCommand *comma
  */
 InputMethod_ErrorCode OH_PrivateCommand_SetBoolValue(InputMethod_PrivateCommand *command, bool value);
 /**
- * @brief Sets the integer value of {@link InputMethod_PrivateCommand}. After this function is called, the value type of
- * the PrivateCommand instance changes to IME_COMMAND_VALUE_TYPE_INT32, and the value type(bool or string) that has been
- * set is overwritten. <br> <br>Application scenario: This function is invoked when the value of a private command needs
- * to transfer integer data, such as configuration parameters and status codes. <br> <br> Prerequisites: The command
- * parameter must be a non-null pointer returned by OH_PrivateCommand_Create successfully, or a valid non-null borrow
- * object provided by the framework callback. <br> <br>Value type rule: A PrivateCommand instance can have only one
- * type of value. After SetIntValue is called, the value type changes to IME_COMMAND_VALUE_TYPE_INT32. The value set by
- * SetBoolValue or SetStrValue is overwritten. IME_ERR_QUERY_FAILED is returned when a value is obtained by using
- * GetBoolValue or GetStrValue.
- * @param command Pointer to the {@link InputMethod_PrivateCommand} instance to be set.
- * @param value Value of the integer type.
+ * @brief Sets the integer value of {@link InputMethod_PrivateCommand}. When this function is called,
+ * The value type of the PrivateCommand instance is changed to IME_COMMAND_VALUE_TYPE_INT32, and other values(bool or
+ * string) that have been set before will be overwritten.
+ * <br>
+ * <br>Application scenario: This function is invoked when the value of a private command needs to transfer integer
+ * data, for example, integer semantic data such as numeric parameters, count, and version numbers.
+ * <br>
+ * <br>Prerequisite: The command parameter must be a non-null pointer returned by OH_PrivateCommand_Create,
+ * or framework callback provided and still valid non-null borrow object.
+ * <br>
+ * <br>Value type rule: A PrivateCommand instance can have only one type of value. After SetIntValue is called, the
+ * value type changes to
+ * IME_COMMAND_VALUE_TYPE_INT32. The value set by SetBoolValue or SetStrValue will be overwritten. Obtain the value by
+ * using GetBoolValue or GetStrValue.
+ * If this parameter is set, IME_ERR_QUERY_FAILED is returned.
+ *
+ *
+ * @param command Pointer to the {@link InputMethod_PrivateCommand} instance to be set. NULL pointer is not allowed.
+ *     Otherwise, IME_ERR_NULL_POINTER is returned.
+ * @param value Value of the integer type. The value is a 32-bit signed integer.
  * @return Returns a specific error code.
  *     <ul>
- *     <li>{@link IME_ERR_OK} - indicates success and the value type has been set to IME_COMMAND_VALUE_TYPE_INT32. </li>
+ *     <li>{@link IME_ERR_OK} - Indicates success. The value type has been set to IME_COMMAND_VALUE_TYPE_INT32. </li>
  *     <li>{@link IME_ERR_PARAMCHECK} - The object handle is not registered or invalid. </li>
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. The command parameter is NULL. </li>
- *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
+ *     <li>For details about the error codes, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
  * @since 12
  */
