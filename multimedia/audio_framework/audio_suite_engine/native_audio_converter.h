@@ -115,9 +115,9 @@ typedef struct OH_AudioSuite_ConverterFormatEx {
      * CH_LAYOUT_6POINT1_BACK,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_6POINT1_FRONT, {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0,
      * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT0_FRONT
-     * <br>8 channels: {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1, {@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL,
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1POINT2, {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE,
-     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK
+     * <br>8 channels: {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_OCTAGONAL, {@link OH_AudioChannelLayout}.CH_LAYOUT_5POINT1POINT2,
+     * {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE, {@link OH_AudioChannelLayout}.CH_LAYOUT_7POINT1_WIDE_BACK
      *
      *
      * @since 26.1.0
