@@ -12,7 +12,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 /**
  * @addtogroup ArkUI_NativeModule
  * @{
@@ -227,15 +226,15 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationIteration(ArkUI_DrawableDescript
 /**
  * @brief Sets the duration for each frame in a DrawableDescriptor animation.
  *
- * @param drawableDescriptor Pointer to a **DrawableDescriptor** object.
- * @param durations Array of the playback durations for each frame in the animation, in ms.
- *     <br>If this parameter is not set, the playback follows the total duration. This parameter takes precedence over
- *     {@link OH_ArkUI_DrawableDescriptor_SetAnimationDuration}. That is, if both **
- *     OH_ArkUI_DrawableDescriptor_SetAnimationDuration** and **OH_ArkUI_DrawableDescriptor_SetAnimationFrameDurations**
- *     are set, **OH_ArkUI_DrawableDescriptor_SetAnimationDuration** does not take effect.
- *     <br>The array size must match the number of frames in the PixelMap image array.
- *     <br>Valid range for each frame's playback duration: [0, +∞). Default value: evenly distributed total duration.
- * @param size Array size.
+ * @param drawableDescriptor [in] Pointer to the DrawableDescriptor object.
+ * @param durations [in] Pointer to the single-frame playback time array. The unit is ms. The array size must be the
+ *     same as the PixelMap image array size. Otherwise, the error code ARKUI_ERROR_CODE_PARAM_INVALID is returned. Play
+ *     time of each frame. Value range:[0, + △). If this array is not set, the playback time of each frame is evenly
+ *     distributed based on the total duration. The priority of this setting is higher than that of
+ *     {@link OH_ArkUI_DrawableDescriptor_SetAnimationDuration}. When both parameters are set,
+ *     {@link OH_ArkUI_DrawableDescriptor_SetAnimationDuration} does not take effect.
+ * @param size [in] Number of array elements, which must be the same as the size of the PixelMap image array.
+ *     Otherwise, the error code ARKUI_ERROR_CODE_PARAM_INVALID is returned.
  * @return Result code.
  *     <ul>
  *     <li>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.</li>
@@ -249,9 +248,13 @@ int32_t OH_ArkUI_DrawableDescriptor_SetAnimationFrameDurations(
 /**
  * @brief Obtains the duration of each frame in a DrawableDescriptor animation.
  *
- * @param drawableDescriptor Pointer to a **DrawableDescriptor** object.
- * @param durations Array of the playback durations for each frame in the animation.
- * @param size Array size.
+ * @param drawableDescriptor [in] Pointer to the DrawableDescriptor object.
+ * @param durations [out] Point to the buffer for receiving the single-frame play time array of animations. The unit
+ *     of the array element is ms.
+ * @param size [in] Variable that points to the number of elements in the array. Before calling this API, set this
+ *     variable to the number of elements in the frame duration array to be obtained and allocate a buffer of the
+ *     corresponding size for durations. If the number of elements does not match, ARKUI_ERROR_CODE_PARAM_INVALID is
+ *     returned.
  * @return Result code.
  *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
  *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the input parameter is incorrect.
@@ -278,8 +281,9 @@ int32_t OH_ArkUI_DrawableDescriptor_SetAnimationAutoPlay(
 /**
  * @brief Checks whether autoplay is enabled for a DrawableDescriptor animation.
  *
- * @param drawableDescriptor Pointer to a **DrawableDescriptor** object.
- * @param autoPlay Whether to enable autoplay. **1** to enable, **0** otherwise.
+ * @param drawableDescriptor [in] Pointer to the DrawableDescriptor object.
+ * @param autoPlay [out] A variable that points to the autoplay status. The value 1 indicates that the program is
+ *     automatically played. The value 0 indicates that the program is not automatically played.
  * @return Result code.
  *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
  *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the input parameter is incorrect.
@@ -316,7 +320,6 @@ int32_t OH_ArkUI_DrawableDescriptor_SetAnimationStopMode(
  */
 int32_t OH_ArkUI_DrawableDescriptor_GetAnimationStopMode(
     const ArkUI_DrawableDescriptor* drawableDescriptor, DrawableDescriptor_AnimationStopMode* mode);
-
 /**
  * @brief Creates an animation controller. When you need to manually control the playback of an animation (for example,
  * frame-by-frame playback, pausing, seeking to a specified frame, or setting the duration of a single frame) instead
@@ -394,8 +397,8 @@ int32_t OH_ArkUI_DrawableDescriptor_PauseAnimation(ArkUI_DrawableDescriptor_Anim
 /**
  * @brief Obtains the playback status of the DrawableDescriptor animation.
  *
- * @param controller Pointer to a **DrawableDescriptor** animation controller.
- * @param status Playback state of the DrawableDescriptor animation.
+ * @param controller [in] DrawableDescriptor Pointer to the animation controller.
+ * @param status [out] Point to the playback status variable of the DrawableDescriptor animation.
  * @return Result code.
  *     <br>Returns {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
  *     <br>Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the input parameter is incorrect.
