@@ -42,14 +42,6 @@ extern "C" {
 #endif
 
 /**
- * @brief The struct describes the native video stream class for screen capture.
- * 
- *
- * @since 10
- */
-typedef struct OH_NativeBuffer OH_NativeBuffer;
-
-/**
  * @brief Defines all the asynchronous callback function pointers of an **OH_AVScreenCapture** instance. To ensure the
  * normal running of **OH_AVScreenCapture**, you must register the instance of this struct with the **
  * OH_AVScreenCapture** instance to process the information reported by the callback functions.
@@ -84,6 +76,13 @@ typedef enum OH_CaptureMode {
      * @since 26.0.1
      */
     OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN = 3,
+    /**
+     * @brief Only the valid content in the window is recorded. When the ratio of the window size to
+     * the video output size is the same, the valid content in the window fills the canvas.
+     * The enumeration "OH_CAPTURE_SPECIFIED_WINDOW" actually outputs the layout of the specified window on the screen.
+     * @since 26.1.0
+     */
+    OH_CAPTURE_SPECIFIED_WINDOW_CONTENT_ONLY = 4,
     OH_CAPTURE_INVAILD = -1
 } OH_CaptureMode;
 
@@ -744,16 +743,39 @@ typedef void (*OH_AVScreenCapture_OnPrivacyProtect)(OH_AVScreenCapture* capture,
     OH_PrivacyProtectInfo* privacyProtect, void *userData);
 
 /**
-* @brief Key for obtaining the valid content area information in the screen recording image frame.
-* The returned value is an int32_t array. The array length is 4.
-* The array elements are defined as [top,left,width,height].
-* The value can be obtained from {@link OH_AVFormat_GetIntBuffer}.
-* @since 26.0.0
-*/
+ * @brief Key for obtaining the information about the valid content area in the screen recording image frame.<br>
+ * The return value obtained through this key is an int32_t array. The array length is 4 and the unit is pixel (px).
+ * Array elements are defined as [left, top, width, height], where left indicates the horizontal coordinate of the upper
+ * left corner of the rectangular window, and top indicates the vertical coordinate of the upper left corner of the
+ * rectangular window,
+ * width indicates the width of the rectangular window, and height indicates the height of the rectangular window. Array
+ * elements can be obtained from {@link OH_AVFormat_GetIntBuffer}.
+ * @since 26.0.0
+ */
 extern const char *OH_SCREEN_CAPTURE_CONTENT_RECT;
 
 /**
- * @brief Scene Enumeration for Auto Pause Screen Capture.
+ * @brief Key for obtaining the location information of the valid content on the original screen.<br>
+ * The return value obtained through this key is an int32_t array. The array length is 4 and the unit is pixel (px).
+ * Array elements are defined as [left, top, width, height], where left indicates the horizontal coordinate of the upper
+ * left corner of the rectangular window, and top indicates the vertical coordinate of the upper left corner of the
+ * rectangular window,
+ * width indicates the width of the rectangular window, and height indicates the height of the rectangular window. Array
+ * elements can be obtained from {@link OH_AVFormat_GetIntBuffer}.
+ * @since 26.1.0
+ */
+extern const char *OH_SCREEN_CAPTURE_SCREEN_RECT;
+
+/**
+ * @brief Obtains the device direction when the current frame is captured.
+ * The value type is int32_t. Value range: {0, 90, 180, 270}.
+ * Use {@link OH_AVFormat_GetIntValue} with this key to get the corresponding value.
+ * @since 26.1.0
+ */
+extern const char *OH_SCREEN_CAPTURE_SCREEN_ORIENTATION;
+
+/**
+ * @brief Scene enumeration that automatically pauses screen capture.
  * @since 26.1.0
  */
 typedef enum OH_AVScreenCapture_AutoPauseCaptureSceneEnum {
@@ -768,7 +790,7 @@ typedef enum OH_AVScreenCapture_AutoPauseCaptureSceneEnum {
      * @since 26.1.0
      */
     OH_CAPTURE_AUTO_PAUSE_SCENE_SCREEN_FOLD_STATE_CHANGE = 1 << 0,
-};
+} OH_AVScreenCapture_AutoPauseCaptureSceneEnum;
 
 /**
  * @brief Conditional set declaration for auto pause screen capture.
