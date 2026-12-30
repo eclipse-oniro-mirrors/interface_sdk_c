@@ -169,6 +169,7 @@ typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} The mandatory pointer parameter is set to **NULL**, or **eventMask**
  *     does not contain any supported flag bits. </li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} The UI context is invalid. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} API initialization error. </li>
  *     </ul>
  * @mainthread
  * @since 26.1.0
@@ -191,6 +192,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserve
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} Operations succeeded. </li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} Invalid registration ID. </li>
+ *     <li>{@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} API initialization error. </li>
  *     </ul>
  * @mainthread
  * @since 26.1.0
