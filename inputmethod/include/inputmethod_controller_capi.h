@@ -304,6 +304,8 @@ InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodPro
  *     <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer.</li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}.</li>
  *     </ul>
+ * @release stdlib.h/free {bundleName}
+ * @release stdlib.h/free {abilityName}
  * @since 26.1.0
  */
 InputMethod_ErrorCode OH_InputMethod_InputMethodController_GetCurrentInputMethod(
