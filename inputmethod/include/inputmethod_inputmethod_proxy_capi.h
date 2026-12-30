@@ -70,7 +70,7 @@ typedef struct InputMethod_InputMethodProxy InputMethod_InputMethodProxy;
  * [OH_InputMethodController_Attach](capi-inputmethod-controller-capi-h. md#oh_inputmethodcontroller_attach) and cannot
  * be manually destroyed. After [OH_InputMethodController_Detach](capi-inputmethod-controller-capi-h.
  * md#oh_inputmethodcontroller_detach) is called to unbind the inputMethodProxy, the inputMethodProxy becomes invalid.
- * If this function is called again, the error code IME_ERR_DETAACHE is returned. <br><br>Invoking sequence:
+ * If this function is called again, the error code IME_ERR_DETACHED is returned. <br><br>Invoking sequence:
  * OH_InputMethodController_Attach → OH_InputMethodProxy_ShowKeyboard → OH_InputMethodProxy_HideKeyboard →
  * OH_InputMethodController_Detach <br> <br> Thread security: This function is not thread-safe. You are not advised to
  * operate the same inputMethodProxy object at the same time in a multi-thread environment. If multiple threads are
