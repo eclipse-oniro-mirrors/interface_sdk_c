@@ -141,6 +141,8 @@ typedef struct {
 
 /**
  * @brief Sets whether the font baselines and pixels alignment when the transformation matrix is axis aligned.
+ * This API may return an error code. For details, call {@link OH_Drawing_ErrorCodeGet}.
+ * If **font** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned.
  *
  * @param font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
  * @param baselineSnap Indicates whether the font baselines and pixels alignment.
@@ -151,6 +153,8 @@ void OH_Drawing_FontSetBaselineSnap(OH_Drawing_Font* font, bool baselineSnap);
 
 /**
  * @brief Gets whether the font baselines and pixels alignment when the transformation matrix is axis aligned.
+ * This API may return an error code. For details, call {@link OH_Drawing_ErrorCodeGet}.
+ * If **font** is NULL, **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned.
  *
  * @param font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
  * @return Returns <b>true</b> if the font baselines and pixels alignment; returns <b>false</b> otherwise.
@@ -321,8 +325,8 @@ OH_Drawing_ErrorCode OH_Drawing_FontTextToGlyphsWithFallback(const OH_Drawing_Fo
 /**
  * @brief Obtains the width of each glyph in a string of text.
  * This API may return an error code. For details, call {@link OH_Drawing_ErrorCodeGet}.
- * If any of **font**, **glyphs**, and **widths** is NULL, or **count** is **0**, **OH_DRAWING_ERROR_INVALID_PARAMETER**
- * is returned.
+ * If any of **font**, **glyphs**, and **widths** is NULL, or **count** is less than or equal to **0**,
+ * **OH_DRAWING_ERROR_INVALID_PARAMETER** is returned.
  *
  * @param font Pointer to the {@link OH_Drawing_Font} object.
  * @param glyphs Pointer to the start address for storing the glyph indices.

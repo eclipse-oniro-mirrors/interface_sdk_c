@@ -111,6 +111,7 @@ OH_Drawing_ErrorCode OH_Drawing_LatticeDestroy(OH_Drawing_Lattice* lattice);
  * - **colors** is not a null pointer, and **colorCount** is not equal to **(xCount + 1)*(yCount + 1)**.
  * - **rectTypes** is a null pointer, and **rectTypeCount** is not equal to **0**.
  * - **colors** is a null pointer, and **colorCount** is not equal to **0**.
+ * - **lattice** is a null pointer.
  * Returns **OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE**, indicating that the enumeration value in **rectTypes** exceeds
  * the valid enumeration range.
  * @release drawing_lattice/OH_Drawing_LatticeDestroy {lattice}
