@@ -68,7 +68,7 @@ typedef enum {
     OH_CERTMANAGER_DIALOG_CAPABILITY_NOT_SUPPORTED = 801,
 
     /** 
-     * @brief 内部错误。可能原因：1.IPC通信失败；2.内存操作错误；3.文件操作错误。 
+     * @brief 内部错误。可能原因：1. IPC通信失败；2. 内存操作错误；3. 文件操作错误。
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_INNER_FAILURE = 29700001,
@@ -129,13 +129,13 @@ typedef enum {
 } OH_CertManager_Dialog_ErrorCode;
 
 /**
- * @brief ability类型。
- * 
+ * @brief Ability类型。
+ *
  * @since 26.1.0
  */
 typedef enum {
-    /** 
-     * @brief UkeyAuthExtensionAbility类型的ability。 
+    /**
+     * @brief UkeyAuthExtensionAbility类型的Ability。
      * @since 26.1.0
      */
     OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY = 1
@@ -148,13 +148,13 @@ typedef enum {
  */
 typedef struct {
     /**
-     * @brief USB Key认证对话框的ability名称。最大长度为256字节，且不能为空。
+     * @brief USB Key认证对话框的Ability名称。最大长度为256字节，且不能为空。
      * @since 26.1.0
      */
     OH_CM_Blob abilityName;
 
     /**
-     * @brief USB Key认证对话框的ability类型。当前仅支持OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY类型。
+     * @brief USB Key认证对话框的Ability类型。当前仅支持OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY类型。
      * @since 26.1.0
      */
     OH_CertManager_AbilityType abilityType;
@@ -167,20 +167,20 @@ typedef struct {
  */
 typedef struct {
     /**
-     * @brief 表示USB Key证书凭据的唯一标识符，长度大于0且小于256。
+     * @brief USB Key证书凭据的唯一标识符，长度大于0且小于256。
      * @since 26.1.0
      */
     OH_CM_Blob keyUri;
 
     /**
-     * @brief USB Key认证对话框操作超时时间。
+     * @brief USB Key PIN码认证对话框操作超时时间。
      * 单位：s。取值应为[180, 600]内的整数。如取值不在该范围内，则设置为默认值300秒。
      * @since 26.1.0
      */
     uint32_t timeoutDuration;
 
     /**
-     * @brief 传入USB Key鉴权对话框的自定义数据。长度限制2048字节以内。
+     * @brief 传入USB Key PIN码认证对话框的自定义数据。长度限制2048字节以内。
      * @since 26.1.0
      */
     OH_CM_Blob customData;
@@ -188,8 +188,8 @@ typedef struct {
 
 /**
  * @brief 定义USB Key PIN码认证回调函数。
- * 参数resultCode为证书管理的错误码，请参考{@link OH_CertManager_OpenAuthDialogForUkeyProvider}函数的错误码定义。
- * 参数callerContext为调用方的上下文信息，通过{@link OH_CertManager_OpenAuthDialogForUkeyProvider}函数进行指定。
+ * @param resultCode [in] 证书管理的错误码，请参考{@link OH_CertManager_OpenAuthDialogForUkeyProvider}函数的错误码定义。
+ * @param callerContext [in] 调用方的上下文信息，通过{@link OH_CertManager_OpenAuthDialogForUkeyProvider}函数进行指定。
  * @since 26.1.0
  */
 typedef void (*OH_CertManager_UkeyAuthDialogResultCallback)(int32_t resultCode, void *callerContext);

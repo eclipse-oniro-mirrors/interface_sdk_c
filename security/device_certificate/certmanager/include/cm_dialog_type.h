@@ -25,8 +25,8 @@
 /**
  * @file cm_dialog_type.h
  *
- * @brief Defines the macros, enumeration values, data structures, and error codes used by the certificate management
- * dialog API.
+ * @brief Defines the macros, enums, structs, and error codes used by the certificate management dialog box APIs.
+ * 
  * @include <device_certificate/certmanager/cm_dialog_type.h>
  * @library libohcert_manager.z.so
  * @kit DeviceCertificateKit
@@ -45,7 +45,8 @@ extern "C" {
 #endif
 
 /**
- * @brief Error code of the certificate management dialog box module.
+ * @brief Enumerates the error codes of the certificate management dialog box module.
+ * 
  * @since 26.1.0
  */
 typedef enum {
@@ -62,47 +63,47 @@ typedef enum {
     OH_CERTMANAGER_DIALOG_HAS_NO_PERMISSION = 201,
 
     /**
-     * @brief The system capability does not support the current device.
+     * @brief The system capability is not supported on the device.
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_CAPABILITY_NOT_SUPPORTED = 801,
 
     /** 
-     * @brief Internal error. Possible causes: 1. The IPC communication fails. 2. Memory operation error; 3. File
-     * operation error.
+     * @brief Internal error. Possible causes: 1. IPC failed. 2. An error occurs during memory manipulation. 3. The file
+     * operation is incorrect.
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_INNER_FAILURE = 29700001,
 
     /** 
-     * @brief The user cancels the operation in the Certificate Management dialog box.
+     * @brief The user cancels the operation in the certificate management dialog box.
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_OPERATION_CANCELED = 29700002,
 
     /** 
-     * @brief A user fails to perform an operation in the certificate management dialog box. For example, the
-     * certificate fails to be installed.
+     * @brief The user operation in the certificate management dialog box fails. For example, the certificate fails to
+     * be installed.
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_OPERATION_FAILED = 29700003,
 
     /** 
-     * @brief The device does not support the current interface. For example, the device does not allow you to open the
-     * Install User CA Certificate dialog box.
+     * @brief The device does not support the current API. For example, installation of the user CA certificate dialog
+     * box is not allowed to be started on the device.
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_DEVICE_NOT_SUPPORTED = 29700004,
 
     /** 
-     * @brief The operation does not comply with the security policy of the device. For example, the device does not
-     * allow users to manage the CA certificate of GLOBAL_USER.
+     * @brief The operation does not comply with the device security policy. For example, the CA certificate of
+     * **GLOBAL_USER** is not allowed on the device.
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_NOT_COMPLY_SECURITY_POLICY = 29700005,
 
     /**
-     * @brief Failed to verify the parameter. For example, the parameter format or range is invalid.
+     * @brief Parameter verification fails. For example, the parameter format or range is invalid.
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_PARAMETER_VALIDATION_FAILED = 29700006,
@@ -120,81 +121,86 @@ typedef enum {
     OH_CERTMANAGER_DIALOG_PASSWORD_IS_INCORRECT = 29700008,
 
     /** 
-     * @brief The certificate management dialog box operation timed out.
+     * @brief The operation in the certificate management dialog box times out.
      * @since 26.1.0 
      */
     OH_CERTMANAGER_DIALOG_OPERATION_TIMEOUT = 29700009,
 
     /** 
-     * @brief APIs cannot be invoked concurrently.
+     * @brief The APIs cannot be called concurrently.
      * @since 26.1.0
      */
     OH_CERTMANAGER_DIALOG_NOT_CONCURRENT_SUPPORT = 29700010
 } OH_CertManager_Dialog_ErrorCode;
 
 /**
- * @brief Ability type.
+ * @brief Enumerates ability types.
+ * 
  * @since 26.1.0
  */
 typedef enum {
     /** 
-     * @brief The ability of the UkeyAuthExtensionAbility type.
+     * @brief UkeyAuthExtensionAbility.
      * @since 26.1.0
      */
     OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY = 1
 } OH_CertManager_AbilityType;
 
 /**
- * @brief Information about the USB key authentication dialog box to be opened.
+ * @brief Describes the information about the USB key authentication dialog box to be opened.
+ * 
  * @since 26.1.0
  */
 typedef struct {
     /**
-     * @brief Ability name of the USB key authentication dialog box. The value contains a maximum of 256 bytes and
+     * @brief Ability name of the USB key authentication dialog box. The value can contain a maximum of 256 bytes and
      * cannot be empty.
      * @since 26.1.0
      */
     OH_CM_Blob abilityName;
 
     /**
-     * @brief Ability type of the USB key authentication dialog box. Currently, only the
-     * OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY type is supported.
+     * @brief Ability type of the USB key authentication dialog box. Currently, this parameter can be set only to
+     * **OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY**.
      * @since 26.1.0
      */
     OH_CertManager_AbilityType abilityType;
 } OH_CertManager_UkeyAuthDialogInfo;
 
 /**
- * @brief USB key PIN authentication request.
+ * @brief Requests the USB key PIN authentication.
+ * 
  * @since 26.1.0
  */
 typedef struct {
     /**
-     * @brief Indicates the unique identifier of the USB Key certificate credential. The length is greater than 0 and
-     * less than 256.
+     * @brief Unique identifier of the USB key certificate credential. The value contains 1 to 256 bytes.
      * @since 26.1.0
      */
     OH_CM_Blob keyUri;
 
     /**
-     * @brief Timeout interval of the USB key authentication dialog box. Unit: s. The value must be an integer ranging
-     * from 180 to 600. If the value is not within the range, the default value 300 is used.
+     * @brief Timeout duration for operations in the USB key PIN authentication dialog box,
+     * in seconds. The value must be an integer within the range of [180, 600]. If the value is not within this range,
+     * the default value **300** is used.
      * @since 26.1.0
      */
     uint32_t timeoutDuration;
 
     /**
-     * @brief User-defined data in the USB Key Authentication dialog box. The value contains a maximum of 2048 bytes.
+     * @brief Custom data passed to the USB key PIN authentication dialog box. The value contains a maximum of 2048
+     * bytes.
      * @since 26.1.0
      */
     OH_CM_Blob customData;
 } OH_CertManager_UkeyAuthRequest;
 
 /**
- * @brief Defines the callback function for USB key PIN authentication. The resultCode parameter indicates the error
- * code of certificate management. For details, see the error code definition of the
- * {@link OH_CertManager_OpenAuthDialogForUkeyProvider} function. The callerContext parameter is the context information
- * of the caller, which is specified by the {@link OH_CertManager_OpenAuthDialogForUkeyProvider} function.
+ * @brief Callback for the USB key PIN authentication.
+ * @param resultCode [in] Certificate management error code. For details about the the error codes, see
+ *     {@link OH_CertManager_OpenAuthDialogForUkeyProvider}.
+ * @param callerContext [in] Caller context, which is specified by
+ *     {@link OH_CertManager_OpenAuthDialogForUkeyProvider}.
  * @since 26.1.0
  */
 typedef void (*OH_CertManager_UkeyAuthDialogResultCallback)(int32_t resultCode, void *callerContext);

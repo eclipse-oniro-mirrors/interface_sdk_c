@@ -21,7 +21,6 @@
  *
  * @since 22
  */
-
 /**
  * @file cm_native_type.h
  *
@@ -45,80 +44,75 @@ extern "C" {
 #endif
 
 /**
- * @brief Maximum size of a certificate chain, in bytes.
+ * @brief 证书链最大长度，单位：字节。
  * @since 22
  */
 #define OH_CM_MAX_LEN_CERTIFICATE_CHAIN   24588
+
 /**
- * @brief Maximum URI length, in bytes.
+ * @brief URI最大长度，单位：字节。
  * @since 22
  */
 #define OH_CM_MAX_LEN_URI              256
+
 /**
- * @brief Maximum length of a certificate alias, in bytes.
+ * @brief 证书别名的最大长度，单位：字节。
  * @since 22
  */
 #define OH_CM_MAX_LEN_CERT_ALIAS       129
+
 /**
- * @brief Maximum length of a certificate type, in bytes.
+ * @brief 证书类型最大长度，单位：字节。
  * @since 22
  */
 #define OH_CM_MAX_LEN_TYPE_NAME       1025
 
 /**
- * @brief Enumerates error codes.
+ * @brief 错误码。
  *
  * @since 22
  */
 typedef enum {
     /**
-     * Operation succeeded.
+     * 成功。
      */
     OH_CM_SUCCESS = 0,
     /**
-     * Permission verification failed.
+     * 权限校验失败。
      */
     OH_CM_HAS_NO_PERMISSION = 201,
     /**
-     * Not supported by the device.
+     * 设备不支持。
      */
     OH_CM_CAPABILITY_NOT_SUPPORTED = 801,
-    /**
-     * Internal error. Possible causes: 1. IPC failure. 2. Memory operation error. 3. File operation error.
-     */
+    /** 内部错误。可能原因：1. IPC通讯失败；2. 内存操作错误；3. 文件操作错误。 */
     OH_CM_INNER_FAILURE = 17500001,
     /**
-     * The certificate does not exist.
+     * 证书不存在。
      */
     OH_CM_NOT_FOUND = 17500002,
     /**
-     * The keystore format is invalid or the keystore password is incorrect.
+     * 密钥库格式无效或密钥库密码不正确。
      */
     OH_CM_INVALID_CERT_FORMAT = 17500003,
-    /**
-     * The number of certificates or credentials reaches the upper limit.
-     */
+    /** 证书或凭据数量达到上限。 */
     OH_CM_MAX_CERT_COUNT_REACHED = 17500004,
-    /**
-     * The application is not authorized.
-     */
+    /** 应用未经用户授权。 */
     OH_CM_NO_AUTHORIZATION = 17500005,
-    /**
-     * The device enters the advanced security mode.In this mode, CA certificate installation is restricted.
-     */
+    /** 设备进入坚盾守护模式。该模式下CA证书安装操作受限。 */
     OH_CM_DEVICE_ENTER_ADVSECMODE = 17500007,
     /**
-     * The device does not support the specified certificate storage path.
+     * 不支持指定的证书存储路径。
      */
     OH_CM_STORE_PATH_NOT_SUPPORTED = 17500009,
     /**
-     * Failed to access the USB certificate credential.
+     * USB证书凭据访问失败。
      */
     OH_CM_ACCESS_UKEY_SERVICE_FAILED = 17500010,
     /**
-     * Parameter verification fails. For example, the parameter format or range is invalid.
+     * 参数校验失败，例如参数格式或参数范围无效。
      */
-    OH_CM_PARAMETER_VALIDATION_FAILED = 17500011,
+    OH_CM_PARAMETER_VALIDATION_FAILED = 17500011
 } OH_CM_ErrorCode;
 
 /**
@@ -142,7 +136,7 @@ typedef enum {
     /**
      * 加密用途。
      */
-    OH_CM_CERT_PURPOSE_ENCRYPT = 3,
+    OH_CM_CERT_PURPOSE_ENCRYPT = 3
 } OH_CM_CertificatePurpose;
 
 /**
