@@ -238,7 +238,6 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
  *     pointer. The meaning/function, application scenario, dual pointer description, NULL pointer processing, memory
  *     management, and related parameter restrictions are the same as those of inputMethodProxy in
  *     OH_InputMethodController_Attach.
- * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @return Returns a specific error code.
  *     <ul>
  *     <li>{@link IME_ERR_OK} - indicates success. In this case, *inputMethodProxy is valid and can be used for
@@ -254,6 +253,7 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
  *     It is recommended to try again later. </li>
  *     <li>For details about the error code, see {@link InputMethod_ErrorCode}. </li>
  *     </ul>
+ * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @since 23
  */
 InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_ContextHandle context,
