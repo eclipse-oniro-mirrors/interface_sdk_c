@@ -182,6 +182,7 @@ typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 必填指针参数为NULL，或eventMask未包含任何受支持的标志位。</li>
  *     <li>{@link ARKUI_ERROR_CODE_UI_CONTEXT_INVALID} UI上下文无效。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} 接口初始化错误。</li>
  *     </ul>
  * @mainthread
  * @since 26.1.0
@@ -204,6 +205,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserve
  * @return <ul>
  *     <li>{@link ARKUI_ERROR_CODE_NO_ERROR} 操作成功。</li>
  *     <li>{@link ARKUI_ERROR_CODE_PARAM_INVALID} 注册ID无效。</li>
+ *     <li>{@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR} 接口初始化错误。</li>
  *     </ul>
  * @mainthread
  * @since 26.1.0
