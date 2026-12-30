@@ -1364,6 +1364,7 @@ typedef struct OH_ImageRawData OH_ImageRawData;
  * @param rawData 解码后获得的rawData对象的双指针。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_SOURCE：源错误。
+ *     <br>IMAGE_SOURCE_ALLOC_FAILED：内存分配失败。
  *     <br>IMAGE_SOURCE_INVALID_PARAMETER：rawData对象无效。
  *     <br>IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持的MIME类型。
  * @since 24

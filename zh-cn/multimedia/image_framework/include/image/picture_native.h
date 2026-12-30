@@ -288,6 +288,7 @@ Image_ErrorCode OH_PictureNative_GetHdrComposedPixelmapWithOptions(OH_PictureNat
  * @param gainmapPixelmap 获取的增益图OH_PixelmapNative指针。
  * @return IMAGE_SUCCESS：执行成功。
  *     <br>IMAGE_BAD_PARAMETER：参数错误。
+ *     <br>IMAGE_ALLOC_FAILED：内存分配失败。
  * @since 13
  */
 Image_ErrorCode OH_PictureNative_GetGainmapPixelmap(OH_PictureNative *picture, OH_PixelmapNative **gainmapPixelmap);
