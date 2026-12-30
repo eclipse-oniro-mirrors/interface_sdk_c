@@ -145,7 +145,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_OPEN_GOP;
  *
  * @since 26.1.0 
  */
-extern const char * OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME
+extern const char * OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME;
 
 /**
  * @brief 视频编码中感兴趣区域（ROI）的语义标签。
