@@ -6,14 +6,8 @@ extern "C" {
 #endif
 
 #if __cplusplus < 201103L
-#ifndef __char16_t_defined
-#define __char16_t_defined
 typedef unsigned short char16_t;
-#endif
-#ifndef __char32_t_defined
-#define __char32_t_defined
 typedef unsigned char32_t;
-#endif
 #endif
 
 #define __NEED_mbstate_t

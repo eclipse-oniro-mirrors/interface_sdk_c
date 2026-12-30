@@ -48,10 +48,7 @@
 #include <stdbool.h>  // NOLINT(modernize-deprecated-headers)
 
 #if !defined __cplusplus || (defined(_MSC_VER) && _MSC_VER < 1900)
-#ifndef __char16_t_defined
-#define __char16_t_defined
 typedef uint16_t char16_t;
-#endif
 #endif
 
 #ifndef JSVM_CDECL
