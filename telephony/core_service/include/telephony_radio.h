@@ -55,6 +55,7 @@ extern "C" {
  *     <br>{@link TEL_RADIO_ERR_OPERATION_FAILED}: Telephony service operation failed.
  *     <br>{@link TEL_RADIO_ERR_INVALID_PARAM}: Invalid parameter.
  * @permission ohos.permission.GET_NETWORK_INFO
+ * @syscap SystemCapability.Telephony.CoreService
  * @since 13
  */
 Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState *state);
@@ -72,6 +73,7 @@ Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState *state
  *     <br>{@link TEL_RADIO_ERR_OPERATION_FAILED}: Telephony service operation failed.
  *     <br>{@link TEL_RADIO_ERR_INVALID_PARAM}: Invalid parameter.
  * @permission ohos.permission.GET_NETWORK_INFO
+ * @syscap SystemCapability.Telephony.CoreService
  * @since 13
  */
 Telephony_RadioResult OH_Telephony_GetNetworkStateForSlot(int32_t slotId, Telephony_NetworkState *state);
