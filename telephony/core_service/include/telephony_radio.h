@@ -46,7 +46,7 @@ extern "C" {
 /**
  * @brief Obtains the network status.
  *
- * @param state [in] Structure of the network status information received by the user.
+ * @param state Structure of the network status information received by the user.
  * @return Result code. For details, see {@link Telephony_RadioResult}.
  *     <br>{@link TEL_RADIO_SUCCESS}: Operation succeeded.
  *     <br>{@link TEL_RADIO_PERMISSION_DENIED}: Permission denied.
@@ -63,8 +63,8 @@ Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState *state
 /**
  * @brief Obtains the network status of the SIM card in the specified slot.
  *
- * @param slotId [in] Card slot ID.
- * @param state [in] Structure of the network status information received by the user.
+ * @param slotId Card slot ID.
+ * @param state Structure of the network status information received by the user.
  * @return Result code. For details, see {@link Telephony_RadioResult}.
  *     <br>{@link TEL_RADIO_SUCCESS}: Operation succeeded.
  *     <br>{@link TEL_RADIO_PERMISSION_DENIED}: Permission denied.
