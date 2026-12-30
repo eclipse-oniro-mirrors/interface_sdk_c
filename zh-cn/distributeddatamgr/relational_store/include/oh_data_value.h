@@ -141,10 +141,13 @@ int OH_Value_Destroy(OH_Data_Value *value);
 /**
  * @brief 添加空数据。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_PutNull(OH_Data_Value *value);
@@ -152,11 +155,14 @@ int OH_Value_PutNull(OH_Data_Value *value);
 /**
  * @brief 添加整型数据。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示整型数据。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_PutInt(OH_Data_Value *value, int64_t val);
@@ -164,11 +170,14 @@ int OH_Value_PutInt(OH_Data_Value *value, int64_t val);
 /**
  * @brief 添加REAL类型数据。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示REAL类型数据。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_PutReal(OH_Data_Value *value, double val);
@@ -176,11 +185,14 @@ int OH_Value_PutReal(OH_Data_Value *value, double val);
 /**
  * @brief 添加字符串类型数据。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示字符串类型数据。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_PutText(OH_Data_Value *value, const char *val);
@@ -188,12 +200,15 @@ int OH_Value_PutText(OH_Data_Value *value, const char *val);
 /**
  * @brief 添加BLOB类型数据。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示BLOB类型数据。
  * @param length 该参数是输入参数，表示开发者传入的BLOB类型数据的大小。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_PutBlob(OH_Data_Value *value, const unsigned char *val, size_t length);
@@ -201,11 +216,14 @@ int OH_Value_PutBlob(OH_Data_Value *value, const unsigned char *val, size_t leng
 /**
  * @brief 添加ASSET类型数据。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示指向Data_Asset对象的指针。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_PutAsset(OH_Data_Value *value, const Data_Asset *val);
@@ -213,12 +231,15 @@ int OH_Value_PutAsset(OH_Data_Value *value, const Data_Asset *val);
 /**
  * @brief 添加ASSETS类型数据。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示指向Data_Asset对象的指针。
  * @param length 该参数是输入参数，表示开发者传入的Data_Asset对象数组元素的个数。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_PutAssets(OH_Data_Value *value, const Data_Asset *const *val, size_t length);
@@ -226,18 +247,23 @@ int OH_Value_PutAssets(OH_Data_Value *value, const Data_Asset *const *val, size_
 /**
  * @brief 添加float数组类型数据。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示指向float数组对象的指针。
  * @param length 该参数是输入参数，表示开发者传入的float数组的大小。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_PutFloatVector(OH_Data_Value *value, const float *val, size_t length);
 
 /**
  * @brief 添加任意长度的整型数组数据。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param sign 表示正负数，0表示正整数，1表示负整数。
@@ -246,6 +272,7 @@ int OH_Value_PutFloatVector(OH_Data_Value *value, const float *val, size_t lengt
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_PutUnlimitedInt(OH_Data_Value *value, int sign, const uint64_t *trueForm, size_t length);
@@ -253,11 +280,14 @@ int OH_Value_PutUnlimitedInt(OH_Data_Value *value, int sign, const uint64_t *tru
 /**
  * @brief 获取数据类型。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param type 一个输出参数，表示数据类型。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetType(OH_Data_Value *value, OH_ColumnType *type);
@@ -265,17 +295,22 @@ int OH_Value_GetType(OH_Data_Value *value, OH_ColumnType *type);
 /**
  * @brief 检查数据是否为空。
  *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
+ *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 一个输出参数，true表示空，false表示不为空。
  * @return 返回错误码。
  *     <br>返回RDB_OK表示成功。
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_IsNull(OH_Data_Value *value, bool *val);
 
 /**
  * @brief 获取整型数据。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 一个输出参数，表示指向整型数据的指针。
@@ -284,12 +319,15 @@ int OH_Value_IsNull(OH_Data_Value *value, bool *val);
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetInt(OH_Data_Value *value, int64_t *val);
 
 /**
  * @brief 获取REAL类型数据。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 一个输出参数，表示指向REAL类型数据的指针。
@@ -298,12 +336,15 @@ int OH_Value_GetInt(OH_Data_Value *value, int64_t *val);
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetReal(OH_Data_Value *value, double *val);
 
 /**
  * @brief 获取字符串类型数据。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 一个输出参数，表示指向字符串类型数据的指针。
@@ -314,12 +355,15 @@ int OH_Value_GetReal(OH_Data_Value *value, double *val);
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetText(OH_Data_Value *value, const char **val);
 
 /**
  * @brief 获取BLOB类型数据。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 一个输出参数，表示指向BLOB类型数据的指针。
@@ -331,12 +375,15 @@ int OH_Value_GetText(OH_Data_Value *value, const char **val);
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetBlob(OH_Data_Value *value, const uint8_t **val, size_t *length);
 
 /**
  * @brief 获取ASSET类型数据。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示指向Data_Asset对象的指针。
@@ -347,12 +394,15 @@ int OH_Value_GetBlob(OH_Data_Value *value, const uint8_t **val, size_t *length);
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetAsset(OH_Data_Value *value, Data_Asset *val);
 
 /**
  * @brief 获取ASSETS类型数据的大小。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param length 该参数是输出参数，表示ASSETS类型数据的大小。
@@ -361,12 +411,15 @@ int OH_Value_GetAsset(OH_Data_Value *value, Data_Asset *val);
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetAssetsCount(OH_Data_Value *value, size_t *length);
 
 /**
  * @brief 获取ASSETS类型数据。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示指向Data_Asset对象的指针。
@@ -380,12 +433,15 @@ int OH_Value_GetAssetsCount(OH_Data_Value *value, size_t *length);
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
  * @see OH_Value_GetAssetsCount.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetAssets(OH_Data_Value *value, Data_Asset **val, size_t inLen, size_t *outLen);
 
 /**
  * @brief 获取float数组类型数据的大小。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param length 该参数是输出参数，表示float数组类型数据的大小。
@@ -394,12 +450,15 @@ int OH_Value_GetAssets(OH_Data_Value *value, Data_Asset **val, size_t inLen, siz
  *     <br>返回RDB_E_INVALID_ARGS表示参数无效。
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetFloatVectorCount(OH_Data_Value *value, size_t *length);
 
 /**
  * @brief 获取float数组类型数据。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param val 表示指向float数组的指针。
@@ -413,12 +472,15 @@ int OH_Value_GetFloatVectorCount(OH_Data_Value *value, size_t *length);
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
  * @see OH_Value_GetFloatVectorCount.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetFloatVector(OH_Data_Value *value, float *val, size_t inLen, size_t *outLen);
 
 /**
  * @brief 获取任意长度的整型数据的大小。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param length 该参数是输出参数，表示整型数组的大小。
@@ -427,12 +489,15 @@ int OH_Value_GetFloatVector(OH_Data_Value *value, float *val, size_t inLen, size
  *     <br>返回RDB_E_INVALID_ARGS表示无效参数。
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetUnlimitedIntBand(OH_Data_Value *value, size_t *length);
 
 /**
  * @brief 获取任意长度的整型数据。
+ *
+ * 不允许并发使用同一个OH_Data_Value对象，需由调用方自行同步保护。
  *
  * @param value 表示指向OH_Data_Value实例的指针。
  * @param sign 一个输出参数，表示正负数，0表示正整数，1表示负整数。
@@ -447,6 +512,7 @@ int OH_Value_GetUnlimitedIntBand(OH_Data_Value *value, size_t *length);
  *     <br>返回RDB_E_DATA_TYPE_NULL表示存储数据为空。
  *     <br>返回RDB_E_TYPE_MISMATCH表示数据类型不匹配。
  * @see OH_Value_GetUnlimitedIntBand.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Value_GetUnlimitedInt(OH_Data_Value *value, int *sign, uint64_t *trueForm, size_t inLen, size_t *outLen);

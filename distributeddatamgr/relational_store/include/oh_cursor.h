@@ -158,6 +158,15 @@ struct OH_Cursor {
     /**
      * @brief Function pointer. Obtains the value of the requested column as a string.
      *
+     * If the requested column is of the integer, floating-point, NULL, or BLOB type, it is implicitly
+     * converted to its text form. An integer is converted to decimal text; a floating-point value is
+     * converted to its text representation; NULL and BLOB values are converted to an empty string. If the
+     * requested column is of the TYPE_ASSET, TYPE_ASSETS, TYPE_FLOAT_VECTOR, or TYPE_UNLIMITED_INT type,
+     * RDB_E_INVALID_OBJECT_TYPE is returned. The value pointer must not be null and length must be positive;
+     * otherwise RDB_E_INVALID_ARGS is returned (a positive length is required even when the converted
+     * result is an empty string). If length is less than the actual data length (including the string
+     * terminator), RDB_ERR is returned.
+     *
      * @param cursor Represents a pointer to an {@link OH_Cursor} instance.
      * @param columnIndex Indicates the zero-based column index.
      * @param value This parameter is the output parameter,
@@ -172,6 +181,12 @@ struct OH_Cursor {
     /**
      * @brief Function pointer. Obtains the value of the requested column as a int64_t.
      *
+     * If the requested column is of the text, floating-point, NULL, or BLOB type, it is implicitly converted
+     * to an integer. A text value is parsed following the C standard strtoll rules (0 if it cannot be
+     * parsed); a floating-point value is truncated; NULL and BLOB values return 0. If the requested column
+     * is of the TYPE_ASSET, TYPE_ASSETS, TYPE_FLOAT_VECTOR, or TYPE_UNLIMITED_INT type,
+     * RDB_E_INVALID_OBJECT_TYPE is returned.
+     *
      * @param cursor Represents a pointer to an {@link OH_Cursor} instance.
      * @param columnIndex Indicates the zero-based column index.
      * @param value This parameter is the output parameter,
@@ -185,6 +200,12 @@ struct OH_Cursor {
     /**
      * @brief Function pointer. Obtains the value of the requested column as a double.
      *
+     * If the requested column is of the integer, text, NULL, or BLOB type, it is implicitly converted to a
+     * floating-point value. An integer is converted to a floating-point value; a text value is parsed
+     * following the C standard strtod rules (0.0 if it cannot be parsed); NULL and BLOB values return 0.0.
+     * If the requested column is of the TYPE_ASSET, TYPE_ASSETS, TYPE_FLOAT_VECTOR, or TYPE_UNLIMITED_INT
+     * type, RDB_E_INVALID_OBJECT_TYPE is returned.
+     *
      * @param cursor Represents a pointer to an {@link OH_Cursor} instance.
      * @param columnIndex Indicates the zero-based column index.
      * @param value This parameter is the output parameter,
@@ -197,6 +218,15 @@ struct OH_Cursor {
 
     /**
      * @brief Function pointer. Obtains the value of the requested column as a byte array.
+     *
+     * If the requested column is of the string, integer, floating-point, NULL, or BLOB type, it is implicitly
+     * converted to a byte array. A string is converted to its byte sequence; integer, floating-point, and
+     * NULL values are converted to an empty byte array. If the requested column is of the TYPE_ASSET,
+     * TYPE_ASSETS, TYPE_FLOAT_VECTOR, or TYPE_UNLIMITED_INT type, RDB_E_INVALID_OBJECT_TYPE is returned.
+     * The value pointer must not be null and length must be positive; otherwise RDB_E_INVALID_ARGS is
+     * returned. RDB_ERR is returned when length is less than the actual data length, or when the converted
+     * result is an empty byte array (for example, when the column value is NULL, an empty BLOB, an integer,
+     * or a floating-point number).
      *
      * @param cursor Represents a pointer to an {@link OH_Cursor} instance.
      * @param columnIndex Indicates the zero-based column index.

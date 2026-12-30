@@ -115,7 +115,7 @@ typedef enum Rdb_SecurityArea {
  * @since 10
  */
 #pragma pack(1)
-typedef struct {
+typedef struct OH_Rdb_Config {
     /**
      * Indicates the size of the {@link OH_Rdb_Config}. It is mandatory.
      */
@@ -158,7 +158,7 @@ typedef struct {
  *
  * @since 10
  */
-typedef struct {
+typedef struct OH_Rdb_Store {
     /**
      * The id used to uniquely identify the OH_Rdb_Store struct.
      */
@@ -455,7 +455,7 @@ const int *OH_Rdb_GetSupportedDbType(int *typeCount);
  * @brief Creates an {@link OH_VObject} instance.
  *
  * @return If the creation is successful, a pointer to the instance of the {@link OH_VObject} structure
- * is returned, otherwise NULL is returned.
+ *     is returned, otherwise NULL is returned.
  * @see OH_VObject.
  * @since 10
  */
@@ -465,7 +465,7 @@ OH_VObject *OH_Rdb_CreateValueObject();
  * @brief Creates an {@link OH_VBucket} object.
  *
  * @return If the creation is successful, a pointer to the instance of the {@link OH_VBucket} structure
- * is returned, otherwise NULL is returned.
+ *     is returned, otherwise NULL is returned.
  * @see OH_VBucket.
  * @since 10
  */
@@ -566,7 +566,10 @@ int OH_Rdb_DeleteStoreV2(const OH_Rdb_ConfigV2 *config);
  * @param table Indicates the target table.
  * @param valuesBucket Indicates the row of data {@link OH_VBucket} to be inserted into the table.
  * @return Returns the rowId if success, returns a specific error code.
- *     <br>RDB_ERR - Indicates that the function execution exception.
+ *     <br>RDB_ERR - Indicates that the function execution exception. This is a generic failure code:
+ *     multiple failure scenarios, such as the target table not existing, a table constraint violation, or
+ *     the database already closed, all return this error code, and the specific failure cause cannot be
+ *     distinguished by the return value.
  *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
  *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see OH_Rdb_Store, OH_VBucket, OH_Rdb_ErrCode.
@@ -619,22 +622,18 @@ int OH_Rdb_InsertWithConflictResolution(OH_Rdb_Store *store, const char *table, 
  * @param resolution Represents the resolution when conflict occurs.
  * @param changes Represents the number of successful insertions.
  * @return Returns the status code of the execution.
- *     <br>Returns RDB_OK if the execution is successful.
- *     <br>Returns RDB_E_ERROR database common error.
- *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ *     <br>Returns RDB_OK if the execution is successful; changes is the number of rows actually inserted.
+ *     <br>Returns RDB_E_SQLITE_CONSTRAINT if the insertion violates a constraint; changes is the number of
+ *     rows actually inserted, which may be 0 or a partially successful count depending on the conflict
+ *     resolution (RDB_CONFLICT_IGNORE skips conflicting rows and returns RDB_OK).
+ *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter (including exceeding the parameter count
+ *     limit of a single batch insert).
  *     <br>Returns RDB_E_ALREADY_CLOSED database already closed.
- *     <br>Returns RDB_E_WAL_SIZE_OVER_LIMIT the WAL file size over default limit.
- *     <br>Returns RDB_E_SQLITE_FULL SQLite: The database is full.
- *     <br>Returns RDB_E_SQLITE_CORRUPT database corrupted.
- *     <br>Returns RDB_E_SQLITE_PERM SQLite: Access permission denied.
+ *     <br>Returns RDB_E_DATABASE_BUSY database busy.
  *     <br>Returns RDB_E_SQLITE_BUSY SQLite: The database file is locked.
  *     <br>Returns RDB_E_SQLITE_LOCKED SQLite: A table in the database is locked.
- *     <br>Returns RDB_E_SQLITE_NOMEM SQLite: The database is out of memory.
- *     <br>Returns RDB_E_SQLITE_READONLY SQLite: Attempt to write a readonly database.
- *     <br>Returns RDB_E_SQLITE_IOERR SQLite: Some kind of disk I/O error occurred.
- *     <br>Returns RDB_E_SQLITE_TOO_BIG SQLite: TEXT or BLOB exceeds size limit.
- *     <br>Returns RDB_E_SQLITE_MISMATCH SQLite: Data type mismatch.
- *     <br>Returns RDB_E_SQLITE_CONSTRAINT SQLite: Abort due to constraint violation.
+ *     <br>Returns RDB_E_ERROR database common error.
+ *     <br>For error codes other than RDB_OK and RDB_E_SQLITE_CONSTRAINT, changes is -1.
  * @since 18
  */
 int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table,
@@ -648,7 +647,10 @@ int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table,
  * @param predicates Represents a pointer to an {@link OH_Predicates} instance.
  * Indicates the specified update condition.
  * @return Returns the number of rows changed if success, otherwise, returns a specific error code.
- *     <br>RDB_ERR - Indicates that the function execution exception.
+ *     <br>RDB_ERR - Indicates that the function execution exception. This is a generic failure code:
+ *     multiple failure scenarios, such as the target table not existing, a table constraint violation, or
+ *     the database already closed, all return this error code, and the specific failure cause cannot be
+ *     distinguished by the return value.
  *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
  *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see OH_Rdb_Store, OH_Bucket, OH_Predicates, OH_Rdb_ErrCode.
@@ -693,7 +695,9 @@ int OH_Rdb_UpdateWithConflictResolution(OH_Rdb_Store *store, OH_VBucket *row, OH
  * @param predicates Represents a pointer to an {@link OH_Predicates} instance.
  * Indicates the specified delete condition.
  * @return Returns the number of rows changed if success, otherwise, returns a specific error code.
- *     <br>RDB_ERR - Indicates that the function execution exception.
+ *     <br>RDB_ERR - Indicates that the function execution exception. This is a generic failure code:
+ *     multiple failure scenarios, such as the target table not existing or the database already closed,
+ *     all return this error code, and the specific failure cause cannot be distinguished by the return value.
  *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
  *     <br>Specific error codes can be referenced OH_Rdb_ErrCode.
  * @see OH_Rdb_Store, OH_Predicates, OH_Rdb_ErrCode.
@@ -834,6 +838,12 @@ OH_Cursor *OH_Rdb_ExecuteQueryV2(OH_Rdb_Store *store, const char *sql, const OH_
  * @return Returns the status code of the execution.
  *     <br>RDB_OK - success.
  *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>RDB_E_STEP_RESULT_CLOSED - The database is already closed.
+ *     <br>RDB_E_CON_OVER_LIMIT - The database connection count is used up.
+ *     <br>RDB_E_NOT_SUPPORTED - The database is read-only or a vector database, and transactions are not
+ *     supported.
+ *     <br>RDB_E_WAL_SIZE_OVER_LIMIT - The WAL file size is over the default limit.
+ *     <br>RDB_E_ERROR - Database common error.
  * @see OH_Rdb_Store.
  * @since 10
  */
@@ -846,6 +856,12 @@ int OH_Rdb_BeginTransaction(OH_Rdb_Store *store);
  * @return Returns the status code of the execution.
  *     <br>RDB_OK - success.
  *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>RDB_E_NO_TRANSACTION_IN_SESSION - No transaction is currently active.
+ *     <br>RDB_E_STEP_RESULT_CLOSED - The database is already closed.
+ *     <br>RDB_E_CON_OVER_LIMIT - The database connection count is used up.
+ *     <br>RDB_E_NOT_SUPPORTED - The database is read-only or a vector database, and transactions are not
+ *     supported.
+ *     <br>RDB_E_ERROR - Database common error.
  * @see OH_Rdb_Store.
  * @since 10
  */
@@ -858,6 +874,11 @@ int OH_Rdb_RollBack(OH_Rdb_Store *store);
  * @return Returns the status code of the execution.
  *     <br>RDB_OK - success.
  *     <br>RDB_E_INVALID_ARGS - The error code for common invalid args.
+ *     <br>RDB_E_STEP_RESULT_CLOSED - The database is already closed.
+ *     <br>RDB_E_CON_OVER_LIMIT - The database connection count is used up.
+ *     <br>RDB_E_NOT_SUPPORTED - The database is read-only or a vector database, and transactions are not
+ *     supported.
+ *     <br>RDB_E_ERROR - Database common error.
  * @see OH_Rdb_Store.
  * @since 10
  */
@@ -1430,7 +1451,7 @@ typedef struct Rdb_ProgressDetails {
  * @param progress Represents a pointer to an {@link Rdb_ProgressDetails} instance.
  * @param version Indicates the version of current {@link Rdb_ProgressDetails}.
  * @return If the operation is successful, a pointer to the instance of the {@link Rdb_TableDetails}
- * structure is returned. If get details is failed, NULL is returned.
+ *     structure is returned. If get details is failed, NULL is returned.
  * @see Rdb_ProgressDetails
  * @see Rdb_TableDetails
  * @since 11

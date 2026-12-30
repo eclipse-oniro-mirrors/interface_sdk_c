@@ -79,11 +79,15 @@ int OH_Values_Destroy(OH_Data_Values *values);
 /**
  * @brief Add OH_Data_Value data to the OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param val Represents a pointer to an instance of OH_Data_Value.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_Put(OH_Data_Values *values, const OH_Data_Value *val);
@@ -91,10 +95,14 @@ int OH_Values_Put(OH_Data_Values *values, const OH_Data_Value *val);
 /**
  * @brief Add empty data to the OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_PutNull(OH_Data_Values *values);
@@ -102,11 +110,15 @@ int OH_Values_PutNull(OH_Data_Values *values);
 /**
  * @brief Add integer data to the OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param val Represents a integer data.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_PutInt(OH_Data_Values *values, int64_t val);
@@ -114,11 +126,15 @@ int OH_Values_PutInt(OH_Data_Values *values, int64_t val);
 /**
  * @brief Add decimal data to the OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param val Represents a decimal data.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_PutReal(OH_Data_Values *values, double val);
@@ -126,11 +142,15 @@ int OH_Values_PutReal(OH_Data_Values *values, double val);
 /**
  * @brief Add string data to the OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param val Represents a string data.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_PutText(OH_Data_Values *values, const char *val);
@@ -138,12 +158,16 @@ int OH_Values_PutText(OH_Data_Values *values, const char *val);
 /**
  * @brief Add binary data to the OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param val Represents a binary data.
  * @param length Represents the size of binary data.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_PutBlob(OH_Data_Values *values, const unsigned char *val, size_t length);
@@ -151,11 +175,15 @@ int OH_Values_PutBlob(OH_Data_Values *values, const unsigned char *val, size_t l
 /**
  * @brief Add Data_Asset data to the OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param val Represents a pointer to an instance of Data_Asset.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_PutAsset(OH_Data_Values *values, const Data_Asset *val);
@@ -163,12 +191,16 @@ int OH_Values_PutAsset(OH_Data_Values *values, const Data_Asset *val);
 /**
  * @brief Add multiple Data_Asset data to the OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param val Represents a pointer to multiple Data_Asset.
  * @param length Represents the count of multiple data.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_PutAssets(OH_Data_Values *values, const Data_Asset *const *val, size_t length);
@@ -176,18 +208,25 @@ int OH_Values_PutAssets(OH_Data_Values *values, const Data_Asset *const *val, si
 /**
  * @brief Add float array data to the OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param val Represents a pointer to float array.
  * @param length Represents the size of float array.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_PutFloatVector(OH_Data_Values *values, const float *val, size_t length);
 
 /**
  * @brief Add an integer of any length data to the OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param sign Represents 0 is positive integer, 1 is negative integer.
@@ -196,6 +235,7 @@ int OH_Values_PutFloatVector(OH_Data_Values *values, const float *val, size_t le
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_PutUnlimitedInt(OH_Data_Values *values, int sign, const uint64_t *trueForm, size_t length);
@@ -203,11 +243,15 @@ int OH_Values_PutUnlimitedInt(OH_Data_Values *values, int sign, const uint64_t *
 /**
  * @brief Get data count from OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param count Represents the count of data in values. It is an output parameter.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_Count(OH_Data_Values *values, size_t *count);
@@ -215,18 +259,25 @@ int OH_Values_Count(OH_Data_Values *values, size_t *count);
 /**
  * @brief Get data type from OH_Data_Values object.
  *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
+ *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
  * @param type Represents the parameter of the data type. It is an output parameter.
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetType(OH_Data_Values *values, int index, OH_ColumnType *type);
 
 /**
  * @brief Get OH_Data_Value data from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -235,12 +286,16 @@ int OH_Values_GetType(OH_Data_Values *values, int index, OH_ColumnType *type);
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_Get(OH_Data_Values *values, int index, OH_Data_Value **val);
 
 /**
  * @brief Check whether the data is empty from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -249,12 +304,16 @@ int OH_Values_Get(OH_Data_Values *values, int index, OH_Data_Value **val);
  * @return Returns the error code.
  *     <br>Returns RDB_OK if the execution is successful.
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_IsNull(OH_Data_Values *values, int index, bool *val);
 
 /**
  * @brief Get integer data from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -264,12 +323,16 @@ int OH_Values_IsNull(OH_Data_Values *values, int index, bool *val);
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetInt(OH_Data_Values *values, int index, int64_t *val);
 
 /**
  * @brief Get decimal data from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -279,12 +342,16 @@ int OH_Values_GetInt(OH_Data_Values *values, int index, int64_t *val);
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetReal(OH_Data_Values *values, int index, double *val);
 
 /**
  * @brief Get string data from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -296,12 +363,16 @@ int OH_Values_GetReal(OH_Data_Values *values, int index, double *val);
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetText(OH_Data_Values *values, int index, const char **val);
 
 /**
  * @brief Get binary data from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -314,12 +385,16 @@ int OH_Values_GetText(OH_Data_Values *values, int index, const char **val);
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetBlob(OH_Data_Values *values, int index, const uint8_t **val, size_t *length);
 
 /**
  * @brief Get Data_Asset data from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -330,12 +405,16 @@ int OH_Values_GetBlob(OH_Data_Values *values, int index, const uint8_t **val, si
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetAsset(OH_Data_Values *values, int index, Data_Asset *val);
 
 /**
  * @brief Get multiple Data_Asset size from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -345,12 +424,16 @@ int OH_Values_GetAsset(OH_Data_Values *values, int index, Data_Asset *val);
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetAssetsCount(OH_Data_Values *values, int index, size_t *length);
 
 /**
  * @brief Get multiple Data_Asset data from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -364,12 +447,16 @@ int OH_Values_GetAssetsCount(OH_Data_Values *values, int index, size_t *length);
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @see OH_Values_GetAssetsCount.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetAssets(OH_Data_Values *values, int index, Data_Asset **val, size_t inLen, size_t *outLen);
 
 /**
  * @brief Get float array data size from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -379,12 +466,16 @@ int OH_Values_GetAssets(OH_Data_Values *values, int index, Data_Asset **val, siz
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetFloatVectorCount(OH_Data_Values *values, int index, size_t *length);
 
 /**
  * @brief Get float array from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -398,12 +489,16 @@ int OH_Values_GetFloatVectorCount(OH_Data_Values *values, int index, size_t *len
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @see OH_Values_GetFloatVectorCount.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetFloatVector(OH_Data_Values *values, int index, float *val, size_t inLen, size_t *outLen);
 
 /**
  * @brief Get an integer of any length data size from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -413,12 +508,16 @@ int OH_Values_GetFloatVector(OH_Data_Values *values, int index, float *val, size
  *     <br>Returns RDB_E_INVALID_ARGS if invalid input parameter.
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetUnlimitedIntBand(OH_Data_Values *values, int index, size_t *length);
 
 /**
  * @brief Get an integer of any length data from OH_Data_Values object.
+ *
+ * The same OH_Data_Values object must not be used concurrently from multiple threads; the caller must
+ * synchronize access.
  *
  * @param values Represents a pointer to an instance of OH_Data_Values.
  * @param index Represents the zero-based index of target data in values.
@@ -433,6 +532,7 @@ int OH_Values_GetUnlimitedIntBand(OH_Data_Values *values, int index, size_t *len
  *     <br>Returns RDB_E_DATA_TYPE_NULL the content stored in parameter value is null.
  *     <br>Returns RDB_E_TYPE_MISMATCH storage data type mismatch.
  * @see OH_Values_GetUnlimitedIntBand.
+ * @concurrency unsafe
  * @since 18
  */
 int OH_Values_GetUnlimitedInt(OH_Data_Values *values, int index, int *sign, uint64_t *trueForm, size_t inLen,
