@@ -27,10 +27,10 @@
  *
  * @brief Provides C interface for the telephony radio.
  *
- * @kit TelephonyKit
- * @include <telephony/core_service/telephony_radio.h>
  * @syscap SystemCapability.Telephony.CoreService
+ * @include <telephony/core_service/telephony_radio.h>
  * @library libtelephony_radio.so
+ * @kit TelephonyKit
  * @since 13
  */
 
@@ -46,16 +46,32 @@ extern "C" {
 /**
  * @brief Obtains the network status.
  *
- * @param state Structure of the network status information received by the user.
- * @return Result code. For details, see {@link Telephony_RadioResult}.
- *     <br>{@link TEL_RADIO_SUCCESS}: Operation succeeded.
- *     <br>{@link TEL_RADIO_PERMISSION_DENIED}: Permission denied.
- *     <br>{@link TEL_RADIO_ERR_MARSHALLING_FAILED}: Marshalling failed.
- *     <br>{@link TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED}: Telephony service connection failed.
- *     <br>{@link TEL_RADIO_ERR_OPERATION_FAILED}: Telephony service operation failed.
- *     <br>{@link TEL_RADIO_ERR_INVALID_PARAM}: Invalid parameter.
+ * @param state [in] Structure of the network status information received by the user.
+ * @return
+ *     <ul>
+ *     <li>
+ *     Result code. For details, see {@link Telephony_RadioResult}.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_SUCCESS}: Operation succeeded.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_PERMISSION_DENIED}: Permission denied.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_ERR_MARSHALLING_FAILED}: Marshalling failed.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED}: Telephony service connection failed.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_ERR_OPERATION_FAILED}: Telephony service operation failed.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_ERR_INVALID_PARAM}: Invalid parameter.
+ *     </li>
+ *     </ul>
  * @permission ohos.permission.GET_NETWORK_INFO
- * @syscap SystemCapability.Telephony.CoreService
  * @since 13
  */
 Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState *state);
@@ -63,17 +79,33 @@ Telephony_RadioResult OH_Telephony_GetNetworkState(Telephony_NetworkState *state
 /**
  * @brief Obtains the network status of the SIM card in the specified slot.
  *
- * @param slotId Card slot ID.
- * @param state Structure of the network status information received by the user.
- * @return Result code. For details, see {@link Telephony_RadioResult}.
- *     <br>{@link TEL_RADIO_SUCCESS}: Operation succeeded.
- *     <br>{@link TEL_RADIO_PERMISSION_DENIED}: Permission denied.
- *     <br>{@link TEL_RADIO_ERR_MARSHALLING_FAILED}: Marshalling failed.
- *     <br>{@link TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED}: Telephony service connection failed.
- *     <br>{@link TEL_RADIO_ERR_OPERATION_FAILED}: Telephony service operation failed.
- *     <br>{@link TEL_RADIO_ERR_INVALID_PARAM}: Invalid parameter.
+ * @param slotId [in] Card slot ID.
+ * @param state [in] Structure of the network status information received by the user.
+ * @return
+ *     <ul>
+ *     <li>
+ *     Result code. For details, see {@link Telephony_RadioResult}.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_SUCCESS}: Operation succeeded.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_PERMISSION_DENIED}: Permission denied.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_ERR_MARSHALLING_FAILED}: Marshalling failed.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED}: Telephony service connection failed.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_ERR_OPERATION_FAILED}: Telephony service operation failed.
+ *     </li>
+ *     <li>
+ *     {@link TEL_RADIO_ERR_INVALID_PARAM}: Invalid parameter.
+ *     </li>
+ *     </ul>
  * @permission ohos.permission.GET_NETWORK_INFO
- * @syscap SystemCapability.Telephony.CoreService
  * @since 13
  */
 Telephony_RadioResult OH_Telephony_GetNetworkStateForSlot(int32_t slotId, Telephony_NetworkState *state);
