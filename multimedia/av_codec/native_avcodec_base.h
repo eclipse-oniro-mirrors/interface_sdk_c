@@ -41,11 +41,16 @@
 #include <stdio.h>
 #include "native_avbuffer.h"
 #include "native_avmemory.h"
-#include "native_buffer/buffer_common.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+/**
+ * @brief Describes a native object for the graphics interface.
+ *
+ * @since 9
+ */
+typedef struct NativeWindow OHNativeWindow;
 
 /**
  * @brief Describes a native object for the audio and video codec interface.
