@@ -240,10 +240,10 @@ typedef struct {
     uint32_t structSize;
 
     /**
-     * @brief Array of supported stream configurations.
-     * Each entry represents one valid combination of sample rate,
-     * format, and channel count.
-     * The framework performs a deep copy of this array.
+     * @brief Array of supported audio stream configurations.
+     * <br>Each entry indicates a valid combination of the sampling rate, sampling format, audio channel layout, and
+     * encoding type.
+     * <br>The system performs a deep copy of this array.
      *
      * @since 26.0.0
      */
