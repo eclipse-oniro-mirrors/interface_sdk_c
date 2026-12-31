@@ -20185,7 +20185,7 @@ int32_t OH_ArkUI_NativeModule_UnregisterCommonVisibleAreaApproximateChangeEvent(
  * translated leftward by 100, the coordinates of the points in its coordinate system will also be translated leftward
  * by 100.
  *
- * [](docroot://reference/apis-arkui/figures/ConvertToWindow.png)
+ * ![](docroot://reference/apis-arkui/figures/ConvertToWindow.png)
  *
  * As shown in the preceding figure, the coordinates (x0, y0) in the coordinate system of the specified node are
  * converted to the coordinates (x1, y1) in the coordinate system of the window.
@@ -20208,7 +20208,7 @@ int32_t OH_ArkUI_NativeModule_ConvertPositionToWindow(ArkUI_NodeHandle currentNo
  * A is translated leftward by 100, the coordinates of the points in its coordinate system will also be translated
  * leftward by 100.
  *
- * [](docroot://reference/apis-arkui/figures/ConvertFromWindow.png)
+ * ![](docroot://reference/apis-arkui/figures/ConvertFromWindow.png)
  *
  * As shown in the preceding figure, the coordinates (x1, y1) in the window coordinate system are converted to the
  * coordinates (x0, y0) in the coordinate system of the target node.
