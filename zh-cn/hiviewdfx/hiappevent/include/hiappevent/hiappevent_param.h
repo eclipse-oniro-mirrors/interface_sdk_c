@@ -168,7 +168,7 @@ extern "C" {
 #define OH_APP_CRASH_PARAM_PUBLISH_ON_NEXT_LAUNCH "publish_on_next_launch"
 
 /**
- * @brief 用于SCROLL_JANK事件，设置滑动卡顿检测上报阈值。
+ * @brief 用于SCROLL_JANK事件，设置滑动丢帧检测上报阈值。
  *
  * @since 26.1.0
  */

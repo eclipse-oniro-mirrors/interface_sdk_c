@@ -168,7 +168,7 @@ extern "C" {
 #define OH_APP_CRASH_PARAM_PUBLISH_ON_NEXT_LAUNCH "publish_on_next_launch"
 
 /**
- * @brief This parameter specifies the threshold for reporting frame freezing detection in the SCROW_JANK event.
+ * @brief Threshold for reporting the SCROLL_JANK event.
  *
  * @since 26.1.0
  */
