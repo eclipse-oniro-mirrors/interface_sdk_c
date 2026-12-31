@@ -39,6 +39,7 @@
 
 #include "drawing_types.h"
 #include "drawing_error_code.h"
+#include "drawing_canvas.h"
 
 #ifdef __cplusplus
 extern "C" {

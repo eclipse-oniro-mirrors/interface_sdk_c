@@ -38,6 +38,7 @@
 #define C_INCLUDE_DRAWING_MEMORY_STREAM_H
 
 #include "drawing_types.h"
+#include "drawing_error_code.h"
 
 #ifdef __cplusplus
 extern "C" {
