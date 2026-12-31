@@ -112,17 +112,19 @@ EXTERN_C_START
 JSVM_EXTERN JSVM_Status OH_JSVM_Init(const JSVM_InitOptions* options);
 
 /**
- * @brief This API create a new VM instance.
+ * @brief This API creates a new VM instance.
  *
- * @param options The options for create the VM instance.
- * @param result The new VM instance.
- * @return Returns JSVM funtions result code.
- *         Returns {@link JSVM_OK } If the function executed successfully.\n
- *         Returns {@link JSVM_INVALID_ARG } if the any of the input arguments is NULL. \n
+ * @param options [in] The options for creating the VM instance.
+ * @param result [out] The new VM instance.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the function executed successfully.</li>
+ *         <li>{@link JSVM_INVALID_ARG } if the result is null or the snapshot provided in options does
+ *                                       not match vm version.</li>
+ *         </ul>
  * @since 11
  */
-JSVM_EXTERN JSVM_Status OH_JSVM_CreateVM(const JSVM_CreateVMOptions* options,
-                                         JSVM_VM* result);
+JSVM_EXTERN JSVM_Status OH_JSVM_CreateVM(const JSVM_CreateVMOptions *options,
+                                         JSVM_VM *result);
 
 /**
  * @brief This function controls how Microtasks are invoked of the vm. If the method is not
@@ -3040,48 +3042,51 @@ JSVM_EXTERN JSVM_Status OH_JSVM_IsConstructor(JSVM_Env env,
  * corresponding to the input.
  * The interface may throw an exception.
  *
- * @param env The environment that the API is invoked under.
- * @param value The JavaScript string to convert to a regular expression.
- * @param flags Regular expression flag bits.
- * @param result A JSVM_Value representing a JavaScript RegExp.
- * @return Only returns JSVM function's result code.
- *         {@link JSVM_OK } If the API succeeded.\n
- *         {@link JSVM_INVALID_ARG } If the input parameter is invalid.\n
- *         {@link JSVM_STRING_EXPECTED } If the value of 'value' is not a string.\n
- *         {@link JSVM_GENERIC_FAILURE } If create RegExp failed.\n
- *         {@link JSVM_PENDING_EXCEPTION } If the API throws an exception during runtime.\n
+ * @param env [in] The environment that the API is invoked under.
+ * @param value [in] The JavaScript string to convert to a regular expression.
+ * @param flags [in] Regular expression flag bits.
+ * @param result [out] A JSVM_Value representing a JavaScript RegExp.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the API succeeded.</li>
+ *         <li>{@link JSVM_INVALID_ARG } if the input parameter is invalid.</li>
+ *         <li>{@link JSVM_STRING_EXPECTED } if the value of 'value' is not a string.</li>
+ *         <li>{@link JSVM_GENERIC_FAILURE } if creating the RegExp failed.</li>
+ *         <li>{@link JSVM_PENDING_EXCEPTION } if the API throws an exception during runtime.</li>
+ *         </ul>
  * @since 12
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_CreateRegExp(JSVM_Env env,
                                              JSVM_Value value,
                                              JSVM_RegExpFlags flags,
-                                             JSVM_Value* result);
+                                             JSVM_Value *result);
 
 /**
  * @brief This API returns the Object prototype.
  *
- * @param env The environment that the API is invoked under.
- * @param object JSVM_Value representing JavaScript Object whose prototype to return. This returns
- * the equivalent of Object.getPrototypeOf (which is not the same as the function's prototype property).
- * @param result JSVM_Value representing prototype of the given object.
- * @return Returns JSVM function's result code.
- *         {@link JSVM_OK } If the API succeeded.\n
- *         {@link JSVM_INVALID_ARG } If the input parameter is invalid.\n
+ * @param env [in] The environment that the API is invoked under.
+ * @param object [in] JSVM_Value representing JavaScript Object whose prototype to return. This returns
+ *     the equivalent of Object.getPrototypeOf (which is not the same as the function's prototype property).
+ * @param result [out] JSVM_Value representing prototype of the given object.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the API succeeded.</li>
+ *         <li>{@link JSVM_INVALID_ARG } if the input parameter is invalid.</li>
+ *         </ul>
  * @since 12
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_ObjectGetPrototypeOf(JSVM_Env env,
                                                      JSVM_Value object,
-                                                     JSVM_Value* result);
+                                                     JSVM_Value *result);
 
 /**
- * @brief This API set the prototype on the Object passed in.
+ * @brief This API sets the prototype on the Object passed in.
  *
- * @param env The environment that the API is invoked under.
- * @param object The object on which to set the prototype.
- * @param prototype The prototype value.
- * @return Returns JSVM function's result code.
- *         {@link JSVM_OK } If the API succeeded.\n
- *         {@link JSVM_INVALID_ARG } If the input parameter is invalid.\n
+ * @param env [in] The environment that the API is invoked under.
+ * @param object [in] The object on which to set the prototype.
+ * @param prototype [in] The prototype value.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the API succeeded.</li>
+ *         <li>{@link JSVM_INVALID_ARG } if the input parameter is invalid.</li>
+ *         </ul>
  * @since 12
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_ObjectSetPrototypeOf(JSVM_Env env,
@@ -3157,21 +3162,25 @@ JSVM_EXTERN JSVM_Status OH_JSVM_OpenInspectorWithName(JSVM_Env env,
 
 /**
  * @brief Compile WebAssembly bytecode into a WebAssembly module.
- * If WebAssembly cache provided, deserialization will be performed.
+ * If a WebAssembly cache is provided, deserialization will be performed.
  *
- * @param env The environment that the API is invoked under.
- * @param wasmBytecode WebAssembly bytecode.
- * @param wasmBytecodeLength WebAssembly bytecode length in byte.
- * @param cacheData Optional WebAssembly cache.
- * @param cacheDataLength Optional WebAssembly cache length in byte.
- * @param cacheRejected Output parameter representing whether the provided cacheData is rejected.
- * @param  wasmModule Output parameter representing compiled WebAssembly module.
- * @return Returns JSVM funtions result code.
- *         Returns {@link JSVM_OK } if the function executed successfully.\n
- *         Returns {@link JSVM_INVALID_ARG } if any of env, wasmBytecode is NULL, or data length is invalid.\n
- *         Returns {@link JSVM_GENERIC_FAILURE } if compile failed.\n
- *         Returns {@link JSVM_PENDING_EXCEPTION } if an exception occurs.\n
- *         Returns {@link JSVM_JIT_MODE_EXPECTED } if run in jitless mode.\n
+ * @param env [in] The environment that the API is invoked under.
+ * @param wasmBytecode [in] WebAssembly bytecode.
+ * @param wasmBytecodeLength [in] WebAssembly bytecode length in bytes.
+ * @param cacheData [in] Optional WebAssembly cache.
+ * @param cacheDataLength [in] Optional WebAssembly cache length in bytes.
+ * @param cacheRejected [out] Whether the provided cacheData is rejected.
+ * @param wasmModule [out] Compiled WebAssembly module.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the function executed successfully. In jitless mode, this API
+ *         still compiles the WebAssembly bytecode, but any provided cache will be rejected
+ *         (cacheRejected is set to true).</li>
+ *         <li>{@link JSVM_INVALID_ARG } if any of env, wasmBytecode is NULL, or data length is invalid.</li>
+ *         <li>{@link JSVM_GENERIC_FAILURE } if compilation failed.</li>
+ *         <li>{@link JSVM_PENDING_EXCEPTION } if an exception occurs.</li>
+ *         <li>{@link JSVM_JIT_MODE_EXPECTED } if there is no JIT permission. Only returned in jitless
+ *         mode before API version 26.0.0; from API version 26.0.0, JSVM_OK is returned in this scenario.</li>
+ *         </ul>
  *
  * @since 12
  */
@@ -3187,16 +3196,19 @@ JSVM_EXTERN JSVM_Status OH_JSVM_CompileWasmModule(JSVM_Env env,
  * @brief Compile the function with the specified index in the WebAssembly module
  * into the specified optimization level.
  *
- * @param env The environment that the API is invoked under.
- * @param wasmModule The WebAssembly module to which the function to compiled belongs.
- * @param functionIndex The index of the function to be compiled, should never be out of range.
- * @param optLevel Optimization level the function will be compiled with.
- * @return Returns JSVM funtions result code.
- *         Returns {@link JSVM_OK } if the function executed successfully.\n
- *         Returns {@link JSVM_INVALID_ARG } if env is NULL, or wasmModule is NULL or is not a WebAssembly module.\n
- *         Returns {@link JSVM_GENERIC_FAILURE } if functionIndex out of range or compile failed.\n
- *         Returns {@link JSVM_PENDING_EXCEPTION } if an exception occurs.\n
- *         Returns {@link JSVM_JIT_MODE_EXPECTED } if run in jitless mode.\n
+ * @param env [in] The environment that the API is invoked under.
+ * @param wasmModule [in] The WebAssembly module to which the function to be compiled belongs.
+ * @param functionIndex [in] The index of the function to be compiled, should never be out of range.
+ * @param optLevel [in] Optimization level the function will be compiled with.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the function executed successfully. In jitless mode, this API
+ *         directly returns JSVM_OK without performing function compilation.</li>
+ *         <li>{@link JSVM_INVALID_ARG } if env is NULL, or wasmModule is NULL or is not a WebAssembly module.</li>
+ *         <li>{@link JSVM_GENERIC_FAILURE } if functionIndex is out of range or compilation failed.</li>
+ *         <li>{@link JSVM_PENDING_EXCEPTION } if an exception occurs.</li>
+ *         <li>{@link JSVM_JIT_MODE_EXPECTED } if there is no JIT permission. Only returned in jitless
+ *         mode before API version 26.0.0; from API version 26.0.0, JSVM_OK is returned in this scenario.</li>
+ *         </ul>
  *
  * @since 12
  */
@@ -3222,24 +3234,27 @@ JSVM_EXTERN JSVM_Status OH_JSVM_IsWasmModuleObject(JSVM_Env env,
                                                    bool* result);
 
 /**
- * @brief Create cache for compiled WebAssembly module.
+ * @brief Creates a cache for a compiled WebAssembly module.
  *
- * @param env The environment that the API is invoked under.
- * @param wasmModule The compiled WebAssembly module.
- * @param data Output parameter representing generated WebAssembly module cache.
- * @param length Output parameter representing byte length of generated WebAssembly module cache.
- * @return Returns JSVM funtions result code.
- *         Returns {@link JSVM_OK } if the function executed successfully.\n
- *         Returns {@link JSVM_INVALID_ARG } if any of the input arguments is NULL.\n
- *         Returns {@link JSVM_GENERIC_FAILURE } if create wasm cache failed.\n
- *         Returns {@link JSVM_JIT_MODE_EXPECTED } if run in jitless mode.\n
+ * @param env [in] The environment that the API is invoked under.
+ * @param wasmModule [in] The compiled WebAssembly module.
+ * @param data [out] Generated WebAssembly module cache.
+ * @param length [out] Byte length of generated WebAssembly module cache.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the function executed successfully. In jitless mode, this API
+ *         directly returns JSVM_OK, and the output data is set to NULL with length set to 0.</li>
+ *         <li>{@link JSVM_INVALID_ARG } if any of the input arguments is NULL.</li>
+ *         <li>{@link JSVM_GENERIC_FAILURE } if creating the WebAssembly cache failed.</li>
+ *         <li>{@link JSVM_JIT_MODE_EXPECTED } if there is no JIT permission. Only returned in jitless
+ *         mode before API version 26.0.0; from API version 26.0.0, JSVM_OK is returned in this scenario.</li>
+ *         </ul>
  *
  * @since 12
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_CreateWasmCache(JSVM_Env env,
                                                 JSVM_Value wasmModule,
-                                                const uint8_t** data,
-                                                size_t* length);
+                                                const uint8_t **data,
+                                                size_t *length);
 
 /**
  * @brief Release cache data with specified cache type.
@@ -3328,18 +3343,19 @@ JSVM_EXTERN JSVM_Status OH_JSVM_CreatePrivate(JSVM_Env env,
                                               JSVM_Data* result);
 
 /**
- * @brief This API set a private property on the Object passed in.
+ * @brief This API sets a private property on the Object passed in.
  *
- * @param env The environment that the API is invoked under.
- * @param object The object on which to set the private property.
- * @param key The private key of the property.
- * @param value The private property value.
- * @return Returns JSVM funtions result code.
- *         {@link JSVM_OK } if the function executed successfully.\n
- *         {@link JSVM_INVALID_ARG } if any of the arguments is NULL or the key is not a private key.\n
- *         {@link JSVM_OBJECT_EXPECTED } object passed in is not a real object.\n
- *         {@link JSVM_GENERIC_FAILURE } if failed to set the private key but no exception is pending.\n
- *         {@link JSVM_PENDING_EXCPTION } if an exception occurs.\n
+ * @param env [in] The environment that the API is invoked under.
+ * @param object [in] The object on which to set the private property.
+ * @param key [in] The private key of the property.
+ * @param value [in] The private property value.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the function executed successfully.</li>
+ *         <li>{@link JSVM_INVALID_ARG } if any of the arguments is NULL or the key is not a private key.</li>
+ *         <li>{@link JSVM_OBJECT_EXPECTED } object passed in is not a real object.</li>
+ *         <li>{@link JSVM_GENERIC_FAILURE } if failed to set the private key but no exception is pending.</li>
+ *         <li>{@link JSVM_PENDING_EXCEPTION } if an exception occurs.</li>
+ *         </ul>
  * @since 18
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_SetPrivate(JSVM_Env env,
@@ -3350,16 +3366,17 @@ JSVM_EXTERN JSVM_Status OH_JSVM_SetPrivate(JSVM_Env env,
 /**
  * @brief This API gets the requested private property from the Object passed in.
  *
- * @param env The environment that the API is invoked under.
- * @param object The object from which to retrieve the private property.
- * @param key The private key of the property.
- * @param result The value of the private property.
- * @return Returns JSVM funtions result code.
- *         {@link JSVM_OK } if the function executed successfully.\n
- *         {@link JSVM_INVALID_ARG } if any of the arguments is NULL or the key is not a private key.\n
- *         {@link JSVM_OBJECT_EXPECTED } object passed in is not a real object.\n
- *         {@link JSVM_GENERIC_FAILURE } if failed to get the private key but no exception is pending.\n
- *         {@link JSVM_PENDING_EXCPTION } if an exception occurs.\n
+ * @param env [in] The environment that the API is invoked under.
+ * @param object [in] The object from which to retrieve the private property.
+ * @param key [in] The private key of the property.
+ * @param result [out] The value of the private property.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the function executed successfully.</li>
+ *         <li>{@link JSVM_INVALID_ARG } if any of the arguments is NULL or the key is not a private key.</li>
+ *         <li>{@link JSVM_OBJECT_EXPECTED } object passed in is not a real object.</li>
+ *         <li>{@link JSVM_GENERIC_FAILURE } if failed to get the private key but no exception is pending.</li>
+ *         <li>{@link JSVM_PENDING_EXCEPTION } if an exception occurs.</li>
+ *         </ul>
  * @since 18
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_GetPrivate(JSVM_Env env,
@@ -3368,17 +3385,18 @@ JSVM_EXTERN JSVM_Status OH_JSVM_GetPrivate(JSVM_Env env,
                                            JSVM_Value *result);
 
 /**
- * @brief This API attempts to delete the property of the private key from object.
+ * @brief This API attempts to delete the property of the private key from the object.
  *
- * @param env The environment that the API is invoked under.
- * @param object The object to query.
- * @param key The private key of the property to delete.
- * @return Returns JSVM funtions result code.
- *         {@link JSVM_OK } if the function executed successfully.\n
- *         {@link JSVM_INVALID_ARG } if any of the arguments is NULL or the key is not a private key.\n
- *         {@link JSVM_OBJECT_EXPECTED } object passed in is not a real object.\n
- *         {@link JSVM_GENERIC_FAILURE } if failed to delete the private key but no exception is pending.\n
- *         {@link JSVM_PENDING_EXCPTION } if an exception occurs.\n
+ * @param env [in] The environment that the API is invoked under.
+ * @param object [in] The object from which to delete the private property.
+ * @param key [in] The private key of the property to delete.
+ * @return <ul>
+ *         <li>{@link JSVM_OK } if the function executed successfully.</li>
+ *         <li>{@link JSVM_INVALID_ARG } if any of the arguments is NULL or the key is not a private key.</li>
+ *         <li>{@link JSVM_OBJECT_EXPECTED } object passed in is not a real object.</li>
+ *         <li>{@link JSVM_GENERIC_FAILURE } if failed to delete the private key but no exception is pending.</li>
+ *         <li>{@link JSVM_PENDING_EXCEPTION } if an exception occurs.</li>
+ *         </ul>
  * @since 18
  */
 JSVM_EXTERN JSVM_Status OH_JSVM_DeletePrivate(JSVM_Env env,
