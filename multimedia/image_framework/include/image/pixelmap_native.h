@@ -41,6 +41,7 @@
 
 #include "image_common.h"
 #include "napi/native_api.h"
+#include "native_buffer/buffer_common.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -53,14 +54,6 @@ extern "C" {
  */
 struct OH_PixelmapNative;
 typedef struct OH_PixelmapNative OH_PixelmapNative;
-
-/**
- * @brief Define a native buffer type, used for retrieving a native buffer.
- *
- * @since 12
- */
-struct OH_NativeBuffer;
-typedef struct OH_NativeBuffer OH_NativeBuffer;
 
 /**
  * @brief Define a native ColorSpaceManager type, used for retrieving a native ColorSpaceManager.
