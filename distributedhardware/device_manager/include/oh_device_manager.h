@@ -60,11 +60,10 @@ extern "C" {
   * must be provided to declare the usage of the device display name. This interface can be invoked only by C++. For C
   * projects, use {@link OH_DeviceManager_GetLocalDeviceNameC}. During migration, the len parameter is changed from
   * reference to address(&len -> *len).
-  * @permission ohos.permission.READ_LOCAL_DEVICE_NAME
   * @param localDeviceName [out] indicates the address pointer of the display name string of the local device. Run
-  *     delete[] to release memory(delete[] *localDeviceName;). If the application has the
-  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default
-  *     device name is returned.
+  *     delete[] to release the memory(delete[] *localDeviceName;). If the application has the
+  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the device
+  *     model name is returned.
   * @param len [out] indicates the length of the display name of the local device, in bytes.
   * @return Return the execution error code. For details about the definition of error codes, see
   *     {@link DeviceManager_ErrorCode}.<ul>
@@ -75,6 +74,7 @@ extern "C" {
   *         <li>{@link ERR_INVALID_PARAMETER}: indicates that the localDeviceName parameter is a null pointer or
   *         *localDeviceName is a non-null pointer. </li>
   *         </ul>
+  * @release delete[] {*localDeviceName}
   * @since 20
   * @deprecated since 26.0.0
   * @useinstead OH_DeviceManager_GetLocalDeviceNameC
@@ -87,11 +87,10 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
   * @brief Gets the display name of the local device. The device display name involves user privacy. A privacy statement
   * must be provided to declare the usage of the device display name.
   *
-  * @permission ohos.permission.READ_LOCAL_DEVICE_NAME
   * @param localDeviceName [out] indicates the address pointer of the display name string of the local device. Run
-  *     delete[] to release memory(delete[] *localDeviceName;). If the application has the
-  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default
-  *     device name is returned.
+  *     delete[] to release the memory(delete[] *localDeviceName;). If the application has the
+  *     ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the device
+  *     model name is returned.
   * @param len [out] Pointer to the address of the display name of the local device, in bytes.
   * @return Return the execution error code. For details about the definition of error codes, see
   *     {@link DeviceManager_ErrorCode}.<ul>
@@ -102,6 +101,7 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
   *         <li>{@link ERR_INVALID_PARAMETER}: indicates that the localDeviceName parameter is a null pointer,
   *         *localDeviceName is a non-null pointer, or len is a null pointer. </li>
   *         </ul>
+  * @release delete[] {*localDeviceName}
   * @since 26.0.0
   */
 int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned int *len);
