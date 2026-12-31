@@ -237,5 +237,8 @@
   "SystemCapability.Driver.ExternalDevice",
   "SystemCapability.FileManagement.PhotoAccessHelper.Core",
   "SystemCapability.AI.IntelligentVoice.Core",
-  "SystemCapability.Msdp.DeviceStatus.Drag"
+  "SystemCapability.Msdp.DeviceStatus.Drag",
+  "SystemCapability.ArkUI.ArkUI.Jsi",
+  "SystemCapability.Global.ResourceManager.Lite",
+  "SystemCapability.HiviewDFX.HiLog.Lite"
 ]

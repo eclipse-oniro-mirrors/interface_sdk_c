@@ -23,5 +23,7 @@ ohos_ndk_lite_library("libresource_management_lite_ndk_lite") {
   ndk_description_file = "./libresource_management_lite.ndk.json"
   output_name = "oh_resource_capi"
   output_extension = "so"
-  min_compact_version = "6.0"
+  min_compact_version = "26.1.0"
+  system_capability = "SystemCapability.Global.ResourceManager.Lite"
+  system_capability_headers = [ "global/oh_resource.h" ]
 }

@@ -1,0 +1,246 @@
+[
+  {
+    "name": "jsi_get_version",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_global",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_undefined",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_null",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_boolean",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_object",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_array",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_array_with_length",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_number",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_int32",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_uint32",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_int64",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_string_utf8",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_error",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_error_with_code",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_value_bool",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_value_double",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_value_int32",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_value_uint32",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_value_int64",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_value_string_utf8",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_typeof",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_is_array",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_is_array_buffer",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_is_typed_array",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_is_error",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_instanceof",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_strict_equals",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_coerce_to_bool",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_coerce_to_number",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_coerce_to_string",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_property",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_set_property",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_has_property",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_delete_property",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_element",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_set_element",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_property_names",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_array_length",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_function",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_call_function",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_throw",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_throw_error",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_is_exception_pending",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_and_clear_last_exception",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_acquire_value",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_release_value",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_json_parse",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_json_stringify",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_array_buffer",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_array_buffer_info",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_typed_array",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_typed_array_info",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_external",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_external",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_module_register",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_define_property",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_create_typed_array_on_buffer",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_call_constructor",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_error_type",
+    "first_introduced": "26.1.0"
+  },
+  {
+    "name": "jsi_get_heap_stats",
+    "first_introduced": "26.1.0"
+  }
+]
