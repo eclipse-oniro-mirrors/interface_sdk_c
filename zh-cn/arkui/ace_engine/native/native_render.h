@@ -405,6 +405,62 @@ int32_t OH_ArkUI_RenderNodeUtils_InsertChildAfter(
     ArkUI_RenderNodeHandle node, ArkUI_RenderNodeHandle child, ArkUI_RenderNodeHandle sibling);
 
 /**
+ * @brief 定义子渲染节点的挂载策略, 以确定子节点及其完整渲染节点子树是否继承父渲染节点的实例。
+ *
+ * @since 26.1.0
+ */
+typedef enum {
+    /**
+     * @brief 子节点及其渲染节点子树不继承父渲染节点的实例。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_RENDER_NODE_UTILS_ATTACH_POLICY_NOT_INHERIT_PARENT_INSTANCE = 0,
+    /**
+     * @brief 子节点及其渲染节点子树继承父渲染节点的实例。
+     *
+     * @since 26.1.0
+     */
+    OH_ARKUI_RENDER_NODE_UTILS_ATTACH_POLICY_INHERIT_PARENT_INSTANCE = 1,
+} OH_ArkUI_RenderNodeAttachPolicy;
+
+/**
+ * @brief 在目标父节点上添加子节点, 当策略需要时, 将子节点及其渲染节点子树迁移到父节点所在实例。
+ *
+ * @param node [in] 目标父渲染节点。
+ * @param child [in] 待添加的子渲染节点。
+ * @param policy [in] 添加策略, 以确定子节点是否继承父渲染节点的实例。
+ * @return 错误码.
+ * <ul><li>如果操作成功, 返回{@link ARKUI_ERROR_CODE_NO_ERROR}。</li>
+ * <li>如果参数异常, 返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。</li>
+ * <li>如果CAPI初始化失败, 返回{@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR}。</li>
+ * <li>如果目标节点是从一个FrameNode获取的, 返回{@link ARKUI_ERROR_CODE_RENDER_IS_FROM_FRAME_NODE}。</li>
+ * <li>如果当前渲染节点从FrameNode中获取且该FrameNode已被取消接纳为附属节点或销毁, 返回{@link ARKUI_ERROR_CODE_RENDER_HAS_INVALID_FRAME_NODE}。</li></ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_RenderNodeUtils_AddChildWithPolicy(
+    ArkUI_RenderNodeHandle node, ArkUI_RenderNodeHandle child, OH_ArkUI_RenderNodeAttachPolicy policy);
+
+/**
+ * @brief 在父节点的目标子节点之后插入子节点，当策略需要时，将子节点及其渲染节点子树迁移到父节点所在实例。
+ *
+ * @param node [in] 目标父渲染节点。
+ * @param child [in] 待添加的子渲染节点。
+ * @param sibling [in] 目标子节点，用于确定插入位置的参考兄弟渲染节点。若该节点不在node的当前子节点列表中，则将child追加到末尾。
+ * @param policy [in] 添加策略，以确定子节点是否继承父渲染节点的实例。
+ * @return 错误码。
+ * <ul><li>如果操作成功, 返回{@link ARKUI_ERROR_CODE_NO_ERROR}。</li>
+ * <li>如果参数异常, 返回{@link ARKUI_ERROR_CODE_PARAM_INVALID}。</li>
+ * <li>如果CAPI初始化失败, 返回{@link ARKUI_ERROR_CODE_CAPI_INIT_ERROR}。</li>
+ * <li>如果目标节点或子节点是从一个FrameNode获取的, 返回{@link ARKUI_ERROR_CODE_RENDER_IS_FROM_FRAME_NODE}。</li>
+ * <li>如果当前渲染节点从FrameNode中获取且该FrameNode已被取消接纳为附属节点或销毁, 返回{@link ARKUI_ERROR_CODE_RENDER_HAS_INVALID_FRAME_NODE}。</li></ul>
+ * @since 26.1.0
+ */
+ArkUI_ErrorCode OH_ArkUI_RenderNodeUtils_InsertChildAfterWithPolicy(
+    ArkUI_RenderNodeHandle node, ArkUI_RenderNodeHandle child,
+    ArkUI_RenderNodeHandle sibling, OH_ArkUI_RenderNodeAttachPolicy policy);
+
+/**
  * @brief 从指定渲染节点中移除子节点。
  *
  * @param node 目标父渲染节点。
