@@ -39,6 +39,7 @@
 #define C_INCLUDE_DRAWING_SAMPLING_OPTIONS_H
 
 #include "drawing_types.h"
+#include "drawing_error_code.h"
 
 #ifdef __cplusplus
 extern "C" {
