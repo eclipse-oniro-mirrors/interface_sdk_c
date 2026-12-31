@@ -41,7 +41,7 @@ extern "C" {
 #endif
 
 /**
- * @brief 定义按钮样式枚举值。
+ * @brief 定义按钮类型枚举值。
  *
  * @since 12
  */
