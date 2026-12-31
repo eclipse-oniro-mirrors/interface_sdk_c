@@ -13,13 +13,12 @@
  * limitations under the License.
  */
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief Provide the definition of the C interface for the camera module.
  *
  * @since 11
- * @version 1.0
  */
 /**
  * @file camera_manager.h
@@ -30,7 +29,6 @@
  * @kit CameraKit
  * @syscap SystemCapability.Multimedia.Camera.Core
  * @since 11
- * @version 1.0
  */
 
 #ifndef NATIVE_INCLUDE_CAMERA_CAMERA_MANAGER_H

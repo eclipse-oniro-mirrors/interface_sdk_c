@@ -13,13 +13,12 @@
  * limitations under the License.
  */
 /**
- * @addtogroup OH_Camera
+ * @addtogroup Camera
  * @{
  *
  * @brief Provide the definition of the C interface for the camera module.
  *
  * @since 26.0.0
- * @version 1.0
  */
 /**
  * @file metadata_object_ext.h
@@ -30,7 +29,6 @@
  * @kit CameraKit
  * @syscap SystemCapability.Multimedia.Camera.Core
  * @since 26.0.0
- * @version 1.0
  */
 
 #ifndef NATIVE_INCLUDE_METADATA_OBJECT_EXT_H
