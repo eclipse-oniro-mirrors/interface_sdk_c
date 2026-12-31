@@ -60,7 +60,7 @@ extern "C" {
  * <br>Use: Provide style description for the pre-screen text with style for the input method. Contains the following
  * attributes:
  * <br>-underlineStyle: enumerated value. The value is {@link OH_InputMethod_UnderlineStyle}. The default value is
- * {@link OH_INPUTMETHOD_DOWNLINE_SPECIAL_NONE}.
+ * {@link OH_INPUTMETHOD_UNDERLINE_STYLE_NONE}.
  * <br>- UnderlineColor: The format is 0xRRGGBB. This parameter is valid only when hasUnderlineColor is set to true.
  * Transparency channel(AA) is invalid and will be
  * Ignored by the editor.
@@ -86,7 +86,7 @@ typedef struct OH_InputMethod_PreviewTextStyle OH_InputMethod_PreviewTextStyle;
 
 /**
  * @brief Create a new {@link OH_InputMethod_PreviewTextStyle} instance. The default underline style is
- * {@link OH_INPUTMETHOD_DOWNLINE_SHOP_NONE}. The default underline color is 0, and hasUnderlineColor is false.
+ * {@link OH_INPUTMETHOD_UNDERLINE_STYLE_NONE}. The default underline color is 0 and hasUnderlineColor is false.
  * <br>
  * <br>Application scenario: This function is called when you need to construct a pre-screen text style object.
  * <br>
@@ -94,9 +94,8 @@ typedef struct OH_InputMethod_PreviewTextStyle OH_InputMethod_PreviewTextStyle;
  * [OH_InputMethod_PreviewTextStyle_Destroy](#oh_inputmethod_previewtextstyle_destroy).
  * Destroy. Create and Destroy must be used in pairs. If the memory is not destroyed, a memory leak occurs.
  *
- * @returnIf the creation is successful, a pointer to the newly created {@link OH_InputMethod_PreviewTextStyle}
- *     instance is returned. If the creation fails, NULL is returned,
- * Possible failure causes are insufficient memory.
+ * @return If the creation is successful, a pointer to the newly created {@link OH_InputMethod_PreviewTextStyle}
+ *     instance is returned. If the creation fails, NULL is returned. The possible cause is insufficient memory.
  * @since 26.1.0
  */
 OH_InputMethod_PreviewTextStyle *OH_InputMethod_PreviewTextStyle_Create(void);
@@ -122,7 +121,7 @@ void OH_InputMethod_PreviewTextStyle_Destroy(OH_InputMethod_PreviewTextStyle *st
  * @param style [in] Input pointer to the {@link OH_InputMethod_PreviewTextStyle} instance to be set. Cannot be NULL.
  * @param underlineStyle [in] Input parameter. The value is underlined. For details, see
  *     {@link OH_InputMethod_UnderlineStyle}.
- * @returnReturns a specific error code.
+ * @return Returns a specific error code.
  * <ul>
  * <li>{@link IME_ERR_OK} - indicates success. </li>
  * <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>
@@ -138,7 +137,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineStyle(
  *
  * @param style [in] Input pointer to the {@link OH_InputMethod_PreviewTextStyle} instance to be read. Cannot be NULL.
  * @param underlineStyle [out] Output pointer, which is used to return the underline style. Cannot be NULL.
- * @returnReturns a specific error code.
+ * @return Returns a specific error code.
  * <ul>
  * <li>{@link IME_ERR_OK} - indicates success. </li>
  * <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>
@@ -158,7 +157,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineStyle(
  *
  * @param style [in] Input pointer to the {@link OH_InputMethod_PreviewTextStyle} instance to be set. Cannot be NULL.
  * @param underlineColor [in] Input parameter, underlined, in the format of 0xRRGGBB.
- * @returnReturns a specific error code.
+ * @return Returns a specific error code.
  * <ul>
  * <li>{@link IME_ERR_OK} - indicates success. </li>
  * <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>
@@ -175,7 +174,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_SetUnderlineColor(
  * @param style [in] Input pointer to the {@link OH_InputMethod_PreviewTextStyle} instance to be read. Cannot be NULL.
  * @param underlineColor [out] Output pointer, which is used to return the underline color. The format is 0xRRGGBB.
  *     Cannot be NULL.
- * @returnReturns a specific error code.
+ * @return Returns a specific error code.
  * <ul>
  * <li>{@link IME_ERR_OK} - indicates success. </li>
  * <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>
@@ -195,7 +194,7 @@ InputMethod_ErrorCode OH_InputMethod_PreviewTextStyle_GetUnderlineColor(
  * @param style [in] Input pointer to the {@link OH_InputMethod_PreviewTextStyle} instance to be read. Cannot be NULL.
  * @param hasUnderlineColor [out] Output pointer, which is used to return whether the underline color is set. Cannot
  *     be NULL.
- * @returnReturns a specific error code.
+ * @return Returns a specific error code.
  * <ul>
  * <li>{@link IME_ERR_OK} - indicates success. </li>
  * <li>{@link IME_ERR_NULL_POINTER} - Unexpected null pointer. </li>

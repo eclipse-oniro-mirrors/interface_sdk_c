@@ -451,16 +451,18 @@ InputMethod_ErrorCode OH_TextConfig_GetEnterKeyType(
  */
 InputMethod_ErrorCode OH_TextConfig_IsPreviewTextSupported(InputMethod_TextConfig *config, bool *supported);
 /**
- * @brief 获取文本配置信息中光标信息的可写借用视图，不分配新对象，不转移所有权。
+ * @brief 获取文本配置信息中的光标信息。此接口使用双指针参数，函数内部分配内存返回{@link InputMethod_CursorInfo}对象。
  *     <br>
  *     <br>使用场景：当需要读取已设置的光标信息时调用此函数。
  *     <br>
- *     <br>使用后效果：cursorInfo指向config内嵌的光标信息，通过该视图修改信息会同步更新config。
- *     <br>生命周期：视图仅在config有效期间有效。若config由回调提供，视图仅在该回调执行期间有效。
+ *     <br>使用后效果：调用成功后，cursorInfo指向由函数内部分配的{@link InputMethod_CursorInfo}对象，包含光标位置和高度等信息。
+ *     <br>
+ *     <br>内存管理：cursorInfo为双指针（输出指针），函数内部分配内存创建{@link InputMethod_CursorInfo}对象并通过此参数返回。
+ *     返回的{@link InputMethod_CursorInfo}对象必须在使用完毕后调用{@link OH_CursorInfo_Destroy}释放，否则会造成内存泄漏。不可使用free直接释放。
  *
  * @param config [in] 输入指针，指向即将被获取值的TextConfig实例的指针。不可为NULL。
- * @param cursorInfo [out] 输出双指针，不可为NULL。返回config内嵌的{@link InputMethod_CursorInfo}的可写借用视图。
- *     不可调用{@link OH_CursorInfo_Destroy}或free释放该视图，也不可在config失效后继续访问。
+ * @param cursorInfo [out] 输出双指针，不可为NULL。函数内部分配内存创建{@link InputMethod_CursorInfo}实例，并通过此双指针返回。
+ *     返回的对象必须在使用完毕后调用{@link OH_CursorInfo_Destroy}释放，不可使用free直接释放，否则会造成内存泄漏。
  * @return 返回一个特定的错误码。
  *     <ul>
  *     <li>{@link IME_ERR_OK} - 表示成功。</li>
@@ -473,21 +475,18 @@ InputMethod_ErrorCode OH_TextConfig_IsPreviewTextSupported(InputMethod_TextConfi
 InputMethod_ErrorCode OH_TextConfig_GetCursorInfo(InputMethod_TextConfig *config, InputMethod_CursorInfo **cursorInfo);
 
 /**
- * @brief 获取文本配置信息中避让信息的可写借用视图，不分配新对象，不转移所有权。
+ * @brief 获取文本配置信息中的避让信息。此接口使用双指针参数，函数内部分配内存返回{@link InputMethod_TextAvoidInfo}对象。
  *     <br>
  *     <br> 使用场景：当需要读取已设置的避让信息时调用此函数。
  *     <br>
- *     <br> 使用后效果：avoidInfo指向config内嵌的避让信息，通过该视图修改信息会同步更新config。
+ *     <br> 使用后效果：调用成功后，avoidInfo指向由函数内部分配的{@link InputMethod_TextAvoidInfo}对象，包含避让区域的位置和尺寸等信息。
  *     <br>
- *     <br> 内存管理：avoidInfo返回config内嵌的{@link InputMethod_TextAvoidInfo}的可写借用视图，不分配新对象，
- *     不转移所有权。不可调用{@link OH_TextAvoidInfo_Destroy}或free释放该视图。
- *     <br>
- *     <br> 生命周期：视图仅在config有效期间有效。若config由回调提供，视图仅在该回调执行期间有效。
- *     不可调用{@link OH_TextAvoidInfo_Destroy}或free释放该视图。
+ *     <br> 内存管理：avoidInfo为双指针（输出指针），函数内部分配内存创建{@link InputMethod_TextAvoidInfo}对象并通过此参数返回。
+ *     返回的{@link InputMethod_TextAvoidInfo}对象必须在使用完毕后调用{@link OH_TextAvoidInfo_Destroy}释放，否则会造成内存泄漏。不可使用free直接释放。
  *
  * @param config [in] 输入指针，表示文本配置信息。不可为NULL。
- * @param avoidInfo [out] 输出双指针，不可为NULL。返回config内嵌的{@link InputMethod_TextAvoidInfo}的可写借用视图。
- *     不可调用{@link OH_TextAvoidInfo_Destroy}或free释放该视图，也不可在config失效后继续访问。
+ * @param avoidInfo [out] 输出双指针，不可为NULL。函数内部分配内存创建{@link InputMethod_TextAvoidInfo}实例，并通过此双指针返回。
+ *     返回的对象必须在使用完毕后调用{@link OH_TextAvoidInfo_Destroy}释放，不可使用free直接释放，否则会造成内存泄漏。
  * @return 返回一个特定的错误码。
  *     <ul>
  *     <li>{@link IME_ERR_OK} - 表示成功。</li>

@@ -179,6 +179,7 @@ extern "C" {
  *     <br>**相关参数制约：** 此指针仅在{@link OH_InputMethodController_Attach}返回IME_ERR_OK时有效；
  * {@link OH_InputMethodController_Detach}后此指针立即失效，
  *     不可继续使用，否则会导致未定义行为或崩溃。
+ * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @return 返回一个特定的错误码。
  *     <ul>
  *     <li>{@link IME_ERR_OK} - 表示成功。此时*inputMethodProxy有效，可用于后续交互。</li>
@@ -254,6 +255,7 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
  * @param inputMethodProxy [out] 输出双指针，表示指向InputMethod_InputMethodProxy指针的指针。含义/功能、使用场景、双指针说明、NULL
  * 指针处理、内存管理、
  *     相关参数制约均与{@link OH_InputMethodController_Attach}中的inputMethodProxy参数一致。
+ * @release OH_InputMethodController_Detach {inputMethodProxy}
  * @return 返回一个特定的错误码。
  *     <ul>
  *     <li>{@link IME_ERR_OK} - 表示成功。此时*inputMethodProxy有效，可用于后续交互。</li>
@@ -348,6 +350,8 @@ InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodPro
  *     <li>{@link IME_ERR_NULL_POINTER} - 非预期的空指针。</li>
  *     <li>具体错误码可以参考{@link InputMethod_ErrorCode}。</li>
  *     </ul>
+ * @release free {bundleName}
+ * @release free {abilityName}
  * @since 26.1.0
  */
 InputMethod_ErrorCode OH_InputMethod_InputMethodController_GetCurrentInputMethod(

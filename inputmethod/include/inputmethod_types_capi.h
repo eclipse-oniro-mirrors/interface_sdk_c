@@ -36,6 +36,7 @@
  */
 #ifndef OHOS_INPUTMETHOD_TYPES_CAPI_H
 #define OHOS_INPUTMETHOD_TYPES_CAPI_H
+
 #ifdef __cplusplus
 extern "C"{
 #endif /* __cplusplus */
@@ -461,7 +462,7 @@ typedef enum OH_InputMethod_UnderlineStyle {
      */
     OH_INPUTMETHOD_UNDERLINE_STYLE_WAVY = 2,
     /**
-     * @brief Dotted underline.
+     * @brief Dashed underline.
      * @since 26.1.0
      */
     OH_INPUTMETHOD_UNDERLINE_STYLE_DASHED = 3,

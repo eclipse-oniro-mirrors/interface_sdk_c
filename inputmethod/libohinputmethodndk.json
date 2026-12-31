@@ -232,47 +232,47 @@
         "name": "OH_TextEditorProxy_GetFinishTextPreviewFunc"
     },
 	{
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc"
     },
 	{
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_TextEditorProxy_GetSetPreviewTextWithStyleFunc"
     },
     {
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_PreviewTextStyle_Create"
     },
     {
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_PreviewTextStyle_Destroy"
     },
     {
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_PreviewTextStyle_SetUnderlineStyle"
     },
     {
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_PreviewTextStyle_GetUnderlineStyle"
     },
     {
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_PreviewTextStyle_SetUnderlineColor"
     },
     {
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_PreviewTextStyle_GetUnderlineColor"
     },
     {
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_PreviewTextStyle_HasUnderlineColor"
     },
     {
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_InputMethodProxy_RequestSystemInputCapability"
     },
 	{
-        "first_introduced": "12",
+        "first_introduced": "26.1.0",
         "name": "OH_InputMethod_InputMethodController_GetCurrentInputMethod"
     },
     {
